@@ -11,7 +11,7 @@ var PHOTO_SLOTS_ = [
   { id: 'S-step1',        label: '메인 · 여정 01 워크숍' },
   { id: 'S-step2',        label: '메인 · 여정 02 심화 멘토링' },
   { id: 'S-step3',        label: '메인 · 여정 03 겨울캠프' },
-  { id: 'S-recruit',      label: '메인 · 모집 및 선발 띠' },
+  { id: 'S-recruit',      label: '메인 · 갤러리 띠(예전 모집 띠)' },
   { id: 'S-sv-about',     label: '사업소개 · 위 사진 띠' },
   { id: 'S-ab-music',     label: '사업소개 · 분야 음악' },
   { id: 'S-ab-dance',     label: '사업소개 · 분야 무용' },
