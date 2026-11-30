@@ -6,7 +6,7 @@
 <title>K예술영재 프로젝트 · 사이트 오픈 준비중</title>
 <meta content="음악·무용·전통예술·미술 네 개 분야 예술영재를 발굴하고 키우는 K예술영재 프로젝트 공식 홍보 사이트가 오픈을 준비하고 있습니다." name="description"/>
 <link href="https://kartsproject.com/" rel="canonical"/>
-<!-- 사이트 오픈 준비중 첫 화면 (2026-11-30 사용자, WBS 24).
+<!-- 사이트 오픈 준비중 첫 화면 (2026-11-30 사용자, WBS 24). 배경은 홈페이지 표지 사진이 아닌 이 화면만의 그림(CSS · SVG).
      진짜 메인은 main.html — 운영진 · 관계자는 kartsproject.com/main.html로 들어간다(이 화면에는 링크를 두지 않음).
      오픈할 때: 이 파일을 지우고 main.html을 index.html로 되돌린 뒤 각 페이지의 noindex · 처음으로 링크(main.html)를 되돌린다 (docs/decisions.md) -->
 <meta content="website" property="og:type"/>
@@ -23,25 +23,23 @@
 <meta name="naver-site-verification" content="739febed887d7019c506c139a550f0eb30c05b6a" />
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet"/>
 <style>
-:root{--yel:#F2C230;--ink:#111214;--slide:7s}
+:root{--yel:#F2C230;--ink:#111214;--slide:3.5s;--cycle:14s}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{min-height:100vh;min-height:100svh;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   color:#fff;background:var(--ink);word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 
-/* 배경 — 분야 사진 4장이 차례로 겹쳐 바뀌며 천천히 다가온다. 사진은 운영진이 올린 표지 사진(data/posts.json), 못 받으면 저장소 사진 */
-.bg{position:fixed;inset:0;overflow:hidden;z-index:0}
-.bg i{position:absolute;inset:0;background:#2a2b2e center/cover no-repeat;opacity:0;animation:fade calc(var(--slide)*4) linear infinite,zoom calc(var(--slide)*4) linear infinite}
-.bg i:nth-child(1){background-image:url(assets/img/hero-music.jpg)}
-.bg i:nth-child(2){background-image:url(assets/img/dance-stage.jpg);animation-delay:var(--slide),var(--slide)}
-.bg i:nth-child(3){background-image:url(assets/img/hero-trad.jpg);animation-delay:calc(var(--slide)*2),calc(var(--slide)*2)}
-.bg i:nth-child(4){background-image:url(assets/img/art-studio.jpg);animation-delay:calc(var(--slide)*3),calc(var(--slide)*3)}
-@keyframes fade{0%{opacity:0}4%{opacity:1}25%{opacity:1}30%{opacity:0}100%{opacity:0}}
-@keyframes zoom{0%{transform:scale(1.02)}30%{transform:scale(1.12)}100%{transform:scale(1.12)}}
-.bg::after{content:"";position:absolute;inset:0;background:
-  linear-gradient(90deg,rgba(10,11,13,.82) 0%,rgba(10,11,13,.55) 48%,rgba(10,11,13,.25) 100%),
-  linear-gradient(0deg,rgba(10,11,13,.7) 0%,rgba(10,11,13,0) 38%)}
+/* 배경 — 홈페이지 표지 사진 · 아이콘 없이 그라데이션 색만(2026-11-30 사용자 「대문 배경 쓰지 말고」 「아이콘 없이 그라데이션만」).
+   어두운 바탕에 노란 · 푸른 빛 번짐 세 개가 천천히 움직인다 */
+.bg{position:fixed;inset:0;overflow:hidden;z-index:0;background:#0e0f11}
+.glow{position:absolute;border-radius:50%;filter:blur(90px);will-change:transform}
+.glow.g1{width:62vmax;height:62vmax;right:-18vmax;bottom:-26vmax;background:radial-gradient(circle,rgba(242,194,48,.34),rgba(242,194,48,0) 68%);animation:drift1 22s ease-in-out infinite alternate}
+.glow.g2{width:46vmax;height:46vmax;left:-16vmax;top:-20vmax;background:radial-gradient(circle,rgba(120,138,170,.20),rgba(120,138,170,0) 70%);animation:drift2 26s ease-in-out infinite alternate}
+.glow.g3{width:30vmax;height:30vmax;right:18vw;top:8vh;background:radial-gradient(circle,rgba(242,194,48,.12),rgba(242,194,48,0) 70%);animation:drift2 18s ease-in-out infinite alternate-reverse}
+@keyframes drift1{to{transform:translate(-8vmax,-6vmax) scale(1.08)}}
+@keyframes drift2{to{transform:translate(7vmax,5vmax) scale(1.1)}}
+.bg{background:linear-gradient(135deg,#121316 0%,#0e0f11 55%,#16140d 100%)}
 
 .wrap{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;
   width:min(1200px,100%);margin:0 auto;padding:40px 40px 32px}
@@ -58,8 +56,8 @@ h1 em{font-style:normal;background:linear-gradient(transparent 62%,rgba(242,194,
 
 /* 분야 — 배경 사진과 같은 순서 · 같은 박자로 지금 분야에 노란 줄 */
 .fields{display:flex;flex-wrap:wrap;gap:8px 26px;margin:44px 0 0;padding:0;list-style:none}
-.fields li{position:relative;padding:0 0 8px;font-size:15px;font-weight:600;color:rgba(255,255,255,.62);animation:on calc(var(--slide)*4) linear infinite}
-.fields li::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--yel);transform:scaleX(0);transform-origin:left;animation:bar calc(var(--slide)*4) linear infinite;animation-delay:inherit}
+.fields li{position:relative;padding:0 0 8px;font-size:15px;font-weight:600;color:rgba(255,255,255,.62);animation:on var(--cycle) linear infinite}
+.fields li::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--yel);transform:scaleX(0);transform-origin:left;animation:bar var(--cycle) linear infinite;animation-delay:inherit}
 .fields li:nth-child(2){animation-delay:var(--slide)}
 .fields li:nth-child(3){animation-delay:calc(var(--slide)*2)}
 .fields li:nth-child(4){animation-delay:calc(var(--slide)*3)}
@@ -91,16 +89,14 @@ h1 em{font-style:normal;background:linear-gradient(transparent 62%,rgba(242,194,
   .lead br{display:none}
   .orgs{flex-wrap:wrap;gap:12px 18px}.orgs img{height:24px}.orgs img.kriga{height:18px}
   .info{flex-direction:column;align-items:flex-start;gap:10px}
-  .bg::after{background:linear-gradient(0deg,rgba(10,11,13,.85) 0%,rgba(10,11,13,.55) 55%,rgba(10,11,13,.45) 100%)}
 }
 @media (prefers-reduced-motion:reduce){
-  .bg i,.fields li,.fields li::after,.kick .dot{animation:none}
-  .bg i:nth-child(1){opacity:1}
+  .glow,.fields li,.fields li::after,.kick .dot{animation:none}
 }
 </style>
 </head>
 <body>
-<div class="bg" aria-hidden="true"><i data-f="music"></i><i data-f="dance"></i><i data-f="trad"></i><i data-f="art"></i></div>
+<div class="bg" aria-hidden="true"><span class="glow g1"></span><span class="glow g2"></span><span class="glow g3"></span></div>
 <div class="wrap">
   <header><img class="logo" src="assets/img/logo-main.png" alt="K예술영재 프로젝트" width="137" height="42"/></header>
   <main class="main">
@@ -125,20 +121,6 @@ h1 em{font-style:normal;background:linear-gradient(transparent 62%,rgba(242,194,
     </dl>
   </footer>
 </div>
-<script>
-/* 운영진이 올린 표지 사진으로 바꾼다(data/posts.json hero — 사진 ID만 쓰고 글은 넣지 않음). 못 받으면 저장소 사진 그대로 */
-(function(){
-  fetch('data/posts.json', { cache:'no-cache' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
-    var hero = d && d.hero; if(!hero) return;
-    [].forEach.call(document.querySelectorAll('.bg i[data-f]'), function(el){
-      var h = hero[el.getAttribute('data-f')], id = h && h.fileId;
-      if(typeof id !== 'string' || !/^[A-Za-z0-9_-]{10,}$/.test(id)) return;
-      var url = 'https://lh3.googleusercontent.com/d/' + id + '=w2400', img = new Image();
-      img.onload = function(){ el.style.backgroundImage = 'url("' + url + '")'; };
-      img.src = url;
-    });
-  }).catch(function(){});
-})();
-</script>
+
 </body>
 </html>
