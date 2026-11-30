@@ -97,7 +97,7 @@ def offsets(src):
 
 
 def annotate(page, write):
-    path = ROOT / (page + '.html')
+    path = ROOT / 'site' / (('main' if page == 'index' else page) + '.html')   # 2026-11-30 페이지를 site/로 옮김, 메인은 main.html (WBS 24.1)
     src = path.read_text(encoding='utf-8')
     soup = BeautifulSoup(src, 'html.parser')
     starts = offsets(src)

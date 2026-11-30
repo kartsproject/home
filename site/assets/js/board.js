@@ -150,12 +150,18 @@ window.Board = (function(){
   /* ---------- 공개 글 읽기 (방문자 화면) ----------
      관문이 발행한 data/posts.json을 한 번만 읽는다. no-cache: 바뀌었는지 서버에 확인하고, 그대로면 가진 것을 쓴다.
      파일이 아직 없으면(첫 발행 전) 빈 목록, 그 밖의 실패는 null. */
+  // 페이지는 site/ 폴더에 있고 관문이 발행하는 data/posts.json은 저장소 루트에 있다(2026-11-30, WBS 24.1).
+  // 이 파일 위치(site/assets/js/)에서 세 칸 위가 루트 — 폴더 이름이 바뀌어도 그대로 맞는다
+  var DATA_URL = (function(){
+    try{ var s = document.currentScript && document.currentScript.src; if(s) return new URL('../../../data/posts.json', s).href; }catch(e){}
+    return '/data/posts.json';
+  })();
   var MSG = { empty:'등록된 글이 없습니다.', fail:'소식을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.' };
   var loading = null;
   function arr(v){ return Array.isArray(v) ? v : []; }
   function fix(p){ p.photos = arr(p.photos); p.files = arr(p.files); return p; }
   function load(){
-    if(!loading) loading = fetch('data/posts.json', { cache:'no-cache' }).then(function(r){
+    if(!loading) loading = fetch(DATA_URL, { cache:'no-cache' }).then(function(r){
       if(r.status === 404) return {};
       if(!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();

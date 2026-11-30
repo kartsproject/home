@@ -5,8 +5,8 @@
 - 구성: 화면은 HTML·CSS·바닐라 JS(GitHub Pages), 관문은 Google Apps Script 웹앱, 데이터는 Google Sheets, 사진·첨부는 Google Drive. 아카이빙 사이트(`../archive`)와 같은 구성이지만 **시트·관문·드라이브 폴더는 따로 만든다.** 서버·DB·프레임워크를 새로 도입하지 않는다.
 - 방문자는 관문을 거치지 않는다. 운영진이 저장하면 관문이 공개 글을 `data/posts.json`으로 만들어 이 저장소에 커밋하고, 방문자 화면은 그 파일을 읽는다(`docs/decisions.md` 3절).
 - 고정 문구(사업소개 · 프로그램 설명 등)는 HTML에 있다. 2026-11-04부터 운영진이 **페이지 직접 편집**(관리자 페이지 [사이트에서 직접 편집], WBS 18)으로 글자 · 목록 항목 · 사진을 화면에서 고칠 수 있고, 고친 글은 `data/posts.json`의 `pages`로 HTML 위에 덮인다. HTML의 편집 열쇠(`data-e` · `data-list` · `data-ei`)는 손으로 바꾸지 않는다 — 문장을 더하면 `docs/tools/annotate-edit.py`를 다시 돌린다.
-- 2026-11-30부터 오픈 준비 중: 루트 `index.html`은 「사이트 오픈 준비중」 화면이고 진짜 메인은 `main.html`(body data-page="index" 그대로). 오픈할 때 되돌리는 방법은 `docs/decisions.md` (WBS 24).
-- 저장소 구조: 공개 페이지는 루트, 관문 코드는 `apps-script/`, 기준 문서는 `docs/`, 기존 간이 CMS 보관본은 `_legacy/`.
+- 2026-11-30부터 오픈 준비 중: 루트 `index.html` · `404.html`은 「사이트 오픈 준비중」 화면(그림은 루트 `img/`)이고, 실제 사이트는 **`site/` 폴더**(페이지 · `site/assets/` · 관리자 `site/admin.html`, 메인은 `site/main.html` — body data-page="index" 그대로)에 있다. 관문이 발행하는 `data/posts.json`은 루트 그대로. 오픈할 때 되돌리는 방법은 `docs/decisions.md` (WBS 24 · 24.1).
+- 저장소 구조: 공개 페이지는 `site/`(오픈 준비 중), 관문 코드는 `apps-script/`, 기준 문서는 `docs/`, 기존 간이 CMS 보관본은 `_legacy/`.
 - 홍보 사이트에서는 아카이빙 사이트로 링크하지 않는다(2026-10-14 차장님 피드백으로 아카이브 탭 · 링크 삭제. 그 전에는 서로 링크했음).
 
 ## 보안 (반드시 지킬 것)

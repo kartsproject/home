@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>K예술영재 프로젝트 · 사이트 오픈 준비중</title>
+<meta content="음악·무용·전통예술·미술 네 개 분야 예술영재를 발굴하고 키우는 K예술영재 프로젝트 공식 홍보 사이트가 오픈을 준비하고 있습니다." name="description"/>
+<meta content="noindex" name="robots"/>
+<!-- 404 — 없는 주소(옮기기 전 옛 페이지 주소 포함)로 오면 첫 화면과 같은 준비중 화면. index.html을 고치면 이 파일도 같이 (WBS 24.1)
+     사이트 오픈 준비중 첫 화면 (2026-11-30 사용자, WBS 24). 배경은 홈페이지 표지 사진이 아닌 이 화면만의 그림(CSS · SVG).
+     진짜 메인은 main.html — 운영진 · 관계자는 kartsproject.com/main.html로 들어간다(이 화면에는 링크를 두지 않음).
+     오픈할 때: 이 파일을 지우고 main.html을 index.html로 되돌린 뒤 각 페이지의 noindex · 처음으로 링크(main.html)를 되돌린다 (docs/decisions.md) -->
+<meta content="website" property="og:type"/>
+<meta content="K예술영재 프로젝트" property="og:site_name"/>
+<meta content="ko_KR" property="og:locale"/>
+<meta content="K예술영재 프로젝트" property="og:title"/>
+<meta content="사이트 오픈 준비중입니다. 음악·무용·전통예술·미술 분야 예술영재를 발굴하고 키우는 K예술영재 프로젝트" property="og:description"/>
+<meta content="https://kartsproject.com/" property="og:url"/>
+<meta content="https://kartsproject.com/img/og-image.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="K예술영재 로고와 K예술영재 프로젝트 · 음악 · 무용 · 전통예술 · 미술" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet"/>
+<style>
+:root{--yel:#F2C230;--ink:#111214;--slide:3.5s;--cycle:14s}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{min-height:100vh;min-height:100svh;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  color:#fff;background:var(--ink);word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+
+/* 배경 — 홈페이지 표지 사진 · 아이콘 없이 그라데이션 색만(2026-11-30 사용자 「대문 배경 쓰지 말고」 「아이콘 없이 그라데이션만」).
+   어두운 바탕에 노란 · 푸른 빛 번짐 세 개가 천천히 움직인다 */
+.bg{position:fixed;inset:0;overflow:hidden;z-index:0;background:#0e0f11}
+.glow{position:absolute;border-radius:50%;filter:blur(90px);will-change:transform}
+.glow.g1{width:62vmax;height:62vmax;right:-18vmax;bottom:-26vmax;background:radial-gradient(circle,rgba(242,194,48,.34),rgba(242,194,48,0) 68%);animation:drift1 22s ease-in-out infinite alternate}
+.glow.g2{width:46vmax;height:46vmax;left:-16vmax;top:-20vmax;background:radial-gradient(circle,rgba(120,138,170,.20),rgba(120,138,170,0) 70%);animation:drift2 26s ease-in-out infinite alternate}
+.glow.g3{width:30vmax;height:30vmax;right:18vw;top:8vh;background:radial-gradient(circle,rgba(242,194,48,.12),rgba(242,194,48,0) 70%);animation:drift2 18s ease-in-out infinite alternate-reverse}
+@keyframes drift1{to{transform:translate(-8vmax,-6vmax) scale(1.08)}}
+@keyframes drift2{to{transform:translate(7vmax,5vmax) scale(1.1)}}
+.bg{background:linear-gradient(135deg,#121316 0%,#0e0f11 55%,#16140d 100%)}
+
+.wrap{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;
+  width:min(1200px,100%);margin:0 auto;padding:40px 40px 32px}
+.logo{height:42px;width:auto;filter:brightness(0) invert(1)}
+
+.main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:56px 0}
+.kick{display:inline-flex;align-items:center;gap:10px;margin:0 0 26px;font-size:15px;font-weight:700;letter-spacing:.02em}
+.kick .dot{width:9px;height:9px;border-radius:50%;background:var(--yel);animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+h1{margin:0;font-size:clamp(40px,6.6vw,84px);line-height:1.16;font-weight:800;letter-spacing:-.045em}
+br.m{display:none}
+h1 em{font-style:normal;background:linear-gradient(transparent 62%,rgba(242,194,48,.9) 62%,rgba(242,194,48,.9) 92%,transparent 92%)}
+.lead{margin:28px 0 0;max-width:560px;font-size:clamp(16px,1.6vw,19px);line-height:1.75;color:rgba(255,255,255,.86)}
+
+
+.foot{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:22px 40px;padding-top:26px;border-top:1px solid rgba(255,255,255,.22)}
+.orgs{display:flex;align-items:center;gap:28px}
+.orgs img{height:30px;width:auto}
+.orgs img.kriga{height:24px}
+.info{display:flex;flex-wrap:wrap;align-items:center;gap:14px 30px;font-size:14px;color:rgba(255,255,255,.78)}
+.info dt{display:inline;margin-right:10px;font-size:12px;font-weight:700;color:rgba(255,255,255,.5)}
+.info dd{display:inline;margin:0}
+.info a{text-decoration:none}.info a:hover{text-decoration:underline;text-underline-offset:4px}
+.sns{display:flex;gap:14px}
+.sns a{display:flex;width:22px;height:22px;opacity:.85}.sns a:hover{opacity:1}
+.sns svg{width:100%;height:100%}
+
+@media (max-width:720px){
+  .wrap{padding:26px 22px 24px}
+  .logo{height:34px}
+  .main{padding:40px 0}
+  .kick{margin-bottom:18px;font-size:14px}
+  .lead{margin-top:20px}
+  .foot{flex-direction:column;align-items:flex-start}
+  br.m{display:inline}
+  .lead br{display:none}
+  .orgs{flex-wrap:wrap;gap:12px 18px}.orgs img{height:24px}.orgs img.kriga{height:18px}
+  .info{flex-direction:column;align-items:flex-start;gap:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  .glow,.kick .dot{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><span class="glow g1"></span><span class="glow g2"></span><span class="glow g3"></span></div>
+<div class="wrap">
+  <header><img class="logo" src="/img/logo-main.png" alt="K예술영재 프로젝트" width="137" height="42"/></header>
+  <main class="main">
+    <p class="kick"><span class="dot" aria-hidden="true"></span>K예술영재 프로젝트</p>
+    <h1>사이트<br class="m"/> <em>오픈&nbsp;준비중</em>입니다.</h1>
+    <p class="lead">음악 · 무용 · 전통예술 · 미술 분야의 예술영재를 발굴하고 키우는 <br/>K예술영재 프로젝트의 홍보 사이트를 준비하고 있습니다. <br/>더 나은 모습으로 곧 찾아뵙겠습니다.</p>
+  </main>
+  <footer class="foot">
+    <div class="orgs"><img src="/img/logo-mcst-w.png" alt="문화체육관광부"/><img class="kriga" src="/img/logo-kriga-w.png" alt="한국예술영재교육연구원"/></div>
+    <dl class="info">
+      <div><dt>문의</dt><dd><a href="mailto:kgifted2026@naver.com">kgifted2026@naver.com</a></dd></div>
+      <div><dt>운영</dt><dd>한국예술영재교육연구원</dd></div>
+      <div class="sns" aria-label="SNS">
+        <a href="https://www.youtube.com/@kartsgifted" target="_blank" rel="noopener" aria-label="유튜브 (새 창)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+        <a href="https://www.instagram.com/kartsproject/" target="_blank" rel="noopener" aria-label="인스타그램 (새 창)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.75" y="2.75" width="18.5" height="18.5" rx="5.25" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.4" cy="6.6" r="1.25" fill="currentColor"/></svg></a>
+        <a href="https://www.threads.com/@kartsproject" target="_blank" rel="noopener" aria-label="스레드 (새 창)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg></a>
+        <a href="https://www.tiktok.com/@kartsgifted" target="_blank" rel="noopener" aria-label="틱톡 (새 창)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+      </div>
+    </dl>
+  </footer>
+</div>
+
+</body>
+</html>
