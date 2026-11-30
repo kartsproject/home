@@ -54,16 +54,6 @@ br.m{display:none}
 h1 em{font-style:normal;background:linear-gradient(transparent 62%,rgba(242,194,48,.9) 62%,rgba(242,194,48,.9) 92%,transparent 92%)}
 .lead{margin:28px 0 0;max-width:560px;font-size:clamp(16px,1.6vw,19px);line-height:1.75;color:rgba(255,255,255,.86)}
 
-/* 분야 — 배경 사진과 같은 순서 · 같은 박자로 지금 분야에 노란 줄 */
-.fields{display:flex;flex-wrap:wrap;gap:8px 26px;margin:44px 0 0;padding:0;list-style:none}
-.fields li{position:relative;padding:0 0 8px;font-size:15px;font-weight:600;color:rgba(255,255,255,.62);animation:on var(--cycle) linear infinite}
-.fields li::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--yel);transform:scaleX(0);transform-origin:left;animation:bar var(--cycle) linear infinite;animation-delay:inherit}
-.fields li:nth-child(2){animation-delay:var(--slide)}
-.fields li:nth-child(3){animation-delay:calc(var(--slide)*2)}
-.fields li:nth-child(4){animation-delay:calc(var(--slide)*3)}
-.fields b{margin-right:8px;font-size:12px;font-weight:700;color:rgba(255,255,255,.5);font-feature-settings:"tnum"}
-@keyframes on{0%,27%{color:#fff}28%,100%{color:rgba(255,255,255,.62)}}
-@keyframes bar{0%{transform:scaleX(0)}25%{transform:scaleX(1)}27%{transform:scaleX(1);opacity:1}28%,100%{transform:scaleX(0);opacity:0}}
 
 .foot{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:22px 40px;padding-top:26px;border-top:1px solid rgba(255,255,255,.22)}
 .orgs{display:flex;align-items:center;gap:28px}
@@ -83,7 +73,6 @@ h1 em{font-style:normal;background:linear-gradient(transparent 62%,rgba(242,194,
   .main{padding:40px 0}
   .kick{margin-bottom:18px;font-size:14px}
   .lead{margin-top:20px}
-  .fields{margin-top:32px;gap:8px 18px}
   .foot{flex-direction:column;align-items:flex-start}
   br.m{display:inline}
   .lead br{display:none}
@@ -91,7 +80,7 @@ h1 em{font-style:normal;background:linear-gradient(transparent 62%,rgba(242,194,
   .info{flex-direction:column;align-items:flex-start;gap:10px}
 }
 @media (prefers-reduced-motion:reduce){
-  .glow,.fields li,.fields li::after,.kick .dot{animation:none}
+  .glow,.kick .dot{animation:none}
 }
 </style>
 </head>
@@ -103,9 +92,6 @@ h1 em{font-style:normal;background:linear-gradient(transparent 62%,rgba(242,194,
     <p class="kick"><span class="dot" aria-hidden="true"></span>K예술영재 프로젝트</p>
     <h1>사이트<br class="m"/> <em>오픈&nbsp;준비중</em>입니다.</h1>
     <p class="lead">음악 · 무용 · 전통예술 · 미술 분야의 예술영재를 발굴하고 키우는 <br/>K예술영재 프로젝트의 홍보 사이트를 준비하고 있습니다. <br/>더 나은 모습으로 곧 찾아뵙겠습니다.</p>
-    <ul class="fields" aria-label="대상 분야">
-      <li><b>01</b>음악</li><li><b>02</b>무용</li><li><b>03</b>전통예술</li><li><b>04</b>미술</li>
-    </ul>
   </main>
   <footer class="foot">
     <div class="orgs"><img src="assets/img/logo-mcst-w.png" alt="문화체육관광부"/><img class="kriga" src="assets/img/logo-kriga-w.png" alt="한국예술영재교육연구원"/></div>
