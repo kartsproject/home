@@ -380,6 +380,7 @@
 | 22.18 | 표지 동영상을 사이트 편집에서 넣기 · 바꾸기 · 빼기(첫 장면 대기 사진, 조각 업로드, 올린 파일로 미리 보기) | editor.js · main.js | 완료 (흉내 관문 시험 — 실제 관문 · home-media 커밋은 사용자 첫 업로드로 확인) |
 | 22.19 | 표지 동영상 50MB까지 — 조각 커밋(Git Data API) + home-media `join-video.yml`로 잇기 | Settings.js · Media.js · editor.js, home-media/.github/workflows | 완료 (관문 흉내 시험 · 잇기 스크립트 시험 — 실제 Actions 실행은 첫 큰 영상 업로드로 확인) |
 | 23 | 해마다 쓰는 사이트로: 모집 및 선발 메뉴 · 연간 로드맵 탭 · 멘토링 기간 · 장소 빼기, 메인 모집 띠 → 갤러리 띠, 사이트 이름에서 연도 빼기(공유 그림 포함) | index · about · mentoring · programs · recruit(noindex) · 모든 페이지 머리, common.js, og-image.png, sitemap.xml, Photos.js 이름표 | 완료 |
+| 24 | 사이트 오픈 준비중 첫 화면(index.html) · 진짜 메인 main.html로 · 처음으로 링크 · noindex · sitemap | index.html(새) · main.html · 하위 페이지 · common.js · admin.html · sitemap.xml | 완료 — 오픈 때 되돌리기(decisions.md) |
 
 ---
 

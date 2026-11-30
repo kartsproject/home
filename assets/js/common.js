@@ -76,7 +76,7 @@ var SITEMAP = [
     '<button class="ham" type="button" aria-label="전체메뉴">'+
       '<span class="ham-i" aria-hidden="true"><span></span><span></span><span></span></span><span class="ham-t" aria-hidden="true">MENU</span>'+
     '</button>'+
-    '<a href="index.html" class="logo" aria-label="'+SITE.name+' 처음으로">'+
+    '<a href="main.html" class="logo" aria-label="'+SITE.name+' 처음으로">'+
       '<img class="nm" src="assets/img/logo-main.png" alt="'+SITE.brand+'" width="130" height="40"/>'+   /* 로고 그림(2026-10-29 차장님 피드백, 1872×576 투명 PNG) */
     '</a>'+
     '<div class="hd-r"><nav><ul id="gnb">'+gnb+'</ul></nav>'+snsLinks('hd-sns')+'</div>'+

@@ -1,129 +1,144 @@
 <!DOCTYPE html>
-
 <html lang="ko">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>K예술영재 프로젝트</title>
-<meta content="음악·무용·전통예술·미술 네 개 분야 예술영재를 발굴하고 키우는 K예술영재 프로젝트 공식 홍보 사이트" name="description"/>
+<title>K예술영재 프로젝트 · 사이트 오픈 준비중</title>
+<meta content="음악·무용·전통예술·미술 네 개 분야 예술영재를 발굴하고 키우는 K예술영재 프로젝트 공식 홍보 사이트가 오픈을 준비하고 있습니다." name="description"/>
 <link href="https://kartsproject.com/" rel="canonical"/>
-<!-- 공유 · 검색 미리보기 (WBS 19.1) -->
+<!-- 사이트 오픈 준비중 첫 화면 (2026-11-30 사용자, WBS 24).
+     진짜 메인은 main.html — 운영진 · 관계자는 kartsproject.com/main.html로 들어간다(이 화면에는 링크를 두지 않음).
+     오픈할 때: 이 파일을 지우고 main.html을 index.html로 되돌린 뒤 각 페이지의 noindex · 처음으로 링크(main.html)를 되돌린다 (docs/decisions.md) -->
 <meta content="website" property="og:type"/>
 <meta content="K예술영재 프로젝트" property="og:site_name"/>
 <meta content="ko_KR" property="og:locale"/>
 <meta content="K예술영재 프로젝트" property="og:title"/>
-<meta content="음악·무용·전통예술·미술 네 개 분야 예술영재를 발굴하고 키우는 K예술영재 프로젝트 공식 홍보 사이트" property="og:description"/>
+<meta content="사이트 오픈 준비중입니다. 음악·무용·전통예술·미술 분야 예술영재를 발굴하고 키우는 K예술영재 프로젝트" property="og:description"/>
 <meta content="https://kartsproject.com/" property="og:url"/>
 <meta content="https://kartsproject.com/assets/img/og-image.png" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
 <meta content="K예술영재 로고와 K예술영재 프로젝트 · 음악 · 무용 · 전통예술 · 미술" property="og:image:alt"/>
 <meta content="summary_large_image" name="twitter:card"/>
+<meta name="naver-site-verification" content="739febed887d7019c506c139a550f0eb30c05b6a" />
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet"/>
-<link href="https://cdn.jsdelivr.net/gh/webfontworld/gmarket/GmarketSans.css" rel="stylesheet"/>
-<link href="assets/css/common.css" rel="stylesheet"/>
-<link href="assets/css/main.css" rel="stylesheet"/>
-<meta name="naver-site-verification" content="739febed887d7019c506c139a550f0eb30c05b6a" />  
+<style>
+:root{--yel:#F2C230;--ink:#111214;--slide:7s}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{min-height:100vh;min-height:100svh;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  color:#fff;background:var(--ink);word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+
+/* 배경 — 분야 사진 4장이 차례로 겹쳐 바뀌며 천천히 다가온다. 사진은 운영진이 올린 표지 사진(data/posts.json), 못 받으면 저장소 사진 */
+.bg{position:fixed;inset:0;overflow:hidden;z-index:0}
+.bg i{position:absolute;inset:0;background:#2a2b2e center/cover no-repeat;opacity:0;animation:fade calc(var(--slide)*4) linear infinite,zoom calc(var(--slide)*4) linear infinite}
+.bg i:nth-child(1){background-image:url(assets/img/hero-music.jpg)}
+.bg i:nth-child(2){background-image:url(assets/img/dance-stage.jpg);animation-delay:var(--slide),var(--slide)}
+.bg i:nth-child(3){background-image:url(assets/img/hero-trad.jpg);animation-delay:calc(var(--slide)*2),calc(var(--slide)*2)}
+.bg i:nth-child(4){background-image:url(assets/img/art-studio.jpg);animation-delay:calc(var(--slide)*3),calc(var(--slide)*3)}
+@keyframes fade{0%{opacity:0}4%{opacity:1}25%{opacity:1}30%{opacity:0}100%{opacity:0}}
+@keyframes zoom{0%{transform:scale(1.02)}30%{transform:scale(1.12)}100%{transform:scale(1.12)}}
+.bg::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(10,11,13,.82) 0%,rgba(10,11,13,.55) 48%,rgba(10,11,13,.25) 100%),
+  linear-gradient(0deg,rgba(10,11,13,.7) 0%,rgba(10,11,13,0) 38%)}
+
+.wrap{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;
+  width:min(1200px,100%);margin:0 auto;padding:40px 40px 32px}
+.logo{height:42px;width:auto;filter:brightness(0) invert(1)}
+
+.main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:56px 0}
+.kick{display:inline-flex;align-items:center;gap:10px;margin:0 0 26px;font-size:15px;font-weight:700;letter-spacing:.02em}
+.kick .dot{width:9px;height:9px;border-radius:50%;background:var(--yel);animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+h1{margin:0;font-size:clamp(40px,6.6vw,84px);line-height:1.16;font-weight:800;letter-spacing:-.045em}
+br.m{display:none}
+h1 em{font-style:normal;background:linear-gradient(transparent 62%,rgba(242,194,48,.9) 62%,rgba(242,194,48,.9) 92%,transparent 92%)}
+.lead{margin:28px 0 0;max-width:560px;font-size:clamp(16px,1.6vw,19px);line-height:1.75;color:rgba(255,255,255,.86)}
+
+/* 분야 — 배경 사진과 같은 순서 · 같은 박자로 지금 분야에 노란 줄 */
+.fields{display:flex;flex-wrap:wrap;gap:8px 26px;margin:44px 0 0;padding:0;list-style:none}
+.fields li{position:relative;padding:0 0 8px;font-size:15px;font-weight:600;color:rgba(255,255,255,.62);animation:on calc(var(--slide)*4) linear infinite}
+.fields li::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--yel);transform:scaleX(0);transform-origin:left;animation:bar calc(var(--slide)*4) linear infinite;animation-delay:inherit}
+.fields li:nth-child(2){animation-delay:var(--slide)}
+.fields li:nth-child(3){animation-delay:calc(var(--slide)*2)}
+.fields li:nth-child(4){animation-delay:calc(var(--slide)*3)}
+.fields b{margin-right:8px;font-size:12px;font-weight:700;color:rgba(255,255,255,.5);font-feature-settings:"tnum"}
+@keyframes on{0%,27%{color:#fff}28%,100%{color:rgba(255,255,255,.62)}}
+@keyframes bar{0%{transform:scaleX(0)}25%{transform:scaleX(1)}27%{transform:scaleX(1);opacity:1}28%,100%{transform:scaleX(0);opacity:0}}
+
+.foot{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:22px 40px;padding-top:26px;border-top:1px solid rgba(255,255,255,.22)}
+.orgs{display:flex;align-items:center;gap:28px}
+.orgs img{height:30px;width:auto}
+.orgs img.kriga{height:24px}
+.info{display:flex;flex-wrap:wrap;align-items:center;gap:14px 30px;font-size:14px;color:rgba(255,255,255,.78)}
+.info dt{display:inline;margin-right:10px;font-size:12px;font-weight:700;color:rgba(255,255,255,.5)}
+.info dd{display:inline;margin:0}
+.info a{text-decoration:none}.info a:hover{text-decoration:underline;text-underline-offset:4px}
+.sns{display:flex;gap:14px}
+.sns a{display:flex;width:22px;height:22px;opacity:.85}.sns a:hover{opacity:1}
+.sns svg{width:100%;height:100%}
+
+@media (max-width:720px){
+  .wrap{padding:26px 22px 24px}
+  .logo{height:34px}
+  .main{padding:40px 0}
+  .kick{margin-bottom:18px;font-size:14px}
+  .lead{margin-top:20px}
+  .fields{margin-top:32px;gap:8px 18px}
+  .foot{flex-direction:column;align-items:flex-start}
+  br.m{display:inline}
+  .lead br{display:none}
+  .orgs{flex-wrap:wrap;gap:12px 18px}.orgs img{height:24px}.orgs img.kriga{height:18px}
+  .info{flex-direction:column;align-items:flex-start;gap:10px}
+  .bg::after{background:linear-gradient(0deg,rgba(10,11,13,.85) 0%,rgba(10,11,13,.55) 55%,rgba(10,11,13,.45) 100%)}
+}
+@media (prefers-reduced-motion:reduce){
+  .bg i,.fields li,.fields li::after,.kick .dot{animation:none}
+  .bg i:nth-child(1){opacity:1}
+}
+</style>
 </head>
-<body data-page="index">
-<header id="header"></header>
-<div id="allmenu"></div>
-<!-- ============ 표지 (시안 1, WBS 11.4) — 흰 머리 아래부터 ============ -->
-<section class="wait" id="hero">
-<h2 class="blind">메인비주얼 슬라이드</h2>
-<!-- 표지 슬라이드(.slide)와 분야 목록(.h-tabs 안 단추)은 assets/js/main.js가 만든다 — 관리자 페이지 「표지 사진」에서 올린 사진, 없으면 main.css의 기본 사진 -->
-<div class="hero-in">
-<div class="mn-in">
-<div class="mn-tt">
-<h1 data-e="k1" class="h-title">K예술영재 프로젝트</h1>
-<p data-e="k2" class="mn-sub">음악 · 무용 · 전통예술 · 미술, 네 분야 예술영재의 <br/>가능성을 발견하고 키우는 1년의 여정</p>
-<a data-e="k3" data-et="" class="mn-more" href="about.html">자세히 보기 <span aria-hidden="true">›</span></a>
+<body>
+<div class="bg" aria-hidden="true"><i data-f="music"></i><i data-f="dance"></i><i data-f="trad"></i><i data-f="art"></i></div>
+<div class="wrap">
+  <header><img class="logo" src="assets/img/logo-main.png" alt="K예술영재 프로젝트" width="137" height="42"/></header>
+  <main class="main">
+    <p class="kick"><span class="dot" aria-hidden="true"></span>K예술영재 프로젝트</p>
+    <h1>사이트<br class="m"/> <em>오픈&nbsp;준비중</em>입니다.</h1>
+    <p class="lead">음악 · 무용 · 전통예술 · 미술 분야의 예술영재를 발굴하고 키우는 <br/>K예술영재 프로젝트의 홍보 사이트를 준비하고 있습니다. <br/>더 나은 모습으로 곧 찾아뵙겠습니다.</p>
+    <ul class="fields" aria-label="대상 분야">
+      <li><b>01</b>음악</li><li><b>02</b>무용</li><li><b>03</b>전통예술</li><li><b>04</b>미술</li>
+    </ul>
+  </main>
+  <footer class="foot">
+    <div class="orgs"><img src="assets/img/logo-mcst-w.png" alt="문화체육관광부"/><img class="kriga" src="assets/img/logo-kriga-w.png" alt="한국예술영재교육연구원"/></div>
+    <dl class="info">
+      <div><dt>문의</dt><dd><a href="mailto:kgifted2026@naver.com">kgifted2026@naver.com</a></dd></div>
+      <div><dt>운영</dt><dd>한국예술영재교육연구원</dd></div>
+      <div class="sns" aria-label="SNS">
+        <a href="https://www.youtube.com/@kartsgifted" target="_blank" rel="noopener" aria-label="유튜브 (새 창)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+        <a href="https://www.instagram.com/kartsproject/" target="_blank" rel="noopener" aria-label="인스타그램 (새 창)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.75" y="2.75" width="18.5" height="18.5" rx="5.25" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.4" cy="6.6" r="1.25" fill="currentColor"/></svg></a>
+        <a href="https://www.threads.com/@kartsproject" target="_blank" rel="noopener" aria-label="스레드 (새 창)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg></a>
+        <a href="https://www.tiktok.com/@kartsgifted" target="_blank" rel="noopener" aria-label="틱톡 (새 창)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+      </div>
+    </dl>
+  </footer>
 </div>
-<div aria-label="표지 분야" class="h-tabs" role="group"></div>
-<!-- 기관 흰색 로고 두 개 — 「주최」「주관」 글자는 뺌(2026-11-04 사용자). 로고 안에 기관 이름이 있음 -->
-<div class="h-logos"><span class="h-lg"><img alt="문화체육관광부" class="lg-mcst" src="assets/img/logo-mcst-w.png"/></span><span class="h-lg"><img alt="한국예술영재교육연구원" class="lg-kniga" src="assets/img/logo-kriga-w.png"/></span></div>
-</div>
-</div>
-</section>
-<!-- ============ 소개 ============ -->
-<section data-sec="s1" id="about">
-<div class="mn-in mn-ab">
-<p data-e="k4" class="mn-lead" data-k="index.about.9" data-rv="">예술영재의 <em class="mark">가능성</em>을<br/>발견하고 키우는<br/>가장 긴 호흡의 여정</p>
-<div class="mn-ab-tx" data-d="1" data-rv="">
-<p data-e="k5" data-k="index.about.10">K예술영재 프로젝트는 음악 · 무용 · 전통예술 · 미술 네 분야의 예술영재를 발굴하고, 분야별 워크숍과 심화 멘토링, 겨울캠프로 이어지는 성장 과정을 운영합니다.</p>
-<p data-e="k6" data-k="index.about.11">한 해의 성과는 다음 해 교육과정 설계의 근거가 됩니다.</p>
-<a data-e="k7" data-et="" class="lnk" href="about.html">사업소개 보기<svg aria-hidden="true"><use href="assets/img/doodles.svg#loop"></use></svg></a>
-</div>
-</div>
-</section>
-<!-- ============ 여정 — 세 단계를 가로 세 칸으로(2026-11-09 사용자 · WBS 20.2, 휴대폰은 위아래). 사진 · 제목 · 링크 모두 그 페이지로, 키보드는 링크(.lnk)로만 멈춘다 ============ -->
-<section data-sec="s2" id="journey">
-<div class="mn-in mn-jy-hd" data-rv="">
-<span data-e="k30" data-et="" class="kick"><svg aria-hidden="true"><use href="assets/img/doodles.svg#scr"></use></svg>프로그램</span>
-<h2 data-e="k31">세 단계의 성장 과정</h2>
-</div>
-<div class="mn-in mn-jy">
-<!-- 손그림 점선 길 — 1 → 2, 2 → 3. 좌표는 1440 화면의 여정 칸(1290 × 1440) 기준이고 칸 크기에 맞춰 늘어난다 -->
-<svg aria-hidden="true" class="mn-path mn-path-1" data-rv="" preserveAspectRatio="none" viewBox="855 320 385 190"><path d="M870 330C860 390 930 420 965 385C995 355 955 325 940 360C920 410 1020 455 1110 440C1180 428 1200 470 1215 488"></path><path class="mn-dot" d="M1222 494h0"></path></svg>
-<svg aria-hidden="true" class="mn-path mn-path-2" data-rv="" preserveAspectRatio="none" viewBox="195 820 390 200"><path d="M215 830C205 890 275 925 310 890C340 860 300 830 285 865C265 915 365 960 455 950C525 942 545 980 560 1000"></path><path class="mn-dot" d="M567 1006h0"></path></svg>
-<div class="mn-step" data-rv="">
-<a aria-hidden="true" class="mn-ph" href="programs.html" tabindex="-1"><i data-photo="step1"></i></a>
-<div class="mn-tx">
-<span data-e="k8" data-et="" class="kick"><svg aria-hidden="true"><use href="assets/img/doodles.svg#scr"></use></svg>STEP 01</span>
-<h3><a data-e="k9" data-et="" href="programs.html" tabindex="-1">워크숍</a></h3>
-<p data-e="k11">예술적 역량과 표현력을 키우는 집중 과정</p>
-<a data-e="k12" data-et="" class="lnk" href="programs.html">워크숍 보기<svg aria-hidden="true"><use href="assets/img/doodles.svg#loop"></use></svg></a>
-</div>
-</div>
-<div class="mn-step mn-r" data-rv="">
-<a aria-hidden="true" class="mn-ph" href="mentoring.html" tabindex="-1"><i data-photo="step2"></i></a>
-<div class="mn-tx">
-<span data-e="k13" data-et="" class="kick"><svg aria-hidden="true"><use href="assets/img/doodles.svg#scr"></use></svg>STEP 02</span>
-<h3><a data-e="k14" data-et="" href="mentoring.html" tabindex="-1">심화 멘토링</a></h3>
-<p data-e="k16">분야별 전문 교강사 맞춤형 심화 멘토링</p>
-<a data-e="k17" data-et="" class="lnk" href="mentoring.html">심화 멘토링 보기<svg aria-hidden="true"><use href="assets/img/doodles.svg#loop"></use></svg></a>
-</div>
-</div>
-<div class="mn-step" data-rv="">
-<a aria-hidden="true" class="mn-ph" href="camp.html" tabindex="-1"><i data-photo="step3"></i></a>
-<div class="mn-tx">
-<span data-e="k18" data-et="" class="kick"><svg aria-hidden="true"><use href="assets/img/doodles.svg#scr"></use></svg>STEP 03</span>
-<h3><a data-e="k19" data-et="" href="camp.html" tabindex="-1">겨울캠프</a></h3>
-<p data-e="k21">네 분야가 함께하는 예술영재 페스티벌</p>
-<a data-e="k22" data-et="" class="lnk" href="camp.html">겨울캠프 보기<svg aria-hidden="true"><use href="assets/img/doodles.svg#loop"></use></svg></a>
-</div>
-</div>
-</div>
-</section>
-<!-- ============ 갤러리 띠 — 사진 + 흰 반투명 판. 예전 「모집 및 선발」 띠를 사업 홍보용으로 바꿈(2026-11-30 사용자, WBS 23) — id · 사진 자리 열쇠(recruit)는 그대로 ============ -->
-<section data-sec="s3" data-photo="recruit" id="recruit">
-<div class="mn-in">
-<div class="mn-rc-pn" data-rv="">
-<span data-e="k23" data-et="" class="kick"><svg aria-hidden="true"><use href="assets/img/doodles.svg#scr"></use></svg>갤러리</span>
-<h2 data-e="k24">현장에서 만난<br/>예술영재의 순간들</h2>
-<p data-e="k25">워크숍과 심화 멘토링, 겨울캠프의 현장을 사진으로 만나 보세요.</p>
-<a data-e="k26" data-et="" class="lnk" href="news.html#gallery">갤러리 보기<svg aria-hidden="true"><use href="assets/img/doodles.svg#loop"></use></svg></a>
-</div>
-</div>
-</section>
-<!-- ============ 소식 ============ -->
-<section data-sec="s4" id="news">
-<div class="mn-in mn-nw">
-<div class="mn-nw-hd" data-rv="">
-<span data-e="k27" data-et="" class="kick"><svg aria-hidden="true"><use href="assets/img/doodles.svg#scr"></use></svg>공지 · 언론홍보</span>
-<h2 data-e="k28">소식</h2>
-<a data-e="k29" data-et="" class="lnk" href="news.html">전체 보기<svg aria-hidden="true"><use href="assets/img/doodles.svg#loop"></use></svg></a>
-</div>
-<!-- 공지사항 · 언론홍보를 섞은 최신 4개는 assets/js/main.js가 data/posts.json으로 채운다 -->
-<ul class="mn-nw-list" data-board="latest" data-d="1" data-rv=""></ul>
-</div>
-</section>
-<footer id="footer"></footer>
-<script src="assets/js/common.js"></script>
-<script src="assets/js/richtext.js"></script>
-<script src="assets/js/board.js"></script>
-<script src="assets/js/content.js"></script>
-<script src="assets/js/photos.js"></script>
-<script src="assets/js/main.js"></script>
+<script>
+/* 운영진이 올린 표지 사진으로 바꾼다(data/posts.json hero — 사진 ID만 쓰고 글은 넣지 않음). 못 받으면 저장소 사진 그대로 */
+(function(){
+  fetch('data/posts.json', { cache:'no-cache' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+    var hero = d && d.hero; if(!hero) return;
+    [].forEach.call(document.querySelectorAll('.bg i[data-f]'), function(el){
+      var h = hero[el.getAttribute('data-f')], id = h && h.fileId;
+      if(typeof id !== 'string' || !/^[A-Za-z0-9_-]{10,}$/.test(id)) return;
+      var url = 'https://lh3.googleusercontent.com/d/' + id + '=w2400', img = new Image();
+      img.onload = function(){ el.style.backgroundImage = 'url("' + url + '")'; };
+      img.src = url;
+    });
+  }).catch(function(){});
+})();
+</script>
 </body>
 </html>

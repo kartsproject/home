@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>K예술영재 프로젝트</title>
+<meta content="음악·무용·전통예술·미술 네 개 분야 예술영재를 발굴하고 키우는 K예술영재 프로젝트 공식 홍보 사이트" name="description"/>
+<link href="https://kartsproject.com/main.html" rel="canonical"/>
+<meta content="noindex" name="robots"/><!-- 오픈 준비 중에는 검색에서 뺌 — 오픈하면 지우고 이 파일을 index.html로 (docs/decisions.md, WBS 24) -->
+<!-- 공유 · 검색 미리보기 (WBS 19.1) -->
+<meta content="website" property="og:type"/>
+<meta content="K예술영재 프로젝트" property="og:site_name"/>
+<meta content="ko_KR" property="og:locale"/>
+<meta content="K예술영재 프로젝트" property="og:title"/>
+<meta content="음악·무용·전통예술·미술 네 개 분야 예술영재를 발굴하고 키우는 K예술영재 프로젝트 공식 홍보 사이트" property="og:description"/>
+<meta content="https://kartsproject.com/main.html" property="og:url"/>
+<meta content="https://kartsproject.com/assets/img/og-image.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="K예술영재 로고와 K예술영재 프로젝트 · 음악 · 무용 · 전통예술 · 미술" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/gh/webfontworld/gmarket/GmarketSans.css" rel="stylesheet"/>
+<link href="assets/css/common.css" rel="stylesheet"/>
+<link href="assets/css/main.css" rel="stylesheet"/>
+</head>
+<body data-page="index">
+<header id="header"></header>
+<div id="allmenu"></div>
+<!-- ============ 표지 (시안 1, WBS 11.4) — 흰 머리 아래부터 ============ -->
+<section class="wait" id="hero">
+<h2 class="blind">메인비주얼 슬라이드</h2>
+<!-- 표지 슬라이드(.slide)와 분야 목록(.h-tabs 안 단추)은 assets/js/main.js가 만든다 — 관리자 페이지 「표지 사진」에서 올린 사진, 없으면 main.css의 기본 사진 -->
+<div class="hero-in">
+<div class="mn-in">
+<div class="mn-tt">
+<h1 data-e="k1" class="h-title">K예술영재 프로젝트</h1>
+<p data-e="k2" class="mn-sub">음악 · 무용 · 전통예술 · 미술, 네 분야 예술영재의 <br/>가능성을 발견하고 키우는 1년의 여정</p>
+<a data-e="k3" data-et="" class="mn-more" href="about.html">자세히 보기 <span aria-hidden="true">›</span></a>
+</div>
+<div aria-label="표지 분야" class="h-tabs" role="group"></div>
+<!-- 기관 흰색 로고 두 개 — 「주최」「주관」 글자는 뺌(2026-11-04 사용자). 로고 안에 기관 이름이 있음 -->
+<div class="h-logos"><span class="h-lg"><img alt="문화체육관광부" class="lg-mcst" src="assets/img/logo-mcst-w.png"/></span><span class="h-lg"><img alt="한국예술영재교육연구원" class="lg-kniga" src="assets/img/logo-kriga-w.png"/></span></div>
+</div>
+</div>
+</section>
+<!-- ============ 소개 ============ -->
+<section data-sec="s1" id="about">
+<div class="mn-in mn-ab">
+<p data-e="k4" class="mn-lead" data-k="index.about.9" data-rv="">예술영재의 <em class="mark">가능성</em>을<br/>발견하고 키우는<br/>가장 긴 호흡의 여정</p>
+<div class="mn-ab-tx" data-d="1" data-rv="">
+<p data-e="k5" data-k="index.about.10">K예술영재 프로젝트는 음악 · 무용 · 전통예술 · 미술 네 분야의 예술영재를 발굴하고, 분야별 워크숍과 심화 멘토링, 겨울캠프로 이어지는 성장 과정을 운영합니다.</p>
+<p data-e="k6" data-k="index.about.11">한 해의 성과는 다음 해 교육과정 설계의 근거가 됩니다.</p>
+<a data-e="k7" data-et="" class="lnk" href="about.html">사업소개 보기<svg aria-hidden="true"><use href="assets/img/doodles.svg#loop"></use></svg></a>
+</div>
+</div>
+</section>
+<!-- ============ 여정 — 세 단계를 가로 세 칸으로(2026-11-09 사용자 · WBS 20.2, 휴대폰은 위아래). 사진 · 제목 · 링크 모두 그 페이지로, 키보드는 링크(.lnk)로만 멈춘다 ============ -->
+<section data-sec="s2" id="journey">
+<div class="mn-in mn-jy-hd" data-rv="">
+<span data-e="k30" data-et="" class="kick"><svg aria-hidden="true"><use href="assets/img/doodles.svg#scr"></use></svg>프로그램</span>
+<h2 data-e="k31">세 단계의 성장 과정</h2>
+</div>
+<div class="mn-in mn-jy">
+<!-- 손그림 점선 길 — 1 → 2, 2 → 3. 좌표는 1440 화면의 여정 칸(1290 × 1440) 기준이고 칸 크기에 맞춰 늘어난다 -->
+<svg aria-hidden="true" class="mn-path mn-path-1" data-rv="" preserveAspectRatio="none" viewBox="855 320 385 190"><path d="M870 330C860 390 930 420 965 385C995 355 955 325 940 360C920 410 1020 455 1110 440C1180 428 1200 470 1215 488"></path><path class="mn-dot" d="M1222 494h0"></path></svg>
+<svg aria-hidden="true" class="mn-path mn-path-2" data-rv="" preserveAspectRatio="none" viewBox="195 820 390 200"><path d="M215 830C205 890 275 925 310 890C340 860 300 830 285 865C265 915 365 960 455 950C525 942 545 980 560 1000"></path><path class="mn-dot" d="M567 1006h0"></path></svg>
+<div class="mn-step" data-rv="">
+<a aria-hidden="true" class="mn-ph" href="programs.html" tabindex="-1"><i data-photo="step1"></i></a>
+<div class="mn-tx">
+<span data-e="k8" data-et="" class="kick"><svg aria-hidden="true"><use href="assets/img/doodles.svg#scr"></use></svg>STEP 01</span>
+<h3><a data-e="k9" data-et="" href="programs.html" tabindex="-1">워크숍</a></h3>
+<p data-e="k11">예술적 역량과 표현력을 키우는 집중 과정</p>
+<a data-e="k12" data-et="" class="lnk" href="programs.html">워크숍 보기<svg aria-hidden="true"><use href="assets/img/doodles.svg#loop"></use></svg></a>
+</div>
+</div>
+<div class="mn-step mn-r" data-rv="">
+<a aria-hidden="true" class="mn-ph" href="mentoring.html" tabindex="-1"><i data-photo="step2"></i></a>
+<div class="mn-tx">
+<span data-e="k13" data-et="" class="kick"><svg aria-hidden="true"><use href="assets/img/doodles.svg#scr"></use></svg>STEP 02</span>
+<h3><a data-e="k14" data-et="" href="mentoring.html" tabindex="-1">심화 멘토링</a></h3>
+<p data-e="k16">분야별 전문 교강사 맞춤형 심화 멘토링</p>
+<a data-e="k17" data-et="" class="lnk" href="mentoring.html">심화 멘토링 보기<svg aria-hidden="true"><use href="assets/img/doodles.svg#loop"></use></svg></a>
+</div>
+</div>
+<div class="mn-step" data-rv="">
+<a aria-hidden="true" class="mn-ph" href="camp.html" tabindex="-1"><i data-photo="step3"></i></a>
+<div class="mn-tx">
+<span data-e="k18" data-et="" class="kick"><svg aria-hidden="true"><use href="assets/img/doodles.svg#scr"></use></svg>STEP 03</span>
+<h3><a data-e="k19" data-et="" href="camp.html" tabindex="-1">겨울캠프</a></h3>
+<p data-e="k21">네 분야가 함께하는 예술영재 페스티벌</p>
+<a data-e="k22" data-et="" class="lnk" href="camp.html">겨울캠프 보기<svg aria-hidden="true"><use href="assets/img/doodles.svg#loop"></use></svg></a>
+</div>
+</div>
+</div>
+</section>
+<!-- ============ 갤러리 띠 — 사진 + 흰 반투명 판. 예전 「모집 및 선발」 띠를 사업 홍보용으로 바꿈(2026-11-30 사용자, WBS 23) — id · 사진 자리 열쇠(recruit)는 그대로 ============ -->
+<section data-sec="s3" data-photo="recruit" id="recruit">
+<div class="mn-in">
+<div class="mn-rc-pn" data-rv="">
+<span data-e="k23" data-et="" class="kick"><svg aria-hidden="true"><use href="assets/img/doodles.svg#scr"></use></svg>갤러리</span>
+<h2 data-e="k24">현장에서 만난<br/>예술영재의 순간들</h2>
+<p data-e="k25">워크숍과 심화 멘토링, 겨울캠프의 현장을 사진으로 만나 보세요.</p>
+<a data-e="k26" data-et="" class="lnk" href="news.html#gallery">갤러리 보기<svg aria-hidden="true"><use href="assets/img/doodles.svg#loop"></use></svg></a>
+</div>
+</div>
+</section>
+<!-- ============ 소식 ============ -->
+<section data-sec="s4" id="news">
+<div class="mn-in mn-nw">
+<div class="mn-nw-hd" data-rv="">
+<span data-e="k27" data-et="" class="kick"><svg aria-hidden="true"><use href="assets/img/doodles.svg#scr"></use></svg>공지 · 언론홍보</span>
+<h2 data-e="k28">소식</h2>
+<a data-e="k29" data-et="" class="lnk" href="news.html">전체 보기<svg aria-hidden="true"><use href="assets/img/doodles.svg#loop"></use></svg></a>
+</div>
+<!-- 공지사항 · 언론홍보를 섞은 최신 4개는 assets/js/main.js가 data/posts.json으로 채운다 -->
+<ul class="mn-nw-list" data-board="latest" data-d="1" data-rv=""></ul>
+</div>
+</section>
+<footer id="footer"></footer>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/richtext.js"></script>
+<script src="assets/js/board.js"></script>
+<script src="assets/js/content.js"></script>
+<script src="assets/js/photos.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
