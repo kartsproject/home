@@ -10,7 +10,8 @@
   --iri:linear-gradient(100deg,#9fd8ff 0%,#a995ff 32%,#ff9ad0 64%,#ffd08a 100%);
   --kr:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   --serif:"Cormorant Garamond","Times New Roman",serif;
-  --mono:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;
+  --mono:"Cinzel","Pretendard Variable",Pretendard,serif;
+  --display:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif;
   --gut:clamp(20px,4.4vw,72px);
   --ease:cubic-bezier(.2,.75,.15,1);
   --hdr:84px;
@@ -396,3 +397,14 @@ body.at-end .hud{opacity:0}
   .frame{animation:none}
   .about__text .w{opacity:1}
 }
+
+/* ---- 타이포그래피: 별자리 콘셉트 (가는 명조 Noto Serif KR 디스플레이 + Cinzel 별자리 도표 라벨) ---- */
+.hero__title,.join__title,.h2,.fcard__name,.ocard h3,.vlist h3,.slist h3,.brand__txt{font-family:var(--display)}
+.hero__title,.join__title{font-weight:200;letter-spacing:-.035em;line-height:1.12}
+.hero__title .iri,.join__title .iri{font-weight:300}
+.h2{font-weight:200;letter-spacing:-.03em;line-height:1.18}
+.fcard__name,.ocard h3{font-weight:300;letter-spacing:-.025em}
+.vlist h3,.slist h3{font-weight:400;letter-spacing:-.02em}
+.brand__txt{font-weight:500;letter-spacing:-.01em}
+.label,.eyebrow,.hud,.hero__scroll,.journey__hint,.lb__count,.totop,.brand__txt small{font-weight:500}
+.fcard__name em,.vlist h3 em{font-size:20px}
