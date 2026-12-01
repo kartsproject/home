@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>K예술영재 프로젝트 — 모든 재능은 별이 된다</title>
+<meta name="description" content="음악 · 무용 · 전통예술 · 미술. 아직 이름 붙지 않은 작은 빛을 찾아내 스스로 빛나는 예술가로 키워내는 K예술영재 프로젝트.">
+<meta name="theme-color" content="#05071a">
+<meta property="og:title" content="K예술영재 프로젝트 — 모든 재능은 별이 된다">
+<meta property="og:description" content="발굴 · 육성 · 확산 — 음악 · 무용 · 전통예술 · 미술 예술영재 육성 프로젝트">
+<meta property="og:image" content="../shared/img/hero-music.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400;1,500&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
+</script>
+</head>
+<body>
+
+<!-- ============ COSMOS (fixed background) ============ -->
+<div class="sky" aria-hidden="true"><div class="sky__stars"></div><div class="sky__stars sky__stars--2"></div></div>
+<canvas id="cosmos" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><i></i></div>
+
+<!-- ============ HEADER ============ -->
+<header class="hdr">
+  <a href="#top" class="brand" aria-label="K예술영재 프로젝트 처음으로">
+    <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 1 C21.6 14 26 18.4 39 20 C26 21.6 21.6 26 20 39 C18.4 26 14 21.6 1 20 C14 18.4 18.4 14 20 1Z"/><circle cx="20" cy="20" r="15.5"/></svg>
+    <span class="brand__txt">K예술영재<small>PROJECT</small></span>
+  </a>
+  <nav class="gnb" aria-label="주요 메뉴">
+    <a href="#about">프로젝트</a>
+    <a href="#fields">네 개의 별자리</a>
+    <a href="#journey">성장 궤도</a>
+    <a href="#gallery">갤러리</a>
+    <a href="#join" class="gnb__cta">참여 안내</a>
+  </nav>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mmenu" aria-label="메뉴 열기"><span></span><span></span></button>
+</header>
+
+<div class="mmenu" id="mmenu" aria-hidden="true">
+  <nav aria-label="모바일 메뉴">
+    <a href="#about"><i>01</i>프로젝트<em>Prologue</em></a>
+    <a href="#fields"><i>02</i>네 개의 별자리<em>Constellations</em></a>
+    <a href="#journey"><i>03</i>성장 궤도<em>The Orbit</em></a>
+    <a href="#strengths"><i>04</i>다섯 개의 빛<em>Strengths</em></a>
+    <a href="#gallery"><i>05</i>갤러리<em>Moments</em></a>
+    <a href="#join"><i>06</i>참여 안내<em>Next Star</em></a>
+  </nav>
+  <p class="mmenu__foot">문화체육관광부 · 한국예술종합학교 · 한국예술영재교육연구원</p>
+</div>
+
+<!-- right rail: star map index -->
+<nav class="rail" aria-label="섹션 이동">
+  <ol>
+    <li><a href="#top" data-rail="hero"><span>시작</span></a></li>
+    <li><a href="#about" data-rail="about"><span>프로젝트</span></a></li>
+    <li><a href="#vision" data-rail="vision"><span>비전</span></a></li>
+    <li><a href="#fields" data-rail="fields"><span>별자리</span></a></li>
+    <li><a href="#music" data-rail="music"><span>음악</span></a></li>
+    <li><a href="#dance" data-rail="dance"><span>무용</span></a></li>
+    <li><a href="#trad" data-rail="trad"><span>전통예술</span></a></li>
+    <li><a href="#art" data-rail="art"><span>미술</span></a></li>
+    <li><a href="#journey" data-rail="journey"><span>성장 궤도</span></a></li>
+    <li><a href="#strengths" data-rail="strengths"><span>강점</span></a></li>
+    <li><a href="#gallery" data-rail="gallery"><span>갤러리</span></a></li>
+    <li><a href="#structure" data-rail="structure"><span>추진체계</span></a></li>
+    <li><a href="#join" data-rail="join"><span>참여</span></a></li>
+  </ol>
+</nav>
+
+<!-- HUD -->
+<div class="hud" aria-hidden="true">
+  <span class="hud__ring"></span>
+  <div class="hud__txt"><b data-hud-name>K-ARTS GIFTED</b><em data-hud-coord>RA 00h 00m · DEC +00°</em></div>
+  <span class="hud__pct" data-hud-pct>000</span>
+</div>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero" data-scene="hero" data-hud="K-ARTS GIFTED" data-coord="RA 00h 00m · DEC +00°">
+  <div class="hero__inner">
+    <p class="eyebrow hero__eyebrow"><span class="spark">✦</span>K-ARTS GIFTED PROJECT</p>
+    <h1 class="hero__title">
+      <span class="line split">모든 재능은</span>
+      <span class="line"><span class="split iri">별</span><span class="split">이 된다</span></span>
+    </h1>
+    <p class="hero__lead">음악 · 무용 · 전통예술 · 미술.<br>아직 이름 붙지 않은 작은 빛을 찾아내,<br class="m">스스로 빛나는 예술가로 키워냅니다.</p>
+    <div class="hero__cta">
+      <a href="#about" class="btn btn--star"><span>별자리 탐험하기</span><i>↓</i></a>
+      <a href="#join" class="btn btn--ghost"><span>참여 안내</span></a>
+    </div>
+  </div>
+  <div class="hero__foot">
+    <p class="hero__org"><span>주최</span>문화체육관광부<br><span>주관</span>한국예술종합학교 · 한국예술영재교육연구원</p>
+    <div class="hero__scroll"><i></i><span>SCROLL TO EXPLORE</span></div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="panel about" id="about" data-scene="about" data-hud="PROLOGUE" data-coord="RA 02h 31m · DEC +89°">
+  <div class="wrap">
+    <p class="label rv"><i>01</i>The Project</p>
+    <p class="about__text" data-words>
+      밤하늘의 별이 처음부터 별자리였던 것은 아닙니다. 누군가 그 빛을 발견하고, 선으로 잇고, 이름을 불러 주었기 때문입니다. <b>K예술영재 프로젝트</b>는 재능 있는 아이가 자기만의 언어를 가진 예술가로 자라기까지 — 발견의 순간부터 첫 무대에 서는 날까지, 그 모든 시간을 함께합니다.
+    </p>
+    <dl class="about__meta">
+      <div class="rv" style="--d:0s"><dt>주최</dt><dd>문화체육관광부</dd></div>
+      <div class="rv" style="--d:.08s"><dt>주관</dt><dd>한국예술종합학교<br>한국예술영재교육연구원</dd></div>
+      <div class="rv" style="--d:.16s"><dt>대상</dt><dd>전국 초 · 중 · 고 예술영재</dd></div>
+      <div class="rv" style="--d:.24s"><dt>분야</dt><dd>음악 · 무용 · 전통예술 · 미술</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ============ VISION ============ -->
+<section class="panel vision" id="vision" data-scene="vision" data-hud="TRIAD" data-coord="RA 05h 35m · DEC −05°">
+  <div class="wrap vision__grid">
+    <div class="vision__col">
+      <p class="label rv"><i>02</i>Vision</p>
+      <h2 class="h2 rv">발굴하고, 키우고,<br><span class="iri">세상과 나눕니다</span></h2>
+      <p class="desc rv">지역과 학교의 환경에 관계없이 잠재력을 가진 아이를 찾아내고, 분야별 최고의 예술가와 함께 단계적으로 성장시키며, 그 성과를 무대와 기록으로 세상과 나눕니다.</p>
+      <div class="vcards">
+        <article class="vcard glass rv" style="--d:0s;--c:var(--music)">
+          <span class="orb" aria-hidden="true"><i></i></span>
+          <div><h3>발굴<em>Discover</em></h3><p>전국 공모를 통해 지역과 학교에 관계없이 잠재력을 가진 예술영재를 폭넓게 찾아냅니다.</p></div>
+        </article>
+        <article class="vcard glass rv" style="--d:.1s;--c:var(--violet)">
+          <span class="orb" aria-hidden="true"><i></i></span>
+          <div><h3>육성<em>Nurture</em></h3><p>집중 워크숍과 1:1 심화 멘토링, 겨울캠프로 이어지는 단계형 교육으로 예술적 정체성을 세웁니다.</p></div>
+        </article>
+        <article class="vcard glass rv" style="--d:.2s;--c:var(--trad)">
+          <span class="orb" aria-hidden="true"><i></i></span>
+          <div><h3>확산<em>Share</em></h3><p>갈라 공연과 전시, 다큐멘터리와 아카이브로 성장의 과정을 기록하고 사회와 함께 나눕니다.</p></div>
+        </article>
+      </div>
+    </div>
+    <p class="caption vision__cap rv" aria-hidden="true">세 개의 궤도 — 발굴 · 육성 · 확산</p>
+  </div>
+</section>
+
+<!-- ============ FIELDS INTRO ============ -->
+<section class="panel fields-intro" id="fields" data-scene="fields" data-hud="FOUR CONSTELLATIONS" data-coord="RA 12h 00m · DEC +45°">
+  <div class="wrap fi__grid">
+    <div>
+      <p class="label rv"><i>03</i>Four Constellations</p>
+      <h2 class="h2 rv">네 개의 별자리,<br>네 개의 <span class="iri">언어</span></h2>
+      <p class="desc rv">분야마다 다른 감각과 훈련 방식을 존중합니다. 각 분야의 대표 예술가와 교육자가 직접 설계한 커리큘럼 속에서, 흩어진 재능은 저마다의 모양을 가진 별자리가 됩니다.</p>
+    </div>
+    <ul class="legend">
+      <li class="rv" style="--d:0s;--c:var(--music)"><a href="#music"><i></i><b>음악</b><em>Lyra Nova</em><span>01</span></a></li>
+      <li class="rv" style="--d:.08s;--c:var(--dance)"><a href="#dance"><i></i><b>무용</b><em>Saltatrix</em><span>02</span></a></li>
+      <li class="rv" style="--d:.16s;--c:var(--trad)"><a href="#trad"><i></i><b>전통예술</b><em>Tympanum</em><span>03</span></a></li>
+      <li class="rv" style="--d:.24s;--c:var(--art)"><a href="#art"><i></i><b>미술</b><em>Pictor</em><span>04</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ FIELD: MUSIC ============ -->
+<section class="panel field" id="music" data-scene="music" data-hud="LYRA NOVA" data-coord="RA 18h 36m · DEC +38°" style="--c:var(--music)">
+  <div class="wrap field__grid">
+    <article class="field__card glass rv">
+      <p class="field__no"><span>Constellation 01</span><em>Lyra Nova</em></p>
+      <h3 class="field__name">음악</h3>
+      <p class="field__tag">레슨에서 무대로,<br>연주자에서 음악가로</p>
+      <p class="field__desc">피아노 · 바이올린 · 첼로 등 전공별 1:1 실기 레슨을 중심으로 마스터클래스와 작곡가 특강을 더해 음악을 넓게 바라보는 시야를 기릅니다. 배운 곡은 연주회 무대에서 관객과 나눕니다.</p>
+      <p class="mini">Curriculum</p>
+      <ul class="chips"><li>전공별 1:1 레슨</li><li>마스터클래스</li><li>작곡가 특강</li><li>학생 연주회</li><li>실내악 · 앙상블</li></ul>
+      <div class="shots">
+        <button class="shot" type="button" data-lb="../shared/img/music-2.jpg"><img src="../shared/img/music-2.jpg" alt="첼로와 피아노 레슨 장면" loading="lazy"></button>
+        <button class="shot" type="button" data-lb="../shared/img/music-4.jpg"><img src="../shared/img/music-4.jpg" alt="무대에서 피아노를 연주하는 학생" loading="lazy"></button>
+        <button class="shot" type="button" data-lb="../shared/img/music-3.jpg"><img src="../shared/img/music-3.jpg" alt="바이올린을 연주하는 학생" loading="lazy"></button>
+      </div>
+    </article>
+    <p class="caption field__cap rv">높은음자리표 별자리 · <em>Lyra Nova</em></p>
+  </div>
+</section>
+
+<!-- ============ FIELD: DANCE ============ -->
+<section class="panel field field--flip" id="dance" data-scene="dance" data-hud="SALTATRIX" data-coord="RA 05h 55m · DEC +07°" style="--c:var(--dance)">
+  <div class="wrap field__grid">
+    <article class="field__card glass rv">
+      <p class="field__no"><span>Constellation 02</span><em>Saltatrix</em></p>
+      <h3 class="field__name">무용</h3>
+      <p class="field__tag">몸으로 쓰는 문장,<br>세계 무대의 언어로</p>
+      <p class="field__desc">세계 무대에서 활동하는 현역 무용수가 발레 클래스와 레퍼토리를 직접 지도합니다. 발레 클래스의 역사를 배우는 이론 특강과 피지컬 트레이닝으로 몸과 표현의 기초를 함께 다집니다.</p>
+      <p class="mini">Curriculum</p>
+      <ul class="chips"><li>발레 클래스</li><li>레퍼토리</li><li>이론 특강</li><li>피지컬 트레이닝</li><li>1:1 맞춤 멘토링</li></ul>
+      <div class="shots">
+        <button class="shot" type="button" data-lb="../shared/img/dance-2.jpg"><img src="../shared/img/dance-2.jpg" alt="발레 레퍼토리 수업" loading="lazy"></button>
+        <button class="shot" type="button" data-lb="../shared/img/dance-1.jpg"><img src="../shared/img/dance-1.jpg" alt="교강사의 1:1 자세 지도" loading="lazy"></button>
+        <button class="shot" type="button" data-lb="../shared/img/dance-5.jpg"><img src="../shared/img/dance-5.jpg" alt="바 워크를 하는 학생" loading="lazy"></button>
+      </div>
+    </article>
+    <p class="caption field__cap rv">도약하는 무용수 별자리 · <em>Saltatrix</em></p>
+  </div>
+</section>
+
+<!-- ============ FIELD: TRAD ============ -->
+<section class="panel field" id="trad" data-scene="trad" data-hud="TYMPANUM" data-coord="RA 13h 25m · DEC −11°" style="--c:var(--trad)">
+  <div class="wrap field__grid">
+    <article class="field__card glass rv">
+      <p class="field__no"><span>Constellation 03</span><em>Tympanum</em></p>
+      <h3 class="field__name">전통예술</h3>
+      <p class="field__tag">전통을 잇는 손끝에서<br>내일의 소리가 시작됩니다</p>
+      <p class="field__desc">가야금 · 거문고 · 해금 · 판소리 · 연희 · 타악 전공별 실기에, 연주를 위한 신체 조율과 전통 어법을 오늘의 감각으로 재해석하는 융합창작을 더합니다. 국악계를 대표하는 예술가가 스승이 됩니다.</p>
+      <p class="mini">Curriculum</p>
+      <ul class="chips"><li>전공별 실기</li><li>신체 조율</li><li>융합창작</li><li>공연 관람</li><li>작은 음악회</li></ul>
+      <div class="shots">
+        <button class="shot" type="button" data-lb="../shared/img/trad-2.jpg"><img src="../shared/img/trad-2.jpg" alt="한복을 입고 악기를 든 학생들" loading="lazy"></button>
+        <button class="shot" type="button" data-lb="../shared/img/trad-4.jpg"><img src="../shared/img/trad-4.jpg" alt="가야금 전공 실기 수업" loading="lazy"></button>
+        <button class="shot" type="button" data-lb="../shared/img/trad-1.jpg"><img src="../shared/img/trad-1.jpg" alt="야외에서 펼쳐지는 연희 공연" loading="lazy"></button>
+      </div>
+    </article>
+    <p class="caption field__cap rv">북과 삼태극 별자리 · <em>Tympanum</em></p>
+  </div>
+</section>
+
+<!-- ============ FIELD: ART ============ -->
+<section class="panel field field--flip" id="art" data-scene="art" data-hud="PICTOR" data-coord="RA 05h 42m · DEC −53°" style="--c:var(--art)">
+  <div class="wrap field__grid">
+    <article class="field__card glass rv">
+      <p class="field__no"><span>Constellation 04</span><em>Pictor</em></p>
+      <h3 class="field__name">미술</h3>
+      <p class="field__tag">보는 법을 바꾸면,<br>세상이 작품이 됩니다</p>
+      <p class="field__desc">걷고 관찰하며 모은 감각과 데이터를 나만의 시각 언어로 해석하는 프로젝트형 수업입니다. 예술가 특강과 창작 실습, 피드백을 거쳐 작품을 완성하고 발표와 전시로 생각을 나눕니다.</p>
+      <p class="mini">Curriculum</p>
+      <ul class="chips"><li>관찰과 탐구</li><li>예술가 특강</li><li>시각화 · 창작 실습</li><li>피드백 · 크리틱</li><li>발표 · 전시</li></ul>
+      <div class="shots">
+        <button class="shot" type="button" data-lb="../shared/img/art-5.jpg"><img src="../shared/img/art-5.jpg" alt="벽면에 작업을 붙이며 구상하는 학생" loading="lazy"></button>
+        <button class="shot" type="button" data-lb="../shared/img/art-2.jpg"><img src="../shared/img/art-2.jpg" alt="공간을 관찰하며 탐구하는 학생" loading="lazy"></button>
+        <button class="shot" type="button" data-lb="../shared/img/art-1.jpg"><img src="../shared/img/art-1.jpg" alt="마커로 시각화 작업 중인 손" loading="lazy"></button>
+      </div>
+    </article>
+    <p class="caption field__cap rv">붓과 팔레트 별자리 · <em>Pictor</em></p>
+  </div>
+</section>
+
+<!-- ============ JOURNEY (orbit) ============ -->
+<section class="journey" id="journey" data-scene="journey" data-hud="THE ORBIT" data-coord="RA 21h 00m · DEC +60°">
+  <div class="journey__pin">
+    <div class="journey__head wrap">
+      <p class="label"><i>04</i>The Orbit</p>
+      <h2 class="h2 h2--sm">한 사람의 예술가가 <span class="iri">태어나는 궤도</span></h2>
+    </div>
+    <div class="orbit" data-orbit>
+      <svg class="orbit__svg" aria-hidden="true"><path class="orbit__base"/><path class="orbit__trail" pathLength="1"/></svg>
+      <span class="orbit__comet" aria-hidden="true"></span>
+      <ol class="orbit__nodes">
+        <li><button type="button" data-step="0"><i></i><span><b>00</b>발견</span></button></li>
+        <li><button type="button" data-step="1"><i></i><span><b>01</b>집중 워크숍</span></button></li>
+        <li><button type="button" data-step="2"><i></i><span><b>02</b>성장 관찰 · 선정</span></button></li>
+        <li><button type="button" data-step="3"><i></i><span><b>03</b>심화 멘토링</span></button></li>
+        <li><button type="button" data-step="4"><i></i><span><b>04</b>겨울캠프</span></button></li>
+        <li><button type="button" data-step="5"><i></i><span><b>05</b>하이라이트 갈라</span></button></li>
+      </ol>
+      <div class="orbit__cards">
+        <article class="ocard glass is-on">
+          <img src="../shared/img/art-6.jpg" alt="" loading="lazy">
+          <p class="ocard__no">STEP 00 · <em>Discovery</em></p>
+          <h3>발견</h3>
+          <p>전국 공모로 지원을 받고, 분야별 전문가가 서류와 실기 영상, 포트폴리오를 통해 가능성을 읽어냅니다. 지금의 완성도보다 앞으로의 성장 가능성을 봅니다.</p>
+          <ul class="tags"><li>전국 공모</li><li>전문가 심사</li><li>잠재력 중심 선발</li></ul>
+        </article>
+        <article class="ocard glass">
+          <img src="../shared/img/dance-3.jpg" alt="" loading="lazy">
+          <p class="ocard__no">STEP 01 · <em>Intensive Workshop</em></p>
+          <h3>분야별 집중 워크숍</h3>
+          <p>분야마다 다른 커리큘럼으로 실기와 표현력을 집중적으로 다집니다. 대표 예술가의 마스터클래스와 특강, 발표 무대가 함께합니다.</p>
+          <ul class="tags"><li>전공 실기</li><li>마스터클래스</li><li>특강</li><li>발표 무대</li></ul>
+        </article>
+        <article class="ocard glass">
+          <img src="../shared/img/dance-4.jpg" alt="" loading="lazy">
+          <p class="ocard__no">STEP 02 · <em>Observation</em></p>
+          <h3>성장 관찰과 선정</h3>
+          <p>오리엔테이션부터 과제 수행, 협업, 종합 관찰까지 다면적으로 살펴보고, 교강사 평가회의를 거쳐 심화과정에 함께할 참가자를 선정합니다.</p>
+          <ul class="tags"><li>다면 평가</li><li>성장 노트</li><li>교강사 평가회의</li></ul>
+        </article>
+        <article class="ocard glass">
+          <img src="../shared/img/mentor-1.jpg" alt="" loading="lazy">
+          <p class="ocard__no">STEP 03 · <em>Mentoring</em></p>
+          <h3>심화 멘토링</h3>
+          <p>워크숍이 끝난 자리에서 한 사람씩 더 깊이. 분야별 전담 멘토가 대면과 온라인을 오가며 개인별 맞춤 코칭과 프로젝트 지도를 이어갑니다.</p>
+          <ul class="tags"><li>1:1 맞춤 코칭</li><li>실내악 · 융합창작</li><li>온 · 오프라인</li></ul>
+        </article>
+        <article class="ocard glass">
+          <img src="../shared/img/camp-1.jpg" alt="" loading="lazy">
+          <p class="ocard__no">STEP 04 · <em>Winter Camp</em></p>
+          <h3>겨울캠프</h3>
+          <p>온전히 예술에만 몰입하는 시간. 함께 머물며 분야별 집중 교육과 마스터클래스, 분야를 넘나드는 협업 프로젝트로 한 해의 성장을 완성합니다.</p>
+          <ul class="tags"><li>숙박형 집중 과정</li><li>크로스오버 프로젝트</li><li>예술가 마인드셋</li></ul>
+        </article>
+        <article class="ocard glass">
+          <img src="../shared/img/music-5.jpg" alt="" loading="lazy">
+          <p class="ocard__no">STEP 05 · <em>Gala &amp; Archive</em></p>
+          <h3>하이라이트 갈라</h3>
+          <p>네 분야의 참가자가 한 무대에 섭니다. 갈라 공연과 전시로 성과를 나누고, 모든 순간은 영상과 사진, 포트폴리오로 기록되어 다음 성장의 자산이 됩니다.</p>
+          <ul class="tags"><li>갈라 공연</li><li>전시</li><li>성장 아카이브</li></ul>
+        </article>
+      </div>
+    </div>
+    <p class="journey__hint" aria-hidden="true"><span data-jcount>01</span> / 06 — 스크롤하면 궤도를 따라 이동합니다</p>
+  </div>
+</section>
+
+<!-- ============ STRENGTHS ============ -->
+<section class="panel strengths" id="strengths" data-scene="strengths" data-hud="PENTA" data-coord="RA 09h 47m · DEC +72°">
+  <div class="wrap st__grid">
+    <div>
+      <p class="label rv"><i>05</i>Why K-Arts Gifted</p>
+      <h2 class="h2 rv">재능을 예술로 바꾸는<br><span class="iri">다섯 개의 빛</span></h2>
+      <ol class="slist">
+        <li class="rv" style="--d:0s" data-si="0"><i>01</i><div><h3>정상급 예술가와의 만남</h3><p>각 분야를 대표하는 예술가와 교육자가 직접 가르치고 이끌어 줍니다.</p></div></li>
+        <li class="rv" style="--d:.06s" data-si="1"><i>02</i><div><h3>끊기지 않는 성장 설계</h3><p>발견 – 워크숍 – 멘토링 – 캠프 – 무대가 하나의 흐름으로 이어집니다.</p></div></li>
+        <li class="rv" style="--d:.12s" data-si="2"><i>03</i><div><h3>분야를 넘는 협업</h3><p>음악과 무용, 전통과 미디어가 만나는 크로스오버로 새로운 예술 언어를 실험합니다.</p></div></li>
+        <li class="rv" style="--d:.18s" data-si="3"><i>04</i><div><h3>기록되는 성장</h3><p>성장 노트와 포트폴리오, 영상 아카이브로 한 사람의 여정을 오래도록 남깁니다.</p></div></li>
+        <li class="rv" style="--d:.24s" data-si="4"><i>05</i><div><h3>지역 격차 없는 기회</h3><p>사는 곳과 다니는 학교에 관계없이, 전국의 예술영재에게 같은 출발선을 엽니다.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="panel gallery" id="gallery" data-scene="gallery" data-hud="MOMENTS" data-coord="RA 16h 29m · DEC −26°">
+  <div class="wrap">
+    <div class="gal__head">
+      <p class="label rv"><i>06</i>Moments</p>
+      <h2 class="h2 rv">현장에서 <span class="iri">빛난 순간들</span></h2>
+      <p class="desc rv">연습실과 무대, 캠프의 밤. 한 장 한 장이 누군가의 첫 번째 별빛입니다.</p>
+    </div>
+    <div class="gal">
+      <figure class="frame rv" style="--f:0"><button type="button" class="frame__in" data-lb="../shared/img/music-1.jpg"><img src="../shared/img/music-1.jpg" alt="음악 분야 연주 장면" loading="lazy"><figcaption>Music</figcaption></button></figure>
+      <figure class="frame rv" style="--f:1"><button type="button" class="frame__in" data-lb="../shared/img/trad-3.jpg"><img src="../shared/img/trad-3.jpg" alt="전통예술 분야 수업 장면" loading="lazy"><figcaption>Traditional Arts</figcaption></button></figure>
+      <figure class="frame rv" style="--f:2"><button type="button" class="frame__in" data-lb="../shared/img/art-4.jpg"><img src="../shared/img/art-4.jpg" alt="미술 분야 창작 장면" loading="lazy"><figcaption>Visual Arts</figcaption></button></figure>
+      <figure class="frame rv" style="--f:3"><button type="button" class="frame__in" data-lb="../shared/img/dance-3.jpg"><img src="../shared/img/dance-3.jpg" alt="무용 분야 수업 장면" loading="lazy"><figcaption>Dance</figcaption></button></figure>
+      <figure class="frame rv" style="--f:4"><button type="button" class="frame__in" data-lb="../shared/img/music-6.jpg"><img src="../shared/img/music-6.jpg" alt="음악 분야 무대 장면" loading="lazy"><figcaption>Music</figcaption></button></figure>
+      <figure class="frame rv" style="--f:5"><button type="button" class="frame__in" data-lb="../shared/img/trad-5.jpg"><img src="../shared/img/trad-5.jpg" alt="전통예술 분야 연주 장면" loading="lazy"><figcaption>Traditional Arts</figcaption></button></figure>
+      <figure class="frame rv" style="--f:6"><button type="button" class="frame__in" data-lb="../shared/img/art-7.jpg"><img src="../shared/img/art-7.jpg" alt="미술 분야 작업 장면" loading="lazy"><figcaption>Visual Arts</figcaption></button></figure>
+      <figure class="frame rv" style="--f:7"><button type="button" class="frame__in" data-lb="../shared/img/dance-5.jpg"><img src="../shared/img/dance-5.jpg" alt="무용 분야 바 워크 장면" loading="lazy"><figcaption>Dance</figcaption></button></figure>
+      <figure class="frame rv" style="--f:8"><button type="button" class="frame__in" data-lb="../shared/img/trad-6.jpg"><img src="../shared/img/trad-6.jpg" alt="전통예술 분야 공연 장면" loading="lazy"><figcaption>Traditional Arts</figcaption></button></figure>
+      <figure class="frame rv" style="--f:9"><button type="button" class="frame__in" data-lb="../shared/img/art-3.jpg"><img src="../shared/img/art-3.jpg" alt="미술 분야 수업 장면" loading="lazy"><figcaption>Visual Arts</figcaption></button></figure>
+      <figure class="frame rv" style="--f:10"><button type="button" class="frame__in" data-lb="../shared/img/camp-1.jpg"><img src="../shared/img/camp-1.jpg" alt="겨울캠프 현장" loading="lazy"><figcaption>Winter Camp</figcaption></button></figure>
+      <figure class="frame rv" style="--f:11"><button type="button" class="frame__in" data-lb="../shared/img/dance-4.jpg"><img src="../shared/img/dance-4.jpg" alt="무용 분야 지도 장면" loading="lazy"><figcaption>Dance</figcaption></button></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STRUCTURE ============ -->
+<section class="panel structure" id="structure" data-scene="structure" data-hud="SYSTEM" data-coord="RA 00h 42m · DEC +41°">
+  <div class="wrap">
+    <div class="center-head">
+      <p class="label rv"><i>07</i>Partnership</p>
+      <h2 class="h2 rv">함께 빛을 잇는 <span class="iri">추진체계</span></h2>
+    </div>
+    <div class="org">
+      <div class="onode glass rv"><em>주최</em><strong>문화체육관광부</strong><span>정책 지원 · 사업 추진</span></div>
+      <div class="oline" aria-hidden="true"></div>
+      <div class="onode onode--main glass rv"><em>주관</em><strong>한국예술종합학교 · 한국예술영재교육연구원</strong><span>사업 총괄 · 교육과정 설계 · 교강사 위촉</span></div>
+      <div class="oline" aria-hidden="true"></div>
+      <div class="ofields">
+        <div class="ofield glass rv" style="--c:var(--music);--d:0s"><i></i><b>음악</b><span>Music</span></div>
+        <div class="ofield glass rv" style="--c:var(--dance);--d:.06s"><i></i><b>무용</b><span>Dance</span></div>
+        <div class="ofield glass rv" style="--c:var(--trad);--d:.12s"><i></i><b>전통예술</b><span>Traditional Arts</span></div>
+        <div class="ofield glass rv" style="--c:var(--art);--d:.18s"><i></i><b>미술</b><span>Visual Arts</span></div>
+      </div>
+      <p class="org__note rv">분야별 자문위원 · 교강사 · 멘토 · 협력 기관이 함께 교육과정을 설계하고 운영합니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ JOIN ============ -->
+<section class="panel join" id="join" data-scene="join" data-hud="NEXT STAR" data-coord="RA ∞ · DEC ∞">
+  <div class="wrap">
+    <p class="label label--c rv"><i>08</i>Join</p>
+    <h2 class="join__title rv"><span>다음 별은</span><span><b class="iri">당신</b>입니다</span></h2>
+    <p class="join__lead rv">음악 · 무용 · 전통예술 · 미술에 재능과 열정을 가진 전국의 초 · 중 · 고 학생이라면 누구나,<br class="pc">이 별자리의 다음 별이 될 수 있습니다.</p>
+    <div class="jgrid">
+      <div class="jcard glass rv" style="--d:0s"><b>대상</b><p>음악 · 무용 · 전통예술 · 미술 분야에 재능과 열정을 가진 전국의 초 · 중 · 고 학생</p></div>
+      <div class="jcard glass rv" style="--d:.08s"><b>선발</b><p>분야별 전문가의 서류 · 실기 영상 · 포트폴리오 심사<small>분야별 세부 기준은 모집 공고를 확인해 주세요</small></p></div>
+      <div class="jcard glass rv" style="--d:.16s"><b>과정</b><p>분야별 집중 워크숍 → 심화 멘토링 → 겨울캠프 · 갈라 무대</p></div>
+    </div>
+    <div class="join__cta rv">
+      <a href="#join" class="btn btn--star btn--xl" data-link="notice"><span>모집 공고 확인하기</span><i>→</i></a>
+      <a href="#join" class="btn btn--ghost btn--xl" data-link="mail"><span>문의하기</span></a>
+    </div>
+    <div class="ncards">
+      <a href="#join" class="ncard glass rv" data-link="notice"><em>Notice</em><b>공지사항</b><span>모집 · 일정 · 운영 안내</span><i>↗</i></a>
+      <a href="#join" class="ncard glass rv" data-link="press"><em>Press</em><b>언론홍보</b><span>보도 · 기획기사 · 인터뷰</span><i>↗</i></a>
+      <a href="#gallery" class="ncard glass rv"><em>Gallery</em><b>갤러리</b><span>현장의 사진과 영상</span><i>↗</i></a>
+      <a href="#join" class="ncard glass rv" data-link="youtube"><em>Film</em><b>영상 아카이브</b><span>공연 · 다큐 · 성장 기록</span><i>↗</i></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__row">
+      <div class="ftr__brand">
+        <a href="#top" class="brand"><svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 1 C21.6 14 26 18.4 39 20 C26 21.6 21.6 26 20 39 C18.4 26 14 21.6 1 20 C14 18.4 18.4 14 20 1Z"/><circle cx="20" cy="20" r="15.5"/></svg><span class="brand__txt">K예술영재<small>PROJECT</small></span></a>
+        <p>주최 문화체육관광부<br>주관 한국예술종합학교 · 한국예술영재교육연구원</p>
+      </div>
+      <div class="ftr__info">
+        <p><b>문의</b> <a data-mail href="#join"></a></p>
+        <div class="sns" data-sns></div>
+      </div>
+    </div>
+    <div class="ftr__bottom">
+      <p>© K예술영재 프로젝트. All rights reserved.</p>
+      <a href="#top" class="totop">BACK TO THE SKY ↑</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Lightbox -->
+<div class="lb" aria-hidden="true" role="dialog" aria-label="사진 크게 보기">
+  <button class="lb__close" type="button" aria-label="닫기">✕</button>
+  <button class="lb__nav lb__prev" type="button" aria-label="이전 사진">←</button>
+  <figure class="lb__fig"><img alt=""></figure>
+  <button class="lb__nav lb__next" type="button" aria-label="다음 사진">→</button>
+  <p class="lb__count"></p>
+</div>
+
+<script src="main.js" defer></script>
+<script type="module" src="scene.js"></script>
+</body>
+</html>

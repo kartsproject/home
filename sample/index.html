@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K예술영재 홈페이지 시안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{--bg:#0e0e11;--fg:#f4f1ea;--mute:#8d8a84;--line:rgba(255,255,255,.1)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--fg);font-family:Pretendard,system-ui,sans-serif;min-height:100vh;padding:clamp(24px,5vw,72px) 16px}
+  .wrap{max-width:1320px;margin:0 auto}
+  header{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:28px;margin-bottom:40px}
+  h1{font-size:clamp(32px,5vw,64px);font-weight:800;letter-spacing:-.03em;line-height:1.05}
+  h1 span{color:var(--mute);font-weight:300}
+  header p{color:var(--mute);max-width:420px;line-height:1.7;font-size:15px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:24px}
+  a.card{display:block;color:inherit;text-decoration:none;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#15151a;transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .3s}
+  a.card:hover{transform:translateY(-6px);border-color:var(--c)}
+  .thumb{aspect-ratio:16/10;position:relative;overflow:hidden;background:var(--c)}
+  .thumb img{width:100%;height:100%;object-fit:cover;mix-blend-mode:var(--blend,normal);opacity:var(--op,1);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+  a.card:hover .thumb img{transform:scale(1.06)}
+  .thumb b{position:absolute;left:20px;bottom:16px;font-size:clamp(34px,4vw,52px);font-weight:900;letter-spacing:-.03em;color:var(--tc,#fff);text-shadow:0 2px 30px rgba(0,0,0,.3)}
+  .no{position:absolute;top:16px;left:20px;font-size:12px;letter-spacing:.2em;color:var(--tc,#fff);font-weight:700}
+  .body{padding:22px 22px 26px}
+  .body h2{font-size:20px;font-weight:700;margin-bottom:8px}
+  .body p{color:var(--mute);font-size:14px;line-height:1.7}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .tags i{font-style:normal;font-size:12px;border:1px solid var(--line);border-radius:99px;padding:4px 10px;color:#c9c5bd}
+  footer{margin-top:48px;color:var(--mute);font-size:13px;line-height:1.7}
+  footer a{color:var(--fg)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>K예술영재 프로젝트<br><span>홈페이지 시안 5종</span></h1>
+    <p>콘셉트·레이아웃·인터랙션이 모두 다른 다섯 가지 방향입니다. 카드를 눌러 각 시안을 확인하세요. 모든 시안은 특정 일시·장소 없이 매년 재사용할 수 있도록 구성했습니다.</p>
+  </header>
+  <div class="grid">
+    <a class="card" href="v1/" style="--c:#c8402a;--tc:#1a1712">
+      <div class="thumb" style="background:#f3efe6"><img src="shared/img/music-5.jpg" alt="" style="--op:.35"><span class="no">시안 01</span><b>THE ISSUE</b></div>
+      <div class="body"><h2>에디토리얼 매거진</h2><p>아이보리 종이 위 대형 세리프 타이포. 표지 → 목차 → 분야별 특집 기사 → 화보로 이어지는 예술 잡지 구성.</p><div class="tags"><i>라이트</i><i>세리프</i><i>매거진 그리드</i><i>절제된 모션</i></div></div>
+    </a>
+    <a class="card" href="v2/" style="--c:#b3261e;--tc:#111">
+      <div class="thumb" style="background:#ece4d4"><img src="shared/img/trad-1.jpg" alt="" style="--blend:multiply;--op:.55"><span class="no">시안 02</span><b>먹과 빛</b></div>
+      <div class="body"><h2>수묵 두루마리</h2><p>한지 질감과 먹 번짐, 세로쓰기, 낙관. 세로 스크롤이 가로로 긴 두루마리를 펼치듯 전개되는 한국적 모던.</p><div class="tags"><i>한지·먹</i><i>세로쓰기</i><i>가로 두루마리</i><i>오방색</i></div></div>
+    </a>
+    <a class="card" href="v3/" style="--c:#ffe14d;--tc:#111">
+      <div class="thumb" style="background:#ffe14d"><img src="shared/img/dance-3.jpg" alt="" style="--blend:multiply;--op:.7"><span class="no">시안 03</span><b>POP STAGE</b></div>
+      <div class="body"><h2>네오 브루탈 키네틱</h2><p>원색 블록과 굵은 테두리, 스티커, 튀어오르는 거대 타이포. 10대 예술가에게 말을 거는 에너지 넘치는 구성.</p><div class="tags"><i>원색</i><i>키네틱 타이포</i><i>드래그 폴라로이드</i><i>보드게임 여정</i></div></div>
+    </a>
+    <a class="card" href="v4/" style="--c:#8a7dff;--tc:#fff">
+      <div class="thumb" style="background:linear-gradient(120deg,#f2b347,#ff6f96,#5d7dff)"><img src="shared/img/art-4.jpg" alt="" style="--blend:soft-light;--op:.9"><span class="no">시안 04</span><b>AURORA BENTO</b></div>
+      <div class="body"><h2>리퀴드 그라디언트 × 벤토</h2><p>흐르는 오로라 배경과 유리 질감의 벤토 그리드. 분야 탭을 누르면 색과 커리큘럼 타일이 함께 바뀌는 프리미엄 런칭 페이지.</p><div class="tags"><i>라이트</i><i>글래스</i><i>벤토 그리드</i><i>탭 전환</i></div></div>
+    </a>
+    <a class="card" href="v5/" style="--c:#7aa2ff;--tc:#fff">
+      <div class="thumb" style="background:radial-gradient(ellipse at 30% 20%,#1d2a6b,#05071a 70%)"><img src="shared/img/hero-music.jpg" alt="" style="--blend:screen;--op:.35"><span class="no">시안 05</span><b>CONSTELLATION</b></div>
+      <div class="body"><h2>3D 별자리</h2><p>스크롤하면 카메라가 우주를 항해하고, 흩어진 별이 분야별 별자리로 모여듭니다. "모든 재능은 별이 된다."</p><div class="tags"><i>다크</i><i>WebGL 3D</i><i>별자리 모핑</i><i>궤도 타임라인</i></div></div>
+    </a>
+    <a class="card" href="stage/" style="--c:#e3b766;--tc:#fff">
+      <div class="thumb" style="background:#08080b"><img src="shared/img/hero-dance.jpg" alt="" style="--op:.45"><span class="no">기존 시안</span><b>THE STAGE</b></div>
+      <div class="body"><h2>무대 조명 (이전 작업)</h2><p>어두운 무대에 빛 입자가 분야별 형태로 모핑되는 첫 시안. 비교용으로 함께 둡니다.</p><div class="tags"><i>다크·골드</i><i>입자 모핑</i><i>가로 스크롤</i></div></div>
+    </a>
+  </div>
+  <footer>사진은 웹용으로 줄인 사본이며 <code>shared/img</code>를 다섯 시안이 함께 씁니다. 선정된 시안은 연간 변경값(문의 메일·SNS·공지 링크·갤러리)을 설정 파일로 분리해 정식 사이트로 다듬습니다.</footer>
+</div>
+</body>
+</html>
