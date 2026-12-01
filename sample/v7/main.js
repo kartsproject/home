@@ -1,5 +1,5 @@
 /* =========================================================
-   K예술영재 프로젝트 — 시안 7 "THE PREMIERE"
+   K예술영재 프로젝트 — 시안 7 "THE PREMIERE" (간결판)
    매년 바뀔 수 있는 값은 아래 CONFIG 에서만 수정합니다.
    (본문에는 특정 일시 · 장소 · 연도별 수치를 넣지 않았습니다)
    ========================================================= */
@@ -9,9 +9,7 @@ const CONFIG = {
 
   // 버튼 링크 — 비워 두면 '참여 안내' 장면으로 이동합니다
   links: {
-    notice: '',   // 공지사항 / 모집 공고 URL
-    press: '',    // 언론홍보 URL
-    youtube: 'https://www.youtube.com/'
+    notice: ''    // 모집 공고 URL
   },
 
   // SNS — 비워 두면 아이콘이 표시되지 않습니다
@@ -20,27 +18,23 @@ const CONFIG = {
     instagram: 'https://www.instagram.com/',
     threads: 'https://www.threads.net/',
     tiktok: 'https://www.tiktok.com/'
-  },
-
-  // HUD 타임코드용 가상의 러닝타임(초) — 실제 날짜/시간과 무관
-  runtimeSeconds: 48 * 60
+  }
 };
 
 (() => {
   'use strict';
 
   const docEl = document.documentElement;
-  const $ = (s, c = document) => c.querySelector(s);
-  const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
+  const $ = (s, c = document) => (c ? c.querySelector(s) : null);
+  const $$ = (s, c = document) => (c ? Array.from(c.querySelectorAll(s)) : []);
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const pad2 = n => String(n).padStart(2, '0');
 
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const hasGsap = !!(window.gsap && window.ScrollTrigger);
   let ANIM = hasGsap && !reduced && !docEl.classList.contains('static');
   let lenis = null;
   let filmOn = !reduced;
-  let progress = 0;
 
   function goStatic() {
     ANIM = false;
@@ -52,13 +46,6 @@ const CONFIG = {
 
   const bars = $$('.lb');
   const lbBase = () => parseFloat(getComputedStyle(docEl).getPropertyValue('--lb')) || 52;
-
-  function fmtTC(sec) {
-    sec = Math.max(0, sec);
-    const s = Math.floor(sec);
-    const f = Math.floor((sec - s) * 24);
-    return [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60, f].map(pad2).join(':');
-  }
 
   /* ---------------------------------------------------------
      CONFIG bindings (links · mail · sns)
@@ -120,7 +107,7 @@ const CONFIG = {
   function scrollToY(y, immediate) {
     y = Math.max(0, y);
     if (lenis) {
-      lenis.scrollTo(y, { duration: immediate ? 0 : 1.8, immediate: !!immediate, force: true });
+      lenis.scrollTo(y, { duration: immediate ? 0 : 1.6, immediate: !!immediate, force: true });
     } else {
       window.scrollTo({ top: y, behavior: (reduced || immediate) ? 'auto' : 'smooth' });
     }
@@ -146,6 +133,7 @@ const CONFIG = {
   const menuBtn = $('.menu-btn');
   const menu = $('#scenes-menu');
   function openMenu() {
+    if (!menuBtn || !menu) return;
     docEl.classList.add('menu-open');
     menuBtn.setAttribute('aria-expanded', 'true');
     menu.setAttribute('aria-hidden', 'false');
@@ -156,8 +144,8 @@ const CONFIG = {
   function closeMenu() {
     if (!docEl.classList.contains('menu-open')) return;
     docEl.classList.remove('menu-open');
-    menuBtn.setAttribute('aria-expanded', 'false');
-    menu.setAttribute('aria-hidden', 'true');
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+    if (menu) menu.setAttribute('aria-hidden', 'true');
     if (lenis && !lbIsOpen()) lenis.start();
   }
 
@@ -177,22 +165,26 @@ const CONFIG = {
   function hideLoupe() { if (loupe) loupe.classList.remove('is-on'); }
 
   function showLb(i) {
+    if (!frames.length || !lbImg) return;
     lbIdx = (i + frames.length) % frames.length;
     const f = frames[lbIdx];
     const im = $('img', f);
+    if (!im) return;
     lbImg.src = im.currentSrc || im.src;
     lbImg.alt = im.alt;
-    lbFrame.textContent = 'FRAME ' + pad2(lbIdx + 1);
-    lbCap.textContent = (f.dataset.cap ? f.dataset.cap + ' — ' : '') + im.alt;
+    if (lbFrame) lbFrame.textContent = 'FRAME ' + pad2(lbIdx + 1);
+    if (lbCap) lbCap.textContent = f.dataset.cap || '';
   }
   function openLb(i) {
+    if (!lb) return;
     lastFocus = document.activeElement;
     showLb(i);
     lb.classList.add('is-open');
     lb.setAttribute('aria-hidden', 'false');
     hideLoupe();
     if (lenis) lenis.stop();
-    $('.lightbox__close', lb).focus({ preventScroll: true });
+    const c = $('.lightbox__close', lb);
+    if (c) c.focus({ preventScroll: true });
   }
   function closeLb() {
     if (!lbIsOpen()) return;
@@ -203,19 +195,23 @@ const CONFIG = {
   }
 
   function setupGallery() {
-    if (!lb || !frames.length) return;
+    if (!lb || !lbImg || !frames.length) return;
     frames.forEach((f, i) => f.addEventListener('click', () => openLb(i)));
-    $('.lightbox__close', lb).addEventListener('click', closeLb);
-    $('.lightbox__nav--prev', lb).addEventListener('click', () => showLb(lbIdx - 1));
-    $('.lightbox__nav--next', lb).addEventListener('click', () => showLb(lbIdx + 1));
+    const closeBtn = $('.lightbox__close', lb);
+    const prev = $('.lightbox__nav--prev', lb);
+    const next = $('.lightbox__nav--next', lb);
+    if (closeBtn) closeBtn.addEventListener('click', closeLb);
+    if (prev) prev.addEventListener('click', () => showLb(lbIdx - 1));
+    if (next) next.addEventListener('click', () => showLb(lbIdx + 1));
     lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
 
-    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    if (!loupe || !fine) return;
+    const fine = !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
+    if (!loupe || !fine || reduced) return;
     const Z = 2.6;
     const R = 95;
     frames.forEach(f => {
       const im = $('img', f);
+      if (!im) return;
       f.addEventListener('mouseenter', () => {
         loupe.style.backgroundImage = 'url("' + (im.currentSrc || im.src) + '")';
       });
@@ -243,9 +239,12 @@ const CONFIG = {
   }
 
   /* ---------------------------------------------------------
-     Scene tracker · HUD · player scrub bar
+     Scene tracker · HUD · progress bar
+     The HUD label is always derived from the section whose box
+     covers the vertical centre of the viewport (pin-safe), plus
+     an optional data-sub (e.g. the field currently cut to).
      --------------------------------------------------------- */
-  const scenes = $$('main [data-scene]');
+  const scenes = $$('main > section[data-scene]');
   const hudScene = $('.hud__scene');
   const hudSc = $('.hud__sc');
   const hudTitle = $('.hud__title');
@@ -256,8 +255,15 @@ const CONFIG = {
   let scenePos = [];
   let maxScroll = 1;
   let curScene = -1;
+  let hudLabel = '';
+
+  function sceneLabel(s) {
+    const t = s.dataset.title || '';
+    return s.dataset.sub ? t + ' · ' + s.dataset.sub : t;
+  }
 
   function buildMarks() {
+    if (!scrub || !marksWrap) return;
     scenes.forEach((s, i) => {
       const label = s.dataset.scene + ' · ' + s.dataset.title;
       const b = document.createElement('button');
@@ -269,13 +275,14 @@ const CONFIG = {
       b.appendChild(sp);
       b.addEventListener('click', e => {
         e.stopPropagation();
-        scrollToY((scenePos[i] || 0) + 2);
+        scrollToY(i === 0 ? 0 : (scenePos[i] || 0) + 2);
       });
       marksWrap.appendChild(b);
       marks.push(b);
     });
     scrub.addEventListener('click', e => {
       const r = scrub.getBoundingClientRect();
+      if (!r.width) return;
       scrollToY(clamp((e.clientX - r.left) / r.width, 0, 1) * maxScroll);
     });
   }
@@ -286,26 +293,42 @@ const CONFIG = {
     marks.forEach((m, i) => { m.style.left = (clamp(scenePos[i] / maxScroll, 0, 1) * 100).toFixed(3) + '%'; });
   }
 
-  function updateScene() {
+  function currentSceneIndex() {
     const mid = window.innerHeight * 0.5;
     let idx = 0;
     for (let i = 0; i < scenes.length; i++) {
       if (scenes[i].getBoundingClientRect().top <= mid) idx = i;
     }
-    if (idx !== curScene) {
-      const first = curScene === -1;
-      curScene = idx;
-      const s = scenes[idx];
-      hudSc.textContent = s.dataset.scene;
-      hudTitle.textContent = s.dataset.title;
-      hudScene.classList.remove('flick');
-      void hudScene.offsetWidth;
-      hudScene.classList.add('flick');
+    return idx;
+  }
+
+  function updateScene() {
+    if (!scenes.length) return;
+    const idx = currentSceneIndex();
+    const s = scenes[idx];
+    const changed = idx !== curScene;
+    const first = curScene === -1;
+    curScene = idx;
+
+    const label = s.dataset.scene + '|' + sceneLabel(s);
+    if (label !== hudLabel) {
+      hudLabel = label;
+      if (hudSc) hudSc.textContent = s.dataset.scene || '';
+      if (hudTitle) hudTitle.textContent = sceneLabel(s);
+      if (hudScene && changed) {
+        hudScene.classList.remove('flick');
+        void hudScene.offsetWidth;
+        hudScene.classList.add('flick');
+      }
+    }
+    if (changed) {
       marks.forEach((m, k) => m.classList.toggle('is-on', k === idx));
       if (!first) cut();
     }
-    progress = clamp(window.pageYOffset / maxScroll, 0, 1);
-    fill.style.width = (progress * 100).toFixed(3) + '%';
+    if (fill) {
+      const progress = clamp(window.pageYOffset / maxScroll, 0, 1);
+      fill.style.width = (progress * 100).toFixed(3) + '%';
+    }
   }
 
   let scrollQueued = false;
@@ -318,317 +341,188 @@ const CONFIG = {
   /* letterbox "cut" between scenes */
   let cutTl = null;
   function cut(strength) {
-    if (!ANIM || !filmOn || docEl.classList.contains('intro')) return;
+    if (!ANIM || !filmOn || !bars.length || docEl.classList.contains('intro')) return;
     const base = lbBase();
-    const extra = window.innerHeight * (strength || 0.13);
+    const extra = window.innerHeight * (strength || 0.12);
     if (cutTl) cutTl.kill();
     cutTl = gsap.timeline({ onComplete: () => gsap.set(bars, { clearProps: 'height' }) })
-      .to(bars, { height: base + extra, duration: 0.38, ease: 'power3.in' })
-      .to(bars, { height: base, duration: 1.05, ease: 'expo.out' });
+      .to(bars, { height: base + extra, duration: 0.34, ease: 'power3.in' })
+      .to(bars, { height: base, duration: 0.9, ease: 'expo.out' });
   }
 
   /* ---------------------------------------------------------
-     End-credit roll (auto-scroll + scroll-driven)
+     SCENE 03 — Fields (one pinned scene, 4 cuts)
      --------------------------------------------------------- */
-  const rollSec = $('.endroll');
-  const rollView = $('.endroll__view');
-  const rollList = $('.endroll__list');
-  let rollAuto = 0;
-  let rollHover = false;
-  let rollLen = 0;
+  const F = { sec: $('#fields'), panels: [], dots: [], cur: -1, st: null };
 
-  function measureRoll() { rollLen = rollList ? rollList.offsetHeight : 0; }
-
-  function rollTick(dt) {
-    if (!ANIM || !rollSec || !rollList) return;
-    const H = window.innerHeight;
-    const r = rollSec.getBoundingClientRect();
-    if (r.top > H) { rollAuto = 0; return; }
-    if (r.bottom < -50) return;
-    const total = r.height - H;
-    const p = total > 0 ? clamp(-r.top / total, 0, 1) : 0;
-    const vh = rollView.clientHeight || H;
-    if (filmOn && !rollHover && r.top <= 0 && r.bottom >= H) rollAuto += dt * 40;
-    const span = rollLen + vh;
-    if (span <= 0) return;
-    const raw = rollAuto + p * (rollLen + vh * 0.5);
-    const off = ((raw % span) + span) % span;
-    rollList.style.transform = 'translate3d(0,' + (vh - off).toFixed(1) + 'px,0)';
+  function setField(i) {
+    if (!F.panels.length || i === F.cur) return;
+    const first = F.cur === -1;
+    F.cur = i;
+    F.panels.forEach((p, k) => p.classList.toggle('is-on', k === i));
+    F.dots.forEach((d, k) => {
+      d.classList.toggle('is-on', k === i);
+      if (k === i) d.setAttribute('aria-current', 'true');
+      else d.removeAttribute('aria-current');
+    });
+    F.sec.dataset.sub = F.panels[i].dataset.name || '';
+    updateScene();
+    if (!first) cut(0.08);
   }
 
-  /* ---------------------------------------------------------
-     Main loop — timecode + roll
-     --------------------------------------------------------- */
-  const tcEls = $$('.tc');
-  let elapsed = 0;
-  let lastT = performance.now();
-  let lastTc = '';
-  function loop(now) {
-    const dt = Math.min(0.1, Math.max(0, (now - lastT) / 1000));
-    lastT = now;
-    if (filmOn) elapsed += dt;
-    const t = fmtTC(elapsed + progress * CONFIG.runtimeSeconds);
-    if (t !== lastTc) {
-      lastTc = t;
-      for (let i = 0; i < tcEls.length; i++) tcEls[i].textContent = t;
-    }
-    rollTick(dt);
-    requestAnimationFrame(loop);
-  }
-
-  /* ---------------------------------------------------------
-     Journey (editing timeline) — shared parts
-     --------------------------------------------------------- */
-  const J = {};
-  function setupJourney() {
-    const sec = $('#journey');
-    if (!sec) return;
-    J.sec = sec;
-    J.clips = $$('.clip', sec);
-    J.imgs = $$('.mon-img', sec);
-    J.details = $$('.jd', sec);
-    J.ph = $('.tl__playhead', sec);
-    J.name = $('.monitor__name', sec);
-    J.mtc = $('.monitor__tc', sec);
-    J.st = null;
-    J.cur = -1;
-
-    const ws = J.clips.map(c => parseFloat(c.style.getPropertyValue('--w')) || 1);
-    const total = ws.reduce((a, b) => a + b, 0);
-    J.ends = [];
-    ws.reduce((acc, w) => { J.ends.push((acc + w) / total); return acc + w; }, 0);
-    J.starts = J.ends.map((e, i) => (i ? J.ends[i - 1] : 0));
-
-    // ruler labels
-    const ruler = $('.tl__ruler', sec);
-    for (let k = 0; k < 9; k++) {
-      const em = document.createElement('em');
-      em.style.left = (k / 9 * 100).toFixed(3) + '%';
-      em.textContent = pad2(k) + ':00';
-      ruler.appendChild(em);
-    }
-    // waveform
-    const wave = $('.wave', sec);
-    const frag = document.createDocumentFragment();
-    for (let k = 0; k < 150; k++) {
-      const i = document.createElement('i');
-      const h = 16 + 70 * Math.abs(Math.sin(k * 0.37) * Math.cos(k * 0.113)) + 12 * Math.abs(Math.sin(k * 2.7));
-      i.style.height = Math.min(96, h).toFixed(0) + '%';
-      frag.appendChild(i);
-    }
-    wave.appendChild(frag);
-
-    J.clips.forEach((c, i) => c.addEventListener('click', () => {
-      if (J.st) {
-        const mid = (J.starts[i] + J.ends[i]) / 2;
-        scrollToY(J.st.start + mid * (J.st.end - J.st.start));
-      } else {
-        const tl = $('.tl', sec);
-        const stickyOffset = window.matchMedia('(max-width: 767px)').matches && tl ? tl.offsetHeight : 0;
-        scrollToY(topOf(J.details[i]) - lbBase() - stickyOffset - 24);
-        activateJourney(i);
+  function setupFields() {
+    if (!F.sec) return;
+    F.panels = $$('.field', F.sec);
+    F.dots = $$('.fdots button', F.sec);
+    F.dots.forEach((d, i) => d.addEventListener('click', () => {
+      const n = F.panels.length;
+      if (F.st && n) {
+        scrollToY(F.st.start + ((i + 0.5) / n) * (F.st.end - F.st.start));
+      } else if (F.panels[i]) {
+        scrollToY(topOf(F.panels[i]));
       }
     }));
-    activateJourney(0);
   }
+
+  function buildFields() {
+    if (!F.sec || !F.panels.length) return;
+    const n = F.panels.length;
+    const idxOf = p => Math.min(n - 1, Math.floor(p * n));
+    setField(0);
+    F.st = ScrollTrigger.create({
+      trigger: F.sec,
+      start: 'top top',
+      end: () => '+=' + window.innerHeight * 0.7 * n,
+      pin: true,
+      anticipatePin: 1,
+      onUpdate: self => setField(idxOf(self.progress)),
+      onRefresh: self => setField(idxOf(self.progress))
+    });
+  }
+
+  /* ---------------------------------------------------------
+     SCENE 04 — Journey (4-clip editing timeline)
+     --------------------------------------------------------- */
+  const J = { sec: $('#journey'), clips: [], imgs: [], steps: [], ph: null, cur: -1, st: null };
 
   function activateJourney(i) {
     if (i === J.cur) return;
     J.cur = i;
-    J.clips.forEach((c, k) => c.classList.toggle('is-on', k === i));
+    J.clips.forEach((c, k) => {
+      c.classList.toggle('is-on', k === i);
+      c.setAttribute('aria-pressed', String(k === i));
+    });
     J.imgs.forEach((m, k) => m.classList.toggle('is-on', k === i));
-    J.details.forEach((d, k) => d.classList.toggle('is-on', k === i));
-    const h3 = $('h3', J.details[i]);
-    const nm = h3 && h3.firstChild ? h3.firstChild.textContent.trim() : '';
-    if (J.name) J.name.textContent = 'STEP ' + pad2(i) + ' · ' + nm;
+    J.steps.forEach((d, k) => d.classList.toggle('is-on', k === i));
   }
 
   function setJourneyP(p) {
-    J.ph.style.left = (p * 100).toFixed(3) + '%';
-    J.mtc.textContent = fmtTC(p * 9 * 60);
-    let i = J.ends.findIndex(e => p < e);
-    if (i < 0) i = J.ends.length - 1;
-    activateJourney(i);
+    const n = J.steps.length;
+    if (!n) return;
+    if (J.ph) J.ph.style.left = (clamp(p, 0, 1) * 100).toFixed(3) + '%';
+    activateJourney(Math.min(n - 1, Math.floor(clamp(p, 0, 1) * n)));
   }
 
-  /* ---------------------------------------------------------
-     ANIMATED BUILD (GSAP)
-     --------------------------------------------------------- */
-  function stepper(sec, n, lenVh, prio, onIdx, tl) {
-    let cur = -1;
-    const set = i => { if (i !== cur) { cur = i; onIdx(i); } };
-    set(0);
-    const cfg = {
-      trigger: sec,
-      start: 'top top',
-      end: () => '+=' + window.innerHeight * lenVh,
-      pin: true,
-      anticipatePin: 1,
-      refreshPriority: prio,
-      onUpdate: self => set(Math.min(n - 1, Math.floor(self.progress * n)))
-    };
-    if (tl) { cfg.animation = tl; cfg.scrub = 1; }
-    return ScrollTrigger.create(cfg);
-  }
-
-  function buildOpening() {
-    const sec = $('#opening');
-    const cards = $$('.credit', sec);
-    const tl = gsap.timeline();
-    cards.forEach((c, i) => {
-      const t = i * 2.6;
-      tl.fromTo(c, { opacity: 0, y: 40, filter: 'blur(14px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1, ease: 'power2.out' }, t)
-        .to(c, { opacity: 0, y: -40, filter: 'blur(14px)', duration: 1, ease: 'power2.in' }, t + 1.7);
-    });
-    ScrollTrigger.create({
-      trigger: sec, start: 'top top', end: () => '+=' + window.innerHeight * 3,
-      pin: true, anticipatePin: 1, scrub: 1, animation: tl, refreshPriority: 100
-    });
-  }
-
-  function buildAbout() {
-    const sec = $('#about');
-    const lines = $$('.narr__line', sec);
-    const img = $('.about__bg img', sec);
-    const tl = gsap.timeline().fromTo(img, { scale: 1.06 }, { scale: 1.3, ease: 'none', duration: 1 });
-    stepper(sec, lines.length, 3.4, 90, i => {
-      lines.forEach((l, k) => l.classList.toggle('is-on', k === i));
-      sec.classList.toggle('is-slate', i >= 2);
-    }, tl);
-  }
-
-  function buildVision() {
-    const sec = $('#vision');
-    const chaps = $$('.chap', sec);
-    const dots = $$('.chap-dots li', sec);
-    let first = true;
-    stepper(sec, chaps.length, 3.6, 80, i => {
-      chaps.forEach((c, k) => c.classList.toggle('is-on', k === i));
-      dots.forEach((d, k) => d.classList.toggle('is-on', k === i));
-      if (!first) cut(0.07);
-      first = false;
-    });
-  }
-
-  function buildFields() {
-    const secs = $$('.fscene');
-    const mm = gsap.matchMedia();
-    mm.add('(min-width: 768px) and (min-height: 560px)', () => {
-      secs.forEach((sec, i) => {
-        const img = $('.fscene__bg img', sec);
-        const strip = $('.strip', sec);
-        const track = $('.strip__track', sec);
-        const title = $('.fscene__title', sec);
-        const tl = gsap.timeline({ defaults: { ease: 'none' } });
-        tl.fromTo(img, { scale: 1.04 }, { scale: 1.22, duration: 1 }, 0)
-          .fromTo(title, { x: 0 }, { x: () => -window.innerWidth * 0.035, duration: 1 }, 0)
-          .fromTo(track,
-            { x: () => strip.clientWidth * 0.32 },
-            { x: () => Math.min(0, strip.clientWidth - track.offsetWidth), duration: 0.9 }, 0.06);
-        ScrollTrigger.create({
-          trigger: sec, start: 'top top', end: () => '+=' + window.innerHeight * 2.2,
-          pin: true, anticipatePin: 1, scrub: 1, animation: tl,
-          invalidateOnRefresh: true, refreshPriority: 70 - i * 2
-        });
-      });
-    });
-    mm.add('(max-width: 767px), (max-height: 559px)', () => {
-      secs.forEach((sec, i) => {
-        const img = $('.fscene__bg img', sec);
-        gsap.fromTo(img, { scale: 1.04 }, {
-          scale: 1.2, ease: 'none',
-          scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true, refreshPriority: 70 - i * 2 }
-        });
-      });
-    });
-    secs.forEach((sec, i) => {
-      const parts = $$('.fscene__en, .fscene__ko', sec);
-      gsap.fromTo(parts, { yPercent: 105 }, {
-        yPercent: 0, duration: 1.3, ease: 'expo.out', stagger: 0.12,
-        scrollTrigger: { trigger: sec, start: 'top 70%', toggleActions: 'play none none reverse', refreshPriority: 69 - i * 2 }
-      });
-    });
+  function setupJourney() {
+    if (!J.sec) return;
+    J.clips = $$('.clip', J.sec);
+    J.imgs = $$('.mon-img', J.sec);
+    J.steps = $$('.step', J.sec);
+    J.ph = $('.tl__playhead', J.sec);
+    J.clips.forEach((c, i) => c.addEventListener('click', () => {
+      const n = J.clips.length;
+      if (J.st && n) {
+        scrollToY(J.st.start + ((i + 0.5) / n) * (J.st.end - J.st.start));
+      } else {
+        activateJourney(i);
+      }
+    }));
   }
 
   function buildJourney() {
-    if (!J.sec) return;
-    const mm = gsap.matchMedia();
-    mm.add('(min-width: 768px) and (min-height: 560px)', () => {
-      J.st = ScrollTrigger.create({
-        trigger: J.sec, start: 'top top', end: () => '+=' + window.innerHeight * 4.2,
-        pin: true, anticipatePin: 1, refreshPriority: 50,
-        onUpdate: self => setJourneyP(self.progress),
-        onRefresh: self => setJourneyP(self.progress)
-      });
-      setJourneyP(0);
-      return () => { J.st = null; };
+    if (!J.sec || !J.steps.length) return;
+    J.st = ScrollTrigger.create({
+      trigger: J.sec,
+      start: 'top top',
+      end: () => '+=' + window.innerHeight * 0.55 * J.steps.length,
+      pin: true,
+      anticipatePin: 1,
+      onUpdate: self => setJourneyP(self.progress),
+      onRefresh: self => setJourneyP(self.progress)
     });
-    mm.add('(max-width: 767px), (max-height: 559px)', () => {
-      const place = i => { J.ph.style.left = (((J.starts[i] + J.ends[i]) / 2) * 100).toFixed(3) + '%'; };
-      J.details.forEach((d, i) => {
-        ScrollTrigger.create({
-          trigger: d, start: 'top 62%', end: 'bottom 62%', refreshPriority: 49,
-          onToggle: self => { if (self.isActive) { activateJourney(i); place(i); } }
-        });
-      });
-      activateJourney(0);
-      place(0);
-    });
+    setJourneyP(0);
   }
 
+  /* ---------------------------------------------------------
+     SCENE 05 — Strengths (3 interview beats)
+     --------------------------------------------------------- */
   function buildStrengths() {
     const sec = $('#strengths');
+    if (!sec) return;
     const items = $$('.iv', sec);
     const bgs = $$('.iv__bg', sec);
     const cnt = $('.iv__count b', sec);
-    let first = true;
-    stepper(sec, items.length, 4, 40, i => {
+    const n = items.length;
+    if (!n) return;
+    let cur = -1;
+    const set = i => {
+      if (i === cur) return;
+      const first = cur === -1;
+      cur = i;
       items.forEach((x, k) => x.classList.toggle('is-on', k === i));
       bgs.forEach((x, k) => x.classList.toggle('is-on', k === i));
       if (cnt) cnt.textContent = pad2(i + 1);
       if (!first) cut(0.06);
-      first = false;
+    };
+    set(0);
+    ScrollTrigger.create({
+      trigger: sec,
+      start: 'top top',
+      end: () => '+=' + window.innerHeight * 0.6 * n,
+      pin: true,
+      anticipatePin: 1,
+      onUpdate: self => set(Math.min(n - 1, Math.floor(self.progress * n)))
     });
   }
 
-  function buildGallery() {
-    $$('.filmroll').forEach((r, i) => {
-      const dir = i % 2 ? 1 : -1;
-      gsap.fromTo(r, { xPercent: dir * 12, rotation: dir * 2.5, opacity: 0 }, {
-        xPercent: 0, rotation: dir * -0.35, opacity: 1, ease: 'power2.out',
-        scrollTrigger: { trigger: r, start: 'top 96%', end: 'top 62%', scrub: 1 }
+  /* ---------------------------------------------------------
+     Simple reveals (about · vision · gallery · join)
+     --------------------------------------------------------- */
+  function buildReveals() {
+    $$('.reveal').forEach(el => {
+      gsap.fromTo(el, { y: 36, opacity: 0 }, {
+        y: 0, opacity: 1, duration: 1.1, ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 90%', toggleActions: 'play none none reverse' }
       });
     });
-  }
-
-  function buildReveals() {
+    $$('.filmroll').forEach((r, i) => {
+      const dir = i % 2 ? 1 : -1;
+      gsap.fromTo(r, { xPercent: dir * 10, opacity: 0 }, {
+        xPercent: 0, opacity: 1, duration: 1.2, ease: 'power3.out',
+        scrollTrigger: { trigger: r, start: 'top 92%', toggleActions: 'play none none reverse' }
+      });
+    });
     const pt = $$('.post__title .mask > span');
     if (pt.length) {
       gsap.fromTo(pt, { yPercent: 105 }, {
-        yPercent: 0, duration: 1.4, ease: 'expo.out', stagger: 0.14,
+        yPercent: 0, duration: 1.3, ease: 'expo.out', stagger: 0.12,
         scrollTrigger: { trigger: '.post__title', start: 'top 85%', toggleActions: 'play none none reverse' }
       });
     }
-    $$('.sheet__head, .post__serif, .casting, .post__cta, .post__links, .post__contact, .fin__word').forEach(el => {
-      gsap.fromTo(el, { y: 40, opacity: 0 }, {
-        y: 0, opacity: 1, duration: 1.2, ease: 'power3.out',
-        scrollTrigger: { trigger: el, start: 'top 92%', toggleActions: 'play none none reverse' }
-      });
-    });
   }
 
-  /* Cold open intro */
+  /* ---------------------------------------------------------
+     Cold-open intro (≈4.5s, skippable)
+     --------------------------------------------------------- */
   let introDone = false;
   let introTl = null;
   function splitChars(el) {
     const text = el.textContent;
-    el.setAttribute('aria-label', text);
     el.textContent = '';
     const out = [];
     for (const ch of text) {
       const s = document.createElement('span');
       s.className = 'ch';
-      s.setAttribute('aria-hidden', 'true');
       s.textContent = ch;
       el.appendChild(s);
       out.push(s);
@@ -639,49 +533,33 @@ const CONFIG = {
     if (introDone) return;
     introDone = true;
     docEl.classList.remove('intro');
-    if (!hasGsap) return;
-    gsap.set(bars, { clearProps: 'height' });
-    gsap.set($$('.cold__card > *, .cold__en, .cold__ko'), { clearProps: 'all' });
+    if (window.gsap) {
+      gsap.set(bars, { clearProps: 'height' });
+      gsap.set($$('.hero__card > *'), { clearProps: 'all' });
+    }
+    updateScene();
   }
   function runIntro() {
-    if (!docEl.classList.contains('intro') || window.pageYOffset > 40) { endIntro(); return; }
     const pro = $('.prologue');
-    const kos = $$('.sub__ko', pro);
-    const ens = $$('.sub__en', pro);
-    const chars = kos.map(splitChars);
-    gsap.set(kos, { opacity: 1 });
-    gsap.set(chars.flat(), { opacity: 0 });
+    if (!docEl.classList.contains('intro') || !pro || window.pageYOffset > 40) { endIntro(); return; }
+    const ko = $('.sub__ko', pro);
+    const en = $('.sub__en', pro);
+    const chars = ko ? splitChars(ko) : [];
+    if (ko) gsap.set(ko, { opacity: 1 });
+    if (chars.length) gsap.set(chars, { opacity: 0 });
+    const cardItems = $$('.hero__card > *');
 
-    const card = $('.cold__card');
-    const pre = $('.cold__pre', card);
-    const h1 = $('.cold__title', card);
-    const en = $('.cold__en', card);
-    const ko = $('.cold__ko', card);
-    const serif = $('.cold__serif', card);
-    const fields = $('.cold__fields', card);
-
-    const tl = gsap.timeline({ delay: 0.4, onComplete: endIntro });
+    const tl = gsap.timeline({ delay: 0.25 });
     introTl = tl;
-    tl.to(chars[0], { opacity: 1, duration: 0.01, stagger: 0.1 }, 0)
-      .fromTo(ens[0], { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 1 }, '>-0.05')
-      .to(chars[1], { opacity: 1, duration: 0.01, stagger: 0.1 }, '>+0.2')
-      .fromTo(ens[1], { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 1 }, '>-0.05')
-      .to(pro, { opacity: 0, duration: 0.8, ease: 'power2.in' }, '>+1.1')
+    if (chars.length) tl.to(chars, { opacity: 1, duration: 0.01, stagger: 0.05 }, 0);
+    if (en) tl.fromTo(en, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.6 }, '>-0.1');
+    tl.to(pro, { opacity: 0, duration: 0.45, ease: 'power2.in' }, '>+0.5')
       .addLabel('open')
-      .to(bars, { height: () => lbBase(), duration: 2.1, ease: 'expo.inOut' }, 'open-=0.1')
-      .set(h1, { opacity: 1 }, 'open+=0.9')
-      .fromTo(en, { opacity: 0, letterSpacing: '0.5em', scale: 1.06 }, { opacity: 1, letterSpacing: '0.04em', scale: 1, duration: 2.6, ease: 'expo.out' }, 'open+=0.9')
-      .fromTo(ko, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 1.2, ease: 'power3.out' }, 'open+=1.7')
-      .fromTo(pre, { opacity: 0 }, { opacity: 1, duration: 1 }, 'open+=2')
-      .fromTo(serif, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 1.2, ease: 'power2.out' }, 'open+=2.2')
-      .fromTo(fields, { opacity: 0 }, { opacity: 1, duration: 1 }, 'open+=2.5');
+      .to(bars, { height: () => lbBase(), duration: 1.3, ease: 'expo.inOut' }, 'open-=0.1');
+    if (cardItems.length) {
+      tl.fromTo(cardItems, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.1 }, 'open+=0.45');
+    }
 
-    const skip = () => {
-      if (introDone) return;
-      tl.progress(1);
-      endIntro();
-      cleanup();
-    };
     const onScrollSkip = () => { if (window.pageYOffset > 40) skip(); };
     const cleanup = () => {
       window.removeEventListener('wheel', skip);
@@ -689,22 +567,32 @@ const CONFIG = {
       window.removeEventListener('keydown', skip);
       window.removeEventListener('scroll', onScrollSkip);
     };
-    const btn = $('.prologue__skip');
+    function skip() {
+      if (introDone) return;
+      tl.progress(1);
+      endIntro();
+      cleanup();
+    }
+    tl.eventCallback('onComplete', () => { endIntro(); cleanup(); });
+
+    const btn = $('.prologue__skip', pro);
     if (btn) btn.addEventListener('click', skip);
     window.addEventListener('wheel', skip, { passive: true });
     window.addEventListener('touchmove', skip, { passive: true });
     window.addEventListener('keydown', skip);
     window.addEventListener('scroll', onScrollSkip, { passive: true });
-    tl.eventCallback('onComplete', () => { endIntro(); cleanup(); });
   }
 
+  /* ---------------------------------------------------------
+     ANIMATED BUILD
+     --------------------------------------------------------- */
   function initAnim() {
     gsap.registerPlugin(ScrollTrigger);
     ScrollTrigger.config({ ignoreMobileResize: true });
 
     if (window.Lenis) {
       lenis = new window.Lenis({
-        duration: 1.2,
+        duration: 1.1,
         easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         smoothWheel: true
       });
@@ -713,20 +601,17 @@ const CONFIG = {
       gsap.ticker.lagSmoothing(0);
     }
 
-    buildOpening();
-    buildAbout();
-    buildVision();
+    // created in document order (top → bottom) so pin spacing resolves correctly
     buildFields();
     buildJourney();
     buildStrengths();
-    buildGallery();
     buildReveals();
 
-    ScrollTrigger.addEventListener('refresh', () => { layoutMarks(); measureRoll(); updateScene(); });
+    ScrollTrigger.addEventListener('refresh', () => { layoutMarks(); updateScene(); });
     runIntro();
 
     if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => ScrollTrigger.refresh());
+      document.fonts.ready.then(() => { if (ANIM) ScrollTrigger.refresh(); });
     }
   }
 
@@ -737,10 +622,13 @@ const CONFIG = {
       if (introTl) introTl.kill();
       if (lenis) { lenis.destroy(); lenis = null; }
       if (window.gsap) {
-        gsap.set($$('.credit, .cold__card > *, .cold__en, .cold__ko, .fscene__en, .fscene__ko, .fscene__title, .strip__track, .fscene__bg img, .about__bg img, .post__title .mask > span, .filmroll, .lb, .prologue, .prologue .ch, .prologue .sub__ko, .prologue .sub__en, .sheet__head, .post__serif, .casting, .post__cta, .post__links, .post__contact, .fin__word'), { clearProps: 'all' });
+        gsap.set($$('.lb, .prologue, .prologue .ch, .prologue .sub__ko, .prologue .sub__en, .hero__card > *, .reveal, .filmroll, .post__title .mask > span'), { clearProps: 'all' });
       }
     } catch (e) { /* ignore */ }
+    F.st = null;
     J.st = null;
+    if (F.sec) delete F.sec.dataset.sub;
+    introDone = true;
     goStatic();
   }
 
@@ -757,13 +645,9 @@ const CONFIG = {
     });
   }
   setupGallery();
+  setupFields();
   setupJourney();
   buildMarks();
-
-  if (rollView) {
-    rollView.addEventListener('mouseenter', () => { rollHover = true; });
-    rollView.addEventListener('mouseleave', () => { rollHover = false; });
-  }
 
   // in-page anchors (handles pinned sections correctly)
   document.addEventListener('click', e => {
@@ -792,16 +676,13 @@ const CONFIG = {
   if (!ANIM) endIntro();
 
   layoutMarks();
-  measureRoll();
   updateScene();
 
   window.addEventListener('scroll', onScroll, { passive: true });
   let rT = null;
   window.addEventListener('resize', () => {
     clearTimeout(rT);
-    rT = setTimeout(() => { layoutMarks(); measureRoll(); updateScene(); }, 150);
+    rT = setTimeout(() => { layoutMarks(); updateScene(); }, 150);
   });
-  window.addEventListener('load', () => { layoutMarks(); measureRoll(); updateScene(); });
-
-  requestAnimationFrame(loop);
+  window.addEventListener('load', () => { layoutMarks(); updateScene(); });
 })();

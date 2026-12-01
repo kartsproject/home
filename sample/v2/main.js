@@ -1,5 +1,5 @@
 /* =========================================================
-   K예술영재 프로젝트 — 시안 2 「먹과 빛 · 두루마리」
+   K예술영재 프로젝트 — 시안 2 「먹과 빛 · 두루마리」 (간결판)
    ========================================================= */
 (function () {
   'use strict';
@@ -7,7 +7,7 @@
   /* ---------- 해마다 바뀔 수 있는 값은 여기만 수정 ---------- */
   var CONFIG = {
     email: 'kgifted2026@naver.com',
-    links: { notice: '', press: '', youtube: 'https://www.youtube.com/' },
+    links: { notice: '' },
     sns: {
       YouTube: 'https://www.youtube.com/',
       Instagram: 'https://www.instagram.com/',
@@ -20,7 +20,7 @@
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var hasGSAP = !!(window.gsap && window.ScrollTrigger);
   var anim = hasGSAP && !reduce;
   if (!anim) html.classList.remove('js');
@@ -110,19 +110,19 @@
     });
   });
 
-  /* ---------- 4. 序 — 먹 번짐 (canvas) ---------- */
+  /* ---------- 4. 히어로 — 먹 번짐 속 네 분야 사진 (canvas) ---------- */
   var hero = $('.ch--hero');
   var heroInk = (function () {
     var cv = $('.hero__ink'), anchor = $('.hero__anchor'), cap = $('.hero__cap');
-    if (!cv || !cv.getContext) return null;
+    if (!hero || !anchor || !cv || !cv.getContext) return null;
     var ctx = cv.getContext('2d'); if (!ctx) return null;
     hero.classList.add('ink-ready');
 
     var FIELDS = [
-      { img: 'hero-music', han: '音樂', ko: '음악', c: '--music' },
-      { img: 'hero-dance', han: '舞踊', ko: '무용', c: '--dance' },
-      { img: 'hero-trad', han: '傳統藝術', ko: '전통예술', c: '--trad' },
-      { img: 'hero-art', han: '美術', ko: '미술', c: '--art' }
+      { img: 'hero-music', ko: '음악', en: 'Music', c: '--music' },
+      { img: 'hero-dance', ko: '무용', en: 'Dance', c: '--dance' },
+      { img: 'hero-trad', ko: '전통예술', en: 'Traditional Arts', c: '--trad' },
+      { img: 'hero-art', ko: '미술', en: 'Visual Arts', c: '--art' }
     ];
     var done = false;
     var imgs = FIELDS.map(function (f) {
@@ -181,16 +181,13 @@
       ctx.globalAlpha = 1;
       ctx.clearRect(0, 0, W, H);
       var ps = drops.map(function (dp) { return ease(clamp((t - dp.d) / dp.du, 0, 1)); });
-      // 번짐 테두리
       drops.forEach(function (dp, k) {
         if (!ps[k]) return;
         ctx.fillStyle = 'rgba(30,25,20,.06)'; shape(dp, 1.3, ps[k]); ctx.fill();
         ctx.fillStyle = 'rgba(30,25,20,.09)'; shape(dp, 1.13, ps[k]); ctx.fill();
       });
-      // 먹
       ctx.fillStyle = 'rgba(22,19,15,.96)';
       drops.forEach(function (dp, k) { if (ps[k]) { shape(dp, 1, ps[k]); ctx.fill(); } });
-      // 먹 속 사진
       var ia = clamp((t - 1.1) / 1.3, 0, 1);
       if (ia > 0) {
         ctx.globalCompositeOperation = 'source-atop';
@@ -200,10 +197,8 @@
         if ('filter' in ctx) ctx.filter = 'none';
         ctx.globalCompositeOperation = 'source-over';
       }
-      // 먹 가장자리 고임
       ctx.lineWidth = 2.4; ctx.strokeStyle = 'rgba(10,8,6,.5)';
       drops.forEach(function (dp, k) { if (ps[k]) { shape(dp, 1, ps[k]); ctx.stroke(); } });
-      // 튄 먹
       ctx.fillStyle = 'rgba(22,19,15,.92)';
       specks.forEach(function (sp) {
         var p = ease(clamp((t - sp.d) / sp.du, 0, 1)); if (!p) return;
@@ -212,21 +207,22 @@
     }
     function setCap(k) {
       if (!cap) return;
+      var b = $('b', cap), s = $('span', cap);
       cap.classList.add('is-swap');
       setTimeout(function () {
-        $('b', cap).textContent = FIELDS[k].han;
-        $('span', cap).textContent = FIELDS[k].ko;
+        if (b) b.textContent = FIELDS[k].ko;
+        if (s) s.textContent = FIELDS[k].en;
         cap.style.setProperty('--cap', 'var(' + FIELDS[k].c + ')');
         cap.classList.remove('is-swap');
       }, 500);
     }
-    var visible = true;
+    var inView = true;
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(hero);
+      new IntersectionObserver(function (es) { inView = es[0].isIntersecting; }).observe(hero);
     }
     function cycle() {
       setInterval(function () {
-        if (!visible || document.hidden || next >= 0) return;
+        if (!inView || document.hidden || next >= 0) return;
         next = (cur + 1) % FIELDS.length;
         setCap(next);
         var t0 = performance.now();
@@ -262,23 +258,27 @@
   var marks = [], positions = [], active = -1;
   var lenis = null, hTween = null;
 
-  chapters.forEach(function (ch, i) {
-    var b = document.createElement('button');
-    b.type = 'button'; b.className = 'rod__mk';
-    b.setAttribute('aria-label', ch.getAttribute('data-name') + ' 장으로 이동');
-    b.innerHTML = '<span>' + ch.getAttribute('data-han') + '</span>';
-    b.addEventListener('click', function () { goTo(ch); });
-    rodLine.appendChild(b); marks.push(b);
-  });
-  rod.classList.add('is-ready');
+  if (rod && rodLine) {
+    chapters.forEach(function (ch) {
+      var name = ch.getAttribute('data-name') || '';
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'rod__mk';
+      b.setAttribute('aria-label', name + ' 섹션으로 이동');
+      var sp = document.createElement('span'); sp.textContent = name;
+      b.appendChild(sp);
+      b.addEventListener('click', function () { goTo(ch); });
+      rodLine.appendChild(b); marks.push(b);
+    });
+    rod.classList.add('is-ready');
+  }
 
   function maxScroll() { return Math.max(1, document.documentElement.scrollHeight - window.innerHeight); }
   function targetY(el) {
-    if (hTween && hTween.scrollTrigger) {
-      var st = hTween.scrollTrigger;
+    if (hTween && hTween.scrollTrigger && track) {
+      var trig = hTween.scrollTrigger;
       var left = el.getBoundingClientRect().left - track.getBoundingClientRect().left;
       if (!el.classList.contains('ch')) left -= window.innerWidth * .06;
-      return st.start + clamp(left, 0, st.end - st.start);
+      return trig.start + clamp(left, 0, trig.end - trig.start);
     }
     var hd = el.classList.contains('ch') ? 0 : 80;
     return Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - hd);
@@ -296,7 +296,7 @@
   }
   function updateRod() {
     var p = clamp(window.pageYOffset / maxScroll(), 0, 1);
-    rodFill.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    if (rodFill) rodFill.style.transform = 'scaleX(' + p.toFixed(4) + ')';
     var a = 0;
     positions.forEach(function (q, i) { if (p >= q - .006) a = i; });
     if (a !== active) {
@@ -312,14 +312,15 @@
   }, { passive: true });
   window.addEventListener('resize', debounce(layoutRod, 200));
 
-  // 앵커 링크
+  // 모바일 메뉴 · 앵커 링크
   var mnav = $('#mnav'), menuBtn = $('.hd__menu');
   function closeMenu() {
     if (!mnav || mnav.hidden) return;
-    mnav.hidden = true; menuBtn.setAttribute('aria-expanded', 'false');
+    mnav.hidden = true;
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
     if (lenis) lenis.start();
   }
-  if (menuBtn) menuBtn.addEventListener('click', function () {
+  if (menuBtn && mnav) menuBtn.addEventListener('click', function () {
     var open = mnav.hidden;
     mnav.hidden = !open; menuBtn.setAttribute('aria-expanded', String(open));
     if (lenis) { if (open) lenis.stop(); else lenis.start(); }
@@ -336,37 +337,41 @@
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeMenu(); closeLb(); } });
 
-  /* ---------- 6. 화첩 라이트박스 ---------- */
-  var lb = $('.lb'), lbImg = $('.lb img'), lbCap = $('.lb figcaption');
+  /* ---------- 6. 갤러리 라이트박스 ---------- */
+  var lb = $('.lb'), lbImg = $('.lb img'), lbCap = $('.lb figcaption'), lbClose = $('.lb__close');
   function closeLb() {
     if (!lb || lb.hidden) return;
     lb.hidden = true; if (lenis) lenis.start();
   }
-  $$('.gi').forEach(function (f) {
-    f.setAttribute('tabindex', '0'); f.setAttribute('role', 'button');
-    var img = $('img', f), cap = $('figcaption', f);
-    f.setAttribute('aria-label', (img.alt || '사진') + ' 크게 보기');
-    function open() {
-      lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt;
-      lbCap.textContent = (cap ? cap.textContent + ' — ' : '') + img.alt;
-      lb.hidden = false; if (lenis) lenis.stop();
-      $('.lb__close').focus();
-    }
-    f.addEventListener('click', open);
-    f.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
-  });
-  if (lb) lb.addEventListener('click', function (e) { if (e.target === lb || e.target.closest('.lb__close')) closeLb(); });
+  if (lb && lbImg) {
+    $$('.gi').forEach(function (f) {
+      var img = $('img', f), cap = $('figcaption', f);
+      if (!img) return;
+      f.setAttribute('tabindex', '0'); f.setAttribute('role', 'button');
+      f.setAttribute('aria-label', (img.alt || '사진') + ' 크게 보기');
+      function open() {
+        lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt;
+        if (lbCap) lbCap.textContent = (cap ? cap.textContent + ' — ' : '') + img.alt;
+        lb.hidden = false; if (lenis) lenis.stop();
+        if (lbClose) lbClose.focus();
+      }
+      f.addEventListener('click', open);
+      f.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    });
+    lb.addEventListener('click', function (e) { if (e.target === lb || (e.target.closest && e.target.closest('.lb__close'))) closeLb(); });
+  }
 
   /* ---------- 7. 클릭 먹물 (데스크톱) ---------- */
   (function splash() {
     if (!anim || !window.matchMedia('(pointer: fine)').matches) return;
     var cv = $('.splash'); if (!cv || !cv.getContext) return;
-    var ctx = cv.getContext('2d'), blobs = [], running = false, last = 0, dpr = 1;
+    var ctx = cv.getContext('2d'); if (!ctx) return;
+    var blobs = [], running = false, last = 0, dpr = 1;
     function size() { dpr = Math.min(window.devicePixelRatio || 1, 2); cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; }
     size(); window.addEventListener('resize', debounce(size, 150));
     window.addEventListener('pointerdown', function (e) {
       if (e.button !== 0 || e.pointerType !== 'mouse') return;
-      if (e.target.closest('a, button, input, textarea, .lb, .gi, .rod')) return;
+      if (e.target.closest && e.target.closest('a, button, input, textarea, .lb, .gi, .rod')) return;
       var n = 3 + Math.floor(Math.random() * 4);
       for (var i = 0; i < n; i++) {
         var main = i === 0, a = Math.random() * 6.283, d = main ? 0 : 12 + Math.random() * 36;
@@ -427,26 +432,30 @@
     } catch (e) { lenis = null; }
   }
 
-  // ---- 序: 먹 번짐 → 제목이 맺힘 → 낙관 ----
+  // ---- 히어로: 먹 번짐 → 제목이 맺힘 → 낙관 ----
   (function heroIntro() {
     if (heroInk) heroInk.start();
-    var title = $('.hero__title'), disp = $('#inkDisp'), blur = $('#inkBlur');
+    var title = $('.hero__title'), seal = $('.hero__seal'), mark = $('.hero__mark');
+    var lines = $$('.hero__title .l'), fades = $$('.hero-fade');
+    var disp = $('#inkDisp'), blur = $('#inkBlur');
     var o = { s: 150, b: 9 };
-    var useFilter = !!(disp && blur);
+    var useFilter = !!(title && disp && blur);
     function apply() { disp.setAttribute('scale', o.s.toFixed(1)); blur.setAttribute('stdDeviation', o.b.toFixed(2)); }
     if (useFilter) { apply(); title.style.filter = 'url(#inkbleed)'; }
-    gsap.set('.hero__seal', { scale: 2.3, rotate: -24, transformOrigin: '50% 50%' });
     var tl = gsap.timeline({ delay: .55 });
-    tl.to('.hero__title .l', { opacity: 1, duration: 1.5, stagger: .3, ease: 'power2.out' }, 0);
+    if (lines.length) tl.to(lines, { opacity: 1, duration: 1.5, stagger: .3, ease: 'power2.out' }, 0);
     if (useFilter) {
       tl.to(o, {
         s: 0, b: 0, duration: 2.5, ease: 'power3.out', onUpdate: apply,
         onComplete: function () { title.style.filter = 'none'; }
       }, 0);
     }
-    tl.to('.hero__seal', { opacity: 1, scale: 1, rotate: -6, duration: .42, ease: 'power4.in' }, 2.0)
-      .to('.hero__mark', { x: 3, y: 2, duration: .05, yoyo: true, repeat: 3, ease: 'none' }, 2.42)
-      .to('.hero-fade', { opacity: 1, y: 0, duration: 1.1, stagger: .1, ease: 'power3.out' }, 2.2);
+    if (seal) {
+      gsap.set(seal, { scale: 2.3, rotate: -24, transformOrigin: '50% 50%' });
+      tl.to(seal, { opacity: 1, scale: 1, rotate: -6, duration: .42, ease: 'power4.in' }, 2.0);
+    }
+    if (mark) tl.to(mark, { x: 3, y: 2, duration: .05, yoyo: true, repeat: 3, ease: 'none' }, 2.42);
+    if (fades.length) tl.to(fades, { opacity: 1, y: 0, duration: 1.1, stagger: .1, ease: 'power3.out' }, 2.2);
   })();
 
   // ---- 공통: 낙관 찍기 ----
@@ -462,7 +471,7 @@
     for (var k in extra) base[k] = extra[k];
     return base;
   }
-  function visible(el) { var r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; }
+  function isShown(el) { var r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; }
 
   function reveals(CA) {
     $$('.rv').forEach(function (el) {
@@ -479,27 +488,32 @@
     });
     $$('.seal-stamp').forEach(function (el) { stamp(el, st(el, CA, CA ? { start: 'left 80%' } : { start: 'top 85%' })); });
     $$('.draw-once').forEach(function (svg) {
-      gsap.to($$('path, circle', svg), {
+      var parts = $$('path, circle', svg);
+      if (!parts.length) return;
+      gsap.to(parts, {
         strokeDashoffset: 0, duration: 1.9, stagger: .12, ease: 'power2.inOut',
         scrollTrigger: st(svg, CA, CA ? { start: 'left 85%' } : {})
       });
     });
     $$('.draw-scrub').forEach(function (svg) {
-      if (!visible(svg)) return;
-      gsap.to($$('.dp', svg), {
+      var parts = $$('.dp', svg);
+      if (!parts.length || !isShown(svg)) return;
+      gsap.to(parts, {
         strokeDashoffset: 0, ease: 'none', stagger: .08,
         scrollTrigger: CA
           ? { trigger: svg, containerAnimation: CA, start: 'left 92%', end: 'right 75%', scrub: true }
           : { trigger: svg, start: 'top 95%', end: 'bottom 60%', scrub: true }
       });
     });
-    var sun = $('.mtn__sun');
-    if (sun) gsap.fromTo(sun, { scale: 0, opacity: 0 }, {
+    var sun = $('.mtn__sun'), three = $('.vision__three'), mtn = $('.mtn');
+    if (sun && (CA ? three : mtn)) gsap.fromTo(sun, { scale: 0, opacity: 0 }, {
       scale: 1, opacity: .9, duration: 1.4, ease: 'back.out(1.6)',
-      scrollTrigger: CA ? { trigger: '.vision__three', containerAnimation: CA, start: 'left 60%' } : { trigger: '.mtn', start: 'top 95%' }
+      scrollTrigger: CA ? { trigger: three, containerAnimation: CA, start: 'left 60%' } : { trigger: mtn, start: 'top 95%' }
     });
     $$('.words').forEach(function (el) {
-      gsap.to($$('.w', el), {
+      var ws = $$('.w', el);
+      if (!ws.length) return;
+      gsap.to(ws, {
         opacity: 1, stagger: .1, ease: 'none',
         scrollTrigger: CA
           ? { trigger: el, containerAnimation: CA, start: 'left 88%', end: 'right 45%', scrub: true }
@@ -513,6 +527,7 @@
 
   function buildH() {
     var scroller = $('.scroll');
+    if (!scroller || !track) { buildV(); return; }
     var dist = function () { return Math.max(0, track.offsetWidth - window.innerWidth); };
     hTween = gsap.to(track, {
       x: function () { return -dist(); },
@@ -527,8 +542,8 @@
     var CA = hTween;
     reveals(CA);
 
-    // 큰 한자 · 사진 시차
-    $$('.chead__han').forEach(function (el) {
+    // 큰 배경 숫자 · 사진 시차
+    $$('.chead__bg').forEach(function (el) {
       gsap.fromTo(el, { xPercent: -18 }, {
         xPercent: 22, ease: 'none',
         scrollTrigger: { trigger: el.parentNode, containerAnimation: CA, start: 'left right', end: 'right left', scrub: true }
@@ -541,37 +556,40 @@
       });
     });
     $$('.field__name').forEach(function (el) {
-      gsap.fromTo(el, { y: -40 }, {
-        y: 40, ease: 'none',
-        scrollTrigger: { trigger: el.closest('.field'), containerAnimation: CA, start: 'left right', end: 'right left', scrub: true }
+      var f = el.closest('.field');
+      if (!f) return;
+      gsap.fromTo(el, { y: -30 }, {
+        y: 30, ease: 'none',
+        scrollTrigger: { trigger: f, containerAnimation: CA, start: 'left right', end: 'right left', scrub: true }
       });
     });
     // 병풍 펼치기
-    var bps = $$('.bp');
-    if (bps.length) {
+    var bps = $$('.bp'), byeong = $('.byeong');
+    if (bps.length && byeong) {
       gsap.fromTo(bps, {
         rotateY: function (i) { return i % 2 ? -78 : 78; }, opacity: .35
       }, {
         rotateY: function (i) { return i % 2 ? -9 : 9; }, opacity: 1, ease: 'power1.out', stagger: .05,
-        scrollTrigger: { trigger: '.byeong', containerAnimation: CA, start: 'left 98%', end: 'left 30%', scrub: true }
+        scrollTrigger: { trigger: byeong, containerAnimation: CA, start: 'left 98%', end: 'left 40%', scrub: true }
       });
     }
-    // 서(序) 화면은 스크롤 시 살짝 물러남
-    gsap.to('.hero__mark', {
+    // 히어로 제목은 스크롤 시 살짝 물러남
+    var mark = $('.hero__mark');
+    if (mark && hero) gsap.to(mark, {
       xPercent: 30, ease: 'none',
-      scrollTrigger: { trigger: '.ch--hero', containerAnimation: CA, start: 'left left', end: 'right left', scrub: true }
+      scrollTrigger: { trigger: hero, containerAnimation: CA, start: 'left left', end: 'right left', scrub: true }
     });
   }
 
   function buildV() {
     hTween = null;
     reveals(null);
-    var vline = $('.jr__vline');
-    if (vline) gsap.fromTo(vline, { scaleY: 0 }, {
+    var vline = $('.jr__vline'), jr = $('.jr');
+    if (vline && jr) gsap.fromTo(vline, { scaleY: 0 }, {
       scaleY: 1, ease: 'none',
-      scrollTrigger: { trigger: '.jr', start: 'top 75%', end: 'bottom 75%', scrub: true }
+      scrollTrigger: { trigger: jr, start: 'top 75%', end: 'bottom 75%', scrub: true }
     });
-    $$('.chead__han').forEach(function (el) {
+    $$('.chead__bg').forEach(function (el) {
       gsap.fromTo(el, { yPercent: -10 }, {
         yPercent: 14, ease: 'none',
         scrollTrigger: { trigger: el.parentNode, start: 'top bottom', end: 'bottom top', scrub: true }

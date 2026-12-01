@@ -9,9 +9,7 @@
   var CONFIG = {
     email: 'kgifted2026@naver.com',          // 문의 메일 (연도별 계정이 바뀌면 여기만 수정)
     links: {
-      notice: '',                              // 모집 공고 / 공지사항 URL (비우면 현재 위치 유지)
-      press: '',                               // 언론홍보 URL
-      youtube: 'https://www.youtube.com/'      // 영상 아카이브 URL
+      notice: ''                               // 모집 공고 URL (비우면 현재 위치 유지)
     },
     sns: {
       YouTube: 'https://www.youtube.com/',
@@ -46,7 +44,7 @@
     // 아직 연결되지 않은 링크 → 안내 토스트
     a.addEventListener('click', function (e) {
       e.preventDefault();
-      toast(k === 'press' ? '언론 보도 소식은 곧 이곳에서 만나요!' : '모집 공고는 공지사항을 통해 안내됩니다. 곧 열려요!');
+      toast('모집 공고는 곧 열려요!');
     });
   });
   $$('[data-mail]').forEach(function (a) {
@@ -61,7 +59,6 @@
       box.appendChild(a);
     });
   });
-  $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
   /* ---------------- toast ---------------- */
   var toastEl = null, toastT = 0;
@@ -307,7 +304,7 @@
     var trailBox = $('.hero__trail');
     var trailImgs = ['hero-music', 'dance-2', 'trad-2', 'art-5', 'music-1', 'dance-1', 'trad-4', 'art-3', 'hero-dance', 'music-3', 'trad-1', 'hero-art', 'dance-4', 'art-2', 'trad-5', 'music-5'];
     var pool = [];
-    for (var pi0 = 0; pi0 < 9; pi0++) {
+    for (var pi0 = 0; trailBox && pi0 < 9; pi0++) {
       var im = document.createElement('img');
       im.className = 'trail'; im.alt = ''; im.decoding = 'async';
       trailBox.appendChild(im); pool.push(im);
@@ -318,6 +315,7 @@
       trailImgs.forEach(function (n) { var p = new Image(); p.src = '../shared/img/' + n + '.jpg'; });
     };
     var spawn = function (x, y) {
+      if (!pool.length) return;
       var el = pool[poolI]; poolI = (poolI + 1) % pool.length;
       el.src = '../shared/img/' + trailImgs[imgI] + '.jpg'; imgI = (imgI + 1) % trailImgs.length;
       var hr = hero.getBoundingClientRect();
@@ -410,25 +408,10 @@
     pop(el.children, { y: 60, opacity: 0, scale: 0.85, rotation: function () { return rand(-8, 8); }, stagger: 0.1, ease: 'back.out(1.8)' }, el, 'top 85%');
   });
 
-  if (ANIM) {
-    $$('[data-count]').forEach(function (el) {
-      var to = parseFloat(el.dataset.count) || 0;
-      var o = { v: 0 };
-      el.textContent = '0';
-      G.to(o, {
-        v: to, duration: 1.4, ease: 'power2.out',
-        scrollTrigger: { trigger: el, start: 'top 90%', once: true },
-        onUpdate: function () { el.textContent = Math.round(o.v); }
-      });
-    });
-  }
-
   // vision cards flip in
-  pop('.vcard', { rotationX: -80, y: 100, opacity: 0, transformPerspective: 900, stagger: 0.15, ease: 'back.out(1.5)', duration: 1 }, '.vcards', 'top 82%');
-  // org connectors grow
-  pop('.oline, .osplit', { scaleY: 0, transformOrigin: '50% 0%', duration: 0.6, ease: 'power3.out' }, '.orgc', 'top 75%');
+  if ($('.vcards')) pop('.vcard', { rotationX: -80, y: 100, opacity: 0, transformPerspective: 900, stagger: 0.15, ease: 'back.out(1.5)', duration: 1 }, '.vcards', 'top 82%');
   // stage panels slide up
-  pop('.stage', { y: 140, opacity: 0, stagger: 0.08, ease: 'back.out(1.4)', duration: 1 }, '.stages', 'top 85%');
+  if ($('.stages')) pop('.stage', { y: 140, opacity: 0, stagger: 0.08, ease: 'back.out(1.4)', duration: 1 }, '.stages', 'top 85%');
 
   /* =========================================================
      FIELDS — expanding panels
@@ -477,6 +460,7 @@
     var badges = tiles.map(function (t) { return t.querySelector('.jt__badge'); });
     var ghost = $('.board__ghost', board), dash = $('.board__dash', board), mask = $('.board__mask', board);
     var token = $('.board__token', board), tk = $('.tk', board);
+    if (!tiles.length || !ghost || !dash || !mask || !token || badges.indexOf(null) > -1) return;
     var len = 0, stops = [], target = 0, cur = 0, running = false, inView = false, lastHit = -1;
 
     function build() {
@@ -581,19 +565,20 @@
   })();
 
   /* =========================================================
-     FIVE STRENGTHS — card deck (fan out + shuffle)
+     THREE STRENGTHS — card deck (fan out + shuffle)
      ========================================================= */
   var deck = $('.deck');
   if (deck) (function () {
     var cards = $$('.pcard', deck);
+    if (!cards.length) return;
     cards.forEach(function (c, i) { c.style.order = i; });
     var colCount = function () {
       return getComputedStyle(deck).gridTemplateColumns.split(' ').filter(Boolean).length;
     };
     var fanVals = function (pos) {
       var cols = colCount();
-      if (cols >= 5) return { r: [-7, -3.5, 0, 3.5, 7][pos] || 0, y: [26, 8, 0, 8, 26][pos] || 0 };
-      if (cols > 1) return { r: [-4, 2, -2, 3, -3][pos % 5], y: 0 };
+      if (cols >= 3) return { r: [-5, 0, 5][pos] || 0, y: [18, 0, 18][pos] || 0 };
+      if (cols > 1) return { r: [-3, 3][pos % 2], y: 0 };
       return { r: pos % 2 ? 1.5 : -1.5, y: 0 };
     };
     var nat = function (c) { return { x: c.offsetLeft + c.offsetWidth / 2, y: c.offsetTop + c.offsetHeight / 2 }; };
@@ -681,10 +666,11 @@
      ========================================================= */
   var lb = $('.lb'), lbImg = $('.lb img'), lbCap = $('.lb figcaption'), lbClose = $('.lb__close'), lbPrev = null;
   function openLB(p) {
-    if (!lb) return;
+    if (!lb || !lbImg || !lbClose) return;
     var im = p.querySelector('img');
+    if (!im) return;
     lbImg.src = im.currentSrc || im.src; lbImg.alt = im.alt;
-    lbCap.textContent = (p.querySelector('figcaption') || {}).textContent || '';
+    if (lbCap) lbCap.textContent = (p.querySelector('figcaption') || {}).textContent || '';
     lb.classList.add('is-open'); lb.setAttribute('aria-hidden', 'false');
     lbPrev = document.activeElement;
     if (lenis) lenis.stop();
@@ -839,11 +825,11 @@
     if (ANIM) {
       G.from(wChars, { yPercent: 110, opacity: 0, duration: 0.9, ease: 'back.out(2)', stagger: 0.04, scrollTrigger: { trigger: wide, start: 'top 92%', once: true } });
     }
-    if (ANIM && FINE) {
+    var ft = $('.ft');
+    if (ANIM && FINE && ft) {
       var wcis = wChars.map(function (c) { return c.firstChild; });
       var wcur = wcis.map(function () { return { w: 100, g: 850 }; });
       var wmx = -1e4, wActive = false, wRun = false;
-      var ft = $('.ft');
       var wTick = function () {
         var again = false;
         for (var i = 0; i < wcis.length; i++) {

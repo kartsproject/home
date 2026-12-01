@@ -8,7 +8,9 @@
 import * as THREE from 'three';
 
 const TAU = Math.PI * 2;
-const KS = (window.KSTAR = window.KSTAR || { scene: 'hero', progress: 0, sfocus: -1 });
+const KS = (window.KSTAR = window.KSTAR || { scene: 'hero', progress: 0, sfocus: -1, ffocus: -1 });
+// fields section: card index (KS.ffocus, set by main.js) → constellation state
+const FIELD_ORDER = ['music', 'dance', 'trad', 'art'];
 
 /* ---------- small helpers ---------- */
 const hex = (h) => { const n = parseInt(h.slice(1), 16); return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255]; };
@@ -145,14 +147,7 @@ function shapeDefs() {
     };
   }
 
-  /* --- about: unconnected sky ("not yet a constellation") --- */
-  defs.about = {
-    color: C.ice, strokes: [], looseN: 46, looseR: 1.25,
-    halo: { r0: 0.2, r1: 2.4, flat: 0.6 }, dustFrac: 0,
-    lay: { x: 0.5, y: 0, s: 0.8, w: 0.6 }, mlay: { x: 0, y: 0.3, s: 0.55, w: 0.85 }, intensity: 0.85
-  };
-
-  /* --- vision: three orbits (atom-like) with orbiting planets --- */
+  /* --- about (+vision): three orbits (발굴·육성·확산) with orbiting planets --- */
   {
     const ringC = [C.music, C.violet, C.trad];
     const ringFn = (k, a) => rotZ(rotX([Math.cos(a) * 1.0, Math.sin(a) * 1.0, 0], 1.18), k * Math.PI / 3 + 0.25);
@@ -160,16 +155,16 @@ function shapeDefs() {
       const pts = []; for (let i = 0; i < 36; i++) pts.push(ringFn(k, (i / 36) * TAU));
       return { pts, closed: true, spacing: 0.2, color: ringC[k] };
     });
-    defs.vision = {
+    defs.about = {
       color: C.violet, strokes,
       clusters: [{ c: [0, 0, 0], r: 0.13, n: 60, color: '#fff4dc', size: 6, pow: 1.6 }],
       orbiters: [0, 1, 2].map((k) => ({ fn: (a) => ringFn(k, a), speed: 0.32 + k * 0.07, phase: k * 2.1, n: 46, r: 0.075, color: ringC[k] })),
       halo: { r0: 1.3, r1: 2.5, flat: 0.4 },
-      lay: { x: 0.52, y: 0.02, s: 0.62, w: 0.42 }, mlay: { x: 0, y: 0.42, s: 0.42, w: 0.8 }
+      lay: { x: 0.55, y: 0.02, s: 0.6, w: 0.38 }, mlay: { x: 0, y: 0.5, s: 0.34, w: 0.7 }
     };
   }
 
-  /* --- fields intro: four colored clusters joined in a diamond --- */
+  /* --- fields: four colored clusters joined in a diamond (shown before a field is focused) --- */
   {
     const P4 = [[0, 0.78, 0], [0.78, 0, 0], [0, -0.78, 0], [-0.78, 0, 0]];
     const cols = [C.music, C.dance, C.trad, C.art];
@@ -179,8 +174,8 @@ function shapeDefs() {
         .concat(P4.map((p, i) => ({ pts: [[0, 0, 0], p], spacing: 0.26, color: cols[i], dust: 0.3 }))),
       clusters: P4.map((p, i) => ({ c: p, r: 0.16, n: 80, color: cols[i], size: 5, pow: 1.3 })),
       halo: { r0: 1.2, r1: 2.4, flat: 0.5 },
-      lay: { x: 0.62, y: 0.3, s: 0.48, w: 0.3 },
-      mlay: { x: 0, y: 0.45, s: 0.36, w: 0.7 }, intensity: 0.9
+      lay: { x: 0.55, y: 0.0, s: 0.56, w: 0.36 },
+      mlay: { x: 0, y: 0.5, s: 0.32, w: 0.66 }, intensity: 0.9
     };
   }
 
@@ -205,7 +200,7 @@ function shapeDefs() {
         { pts: sh([[0.54, 0.32], [0.94, 0.46]]), spacing: 0.13, color: '#d6ecff' }
       ],
       halo: { r0: 1.15, r1: 2.3, flat: 0.45, color: '#5d7dff' },
-      lay: { x: 0.5, y: 0.0, s: 0.68, w: 0.4 }, mlay: { x: 0, y: 0.48, s: 0.38, w: 0.62 }
+      lay: { x: 0.55, y: 0.0, s: 0.62, w: 0.36 }, mlay: { x: 0, y: 0.5, s: 0.34, w: 0.6 }
     };
   }
 
@@ -222,7 +217,7 @@ function shapeDefs() {
       { pts: [[-1.02, -0.72], [-0.5, -0.42], [0.0, -0.34], [0.5, -0.42], [1.02, -0.72]], spacing: 0.17, color: '#ffc6e3', dust: 0.5 }
     ].map((s) => ({ ...s, pts: s.pts.map((p) => [p[0], p[1] - 0.04, 0]) })),
     halo: { r0: 1.2, r1: 2.3, flat: 0.45, color: '#8a5dff' },
-    lay: { x: -0.5, y: 0.0, s: 0.66, w: 0.4 }, mlay: { x: 0, y: 0.48, s: 0.38, w: 0.66 }
+    lay: { x: 0.55, y: 0.0, s: 0.6, w: 0.36 }, mlay: { x: 0, y: 0.5, s: 0.34, w: 0.62 }
   };
 
   /* --- TRAD: drum face with 삼태극 swirl + rim tacks (Tympanum) --- */
@@ -241,7 +236,7 @@ function shapeDefs() {
       ].map((s) => ({ ...s, pts: s.pts.map((p) => rotX(p, -0.28)) })),
       clusters: tacks.map((t) => ({ ...t, c: rotX(t.c, -0.28) })),
       halo: { r0: 1.25, r1: 2.3, flat: 0.45, color: '#ff8a5d' },
-      lay: { x: 0.5, y: 0.0, s: 0.62, w: 0.42 }, mlay: { x: 0, y: 0.48, s: 0.36, w: 0.7 }
+      lay: { x: 0.55, y: 0.0, s: 0.58, w: 0.36 }, mlay: { x: 0, y: 0.5, s: 0.32, w: 0.64 }
     };
   }
 
@@ -265,7 +260,7 @@ function shapeDefs() {
         { pts: [[0.44, 0.48], [0.3, 0.28], [0.1, 0.0]], spacing: 0.08 }
       ].map((s) => ({ ...s, pts: s.pts.map((p) => [p[0] - 0.04, p[1] - 0.02, 0]) })),
       halo: { r0: 1.2, r1: 2.3, flat: 0.45, color: '#4fb8ff' },
-      lay: { x: -0.5, y: 0.0, s: 0.64, w: 0.4 }, mlay: { x: 0, y: 0.48, s: 0.38, w: 0.66 }
+      lay: { x: 0.55, y: 0.0, s: 0.6, w: 0.36 }, mlay: { x: 0, y: 0.5, s: 0.34, w: 0.62 }
     };
   }
 
@@ -285,18 +280,22 @@ function shapeDefs() {
     };
   }
 
-  /* --- strengths: pentagram (five lights) --- */
+  /* --- strengths: triangle (three lights) — one vertex per strength --- */
   {
-    const tips = []; for (let k = 0; k < 5; k++) { const a = Math.PI / 2 + k * TAU / 5; tips.push([Math.cos(a) * 0.92, Math.sin(a) * 0.92 - 0.04, 0]); }
-    const tipC = [C.music, C.dance, C.trad, C.art, C.violet];
+    const tips = []; for (let k = 0; k < 3; k++) { const a = Math.PI / 2 + k * TAU / 3; tips.push([Math.cos(a) * 0.95, Math.sin(a) * 0.95 - 0.1, 0]); }
+    const tipC = [C.music, C.dance, C.trad];
+    // inner (inverted) triangle through the edge midpoints for a richer star figure
+    const mids = tips.map((p, k) => { const q = tips[(k + 1) % 3]; return [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2, 0]; });
     defs.strengths = {
       color: '#d9d2ff',
-      strokes: tips.map((p, k) => ({ pts: [p, tips[(k + 2) % 5]], spacing: 0.17, colorFn: (x, y) => mix(hex(tipC[k]), hex(tipC[(k + 2) % 5]), 0.5) }))
-        .concat([{ pts: circle(0, -0.04, 1.08, 50), closed: true, spacing: 0.3, color: '#8f9cff', dust: 0.5 }]),
-      clusters: tips.map((p, k) => ({ c: p, r: 0.06, n: 22, color: tipC[k], size: 5, pow: 1.4 })),
+      strokes: tips.map((p, k) => ({ pts: [p, tips[(k + 1) % 3]], spacing: 0.15, colorFn: () => mix(hex(tipC[k]), hex(tipC[(k + 1) % 3]), 0.5) }))
+        .concat(mids.map((p, k) => ({ pts: [p, mids[(k + 1) % 3]], spacing: 0.2, color: '#b9b2ff', dust: 0.4 })))
+        .concat([{ pts: circle(0, -0.1, 1.1, 50), closed: true, spacing: 0.3, color: '#8f9cff', dust: 0.5 }]),
+      clusters: tips.map((p, k) => ({ c: p, r: 0.07, n: 28, color: tipC[k], size: 5, pow: 1.4 }))
+        .concat([{ c: [0, -0.1, 0], r: 0.08, n: 30, color: '#fff4dc', size: 5, pow: 1.5 }]),
       anchors: tips,
       halo: { r0: 1.3, r1: 2.4, flat: 0.45 },
-      lay: { x: 0.52, y: 0.0, s: 0.62, w: 0.4 }, mlay: { x: 0, y: 0.48, s: 0.36, w: 0.7 }
+      lay: { x: 0.55, y: 0.0, s: 0.6, w: 0.36 }, mlay: { x: 0, y: 0.5, s: 0.32, w: 0.62 }
     };
   }
 
@@ -306,21 +305,6 @@ function shapeDefs() {
     halo: { r0: 1.05, r1: 2.1, flat: 0.25 }, intensity: 0.65,
     lay: { x: 0, y: 0, s: 1.0, w: 2 }, mlay: { x: 0, y: 0, s: 1.0, w: 2 }
   };
-
-  /* --- structure: 1 → 1 → 4 star tree --- */
-  {
-    const top = [0, 0.95, 0], mid = [0, 0.18, 0];
-    const fs = [[-1.25, -0.75, 0], [-0.42, -0.85, 0], [0.42, -0.85, 0], [1.25, -0.75, 0]];
-    const cols = [C.music, C.dance, C.trad, C.art];
-    defs.structure = {
-      color: C.ice,
-      strokes: [{ pts: [top, mid], spacing: 0.15, color: C.gold }].concat(fs.map((f, i) => ({ pts: [mid, f], spacing: 0.16, color: cols[i] }))),
-      clusters: [{ c: top, r: 0.07, n: 40, color: C.gold, size: 5 }, { c: mid, r: 0.1, n: 60, color: '#ffffff', size: 5 }]
-        .concat(fs.map((f, i) => ({ c: f, r: 0.09, n: 50, color: cols[i], size: 5, pow: 1.3 }))),
-      halo: { r0: 1.5, r1: 2.6, flat: 0.4 }, intensity: 0.55,
-      lay: { x: 0, y: -0.02, s: 0.78, w: 0.7 }, mlay: { x: 0, y: 0, s: 0.6, w: 0.8 }
-    };
-  }
 
   /* --- join: everything condenses into one bright star --- */
   defs.join = {
@@ -676,6 +660,7 @@ function init() {
     // choose state
     let name = KS.scene || 'hero';
     if (name === 'hero') name = (reduce || now - t0 > 2.4) ? 'logo' : 'galaxy';
+    else if (name === 'fields' && KS.ffocus >= 0) name = FIELD_ORDER[KS.ffocus] || 'fields';
     const st = states[name] || states.logo;
     if (st !== active) { active = st; activeSince = now; }
     if (active.update) active.update(t);
@@ -750,7 +735,7 @@ function init() {
     const sway = reduce ? 0 : 1;
     cons.rotation.y = mx * 0.38 + Math.sin(t * 0.23) * 0.16 * sway;
     cons.rotation.x = my * 0.22 + Math.sin(t * 0.17) * 0.06 * sway;
-    cons.rotation.z = active.name === 'journey' || active.name === 'vision' ? Math.sin(t * 0.1) * 0.08 * sway : 0;
+    cons.rotation.z = active.name === 'journey' || active.name === 'about' ? Math.sin(t * 0.1) * 0.08 * sway : 0;
 
     renderer.render(scene, camera);
   }

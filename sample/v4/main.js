@@ -1,5 +1,5 @@
 /* =========================================================
-   K예술영재 프로젝트 — 시안 4 · AURORA BENTO
+   K예술영재 프로젝트 — 시안 4 · AURORA BENTO (간결판)
    - 해마다 바뀌는 값은 아래 CONFIG 에서만 수정하세요.
    - 모든 라이브러리(GSAP · Lenis)는 선택 사항입니다.
      CDN 이 실패해도 콘텐츠는 그대로 보입니다.
@@ -10,9 +10,13 @@
   var CONFIG = {
     email: 'kgifted2026@naver.com',
     links: {
-      notice: '',   // 모집 공고 / 공지사항 URL (비워 두면 #join)
-      press: '',    // 언론홍보 URL
-      youtube: 'https://www.youtube.com/'
+      notice: ''    // 모집 공고 URL (비워 두면 #join)
+    },
+    sns: {
+      youtube: 'https://www.youtube.com/',
+      instagram: 'https://www.instagram.com/',
+      threads: 'https://www.threads.net/',
+      tiktok: 'https://www.tiktok.com/'
     }
   };
 
@@ -135,6 +139,7 @@
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
     function resize() {
+      if (!gl) return;
       var s = window.innerWidth < 760 ? 0.28 : 0.34;
       var w = Math.max(2, Math.round(window.innerWidth * s));
       var h = Math.max(2, Math.round(window.innerHeight * s));
@@ -146,7 +151,7 @@
     }
     function loop(now) {
       raf = requestAnimationFrame(loop);
-      if (!visible || now - last < 30) return;
+      if (!visible || !gl || now - last < 30) return;
       last = now;
       for (var a = 0; a < 4; a++) for (var b = 0; b < 3; b++) cur[a][b] += (tgt[a][b] - cur[a][b]) * 0.05;
       draw(now);
@@ -209,7 +214,7 @@
     nav.classList.remove('is-open');
     if (burger) { burger.setAttribute('aria-expanded', 'false'); burger.setAttribute('aria-label', '메뉴 열기'); }
   }
-  if (burger) burger.addEventListener('click', function () {
+  if (burger && nav) burger.addEventListener('click', function () {
     var open = nav.classList.toggle('is-open');
     burger.setAttribute('aria-expanded', String(open));
     burger.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
@@ -266,43 +271,6 @@
   }
 
   /* =========================================================
-     ROLLING NUMBERS
-     ========================================================= */
-  var rolls = $$('.roll[data-roll]');
-  rolls.forEach(function (r) {
-    var to = parseInt(r.getAttribute('data-roll'), 10);
-    if (isNaN(to)) return;
-    r.textContent = '';
-    var col = document.createElement('span');
-    col.className = 'roll__col';
-    col.setAttribute('aria-hidden', 'true');
-    for (var n = 0; n < 20; n++) {
-      var s = document.createElement('span');
-      s.textContent = String(n % 10);
-      col.appendChild(s);
-    }
-    var sr = document.createElement('span');
-    sr.className = 'sr';
-    sr.textContent = String(to);
-    r.appendChild(col);
-    r.appendChild(sr);
-    r._go = function () { col.style.transform = 'translateY(' + (-(10 + to)) + 'em)'; };
-  });
-  if (REDUCE || !HAS_IO) {
-    rolls.forEach(function (r) { if (r._go) r._go(); });
-  } else {
-    var roIO = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        var r = en.target;
-        setTimeout(function () { if (r._go) r._go(); }, 250);
-        roIO.unobserve(r);
-      });
-    }, { threshold: 0.6 });
-    rolls.forEach(function (r) { roIO.observe(r); });
-  }
-
-  /* =========================================================
      AURORA CONTEXT (hero cycle / fields tab)
      ========================================================= */
   var heroVis = true, fieldsVis = false, heroField = 'music', curField = 'music';
@@ -312,10 +280,10 @@
      HERO — word ticker + field-switching tile
      ========================================================= */
   var HERO = [
-    { f: 'music', label: '01 · 음악 Music', tag: '레슨에서 무대로, 연주자에서 음악가로' },
-    { f: 'dance', label: '02 · 무용 Dance', tag: '몸으로 쓰는 문장, 세계 무대의 언어로' },
-    { f: 'trad', label: '03 · 전통예술 Traditional Arts', tag: '전통을 잇는 손끝에서 시작되는 내일의 소리' },
-    { f: 'art', label: '04 · 미술 Visual Arts', tag: '보는 법을 바꾸면, 세상이 작품이 됩니다' }
+    { f: 'music', label: '음악 Music', tag: '레슨에서 무대로' },
+    { f: 'dance', label: '무용 Dance', tag: '몸으로 쓰는 문장' },
+    { f: 'trad', label: '전통예술 Traditional Arts', tag: '전통을 잇는 손끝, 내일의 소리' },
+    { f: 'art', label: '미술 Visual Arts', tag: '보는 법을 바꾸면 세상이 작품이 된다' }
   ];
   var swap = $('[data-swap]');
   var swapTrack = swap ? $('.swap__track', swap) : null;
@@ -379,7 +347,7 @@
   }
 
   function morphIn(newP, first) {
-    if (REDUCE || !CAN_ANIMATE) return;
+    if (REDUCE || !CAN_ANIMATE || !newP) return;
     $$('[data-role]', newP).forEach(function (t, i) {
       var f = first[t.getAttribute('data-role')];
       var l = t.getBoundingClientRect();
@@ -443,7 +411,7 @@
      SECTION OBSERVERS (aurora context · nav active · hero pause)
      ========================================================= */
   var hero = $('.hero');
-  var SEC_LINK = { about: '#about', fields: '#fields', journey: '#journey', why: '#why', gallery: '#gallery', join: '#join', structure: '#gallery' };
+  var SEC_LINK = { about: '#about', fields: '#fields', journey: '#journey', why: '#why', gallery: '#gallery', join: null };
   if (HAS_IO) {
     var secIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
@@ -457,9 +425,9 @@
         } else if (el === fsec) {
           fieldsVis = en.isIntersecting;
         }
-        if (en.isIntersecting && el.id && SEC_LINK[el.id]) {
+        if (en.isIntersecting && el.id && Object.prototype.hasOwnProperty.call(SEC_LINK, el.id)) {
           var href = SEC_LINK[el.id], a = null;
-          navLinks.forEach(function (l) { if (l.getAttribute('href') === href) a = l; });
+          if (href) navLinks.forEach(function (l) { if (l.getAttribute('href') === href) a = l; });
           moveNavInd(a);
         }
       });
@@ -470,36 +438,21 @@
   }
 
   /* =========================================================
-     JOURNEY — scroll-driven stepper
+     JOURNEY — scroll-driven rail across 4 steps
      ========================================================= */
-  var jlist = $('.jlist');
+  var jsteps = $('.jsteps');
   var jrail = $('.jrail');
-  var jcards = $$('.jcard');
-  var jimgs = $$('.jvis img');
-  var jdots = $$('.jvis__dots i');
-  var jno = $('[data-jno]');
-  var jCur = 0;
-  function setStep(i) {
-    if (i < 0 || i === jCur) return;
-    jCur = i;
-    jcards.forEach(function (c, k) { c.classList.toggle('is-on', k === i); });
-    jimgs.forEach(function (m, k) { m.classList.toggle('is-on', k === i); });
-    jdots.forEach(function (d, k) { d.classList.toggle('is-on', k === i); });
-    if (jno) jno.textContent = (i < 10 ? '0' : '') + i;
-  }
-  if (HAS_IO && jcards.length) {
-    var jIO = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) setStep(jcards.indexOf(en.target)); });
-    }, { rootMargin: '-46% 0px -46% 0px' });
-    jcards.forEach(function (c) { jIO.observe(c); });
-  } else {
-    jcards.forEach(function (c) { c.classList.add('is-on'); });
-  }
+  var jcards = $$('.jstep');
   function journeyProgress() {
-    if (!jlist || !jrail) return;
-    var r = jlist.getBoundingClientRect();
-    var p = clamp((window.innerHeight * 0.5 - r.top) / (r.height || 1), 0, 1);
-    jrail.style.setProperty('--p', p.toFixed(4));
+    if (!jsteps) return;
+    var p = 1;
+    if (!REDUCE) {
+      var r = jsteps.getBoundingClientRect(), vh = window.innerHeight || 1;
+      p = clamp((vh * 0.88 - r.top) / (vh * 0.5 + r.height * 0.5), 0, 1);
+    }
+    if (jrail) jrail.style.setProperty('--p', p.toFixed(4));
+    var n = jcards.length;
+    jcards.forEach(function (c, k) { c.classList.toggle('is-on', p >= (n > 1 ? k / (n - 1) : 0) - 0.001); });
   }
 
   /* =========================================================
@@ -555,6 +508,7 @@
       function kick() { if (!raf) raf = requestAnimationFrame(tick); }
       el.addEventListener('pointermove', function (e) {
         var r = el.getBoundingClientRect();
+        if (!r.width || !r.height) return;
         var px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
         var amp = Math.max(2, 8 - r.width / 150);
         ty = px * amp; tx = -py * amp; ts = 1.012;
@@ -576,56 +530,20 @@
   }
 
   /* =========================================================
-     GALLERY — filter (FLIP) + lightbox
+     GALLERY — lightbox
      ========================================================= */
   var gItems = $$('.gi');
-  var gBtns = $$('.gfilter button');
-
-  function flip(els, mutate) {
-    if (REDUCE || !CAN_ANIMATE) { mutate(); return; }
-    var first = new Map();
-    els.forEach(function (el) { if (!el.classList.contains('is-hidden')) first.set(el, el.getBoundingClientRect()); });
-    mutate();
-    var n = 0;
-    els.forEach(function (el) {
-      if (el.classList.contains('is-hidden')) return;
-      var l = el.getBoundingClientRect(), f = first.get(el);
-      if (!l.width || !l.height) return;
-      if (f) {
-        var dx = f.left - l.left, dy = f.top - l.top, sx = f.width / l.width, sy = f.height / l.height;
-        if (Math.abs(dx) < 1 && Math.abs(dy) < 1 && Math.abs(sx - 1) < 0.01 && Math.abs(sy - 1) < 0.01) return;
-        el.animate([
-          { transformOrigin: '0 0', transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + sx + ',' + sy + ')' },
-          { transformOrigin: '0 0', transform: 'none' }
-        ], { duration: 720, easing: 'cubic-bezier(.2,.85,.25,1)' });
-      } else {
-        el.animate([{ opacity: 0, transform: 'scale(.86)' }, { opacity: 1, transform: 'none' }],
-          { duration: 620, delay: 140 + (n++) * 35, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
-      }
-    });
-  }
-
-  gBtns.forEach(function (b) {
-    b.addEventListener('click', function () {
-      var f = b.getAttribute('data-filter');
-      gBtns.forEach(function (x) { var on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', String(on)); });
-      flip(gItems, function () {
-        gItems.forEach(function (it) { it.classList.toggle('is-hidden', f !== 'all' && it.getAttribute('data-f') !== f); });
-      });
-    });
-  });
-
   var lb = $('.lb');
   var lbImg = lb ? $('.lb__fig img', lb) : null;
   var lbCat = lb ? $('.lb__fig figcaption em', lb) : null;
-  var lbCap = lb ? $('.lb__fig figcaption span', lb) : null;
   var lbCount = lb ? $('.lb__count', lb) : null;
-  var lbList = [], lbI = 0, lbLast = null, lbToken = 0;
+  var lbI = 0, lbLast = null, lbToken = 0;
 
   function lbShow(i) {
-    if (!lbList.length) return;
-    lbI = (i + lbList.length) % lbList.length;
-    var it = lbList[lbI], img = $('img', it), cap = $('.gi__cap', it), em = $('.gi__cap em', it);
+    if (!gItems.length || !lbImg) return;
+    lbI = (i + gItems.length) % gItems.length;
+    var it = gItems[lbI], img = $('img', it), em = $('.gi__cap em', it);
+    if (!img) return;
     var src = img.currentSrc || img.src, token = ++lbToken;
     lbImg.classList.add('is-loading');
     var pre = new Image();
@@ -636,14 +554,12 @@
     };
     pre.src = src;
     if (lbCat) lbCat.textContent = em ? em.textContent : '';
-    if (lbCap) lbCap.textContent = cap && cap.lastChild ? cap.lastChild.textContent.trim() : img.alt;
-    if (lbCount) lbCount.textContent = (lbI + 1) + ' / ' + lbList.length;
+    if (lbCount) lbCount.textContent = (lbI + 1) + ' / ' + gItems.length;
   }
   function lbOpen(item) {
-    if (!lb) return;
-    lbList = gItems.filter(function (x) { return !x.classList.contains('is-hidden'); });
+    if (!lb || !lbImg) return;
     lbLast = document.activeElement;
-    lbShow(lbList.indexOf(item));
+    lbShow(Math.max(0, gItems.indexOf(item)));
     lb.classList.add('is-open');
     lb.setAttribute('aria-hidden', 'false');
     if (lenis) lenis.stop(); else document.documentElement.style.overflow = 'hidden';
@@ -675,7 +591,9 @@
       else if (e.key === 'ArrowRight') lbShow(lbI + 1);
       else if (e.key === 'ArrowLeft') lbShow(lbI - 1);
       else if (e.key === 'Tab') {
-        var f = $$('.lb__btn', lb), idx = f.indexOf(document.activeElement);
+        var f = $$('.lb__btn', lb);
+        if (!f.length) return;
+        var idx = f.indexOf(document.activeElement);
         e.preventDefault();
         var nIdx = e.shiftKey ? (idx <= 0 ? f.length - 1 : idx - 1) : (idx + 1) % f.length;
         f[nIdx].focus();
@@ -685,26 +603,7 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
 
   /* =========================================================
-     FAQ ACCORDION
-     ========================================================= */
-  var faqItems = $$('.faq__item');
-  faqItems.forEach(function (item) {
-    var q = $('.faq__q', item);
-    if (!q) return;
-    q.addEventListener('click', function () {
-      var open = !item.classList.contains('is-open');
-      faqItems.forEach(function (o) {
-        if (o === item) return;
-        o.classList.remove('is-open');
-        var oq = $('.faq__q', o); if (oq) oq.setAttribute('aria-expanded', 'false');
-      });
-      item.classList.toggle('is-open', open);
-      q.setAttribute('aria-expanded', String(open));
-    });
-  });
-
-  /* =========================================================
-     CONFIG LINKS · MAIL · COPY · YEAR
+     CONFIG LINKS · MAIL · SNS · COPY
      ========================================================= */
   $$('[data-link]').forEach(function (a) {
     var k = a.getAttribute('data-link');
@@ -713,7 +612,10 @@
     if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; }
   });
   $$('[data-mail]').forEach(function (a) { a.href = 'mailto:' + CONFIG.email; a.textContent = CONFIG.email; });
-  $$('[data-year]').forEach(function (e) { e.textContent = String(new Date().getFullYear()); });
+  $$('[data-sns]').forEach(function (a) {
+    var url = CONFIG.sns[a.getAttribute('data-sns')];
+    if (url) a.href = url;
+  });
 
   var toastEl = $('.toast'), toastT = 0;
   function toast(msg) {
@@ -766,19 +668,20 @@
     var st = $('[data-words]');
     if (st) {
       splitWords(st);
-      gsap.fromTo($$('.w', st), { opacity: 0.14 }, {
+      var words = $$('.w', st);
+      if (words.length) gsap.fromTo(words, { opacity: 0.16 }, {
         opacity: 1, stagger: 0.08, ease: 'none',
         scrollTrigger: { trigger: st, start: 'top 85%', end: 'bottom 55%', scrub: 0.6 }
       });
     }
 
-    gsap.to('.hero__top', {
-      yPercent: -14, opacity: 0.35, ease: 'none',
-      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
+    if (hero && $('.hero__top')) gsap.to('.hero__top', {
+      yPercent: -10, opacity: 0.4, ease: 'none',
+      scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true }
     });
-    gsap.to('.hbento', {
+    if (hero && $('.hstage')) gsap.to('.hstage', {
       y: -40, ease: 'none',
-      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
+      scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true }
     });
 
     var fw = $('[data-footword]');
@@ -788,12 +691,6 @@
         scrollTrigger: { trigger: fw, start: 'top 95%' }
       });
     }
-
-    $$('.oline').forEach(function (l) {
-      gsap.fromTo(l, { scaleY: 0, transformOrigin: '50% 0' }, {
-        scaleY: 1, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: l, start: 'top 85%' }
-      });
-    });
 
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ST.refresh(); });
     window.addEventListener('load', function () { ST.refresh(); });

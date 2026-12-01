@@ -1,5 +1,5 @@
 /* =========================================================
-   K예술영재 프로젝트 — 시안 6 "KEY VISUAL"
+   K예술영재 프로젝트 — 시안 6 "KEY VISUAL" (간결판)
    ========================================================= */
 
 /* ---------------------------------------------------------
@@ -8,10 +8,9 @@
    --------------------------------------------------------- */
 const CONFIG = {
   email: 'kgifted2026@naver.com',
-  // 비워 두면 페이지 안의 게시판 영역으로 이동합니다
+  // 모집 공고 링크 — 비워 두면 참여 안내 영역에 머뭅니다
   links: {
-    notice: '',
-    press: ''
+    notice: ''
   },
   // 비워 두면 표시되지 않습니다
   sns: {
@@ -104,6 +103,7 @@ const FIELDS = [
   const mnav = $('#mnav');
 
   function openMenu() {
+    if (!mnav || !burger) return;
     mnav.classList.add('is-open');
     mnav.setAttribute('aria-hidden', 'false');
     burger.setAttribute('aria-expanded', 'true');
@@ -115,7 +115,7 @@ const FIELDS = [
     }
   }
   function closeMenu() {
-    if (!mnav.classList.contains('is-open')) return;
+    if (!mnav || !burger || !mnav.classList.contains('is-open')) return;
     mnav.classList.remove('is-open');
     mnav.setAttribute('aria-hidden', 'true');
     burger.setAttribute('aria-expanded', 'false');
@@ -123,9 +123,11 @@ const FIELDS = [
     document.body.classList.remove('menu-open');
     if (lenis) lenis.start();
   }
-  burger.addEventListener('click', () => {
-    if (mnav.classList.contains('is-open')) closeMenu(); else openMenu();
-  });
+  if (burger && mnav) {
+    burger.addEventListener('click', () => {
+      if (mnav.classList.contains('is-open')) closeMenu(); else openMenu();
+    });
+  }
 
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="#"]');
@@ -138,17 +140,19 @@ const FIELDS = [
     scrollToTarget(hash);
   });
 
-  let lastSolid = null;
-  function onScroll() {
-    const solid = window.pageYOffset > 40;
-    if (solid !== lastSolid) { hdr.classList.toggle('is-solid', solid); lastSolid = solid; }
+  if (hdr) {
+    let lastSolid = null;
+    const onScroll = () => {
+      const solid = window.pageYOffset > 40;
+      if (solid !== lastSolid) { hdr.classList.toggle('is-solid', solid); lastSolid = solid; }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
   }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
 
   // 현재 섹션 표시
   const navLinks = $$('.gnb a');
-  if ('IntersectionObserver' in window) {
+  if ('IntersectionObserver' in window && navLinks.length) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
         if (!en.isIntersecting) return;
@@ -198,33 +202,38 @@ const FIELDS = [
     if (kvEn) kvEn.textContent = f.en;
 
     if (motion && !first) {
-      gsap.fromTo($$('.lu__it', lus[i]), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .6, stagger: .05, ease: 'power3.out', overwrite: true });
-      gsap.fromTo([kvNum, kvEn], { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .7, ease: 'expo.out', overwrite: true });
-      if (fromUser) {
-        gsap.fromTo('.kv__script em', { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 1, ease: 'expo.out', overwrite: true });
+      const tag = lus[i] ? $('.lu__tag', lus[i]) : null;
+      if (tag) gsap.fromTo(tag, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .6, ease: 'power3.out', overwrite: true });
+      const counter = [kvNum, kvEn].filter(Boolean);
+      if (counter.length) gsap.fromTo(counter, { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .7, ease: 'expo.out', overwrite: true });
+      const scriptEm = $('.kv__script em');
+      if (fromUser && scriptEm) {
+        gsap.fromTo(scriptEm, { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 1, ease: 'expo.out', overwrite: true });
       }
     }
   }
 
-  lus.forEach((el, k) => {
-    const btn = $('.lu__h', el);
-    if (btn) btn.addEventListener('click', () => setField(k, true));
-    const bar = $('.lu__bar', el);
-    // 진행 막대 애니메이션이 끝나면 다음 분야로 (CSS 애니메이션이 타이머 역할)
-    if (bar && !reduce) bar.addEventListener('animationend', () => { if (k === cur) setField(cur + 1); });
-  });
-  setField(0);
+  if (kv && lus.length) {
+    lus.forEach((el, k) => {
+      const btn = $('.lu__h', el);
+      if (btn) btn.addEventListener('click', () => setField(k, true));
+      const bar = $('.lu__bar', el);
+      // 진행 막대 애니메이션이 끝나면 다음 분야로 (CSS 애니메이션이 타이머 역할)
+      if (bar && !reduce) bar.addEventListener('animationend', () => { if (k === cur) setField(cur + 1); });
+    });
+    setField(0);
 
-  if (kv && 'IntersectionObserver' in window) {
-    new IntersectionObserver((entries) => {
-      entries.forEach((en) => kv.classList.toggle('is-paused', !en.isIntersecting));
-    }, { threshold: 0.12 }).observe(kv);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        entries.forEach((en) => kv.classList.toggle('is-paused', !en.isIntersecting));
+      }, { threshold: 0.12 }).observe(kv);
+    }
+    document.addEventListener('visibilitychange', () => {
+      kv.classList.toggle('is-hidden-tab', document.hidden);
+    });
   }
-  document.addEventListener('visibilitychange', () => {
-    if (kv) kv.classList.toggle('is-hidden-tab', document.hidden);
-  });
 
-  /* ---------- text split helpers ---------- */
+  /* ---------- text split helper ---------- */
   function splitChars(el, cls) {
     const text = el.textContent;
     el.textContent = '';
@@ -240,7 +249,7 @@ const FIELDS = [
   }
 
   /* ---------- Intro ---------- */
-  if (motion) {
+  if (motion && kv) {
     kv.classList.add('is-hold');
     $$('.kv__w').forEach((w) => splitChars(w, 'kv__ch'));
     const archin = $('.kv__archin');
@@ -250,16 +259,16 @@ const FIELDS = [
       defaults: { ease: 'expo.out' },
       onComplete: () => kv.classList.remove('is-hold')
     });
-    tl.from('.hdr', { y: -30, opacity: 0, duration: 1, clearProps: 'transform,opacity' }, 0)
-      .from('.kv__top > *', { y: 14, opacity: 0, duration: .9, stagger: .08 }, .1)
-      .fromTo(archin, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.7, ease: 'expo.inOut', clearProps: 'clipPath' }, .05)
-      .from('.kv__ring', { opacity: 0, scale: .92, transformOrigin: '50% 100%', duration: 1.6 }, .7)
-      .from('.kv__ch', { yPercent: 118, duration: 1.3, stagger: .035 }, .35)
-      .fromTo(script, { clipPath: 'inset(-40% 100% -40% -10%)' }, { clipPath: 'inset(-40% -10% -40% -10%)', duration: 1.6, ease: 'power2.inOut', clearProps: 'clipPath' }, 1.0)
-      .from('.kv__ko > *', { y: 28, opacity: 0, duration: 1.1, stagger: .1 }, 1.0)
-      .from('.lineup__hd, .lu__h, .lu__sub, .lu__items', { x: 36, opacity: 0, duration: 1.1, stagger: .05, clearProps: 'transform,opacity' }, .8)
+    if (hdr) tl.from(hdr, { y: -30, opacity: 0, duration: 1, clearProps: 'transform,opacity' }, 0);
+    tl.from('.kv__top > *', { y: 14, opacity: 0, duration: .9, stagger: .08 }, .1);
+    if (archin) tl.fromTo(archin, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.7, ease: 'expo.inOut', clearProps: 'clipPath' }, .05);
+    tl.from('.kv__ring', { opacity: 0, scale: .92, transformOrigin: '50% 100%', duration: 1.6 }, .7)
+      .from('.kv__ch', { yPercent: 118, duration: 1.3, stagger: .035 }, .35);
+    if (script) tl.fromTo(script, { clipPath: 'inset(-40% 100% -40% -10%)' }, { clipPath: 'inset(-40% -10% -40% -10%)', duration: 1.6, ease: 'power2.inOut', clearProps: 'clipPath' }, 1.0);
+    tl.from('.kv__ko > *', { y: 28, opacity: 0, duration: 1.1, stagger: .1, clearProps: 'transform,opacity' }, 1.0)
+      .from('.lineup__hd, .lu__h, .lu__tag', { x: 36, opacity: 0, duration: 1.1, stagger: .05, clearProps: 'transform,opacity' }, .8)
       .from('.kv__cap', { y: 20, opacity: 0, duration: 1, clearProps: 'transform,opacity' }, 1.4)
-      .from('.kv__foot', { opacity: 0, y: 16, duration: 1 }, 1.3);
+      .from('.kv__foot', { opacity: 0, y: 16, duration: 1, clearProps: 'transform,opacity' }, 1.3);
 
     // 키 비주얼 스크롤 패럴랙스
     if (hasST) {
@@ -286,16 +295,15 @@ const FIELDS = [
       });
     });
 
-    $$('.about__stmt .ln > span').forEach((s, i) => {
-      gsap.from(s, {
-        yPercent: 110, duration: 1.3, ease: 'expo.out', delay: i * .1,
-        scrollTrigger: { trigger: '.about__stmt', start: 'top 82%', once: true }
+    const stmt = $('.about__stmt');
+    if (stmt) {
+      $$('.ln > span', stmt).forEach((s, i) => {
+        gsap.from(s, {
+          yPercent: 110, duration: 1.3, ease: 'expo.out', delay: i * .1,
+          scrollTrigger: { trigger: stmt, start: 'top 82%', once: true }
+        });
       });
-    });
-    gsap.from('.about__script', {
-      opacity: 0, x: -40, duration: 1.6, ease: 'expo.out',
-      scrollTrigger: { trigger: '.about__stmt', start: 'top 70%', once: true }
-    });
+    }
 
     $$('[data-rv]').forEach((el) => {
       gsap.from(el, {
@@ -312,11 +320,11 @@ const FIELDS = [
       });
     });
 
-    const newsImg = $('.news__bg img');
-    if (newsImg) {
-      gsap.fromTo(newsImg, { yPercent: -6 }, {
+    const joinImg = $('.join__bg img');
+    if (joinImg) {
+      gsap.fromTo(joinImg, { yPercent: -6 }, {
         yPercent: 6, ease: 'none',
-        scrollTrigger: { trigger: '.news', start: 'top bottom', end: 'bottom top', scrub: true }
+        scrollTrigger: { trigger: '.join', start: 'top bottom', end: 'bottom top', scrub: true }
       });
     }
 
@@ -324,203 +332,7 @@ const FIELDS = [
   }
 
   /* =========================================================
-     PROGRAMS — drag carousel with inertia
-     ========================================================= */
-  (function carousel() {
-    const sec = $('.prog');
-    if (!sec) return;
-    const vp = $('.prog__vp', sec);
-    const track = $('.prog__track', sec);
-    const prev = $('.prog__prev', sec);
-    const next = $('.prog__next', sec);
-    const numEl = $('[data-prog-num]', sec);
-    const totEl = $('[data-prog-tot]', sec);
-    const barEl = $('.prog__bar b', sec);
-    const allCards = $$('.pcard', track);
-
-    let cards = allCards.slice();
-    let x = 0, target = 0, min = 0;
-    let raf = null;
-    let dragging = false, decided = false, moved = false, pid = null;
-    let startX = 0, startY = 0, startT = 0, lastX = 0, lastTime = 0, vel = 0;
-    let wheelTimer = null;
-
-    const clamp = (v) => Math.max(min, Math.min(0, v));
-
-    function measure() {
-      cards = allCards.filter((c) => !c.hidden);
-      const cs = getComputedStyle(vp);
-      const inner = vp.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
-      min = Math.min(0, inner - track.offsetWidth);
-      target = clamp(target);
-      if (!raf) { x = target; render(); }
-      if (totEl) totEl.textContent = String(cards.length).padStart(2, '0');
-    }
-
-    function snaps() {
-      const s = [];
-      cards.forEach((c) => {
-        const p = Math.max(min, -c.offsetLeft);
-        if (!s.length || Math.abs(s[s.length - 1] - p) > 1) s.push(p);
-      });
-      return s.length ? s : [0];
-    }
-    function nearest(t) {
-      const s = snaps();
-      let bi = 0, bd = Infinity;
-      s.forEach((p, i) => { const d = Math.abs(p - t); if (d < bd) { bd = d; bi = i; } });
-      return { i: bi, s: s };
-    }
-
-    function render() {
-      track.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)';
-      const p = min === 0 ? 1 : x / min;
-      if (barEl) barEl.style.transform = 'scaleX(' + Math.max(0.06, Math.min(1, p)).toFixed(4) + ')';
-      let idx;
-      if (x <= min + 1) idx = cards.length;
-      else {
-        // 왼쪽 가장자리에 가장 가까운 카드
-        idx = 1;
-        let bd = Infinity;
-        cards.forEach((c, i) => { const d = Math.abs(-c.offsetLeft - x); if (d < bd) { bd = d; idx = i + 1; } });
-      }
-      if (numEl) numEl.textContent = String(Math.max(1, idx)).padStart(2, '0');
-      if (prev) prev.disabled = target >= -1;
-      if (next) next.disabled = target <= min + 1;
-    }
-
-    function tick() {
-      raf = null;
-      const k = reduce ? 1 : (dragging ? 0.3 : 0.1);
-      x += (target - x) * k;
-      if (Math.abs(target - x) < 0.25) x = target;
-      render();
-      if (x !== target || dragging) raf = requestAnimationFrame(tick);
-    }
-    function start() { if (!raf) raf = requestAnimationFrame(tick); }
-
-    function goIndex(i) {
-      const s = snaps();
-      i = Math.max(0, Math.min(s.length - 1, i));
-      target = s[i];
-      start();
-    }
-    function step(dir) {
-      const s = snaps();
-      let i;
-      if (dir > 0) { i = s.findIndex((p) => p < target - 2); if (i === -1) i = s.length - 1; }
-      else { i = -1; s.forEach((p, k) => { if (p > target + 2) i = k; }); if (i === -1) i = 0; }
-      goIndex(i);
-    }
-    if (prev) prev.addEventListener('click', () => step(-1));
-    if (next) next.addEventListener('click', () => step(1));
-
-    vp.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
-      else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
-    });
-
-    vp.addEventListener('dragstart', (e) => e.preventDefault());
-
-    vp.addEventListener('pointerdown', (e) => {
-      if (e.pointerType === 'mouse' && e.button !== 0) return;
-      dragging = true;
-      decided = e.pointerType === 'mouse';
-      moved = false;
-      pid = e.pointerId;
-      startX = lastX = e.clientX;
-      startY = e.clientY;
-      startT = target;
-      lastTime = performance.now();
-      vel = 0;
-      if (decided) {
-        try { vp.setPointerCapture(pid); } catch (err) { /* noop */ }
-        vp.classList.add('is-drag');
-      }
-    });
-
-    vp.addEventListener('pointermove', (e) => {
-      if (!dragging || e.pointerId !== pid) return;
-      const dx = e.clientX - startX;
-      const dy = e.clientY - startY;
-      if (!decided) {
-        if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
-        if (Math.abs(dy) > Math.abs(dx)) { dragging = false; return; }
-        decided = true;
-        try { vp.setPointerCapture(pid); } catch (err) { /* noop */ }
-        vp.classList.add('is-drag');
-      }
-      if (Math.abs(dx) > 5) moved = true;
-      let t = startT + dx;
-      if (t > 0) t = t * 0.35;
-      else if (t < min) t = min + (t - min) * 0.35;
-      target = t;
-      const now = performance.now();
-      const dt = now - lastTime;
-      if (dt > 0) vel = 0.8 * ((e.clientX - lastX) / dt) + 0.2 * vel;
-      lastX = e.clientX;
-      lastTime = now;
-      start();
-    });
-
-    function endDrag(e) {
-      if (!dragging || (e && e.pointerId !== pid)) return;
-      dragging = false;
-      vp.classList.remove('is-drag');
-      try { vp.releasePointerCapture(pid); } catch (err) { /* noop */ }
-      if (!decided) return;
-      if (performance.now() - lastTime > 120) vel = 0;
-      const projected = clamp(target + vel * 280);
-      const n = nearest(projected);
-      target = n.s[n.i];
-      start();
-    }
-    vp.addEventListener('pointerup', endDrag);
-    vp.addEventListener('pointercancel', endDrag);
-    vp.addEventListener('lostpointercapture', endDrag);
-
-    vp.addEventListener('click', (e) => {
-      if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; }
-    }, true);
-
-    vp.addEventListener('wheel', (e) => {
-      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
-      e.preventDefault();
-      target = clamp(target - e.deltaX);
-      start();
-      clearTimeout(wheelTimer);
-      wheelTimer = setTimeout(() => { const n = nearest(target); target = n.s[n.i]; start(); }, 180);
-    }, { passive: false });
-
-    // 분야 필터
-    const fBtns = $$('.prog__filter button', sec);
-    fBtns.forEach((b) => {
-      b.addEventListener('click', () => {
-        const f = b.getAttribute('data-f');
-        fBtns.forEach((o) => o.setAttribute('aria-pressed', o === b ? 'true' : 'false'));
-        allCards.forEach((c) => { c.hidden = !(f === 'all' || c.getAttribute('data-f') === f); });
-        target = 0;
-        x = 0;
-        measure();
-        render();
-        if (motion) {
-          gsap.fromTo(cards, { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: .8, stagger: .05, ease: 'power3.out', overwrite: true });
-        }
-      });
-    });
-
-    let rz = null;
-    window.addEventListener('resize', () => {
-      if (rz) cancelAnimationFrame(rz);
-      rz = requestAnimationFrame(() => { rz = null; measure(); const n = nearest(target); target = n.s[n.i]; x = target; render(); });
-    });
-    window.addEventListener('load', measure);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
-    measure();
-  })();
-
-  /* =========================================================
-     TIMETABLE — hover image peek
+     TIMETABLE — hover image peek (desktop pointer only)
      ========================================================= */
   (function peek() {
     const el = $('.tt__peek');
@@ -528,6 +340,7 @@ const FIELDS = [
     if (!el || !rows.length) return;
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     const img = $('img', el);
+    if (!img) return;
     let px = 0, py = 0, tx = 0, ty = 0, on = false, raf = null, placed = false;
 
     function loop() {
@@ -539,18 +352,19 @@ const FIELDS = [
       if (on || Math.abs(tx - px) > .5 || Math.abs(ty - py) > .5) raf = requestAnimationFrame(loop);
     }
     function kick() { if (!raf) raf = requestAnimationFrame(loop); }
+    const aim = (e) => { tx = Math.min(e.clientX + 170, window.innerWidth - 140); ty = e.clientY; };
 
     rows.forEach((r) => {
       r.addEventListener('mouseenter', (e) => {
         const src = r.getAttribute('data-img');
         if (src && img.getAttribute('src') !== src) img.setAttribute('src', src);
-        tx = Math.min(e.clientX + 170, window.innerWidth - 140); ty = e.clientY;
+        aim(e);
         if (!placed || !on) { px = tx; py = ty; placed = true; }
         on = true;
         el.classList.add('is-on');
         kick();
       });
-      r.addEventListener('mousemove', (e) => { tx = Math.min(e.clientX + 170, window.innerWidth - 140); ty = e.clientY; kick(); });
+      r.addEventListener('mousemove', (e) => { aim(e); kick(); });
       r.addEventListener('mouseleave', () => { on = false; el.classList.remove('is-on'); });
     });
     window.addEventListener('scroll', () => { if (on) { on = false; el.classList.remove('is-on'); } }, { passive: true });
@@ -566,6 +380,9 @@ const FIELDS = [
     const lbImg = $('.lb__img', lb);
     const lbCap = $('.lb__cap', lb);
     const btnClose = $('.lb__close', lb);
+    const btnPrev = $('.lb__prev', lb);
+    const btnNext = $('.lb__next', lb);
+    if (!lbImg || !btnClose) return;
     let gi = 0;
     let lastFocus = null;
 
@@ -573,9 +390,10 @@ const FIELDS = [
       gi = (i + items.length) % items.length;
       const it = items[gi];
       const im = $('img', it);
+      if (!im) return;
       lbImg.src = im.currentSrc || im.src;
       lbImg.alt = im.alt;
-      lbCap.textContent = (it.getAttribute('data-cap') || '') + '  —  ' + String(gi + 1).padStart(2, '0') + ' / ' + String(items.length).padStart(2, '0');
+      if (lbCap) lbCap.textContent = (it.getAttribute('data-cap') || '') + '  —  ' + String(gi + 1).padStart(2, '0') + ' / ' + String(items.length).padStart(2, '0');
       if (motion) gsap.fromTo(lbImg, { opacity: 0, scale: .97 }, { opacity: 1, scale: 1, duration: .6, ease: 'power3.out', overwrite: true });
     }
     function open(i) {
@@ -597,15 +415,18 @@ const FIELDS = [
     }
     items.forEach((it, i) => it.addEventListener('click', () => open(i)));
     btnClose.addEventListener('click', close);
-    $('.lb__prev', lb).addEventListener('click', () => show(gi - 1));
-    $('.lb__next', lb).addEventListener('click', () => show(gi + 1));
+    if (btnPrev) btnPrev.addEventListener('click', () => show(gi - 1));
+    if (btnNext) btnNext.addEventListener('click', () => show(gi + 1));
     lb.addEventListener('click', (e) => { if (e.target === lb || e.target.classList.contains('lb__fig')) close(); });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') { close(); closeMenu(); return; }
       if (!lb.classList.contains('is-open')) return;
-      if (e.key === 'ArrowRight') show(gi + 1);
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowRight') show(gi + 1);
       else if (e.key === 'ArrowLeft') show(gi - 1);
     });
   })();
+
+  // Esc 로 모바일 메뉴 닫기
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
 })();

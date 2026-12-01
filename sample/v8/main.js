@@ -200,7 +200,7 @@ const CONFIG = {
 
   let W = 0, H = 0, S = 1, P = 1000, HW = 0, FH = 0, CH = 0;
   const CAM0 = -420;      // camera start (entrance title wall is at depth 0)
-  const RATIO = 0.5;      // scroll px per depth px
+  const RATIO = 0.4;      // scroll px per depth px (short corridor)
   const FAR = 9000;       // draw distance
   let CAMEND = 6000;
   let DEND = 6200;
@@ -310,8 +310,10 @@ const CONFIG = {
     camEl = mk('div', 'cam', hall);
     world = mk('div', 'world', camEl);
 
-    const GAP = 660;
-    const LEAD = 860;
+    const GAP = 560;
+    const LEAD = 700;
+    /* depth spacing after each hung piece, by kind */
+    const STEP = { text: 560, frame: 560, step: 440, strength: 480, plinth: 460, salon: 900 };
     const ranges = [];
     let D = 0;
 
@@ -338,7 +340,7 @@ const CONFIG = {
       const hangs = $$('[data-hang]', sec).filter((n) => n.dataset.hang !== 'portal');
 
       if (hangs.length && hangs[0].dataset.hang === 'desk') { /* INFO DESK — end wall */
-        DEND = D + 1200;
+        DEND = D + 1100;
         addDesk(DEND, ri, hangs[0]);
         CAMEND = DEND - 190;
         r.jump = CAMEND;
@@ -356,7 +358,7 @@ const CONFIG = {
         if (kind === 'plinth') addPlinth(n, d, side, ri);
         else addBoard(n, d, side, ri, kind, tone);
         side = -side;
-        d += kind === 'salon' ? 1050 : (kind === 'plinth' ? 600 : GAP);
+        d += STEP[kind] || GAP;
       });
       D = d + 200;
       r.end = D;
@@ -572,7 +574,7 @@ const CONFIG = {
      ------------------------------------------------------------------ */
   const modeBtn = $('[data-mode-toggle]');
   const modeTxt = $('.mode-btn__txt');
-  function capable() { return mqWide.matches && !mqRM.matches && can3D; }
+  function capable() { return !!(hall && track) && mqWide.matches && !mqRM.matches && can3D; }
   function syncBtn() {
     if (!modeBtn) return;
     modeBtn.hidden = !capable();
@@ -679,13 +681,7 @@ const CONFIG = {
   function frameInfo(a) {
     const img = $('img', a);
     const alt = img ? img.alt : '';
-    let title = alt;
-    const box = a.closest('.exhibit, .step, .strength');
-    if (box) {
-      const t = $('.l-title', box) || $('h3', box);
-      if (t) title = t.textContent.replace(/\s+/g, ' ').trim() + ' — ' + alt;
-    }
-    return { src: a.getAttribute('href'), alt, title };
+    return { src: a.getAttribute('href'), alt, title: alt };
   }
   function showLb(animate) {
     const info = frameInfo(lbList[lbIdx]);
@@ -698,7 +694,7 @@ const CONFIG = {
     }
   }
   function openLb(a) {
-    if (!lb) return;
+    if (!lb || !lbImg || !lbTitle || !lbCount) return;
     lbList = $$('a.frame', is3D ? hall : guide);
     lbIdx = Math.max(0, lbList.indexOf(a));
     lbLast = doc.activeElement;
@@ -722,10 +718,12 @@ const CONFIG = {
     lbIdx = (lbIdx + d + lbList.length) % lbList.length;
     showLb(true);
   }
-  if (lb) {
-    lbClose.addEventListener('click', closeLb);
-    $('.lb-prev', lb).addEventListener('click', () => stepLb(-1));
-    $('.lb-next', lb).addEventListener('click', () => stepLb(1));
+  if (lb && lbImg && lbTitle && lbCount) {
+    const lbPrev = $('.lb-prev', lb);
+    const lbNext = $('.lb-next', lb);
+    if (lbClose) lbClose.addEventListener('click', closeLb);
+    if (lbPrev) lbPrev.addEventListener('click', () => stepLb(-1));
+    if (lbNext) lbNext.addEventListener('click', () => stepLb(1));
     lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
     doc.addEventListener('keydown', (e) => {
       if (lb.hidden) return;
