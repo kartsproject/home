@@ -34,8 +34,11 @@ var SITEMAP = [
       {t:"프로젝트 개요", h:"about.html#overview"},
       {t:"추진체계·참여기관", h:"about.html#system"}
   ]},
-  /* 「모집 및 선발」(recruit.html)과 「연간 로드맵」은 메뉴에서 뺌 — 해마다 바뀌는 일정 · 대상 대신 사업 소개 중심으로
-     (2026-11-30 사용자, WBS 23). recruit.html 파일은 남겨 두고 검색에서 빼(noindex) 다시 열기 쉽게 했다 */
+  /* 「연간 로드맵」은 메뉴에서 뺌(2026-11-30 사용자, WBS 23).
+     「모집 및 선발」은 같은 날 뺐다가 2026-12-01 사용자 요청으로 되살림(WBS 24.2). 해마다 새 연도 탭을 더하는 곳 (WBS 9.4) — 탭 id는 y+연도 */
+  { id:"recruit", en:"RECRUIT", ko:"모집 및 선발", href:"recruit.html", sub:[
+      {t:"2026", h:"recruit.html#y2026"}
+  ]},
   /* pages: 이 메뉴를 현재 위치로 표시할 페이지(body의 data-page)
      경로 표시의 <li data-menu="programs">도 이 sub로 「프로그램 ▾」 목록을 만든다 (WBS 8.9) */
   { id:"programs", en:"PROGRAMS", ko:"프로그램", href:"programs.html", pages:["programs","mentoring","camp"], sub:[

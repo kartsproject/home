@@ -382,6 +382,7 @@
 | 23 | 해마다 쓰는 사이트로: 모집 및 선발 메뉴 · 연간 로드맵 탭 · 멘토링 기간 · 장소 빼기, 메인 모집 띠 → 갤러리 띠, 사이트 이름에서 연도 빼기(공유 그림 포함) | index · about · mentoring · programs · recruit(noindex) · 모든 페이지 머리, common.js, og-image.png, sitemap.xml, Photos.js 이름표 | 완료 |
 | 24 | 사이트 오픈 준비중 첫 화면(index.html) · 진짜 메인 main.html로 · 처음으로 링크 · noindex · sitemap | index.html(새) · main.html · 하위 페이지 · common.js · admin.html · sitemap.xml | 완료 — 오픈 때 되돌리기(decisions.md) |
 | 24.1 | 실제 사이트를 site/ 폴더로(옛 주소 404 · 404.html 준비중 화면 · img/ 복사 · board.js 데이터 주소 · gateway.yml · annotate 경로) | site/ · 404.html · img/ · index.html | 완료 |
+| 24.2 | 「모집 및 선발」 메뉴 · 메인 모집 띠 되살리기 | site/assets/js/common.js · site/main.html · Photos.js 이름표 | 완료 |
 
 ---
 
