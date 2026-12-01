@@ -29,24 +29,27 @@ var SNS_ICON = {
   tiktok:'<path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>'
 };
 
+/* 한 페이지 사이트 (2026-12-01 사용자 · WBS 25) — 메뉴는 메인(main.html)의 영역 앵커로 바로 내려간다.
+   메인에서는 home.js가 스크롤 위치에 맞춰 지금 영역의 메뉴(li.on)를 표시한다. sec: 그 메뉴가 가리키는 메인 영역 id(머리 메뉴 li의 data-nav).
+   소식 목록(공지사항 · 언론홍보 · 갤러리)과 글 상세는 게시글이 쌓이므로 소식 페이지(news.html)에 그대로 둔다.
+   예전 하위 페이지(about · recruit · programs · mentoring · camp.html)는 지우지 않고 남겨 두었다 — 메뉴에서는 연결하지 않음 */
 var SITEMAP = [
-  { id:"about", en:"ABOUT", ko:"사업소개", href:"about.html", sub:[
-      {t:"프로젝트 개요", h:"about.html#overview"},
-      {t:"추진체계·참여기관", h:"about.html#system"}
+  { id:"about", sec:"about", en:"ABOUT", ko:"사업소개", href:"main.html#about", pages:["about"], sub:[
+      {t:"프로젝트 소개", h:"main.html#intro"},
+      {t:"추진목표",     h:"main.html#goal"},
+      {t:"추진체계",     h:"main.html#system"},
+      {t:"추진방법",     h:"main.html#method"}
   ]},
-  /* 「연간 로드맵」은 메뉴에서 뺌(2026-11-30 사용자, WBS 23).
-     「모집 및 선발」은 같은 날 뺐다가 2026-12-01 사용자 요청으로 되살림(WBS 24.2). 해마다 새 연도 탭을 더하는 곳 (WBS 9.4) — 탭 id는 y+연도 */
-  { id:"recruit", en:"RECRUIT", ko:"모집 및 선발", href:"recruit.html", sub:[
-      {t:"2026", h:"recruit.html#y2026"}
+  /* 해마다 새 연도는 메인 「모집 및 선발」의 연도 선택 상자에 더한다 */
+  { id:"recruit", sec:"recruit", en:"RECRUIT", ko:"모집 및 선발", href:"main.html#recruit", pages:["recruit"], sub:[
+      {t:"선발개요 · 모집요강", h:"main.html#recruit"}
   ]},
-  /* pages: 이 메뉴를 현재 위치로 표시할 페이지(body의 data-page)
-     경로 표시의 <li data-menu="programs">도 이 sub로 「프로그램 ▾」 목록을 만든다 (WBS 8.9) */
-  { id:"programs", en:"PROGRAMS", ko:"프로그램", href:"programs.html", pages:["programs","mentoring","camp"], sub:[
-      {t:"워크숍",     h:"programs.html"},
-      {t:"심화 멘토링", h:"mentoring.html"},
-      {t:"겨울캠프",   h:"camp.html"}
+  { id:"programs", sec:"programs", en:"PROGRAMS", ko:"프로그램", href:"main.html#programs", pages:["programs","mentoring","camp"], sub:[
+      {t:"분야별 워크숍", h:"main.html#workshop"},
+      {t:"심화 멘토링",   h:"main.html#mentoring"},
+      {t:"겨울캠프",     h:"main.html#camp"}
   ]},
-  { id:"news", en:"NEWS", ko:"소식", href:"news.html", sub:[
+  { id:"news", sec:"news", en:"NEWS", ko:"소식", href:"main.html#news", pages:["news"], sub:[
       {t:"공지사항",   h:"news.html#notice"},
       {t:"언론홍보",   h:"news.html#press"},
       {t:"갤러리",     h:"news.html#gallery"}
@@ -59,7 +62,7 @@ var SITEMAP = [
 
   var gnb = SITEMAP.map(function(m){
     var on = m.id===cur || (m.pages && m.pages.indexOf(cur)>=0);
-    return '<li class="'+(on?'on':'')+'"><a href="'+m.href+'">'+m.ko+'</a></li>';
+    return '<li class="'+(on?'on':'')+'" data-nav="'+m.sec+'"><a href="'+m.href+'">'+m.ko+'</a></li>';
   }).join('');
 
   /* SNS 아이콘 줄 — 머리(.hd-sns) · 전체메뉴(.am-sns) · 푸터(.ft-sns)에 같은 모양으로 */

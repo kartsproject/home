@@ -383,6 +383,7 @@
 | 24 | 사이트 오픈 준비중 첫 화면(index.html) · 진짜 메인 main.html로 · 처음으로 링크 · noindex · sitemap | index.html(새) · main.html · 하위 페이지 · common.js · admin.html · sitemap.xml | 완료 — 오픈 때 되돌리기(decisions.md) |
 | 24.1 | 실제 사이트를 site/ 폴더로(옛 주소 404 · 404.html 준비중 화면 · img/ 복사 · board.js 데이터 주소 · gateway.yml · annotate 경로) | site/ · 404.html · img/ · index.html | 완료 |
 | 24.2 | 「모집 및 선발」 메뉴 · 메인 모집 띠 되살리기 | site/assets/js/common.js · site/main.html · Photos.js 이름표 | 완료 |
+| 25 | **한 페이지 사이트**로 재구성 + 디자인 다듬기 (2026-12-01 사용자, 기획안 「K예술영재_홍보사이트_기획안_Ver.1.1_20261201.hwpx」 — 11-27 피드백 반영). 메인(main.html) 한 페이지에 표지 → 프로젝트 소개 · 홍보영상 → 01 사업소개(추진목표 · 추진체계 · 추진방법, 연간로드맵 없음) → 02 모집 및 선발(연도 선택 · 모집요강 내려받기 · 선발개요 · 분야별 모집 요강) → 03 프로그램(분야별 워크숍 · 심화 멘토링 · 겨울캠프 — 사진과 제목만) → 04 소식(최신 카드) → 기관 로고 띠. 머리 메뉴 · 전체메뉴는 영역 앵커, 지금 영역 표시 · 오른쪽 영역 점 | site/main.html · assets/css/home.css · assets/js/home.js · common.js(SITEMAP) · recruit.js(연도 칸) · annotate-edit.py(home) · Pages.js(PAGE_IDS_ home) · Photos.js(S-me1~3 · S-ca1~4) · img/logo-karts.png | 완료 (2026-12-01) — 페이지 직접 편집 이름은 **home**(예전 index · 하위 페이지의 고친 글은 posts.json에 남지만 새 메인에는 안 들어감). 확인 필요: 홍보영상 유튜브 주소(home.js VIDEO_ID), 한예종 로고 원본 파일(피드백 PPT에서 오린 저해상도), 심화 멘토링 세 번째 해시태그(임시 「#크로스오버 프로젝트」), 예전 하위 페이지 파일(about · recruit · programs · mentoring · camp.html) 지울지 |
 
 ---
 

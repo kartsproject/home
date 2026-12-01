@@ -23,10 +23,13 @@ from pathlib import Path
 from bs4 import BeautifulSoup, NavigableString, Tag, Comment
 
 ROOT = Path(__file__).resolve().parents[2]
-PAGES = ['index', 'about', 'recruit', 'programs', 'mentoring', 'camp', 'news']
+# home = 한 페이지 메인 main.html (2026-12-01 WBS 25). 예전 메인 index는 main.html을 home에 넘겨 빼고,
+# 예전 하위 페이지(about …)는 파일이 남아 있어 그대로 둔다(메뉴에서는 연결하지 않음)
+PAGES = ['home', 'about', 'recruit', 'programs', 'mentoring', 'camp', 'news']
 
 # 항목을 더하고 뺄 수 있는 목록. 칸 수에 따라 모양이 무너지지 않는 것만(그 밖은 글자만 고친다)
 LISTS = {
+    'home': ['dl.op-dl', 'div.rc-cards', 'ul.op-cards', 'ul.op-fields'],
     'about': ['dl.ab-dl', 'ul.ab-fs', 'ol.ab-cy'],
     'recruit': ['dl.ab-dl', 'div.rc-cards', 'ol.rc-steps'],
     'programs': ['ol.wk-fw'],
@@ -37,10 +40,11 @@ LISTS = {
 # 구역 자리: 하위 페이지는 탭 칸의 큰 묶음, 메인은 body 바로 아래 구역(표지 빼고)
 SEC_SEL = '.panel > .inner > .p1-lead, .panel > .inner > .p1-sec, .panel > .inner > .rc-cards, .panel > .inner > .rc-wait'
 SEC_INDEX = ['about', 'journey', 'recruit', 'news']
+SEC_HOME = '.op-blk'   # 한 페이지 메인: 영역 안의 큰 묶음(추진목표 · 선발개요 · 분야별 워크숍 …)
 
 # 고치지 않는 곳: 머리 · 바닥(common.js가 만든다), 운영진 글이 들어가는 칸, 단추 · 탭, 화면에 안 보이는 제목
 SKIP_TAGS = {'script', 'style', 'svg', 'template', 'noscript', 'button', 'nav', 'header', 'footer', 'select', 'option'}
-SKIP_CLASS = {'blind', 'pg-photos', 'nw-list', 'mn-nw-list', 'rc-guide', 'zv', 'h-tabs', 'h-logos'}
+SKIP_CLASS = {'blind', 'pg-photos', 'nw-list', 'mn-nw-list', 'rc-guide', 'zv', 'h-tabs', 'h-logos', 'h-down', 'op-no', 'op-yr', 'op-player', 'op-marq', 'op-news'}
 SKIP_ATTR = ['data-board']
 RICH = {'b', 'strong', 'br'}
 WORD = re.compile(r'[가-힣A-Za-z0-9]')
@@ -97,7 +101,7 @@ def offsets(src):
 
 
 def annotate(page, write):
-    path = ROOT / 'site' / (('main' if page == 'index' else page) + '.html')   # 2026-11-30 페이지를 site/로 옮김, 메인은 main.html (WBS 24.1)
+    path = ROOT / 'site' / (('main' if page in ('index', 'home') else page) + '.html')   # 2026-11-30 페이지를 site/로 옮김, 메인은 main.html (WBS 24.1)
     src = path.read_text(encoding='utf-8')
     soup = BeautifulSoup(src, 'html.parser')
     starts = offsets(src)
@@ -149,7 +153,7 @@ def annotate(page, write):
             add(t, [('data-e', 'k%d' % ne)] + ([] if rr else [('data-et', '')]))
 
     # 구역 자리
-    secs = [soup.find(id=i) for i in SEC_INDEX] if page == 'index' else soup.select(SEC_SEL)
+    secs = [soup.find(id=i) for i in SEC_INDEX] if page == 'index' else soup.select(SEC_HOME) if page == 'home' else soup.select(SEC_SEL)
     secs = [t for t in secs if t is not None]
     used_s = [int(x[1:]) for x in (t.get('data-sec') for t in soup.select('[data-sec]')) if x and x[1:].isdigit()]
     ns, new_s = max(used_s or [0]), 0

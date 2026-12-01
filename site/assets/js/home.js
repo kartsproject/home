@@ -1,0 +1,214 @@
+/* ============================================================
+   2026 K예술영재 프로젝트 — home.js
+   한 페이지 메인(main.html, WBS 25) 전용
+     · 지금 보는 영역 표시 — 머리 메뉴(li.on) · 오른쪽 영역 점(.op-dots)
+     · 모집 및 선발 연도 선택 상자
+     · 홍보영상(유튜브) — VIDEO_ID가 비어 있으면 「영상 준비 중」
+     · 소식 카드(공지사항 · 언론홍보 최신 글) — 운영진이 쓴 글은 textContent로만 넣는다 (CLAUDE.md 보안 5)
+     · 함께하는 기관 로고 흐름
+   ============================================================ */
+(function(){
+  /* 홍보영상 — 유튜브 영상 주소의 v= 뒤 11글자(예: https://www.youtube.com/watch?v=AbCdEfGhIjK → 'AbCdEfGhIjK').
+     비어 있으면 「영상 준비 중」과 유튜브 채널 링크를 보인다 (2026-12-01 영상 주소 확인 필요) */
+  var VIDEO_ID = '';
+
+  var hd = document.getElementById('header');
+  function hdH(){ return hd ? hd.offsetHeight : 72; }
+  function el(tag, cls, text){
+    var e = document.createElement(tag);
+    if(cls) e.className = cls;
+    if(text != null) e.textContent = text;
+    return e;
+  }
+
+  /* ---------- 지금 영역 표시 ---------- */
+  // 영역 id → 메뉴(data-nav). 소개 · 영상은 사업소개 메뉴
+  var AREAS = [
+    { id:'intro', nav:'about', label:'소개' },
+    { id:'about', nav:'about', label:'사업소개' },
+    { id:'recruit', nav:'recruit', label:'모집 및 선발' },
+    { id:'programs', nav:'programs', label:'프로그램' },
+    { id:'news', nav:'news', label:'소식' }
+  ].filter(function(a){ return document.getElementById(a.id); });
+
+  var dots = el('nav', 'op-dots');
+  dots.setAttribute('aria-label', '영역 바로가기');
+  var dotLinks = AREAS.map(function(a){
+    var l = el('a'); l.href = '#' + a.id;
+    l.appendChild(el('span', 'op-dot-t', a.label));
+    dots.appendChild(l);
+    return l;
+  });
+  document.body.appendChild(dots);
+
+  var navItems = [].slice.call(document.querySelectorAll('#gnb > li[data-nav]'));
+  var hero = document.getElementById('hero'), video = document.getElementById('video');
+  function spy(){
+    var y = window.scrollY + hdH() + window.innerHeight * 0.3, cur = -1;
+    AREAS.forEach(function(a, i){ var e = document.getElementById(a.id); if(e && e.getBoundingClientRect().top + window.scrollY <= y) cur = i; });
+    // 맨 아래(바닥 근처)면 마지막 영역
+    if(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4 && AREAS.length) cur = AREAS.length - 1;
+    var nav = cur > -1 ? AREAS[cur].nav : '';
+    navItems.forEach(function(li){ li.classList.toggle('on', li.getAttribute('data-nav') === nav); });
+    dotLinks.forEach(function(l, i){ if(i === cur) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
+    // 점은 표지 위에서 숨기고, 어두운 영상 띠 위에서는 흰색
+    var heroOut = !hero || hero.getBoundingClientRect().bottom < window.innerHeight * 0.5;
+    dots.classList.toggle('on', heroOut);
+    var mid = window.innerHeight / 2, vr = video && video.getBoundingClientRect();
+    dots.classList.toggle('dark', !!(vr && vr.top < mid && vr.bottom > mid));
+  }
+  window.addEventListener('scroll', spy, { passive:true });
+  window.addEventListener('resize', spy);
+  spy();
+
+  // 전체메뉴(☰) 안의 같은 페이지 앵커를 누르면 메뉴를 닫는다
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('#allmenu a[href*="#"]');
+    if(a && a.pathname === location.pathname) document.body.classList.remove('menu-open');
+  });
+
+  // 앵커로 들어왔을 때 — 사진 · 목록이 늦게 들어와 위치가 밀리면 한 번 더 맞춘다(그 사이 사용자가 스크롤하지 않았을 때만)
+  var moved = false;
+  ['wheel', 'touchstart', 'keydown'].forEach(function(t){ window.addEventListener(t, function(){ moved = true; }, { passive:true, once:true }); });
+  function reHash(){
+    var id = decodeURIComponent(location.hash.slice(1)), t = id && document.getElementById(id);
+    if(t && !moved) window.scrollTo(0, t.getBoundingClientRect().top + window.scrollY - hdH());
+  }
+  window.addEventListener('load', function(){ setTimeout(reHash, 60); });
+
+  /* ---------- 모집 및 선발 연도 ---------- */
+  var sel = document.getElementById('op-year');
+  if(sel){
+    var show = function(){
+      var y = sel.value;
+      [].forEach.call(document.querySelectorAll('[data-year]'), function(p){ p.hidden = p.getAttribute('data-year') !== y; });
+      [].forEach.call(document.querySelectorAll('[data-year-for]'), function(p){ p.hidden = p.getAttribute('data-year-for') !== y; });
+      if(window.__rvObserve) window.__rvObserve(document.getElementById('recruit'));
+    };
+    sel.addEventListener('change', show);
+    show();
+  }
+
+  /* ---------- 홍보영상 ---------- */
+  var player = document.querySelector('.op-player');
+  if(player){
+    if(/^[A-Za-z0-9_-]{11}$/.test(VIDEO_ID)){
+      var b = el('button', 'op-play');
+      b.type = 'button';
+      b.setAttribute('aria-label', '홍보영상 재생');
+      b.style.backgroundImage = 'url("https://i.ytimg.com/vi/' + VIDEO_ID + '/maxresdefault.jpg")';
+      b.appendChild(el('span', 'op-play-i'));
+      b.addEventListener('click', function(){
+        var f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + VIDEO_ID + '?autoplay=1&rel=0';
+        f.title = 'K예술영재 프로젝트 홍보영상';
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        f.setAttribute('allowfullscreen', '');
+        player.textContent = '';
+        player.appendChild(f);
+      });
+      player.appendChild(b);
+    }else{
+      var w = el('div', 'op-play-wait');
+      w.appendChild(el('span', 'op-play-i'));
+      w.appendChild(el('p', null, '홍보영상 준비 중입니다'));
+      var yt = (window.SITE && SITE.sns || []).filter(function(s){ return s.id === 'youtube' && s.url; })[0];
+      if(yt){
+        var a = el('a', 'op-yt', '유튜브 채널 바로가기');
+        a.href = yt.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        w.appendChild(a);
+      }
+      player.appendChild(w);
+    }
+  }
+
+  /* ---------- 소식 카드 ---------- */
+  var box = document.querySelector('.op-news[data-board="cards"]');
+  if(box && window.Board){
+    var track = el('div', 'op-track'), arrows = el('div', 'op-arrows');
+    box.appendChild(track);
+    var prev = el('button', 'op-arr prev'), next = el('button', 'op-arr next');
+    prev.type = next.type = 'button';
+    prev.setAttribute('aria-label', '이전 소식'); next.setAttribute('aria-label', '다음 소식');
+    arrows.appendChild(prev); arrows.appendChild(next);
+    box.appendChild(arrows);
+    var plain = function(p){ return Board.renderBody(p.body).textContent.replace(/\s+/g, ' ').trim(); };
+    var date = function(d){ return String(d || '').replace(/-/g, '.'); };
+    var card = function(x){
+      var p = x.p, href = null, ext = false;
+      if(x.kind === '공지' && Board.hasContent(p)) href = 'news.html#notice/' + encodeURIComponent(p.id);
+      if(x.kind === '언론홍보' && /^https?:\/\//i.test(p.url || '')){ href = p.url; ext = true; }
+      var c = el(href ? 'a' : 'div', 'op-card' + (href ? '' : ' empty'));
+      if(href){ c.href = href; if(ext){ c.target = '_blank'; c.rel = 'noopener noreferrer'; } }
+      var top = el('p', 'op-card-k');
+      top.appendChild(el('span', 'op-chip' + (x.kind === '공지' ? '' : ' press'), x.kind === '공지' ? '공지사항' : '언론홍보'));
+      if(x.kind === '공지' && p.category) top.appendChild(el('span', 'op-cat', p.category));
+      if(x.kind !== '공지' && p.source) top.appendChild(el('span', 'op-cat', p.source));
+      c.appendChild(top);
+      c.appendChild(el('h3', 'op-card-t', p.title || ''));
+      var sum = x.kind === '공지' ? plain(p) : '';
+      if(sum) c.appendChild(el('p', 'op-card-s', sum));
+      var ft = el('p', 'op-card-f');
+      ft.appendChild(el('time', null, date(p.date)));
+      if(href) ft.appendChild(el('span', 'op-card-go', ext ? '기사 보기 ↗' : '자세히 →'));
+      c.appendChild(ft);
+      return c;
+    };
+    var sync = function(){
+      var over = track.scrollWidth - track.clientWidth > 4;
+      arrows.hidden = !over;
+      prev.disabled = track.scrollLeft < 4;
+      next.disabled = track.scrollLeft > track.scrollWidth - track.clientWidth - 4;
+    };
+    var step = function(){ var f = track.firstElementChild; return f ? f.offsetWidth + 24 : 300; };
+    prev.addEventListener('click', function(){ track.scrollBy({ left:-step(), behavior:'smooth' }); });
+    next.addEventListener('click', function(){ track.scrollBy({ left:step(), behavior:'smooth' }); });
+    track.addEventListener('scroll', function(){ window.requestAnimationFrame(sync); }, { passive:true });
+    window.addEventListener('resize', sync);
+    Board.load().then(function(d){
+      if(!d){ track.appendChild(el('p', 'op-news-msg', Board.MSG.fail)); return sync(); }
+      var tag = function(list, kind){ return (list || []).map(function(p, i){ return { p:p, kind:kind, i:i }; }); };
+      var list = tag(d.notices, '공지').concat(tag(d.press, '언론홍보')).sort(function(a, b){
+        var x = String(a.p.date || ''), y = String(b.p.date || '');
+        return x !== y ? (x < y ? 1 : -1) : a.kind !== b.kind ? (a.kind === '공지' ? -1 : 1) : a.i - b.i;
+      });
+      if(!list.length) track.appendChild(el('p', 'op-news-msg', '등록된 소식이 없습니다.'));
+      list.slice(0, 8).forEach(function(x){ track.appendChild(card(x)); });
+      sync();
+    }, function(){ track.appendChild(el('p', 'op-news-msg', Board.MSG.fail)); sync(); });
+  }
+
+  /* ---------- 심화 멘토링 · 겨울캠프 카드 — 사진 자리에 올린 사진이 없으면 갤러리의 그 과정 앨범 사진으로 채운다 ----------
+     (photos.js가 자리를 맞춘 뒤 — 같은 Board.load의 다음 차례). 페이지 직접 편집에서 사진을 올리면 그 사진이 먼저다 */
+  if(window.Board) Board.load().then(function(d){
+    if(!d || !Array.isArray(d.gallery)) return;
+    ['mentoring', 'camp'].forEach(function(course){
+      var pool = [];
+      d.gallery.forEach(function(g){ if(g.course === course) (g.photos || []).forEach(function(p){ if(p && p.fileId) pool.push(p); }); });
+      if(!pool.length) return;
+      var slots = [].filter.call(document.querySelectorAll('#' + course + ' .op-ph[data-photo]'), function(e){ return !e.querySelector('img') || e.classList.contains('ph-none'); });
+      slots.forEach(function(e, i){
+        var p = pool[Math.floor((i + 0.5) * pool.length / slots.length)] || pool[i % pool.length], img = document.createElement('img');
+        img.alt = ''; img.loading = 'lazy'; img.src = Board.photoUrl(p.fileId, 900);
+        e.textContent = ''; e.classList.add('op-fb'); e.appendChild(img);
+      });
+    });
+  });
+
+  /* ---------- 함께하는 기관 로고 흐름 — 같은 줄을 한 벌 더 붙여 끊김 없이 돈다. 움직임 줄이기 설정이면 멈춘 채 가운데 ---------- */
+  var marq = document.querySelector('.op-marq-t');
+  function fillMarq(){   // 로고 그림을 받은 뒤 폭을 잰다
+  if(marq){
+    // 로고가 적어 한 줄이 화면보다 짧으면 같은 로고를 되풀이해 채운다(넓은 화면에서도 빈칸 없이)
+    var base = [].slice.call(marq.children), guard = 0;
+    while(marq.scrollWidth < Math.max(window.innerWidth, 1600) * 1.05 && guard++ < 6){
+      base.forEach(function(li){ var c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelector('img').alt = ''; marq.appendChild(c); });
+    }
+    var copy = marq.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    [].forEach.call(copy.querySelectorAll('img'), function(i){ i.alt = ''; });
+    marq.parentNode.appendChild(copy);
+  }
+  }
+  if(document.readyState === 'complete') fillMarq(); else window.addEventListener('load', fillMarq);
+})();

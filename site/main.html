@@ -21,109 +21,222 @@
 <meta content="K예술영재 로고와 K예술영재 프로젝트 · 음악 · 무용 · 전통예술 · 미술" property="og:image:alt"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet"/>
-<link href="https://cdn.jsdelivr.net/gh/webfontworld/gmarket/GmarketSans.css" rel="stylesheet"/>
 <link href="assets/css/common.css" rel="stylesheet"/>
-<link href="assets/css/main.css" rel="stylesheet"/>
+<link href="assets/css/home.css" rel="stylesheet"/>
 </head>
-<body data-page="index">
+<!-- 한 페이지 사이트 (2026-12-01 사용자 · WBS 25) — 사업소개 · 모집 및 선발 · 프로그램 · 소식을 이 페이지 한 곳에 차례로 두고,
+     머리 메뉴는 영역 앵커(#about …)로 바로 내려간다. 기획안: 「K예술영재_홍보사이트_기획안_Ver.1.1_20261201.hwpx」(11-27 피드백 반영).
+     페이지 직접 편집의 페이지 이름은 home(예전 메인 index · 하위 페이지의 고친 글과 섞이지 않게) -->
+<body data-page="home">
 <header id="header"></header>
 <div id="allmenu"></div>
-<!-- ============ 표지 (시안 1, WBS 11.4) — 흰 머리 아래부터 ============ -->
+
+<!-- ============ 표지 — 사진(영상)은 관리자에서 올린 것 그대로(main.js). 가운데 슬로건, 왼쪽 아래 · 오른쪽 아래 기관 로고 ============ -->
 <section class="wait" id="hero">
-<h2 class="blind">메인비주얼 슬라이드</h2>
-<!-- 표지 슬라이드(.slide)와 분야 목록(.h-tabs 안 단추)은 assets/js/main.js가 만든다 — 관리자 페이지 「표지 사진」에서 올린 사진, 없으면 main.css의 기본 사진 -->
+<h2 class="blind">표지</h2>
 <div class="hero-in">
 <div class="mn-in">
 <div class="mn-tt">
-<h1 data-e="k1" class="h-title">K예술영재 프로젝트</h1>
-<p data-e="k2" class="mn-sub">음악 · 무용 · 전통예술 · 미술, 네 분야 예술영재의 <br/>가능성을 발견하고 키우는 1년의 여정</p>
-<a data-e="k3" data-et="" class="mn-more" href="about.html">자세히 보기 <span aria-hidden="true">›</span></a>
+<h1 data-e="k1" class="h-title">K예술영재 프로젝트, <br/>예술로 꿈꾸고, 무대 위에서 성장합니다</h1>
+<p data-e="k2" class="mn-sub">Dreaming through Art, Growing on Stage.</p>
 </div>
 <div aria-label="표지 분야" class="h-tabs" role="group"></div>
-<!-- 기관 흰색 로고 두 개 — 「주최」「주관」 글자는 뺌(2026-11-04 사용자). 로고 안에 기관 이름이 있음 -->
 <div class="h-logos"><span class="h-lg"><img alt="문화체육관광부" class="lg-mcst" src="assets/img/logo-mcst-w.png"/></span><span class="h-lg"><img alt="한국예술영재교육연구원" class="lg-kniga" src="assets/img/logo-kriga-w.png"/></span></div>
+<a aria-label="프로젝트 소개로" class="h-down" href="#intro"><span aria-hidden="true">SCROLL</span></a>
 </div>
 </div>
 </section>
-<!-- ============ 소개 ============ -->
-<section data-sec="s1" id="about">
-<div class="mn-in mn-ab">
-<p data-e="k4" class="mn-lead" data-k="index.about.9" data-rv="">예술영재의 <em class="mark">가능성</em>을<br/>발견하고 키우는<br/>가장 긴 호흡의 여정</p>
-<div class="mn-ab-tx" data-d="1" data-rv="">
-<p data-e="k5" data-k="index.about.10">K예술영재 프로젝트는 음악 · 무용 · 전통예술 · 미술 네 분야의 예술영재를 발굴하고, 분야별 워크숍과 심화 멘토링, 겨울캠프로 이어지는 성장 과정을 운영합니다.</p>
-<p data-e="k6" data-k="index.about.11">한 해의 성과는 다음 해 교육과정 설계의 근거가 됩니다.</p>
-<a data-e="k7" data-et="" class="lnk" href="about.html">사업소개 보기<svg aria-hidden="true"><use href="assets/img/doodles.svg#loop"></use></svg></a>
+
+<main>
+<!-- ============ 프로젝트 소개 · 홍보영상 ============ -->
+<section class="op-intro" id="intro">
+<div class="op-in op-intro-in">
+<p data-e="k3" class="op-en" data-rv="">K-Arts Gifted Youth Project</p>
+<h2 data-e="k4" class="op-quote" data-d="1" data-rv="">‘K예술영재 프로젝트, 재능을 넘어 자신만의 무대를 만드는 예술가로’</h2>
+<p data-e="k5" class="op-lead" data-d="2" data-rv=""><b>K예술영재 프로젝트</b>는 예술적 잠재력을 가진 청소년을 발굴하여, 단계별 집중 교육과 전문 무대 경험을 통해 스스로 예술적 정체성을 찾고 미래 예술인재로 성장할 수 있도록 지원합니다.</p>
+<a data-e="k6" data-et="" class="lnk" data-d="3" data-rv="" href="#about">사업소개 보기<svg aria-hidden="true"><use href="assets/img/doodles.svg#loop"></use></svg></a>
+</div>
+</section>
+<!-- 홍보영상 — 영상 주소는 assets/js/home.js의 VIDEO_ID(유튜브). 비어 있으면 「영상 준비 중」 -->
+<section class="op-video" id="video">
+<div class="op-in op-video-in">
+<p data-e="k7" class="op-vlabel" data-rv="">VIDEO</p>
+<div class="op-player" data-rv=""></div>
+</div>
+</section>
+
+<!-- ============ 01 사업소개 — 추진목표 · 추진체계 · 추진방법 (연간로드맵은 2026-12-01 사용자 결정으로 뺌) ============ -->
+<section class="op-sec" id="about">
+<div class="op-in">
+<div class="op-hd" data-rv=""><span class="op-no">01</span><p data-e="k8" class="op-kick">ABOUT</p><h2 data-e="k9">사업소개</h2></div>
+
+<div data-sec="s1" class="p1-sec op-blk" id="goal">
+<div class="p1-h"><h3 data-e="k10">추진목표</h3></div>
+<div class="op-goal">
+<p data-e="k11" class="op-goal-ld" data-rv="">‘재능 있는 아이’에서 <b>‘자신의 예술적 정체성을 갖고 미래를 준비하는 아티스트’</b>로의 전환점 제공</p>
+<ol class="op-stairs">
+<li data-rv=""><small data-e="k12">01</small><strong data-e="k13">발굴</strong><p data-e="k14">전국의 잠재력 있는 예술영재 조기 발굴</p></li>
+<li data-d="1" data-rv=""><small data-e="k15">02</small><strong data-e="k16">육성</strong><p data-e="k17">워크숍-멘토링-겨울캠프로 이어지는 단계별 커리큘럼으로 실기 역량과 예술적 정체성 동시 성장</p></li>
+<li data-d="2" data-rv=""><small data-e="k18">03</small><strong data-e="k19">확산</strong><p data-e="k20">교육기회 확대 및 데이터 기반 성과관리로 정책 수립 기여</p></li>
+</ol>
+</div>
+</div>
+
+<div data-sec="s2" class="p1-sec op-blk" id="system">
+<div class="p1-h"><h3 data-e="k21">추진체계</h3></div>
+<div class="op-sys" data-rv="">
+<div class="op-org"><span data-e="k22" class="op-role">주최</span><img alt="문화체육관광부" class="op-lg-mcst" src="assets/img/logo-mcst.png"/></div>
+<div class="op-org"><span data-e="k23" class="op-role">주관</span><img alt="한국예술영재교육연구원" class="op-lg-kriga" src="assets/img/logo-kriga.png"/></div>
+<ul data-list="l9" class="op-fields">
+<li><div class="wk-ph op-ph" data-photo="ab-music"></div><b data-ei="1">음악</b></li>
+<li><div class="wk-ph op-ph" data-photo="ab-dance"></div><b data-ei="1">무용</b></li>
+<li><div class="wk-ph op-ph" data-photo="ab-trad"></div><b data-ei="1">전통예술</b></li>
+<li><div class="wk-ph op-ph" data-photo="ab-art"></div><b data-ei="1">미술</b></li>
+</ul>
+</div>
+</div>
+
+<div data-sec="s3" class="p1-sec op-blk" id="method">
+<div class="p1-h"><h3 data-e="k24">추진방법</h3></div>
+<ol class="op-steps">
+<li data-rv=""><span data-e="k25" class="op-sn">1</span><h4 data-e="k26">참가자 모집</h4><p data-e="k27">프로젝트 참가자를 모집합니다.</p><ul><li data-e="k28">모집공고</li><li data-e="k29">1차 서류심사</li><li data-e="k30">2차 동영상심사</li></ul></li>
+<li data-d="1" data-rv=""><span data-e="k31" class="op-sn">2</span><h4 data-e="k32">분야별 워크숍</h4><p data-e="k33">분야별 집중 워크숍을 운영합니다.</p><ul><li data-e="k34">분야별 집중 워크숍(7-8월)</li><li data-e="k35">워크숍 중심 성장 평가</li><li data-e="k36">마스터특강, 즉흥연주 등</li><li data-e="k37">심화과정 연계 대상 선정</li></ul></li>
+<li data-d="2" data-rv=""><span data-e="k38" class="op-sn">3</span><h4 data-e="k39">심화멘토링</h4><p data-e="k40">선정된 참가자에게 맞춤형 심화 멘토링을 운영합니다.</p><ul><li data-e="k41">개인 수준별 맞춤 코칭</li><li data-e="k42">크로스오버 프로젝트 코칭</li><li data-e="k43">온·오프라인 멘토링</li></ul></li>
+<li data-d="3" data-rv=""><span data-e="k44" class="op-sn">4</span><h4 data-e="k45">겨울캠프</h4><p data-e="k46">네 분야가 함께하는 합숙형 심화 페스티벌을 엽니다.</p><ul><li data-e="k47">정상급 아티스트 마스터클래스</li><li data-e="k48">크로스오버 프로젝트 최종 공연</li><li data-e="k49">예술가 마인드셋 트레이닝</li><li data-e="k50">하이라이트 갈라 공연 등</li></ul></li>
+<li data-d="4" data-rv=""><span data-e="k51" class="op-sn">5</span><h4 data-e="k52">성과공유</h4><p data-e="k53">교육 성과를 공유하고, 더 많은 예술영재에게 성장의 기회를 제공합니다.</p><ul><li data-e="k54">데이터기반 성과 아카이빙</li><li data-e="k55">성장 다큐멘터리 제작</li><li data-e="k56">Alumni 네트워크</li></ul></li>
+</ol>
 </div>
 </div>
 </section>
-<!-- ============ 여정 — 세 단계를 가로 세 칸으로(2026-11-09 사용자 · WBS 20.2, 휴대폰은 위아래). 사진 · 제목 · 링크 모두 그 페이지로, 키보드는 링크(.lnk)로만 멈춘다 ============ -->
-<section data-sec="s2" id="journey">
-<div class="mn-in mn-jy-hd" data-rv="">
-<span data-e="k30" data-et="" class="kick"><svg aria-hidden="true"><use href="assets/img/doodles.svg#scr"></use></svg>프로그램</span>
-<h2 data-e="k31">세 단계의 성장 과정</h2>
-</div>
-<div class="mn-in mn-jy">
-<!-- 손그림 점선 길 — 1 → 2, 2 → 3. 좌표는 1440 화면의 여정 칸(1290 × 1440) 기준이고 칸 크기에 맞춰 늘어난다 -->
-<svg aria-hidden="true" class="mn-path mn-path-1" data-rv="" preserveAspectRatio="none" viewBox="855 320 385 190"><path d="M870 330C860 390 930 420 965 385C995 355 955 325 940 360C920 410 1020 455 1110 440C1180 428 1200 470 1215 488"></path><path class="mn-dot" d="M1222 494h0"></path></svg>
-<svg aria-hidden="true" class="mn-path mn-path-2" data-rv="" preserveAspectRatio="none" viewBox="195 820 390 200"><path d="M215 830C205 890 275 925 310 890C340 860 300 830 285 865C265 915 365 960 455 950C525 942 545 980 560 1000"></path><path class="mn-dot" d="M567 1006h0"></path></svg>
-<div class="mn-step" data-rv="">
-<a aria-hidden="true" class="mn-ph" href="programs.html" tabindex="-1"><i data-photo="step1"></i></a>
-<div class="mn-tx">
-<span data-e="k8" data-et="" class="kick"><svg aria-hidden="true"><use href="assets/img/doodles.svg#scr"></use></svg>STEP 01</span>
-<h3><a data-e="k9" data-et="" href="programs.html" tabindex="-1">워크숍</a></h3>
-<p data-e="k11">예술적 역량과 표현력을 키우는 집중 과정</p>
-<a data-e="k12" data-et="" class="lnk" href="programs.html">워크숍 보기<svg aria-hidden="true"><use href="assets/img/doodles.svg#loop"></use></svg></a>
+
+<!-- ============ 02 모집 및 선발 — 오른쪽 위 연도 선택 + 모집요강 내려받기(관리자 「모집요강」에 올린 그 연도 파일, recruit.js) ============ -->
+<section class="op-sec op-tint" id="recruit">
+<div class="op-in">
+<div class="op-hd op-hd-r" data-rv=""><span class="op-no">02</span><p data-e="k57" class="op-kick">RECRUIT</p><h2 data-e="k58">모집 및 선발</h2>
+<div class="op-yr">
+<label class="blind" for="op-year">연도 선택</label>
+<select id="op-year"><option value="2026">2026</option><option value="2027">2027</option></select>
+<div data-year-for="2026"><div class="rc-guide" data-guide-year="2026" hidden></div></div>
+<div data-year-for="2027" hidden><div class="rc-guide" data-guide-year="2027" hidden></div></div>
 </div>
 </div>
-<div class="mn-step mn-r" data-rv="">
-<a aria-hidden="true" class="mn-ph" href="mentoring.html" tabindex="-1"><i data-photo="step2"></i></a>
-<div class="mn-tx">
-<span data-e="k13" data-et="" class="kick"><svg aria-hidden="true"><use href="assets/img/doodles.svg#scr"></use></svg>STEP 02</span>
-<h3><a data-e="k14" data-et="" href="mentoring.html" tabindex="-1">심화 멘토링</a></h3>
-<p data-e="k16">분야별 전문 교강사 맞춤형 심화 멘토링</p>
-<a data-e="k17" data-et="" class="lnk" href="mentoring.html">심화 멘토링 보기<svg aria-hidden="true"><use href="assets/img/doodles.svg#loop"></use></svg></a>
+<!-- 해마다 option 하나와 data-year 칸 하나를 더한다 -->
+<div class="op-year" data-year="2026">
+<div data-sec="s4" class="p1-sec op-blk">
+<div class="p1-h"><h3 data-e="k59">2026 선발개요</h3></div>
+<dl data-list="l1" class="op-dl" data-rv="">
+<div><dt data-ei="1">모집분야</dt><dd data-ei="2">음악, 무용, 전통예술, 미술</dd></div>
+<div><dt data-ei="1">지원자격</dt><dd data-ei="2">전국 예술 영재<br/>(단, 한국예술종합학교 부설 한국예술영재교육원 2026학년도 재원생 지원 불가)</dd></div>
+<div><dt data-ei="1">지원방법</dt><dd data-ei="2">분야별 제출 서류 작성 후 기한 내 등기우편 제출</dd></div>
+<div><dt data-ei="1">참가비</dt><dd data-ei="2">무료(교통비, 숙박비 개인부담)</dd></div>
+<div><dt data-ei="1">문의</dt><dd data-ei="2">K예술영재 프로젝트 사무국(kgifted2026@naver.com)</dd></div>
+</dl>
 </div>
-</div>
-<div class="mn-step" data-rv="">
-<a aria-hidden="true" class="mn-ph" href="camp.html" tabindex="-1"><i data-photo="step3"></i></a>
-<div class="mn-tx">
-<span data-e="k18" data-et="" class="kick"><svg aria-hidden="true"><use href="assets/img/doodles.svg#scr"></use></svg>STEP 03</span>
-<h3><a data-e="k19" data-et="" href="camp.html" tabindex="-1">겨울캠프</a></h3>
-<p data-e="k21">네 분야가 함께하는 예술영재 페스티벌</p>
-<a data-e="k22" data-et="" class="lnk" href="camp.html">겨울캠프 보기<svg aria-hidden="true"><use href="assets/img/doodles.svg#loop"></use></svg></a>
+<div data-sec="s5" class="p1-sec op-blk rc-sec">
+<div class="p1-h"><h3 data-e="k60">분야별 모집 요강</h3></div>
+<div class="rc-box">
+<div data-list="l2" class="rc-cards">
+<div class="rc-card" data-d="0" data-rv=""><h3 data-ei="1">음악</h3><dl><dt data-ei="2">세부전공</dt><dd data-ei="3">기악 — 피아노, 바이올린, 비올라, 첼로</dd><dt data-ei="4">모집대상</dt><dd data-ei="5">2009. 1. 1. ~ 2016. 12. 31. 출생</dd><dt data-ei="6">선발방식</dt><dd data-ei="7">지원서, 자기소개서, 실기 동영상</dd><dt data-ei="8">실기 동영상</dt><dd data-ei="9">자유곡 1곡(10분 내외)</dd></dl></div>
+<div class="rc-card" data-d="1" data-rv=""><h3 data-ei="1">무용</h3><dl><dt data-ei="2">세부전공</dt><dd data-ei="3">발레</dd><dt data-ei="4">모집대상</dt><dd data-ei="5">2010. 1. 1. ~ 2015. 12. 31. 출생</dd><dt data-ei="6">선발방식</dt><dd data-ei="7">지원서, 자기소개서, 실기 동영상</dd><dt data-ei="8">실기 동영상</dt><dd data-ei="9">바 워크 · 센터 워크(10분 이내), 자유작품 1개</dd></dl></div>
+<div class="rc-card" data-d="2" data-rv=""><h3 data-ei="1">전통예술</h3><dl><dt data-ei="2">세부전공</dt><dd data-ei="3">기악 — 가야금, 거문고, 해금, 타악<br/>성악 — 판소리<br/>연희</dd><dt data-ei="4">모집대상</dt><dd data-ei="5">2009. 1. 1. ~ 2015. 12. 31. 출생</dd><dt data-ei="6">선발방식</dt><dd data-ei="7">지원서, 자기소개서, 실기 동영상</dd><dt data-ei="8">실기 동영상</dt><dd data-ei="9">전공별 1곡 또는 자유 구성(5분 내외)</dd></dl></div>
+<div class="rc-card" data-d="3" data-rv=""><h3 data-ei="1">미술</h3><dl><dt data-ei="2">세부전공</dt><dd data-ei="3">시각예술</dd><dt data-ei="4">모집대상</dt><dd data-ei="5">2010. 1. 1. ~ 2013. 12. 31. 출생</dd><dt data-ei="6">선발방식</dt><dd data-ei="7">지원서, 지원에세이, 포트폴리오</dd><dt data-ei="8">포트폴리오</dt><dd data-ei="9">완성작품 5쪽 + 작업과정 5쪽(A4, 인쇄 6부)</dd></dl></div>
 </div>
 </div>
 </div>
-</section>
-<!-- ============ 모집 띠 — 사진 + 흰 반투명 판 (2026-11-30 갤러리 띠로 바꿨다가 2026-12-01 사용자 요청으로 되살림, WBS 24.2) ============ -->
-<section data-sec="s3" data-photo="recruit" id="recruit">
-<div class="mn-in">
-<div class="mn-rc-pn" data-rv="">
-<span data-e="k23" data-et="" class="kick"><svg aria-hidden="true"><use href="assets/img/doodles.svg#scr"></use></svg>모집 및 선발</span>
-<h2 data-e="k24">연도별 선발 개요를<br/>한눈에 확인하세요</h2>
-<p data-e="k25">분야별 모집 대상과 선발 절차, 일정을 안내합니다.</p>
-<a data-e="k26" data-et="" class="lnk" href="recruit.html">2026 선발 개요 보기<svg aria-hidden="true"><use href="assets/img/doodles.svg#loop"></use></svg></a>
+</div>
+<div class="op-year" data-year="2027" hidden>
+<p data-e="k61" class="rc-wait op-wait">2027년 모집요강 추후 공지</p>
 </div>
 </div>
 </section>
-<!-- ============ 소식 ============ -->
-<section data-sec="s4" id="news">
-<div class="mn-in mn-nw">
-<div class="mn-nw-hd" data-rv="">
-<span data-e="k27" data-et="" class="kick"><svg aria-hidden="true"><use href="assets/img/doodles.svg#scr"></use></svg>공지 · 언론홍보</span>
-<h2 data-e="k28">소식</h2>
-<a data-e="k29" data-et="" class="lnk" href="news.html">전체 보기<svg aria-hidden="true"><use href="assets/img/doodles.svg#loop"></use></svg></a>
+
+<!-- ============ 03 프로그램 — 사진과 제목만 (2026-12-01 사용자). 사진은 페이지 직접 편집에서 바꾼다(사이트 사진 자리) ============ -->
+<section class="op-sec" id="programs">
+<div class="op-in">
+<div class="op-hd" data-rv=""><span class="op-no">03</span><p data-e="k62" class="op-kick">PROGRAMS</p><h2 data-e="k63">프로그램</h2></div>
+
+<div data-sec="s6" class="op-blk op-prog" id="workshop">
+<h3 data-e="k64" class="op-pt" data-rv="">분야별 워크숍</h3>
+<div class="op-field" data-rv=""><p data-e="k65" class="op-fname">음악</p>
+<ul data-list="l3" class="op-cards">
+<li><div class="wk-ph op-ph" data-photo="mu1"></div><b data-ei="1">전공별 1:1 레슨</b></li>
+<li><div class="wk-ph op-ph" data-photo="mu2"></div><b data-ei="1">마스터클래스 · 특강</b></li>
+<li><div class="wk-ph op-ph" data-photo="mu3"></div><b data-ei="1">연주회</b></li>
+</ul></div>
+<div class="op-field" data-rv=""><p data-e="k66" class="op-fname">무용</p>
+<ul data-list="l4" class="op-cards">
+<li><div class="wk-ph op-ph" data-photo="da1"></div><b data-ei="1">발레 클라스</b></li>
+<li><div class="wk-ph op-ph" data-photo="da2"></div><b data-ei="1">발레 레퍼토리</b></li>
+<li><div class="wk-ph op-ph" data-photo="da3"></div><b data-ei="1">발레 클라스의 역사</b></li>
+<li><div class="wk-ph op-ph" data-photo="da4"></div><b data-ei="1">피지컬 트레이닝</b></li>
+</ul></div>
+<div class="op-field" data-rv=""><p data-e="k67" class="op-fname">전통예술</p>
+<ul data-list="l5" class="op-cards">
+<li><div class="wk-ph op-ph" data-photo="tr1"></div><b data-ei="1">전공 실기</b></li>
+<li><div class="wk-ph op-ph" data-photo="tr2"></div><b data-ei="1">전공 심화</b></li>
+<li><div class="wk-ph op-ph" data-photo="tr3"></div><b data-ei="1">신체·음악 표현</b></li>
+<li><div class="wk-ph op-ph" data-photo="tr4"></div><b data-ei="1">소리 탐색 및 창작</b></li>
+<li><div class="wk-ph op-ph" data-photo="tr5"></div><b data-ei="1">현장 체험</b></li>
+</ul></div>
+<div class="op-field" data-rv=""><p data-e="k68" class="op-fname">미술</p>
+<ul data-list="l6" class="op-cards">
+<li><div class="wk-ph op-ph" data-photo="ar1"></div><b data-ei="1">관찰과 탐구</b></li>
+<li><div class="wk-ph op-ph" data-photo="ar2"></div><b data-ei="1">예술가 특강 및 창작 실습</b></li>
+<li><div class="wk-ph op-ph" data-photo="ar3"></div><b data-ei="1">주제 탐색 및 작품 구상</b></li>
+<li><div class="wk-ph op-ph" data-photo="ar4"></div><b data-ei="1">개별 작품 제작</b></li>
+<li><div class="wk-ph op-ph" data-photo="ar5"></div><b data-ei="1">작품 발표 및 공유</b></li>
+</ul></div>
 </div>
-<!-- 공지사항 · 언론홍보를 섞은 최신 4개는 assets/js/main.js가 data/posts.json으로 채운다 -->
-<ul class="mn-nw-list" data-board="latest" data-d="1" data-rv=""></ul>
+
+<div data-sec="s7" class="op-blk op-prog" id="mentoring">
+<h3 data-e="k69" class="op-pt" data-rv="">심화 멘토링</h3>
+<ul data-list="l7" class="op-cards op-tags" data-rv="">
+<li><div class="wk-ph op-ph" data-photo="me1"></div><b data-ei="1">#전공실기 1:1 심화</b></li>
+<li><div class="wk-ph op-ph" data-photo="me2"></div><b data-ei="1">#공연·창작 활동</b></li>
+<li><div class="wk-ph op-ph" data-photo="me3"></div><b data-ei="1">#크로스오버 프로젝트</b></li>
+</ul>
+</div>
+
+<div data-sec="s8" class="op-blk op-prog" id="camp">
+<h3 data-e="k70" class="op-pt" data-rv="">겨울캠프</h3>
+<ul data-list="l8" class="op-cards op-tags" data-rv="">
+<li><div class="wk-ph op-ph" data-photo="ca1"></div><b data-ei="1">#정상급 아티스트 마스터클래스</b></li>
+<li><div class="wk-ph op-ph" data-photo="ca2"></div><b data-ei="1">#국내외 거장 협연</b></li>
+<li><div class="wk-ph op-ph" data-photo="ca3"></div><b data-ei="1">#하이라이트 갈라 공연</b></li>
+<li><div class="wk-ph op-ph" data-photo="ca4"></div><b data-ei="1">#예술가 마인드셋 트레이닝</b></li>
+</ul>
+</div>
 </div>
 </section>
+
+<!-- ============ 04 소식 — 공지사항 · 언론홍보 최신 카드(home.js가 data/posts.json으로 채운다). 목록 전체는 소식 페이지 ============ -->
+<section class="op-sec op-tint" id="news">
+<div class="op-in">
+<div class="op-hd op-hd-r" data-rv=""><span class="op-no">04</span><p data-e="k71" class="op-kick">NEWS</p><h2 data-e="k72">소식</h2>
+<a data-e="k73" data-et="" class="lnk" href="news.html">전체 보기<svg aria-hidden="true"><use href="assets/img/doodles.svg#loop"></use></svg></a>
+</div>
+<div class="op-news" data-board="cards"></div>
+</div>
+</section>
+
+<!-- ============ 함께하는 기관 — 로고가 왼쪽으로 천천히 흐른다(home.js가 한 벌 더 붙인다) ============ -->
+<section aria-label="함께하는 기관" class="op-orgs">
+<div class="op-marq"><ul class="op-marq-t">
+<li><img alt="문화체육관광부" class="lg-a" src="assets/img/logo-mcst.png"/></li>
+<li><img alt="한국예술영재교육연구원" class="lg-b" src="assets/img/logo-kriga.png"/></li>
+<li><img alt="한국예술종합학교" class="lg-c" src="assets/img/logo-karts.png"/></li>
+</ul></div>
+</section>
+</main>
+
 <footer id="footer"></footer>
 <script src="assets/js/common.js"></script>
 <script src="assets/js/richtext.js"></script>
 <script src="assets/js/board.js"></script>
 <script src="assets/js/content.js"></script>
 <script src="assets/js/photos.js"></script>
+<script src="assets/js/recruit.js"></script>
 <script src="assets/js/main.js"></script>
+<script src="assets/js/home.js"></script>
 </body>
 </html>
