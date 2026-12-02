@@ -431,3 +431,120 @@ body[data-page="home"] #footer{margin-top:0}
   #mentoring .op-tags > li:first-child{grid-column:1 / -1}
   .op-prog .op-cards > li > b,.op-prog .op-cards > li:not(:first-child) > b,.op-prog .op-cards > li:last-child > b,.op-prog .op-tags > li > b,.op-prog .op-tags > li:first-child > b{left:12px;right:12px;bottom:10px;font-size:14px}
 }
+
+/* 표지 배경 — 학생 얼굴이 또렷이 보이지 않게 흐림 + 어둡게 + 살짝 남색 톤, 그 위 고운 점무늬 (2026-12-02 사용자, WBS 25.12)
+   흐림 가장자리가 비치지 않게 사진 칸을 조금 넓힌다. 글자 · 로고(.hero-in)는 그대로 또렷 */
+#hero .slide::before,#hero .slide .fg{inset:-24px;filter:blur(6px) saturate(.85) brightness(.85)}
+#hero .slide .vid{inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px);filter:blur(6px) saturate(.85) brightness(.85)}
+#hero .slide::after{background:
+  radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.2px) 0 0/4px 4px,
+  linear-gradient(180deg,rgba(20,24,48,.35),rgba(20,24,48,.15) 40%,rgba(20,24,48,.45)),
+  linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,0) 50%)}
+@media(max-width:768px){#hero .slide::before,#hero .slide .fg,#hero .slide .vid{filter:blur(4px) saturate(.85) brightness(.85)}}
+
+/* ==== 한 화면씩 나눈 메인 (2026-12-02 사용자, WBS 25.13) ====
+   표지(전체 화면) → 프로젝트 소개 + 홍보영상 → 01 사업소개 · 추진목표 → 추진체계 + 추진방법 → 02 모집 및 선발
+   → 03 프로그램 · 분야별 워크숍 → 심화 멘토링 + 겨울캠프 → 04 소식 · 기관 · 바닥(내용대로).
+   PC(1025px 이상 · 높이 600px 이상)에서만 화면 높이에 맞추고, 그보다 작으면 예전처럼 내용대로 흐른다.
+   묶음은 .op-scr(main.html) — 스크롤 단위(main.js UNITS)와 같다 */
+#hero{height:100vh;min-height:calc(560px + var(--hd))}
+@supports (height:100svh){ #hero{height:100svh} }
+@media (min-width:1025px) and (min-height:600px){
+  body[data-page="home"]{--scr:calc(100vh - var(--hd))}
+  @supports (height:100svh){ body[data-page="home"]{--scr:calc(100svh - var(--hd))} }
+
+  /* 프로젝트 소개 + 홍보영상 = 한 화면 */
+  .op-intro{display:flex;align-items:center;justify-content:center;height:calc(var(--scr) * .46);padding:0}
+  .op-en{font-size:clamp(34px,min(4.4vw,7.4vh),70px)}
+  .op-quote{margin-top:clamp(10px,2vh,22px);font-size:clamp(17px,min(1.6vw,3vh),24px)}
+  .op-lead{margin-top:clamp(8px,1.4vh,16px);font-size:clamp(14px,min(1.15vw,2.2vh),17px);line-height:1.75}
+  .op-intro .lnk{margin-top:clamp(12px,2.2vh,26px)}
+  .op-video .op-player{height:calc(var(--scr) * .54)}
+
+  /* 01 · 03 영역 — 묶음마다 한 화면 */
+  #about,#programs{padding:0}
+  .op-scr{display:flex;flex-direction:column;justify-content:center;min-height:var(--scr);padding:clamp(18px,3vh,40px) 0;box-sizing:border-box}
+  .op-scr .op-hd,#recruit .op-hd{margin-bottom:clamp(18px,3.4vh,44px);padding-bottom:clamp(12px,2vh,22px)}
+  .op-scr .op-no,#recruit .op-no{font-size:clamp(52px,8vh,84px)}
+  .op-scr .p1-sec{margin-top:0}
+  .op-scr .p1-sec + .p1-sec{margin-top:clamp(22px,4vh,48px)}
+
+  /* 추진목표 */
+  .op-stairs{margin-top:clamp(20px,4vh,48px)}
+  .op-stairs > li:nth-child(1){min-height:calc(var(--scr) * .34)}
+  .op-stairs > li:nth-child(2){min-height:calc(var(--scr) * .34 + 60px)}
+  .op-stairs > li:nth-child(3){min-height:calc(var(--scr) * .34 + 120px)}
+
+  /* 추진체계 + 추진방법 */
+  .op-org{padding:10px 24px 10px 14px}
+  .op-org + .op-org{margin-top:22px}
+  .op-org + .op-org::before{top:-23px;height:22px}
+  .op-fields{margin-top:22px;padding-top:26px;gap:14px}
+  .op-fields::before{top:12px;height:14px}
+  .op-fields::after{height:12px}
+  .op-fields .op-ph{aspect-ratio:auto;height:calc(var(--scr) * .12)}
+  .op-fields b{margin-top:8px;font-size:16px}
+  .op-steps > li{padding:clamp(14px,2.4vh,26px) 18px}
+  .op-steps h4{margin-top:clamp(8px,1.6vh,18px);font-size:clamp(16px,2.6vh,20px)}
+  .op-steps ul{margin-top:clamp(8px,1.4vh,16px);padding-top:clamp(8px,1.4vh,14px);gap:4px}
+  .op-steps ul li{font-size:clamp(13px,2vh,14.5px)}
+
+  /* 02 모집 및 선발 = 한 화면 — 선발개요(왼쪽) · 분야별 모집 요강(오른쪽) 나란히 */
+  #recruit{padding:0}
+  #recruit > .op-in{display:flex;flex-direction:column;justify-content:center;min-height:var(--scr);padding:clamp(18px,3vh,40px) 0;box-sizing:border-box}
+  #recruit .op-year:not([hidden]){display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,3vw,56px);align-items:start}
+  #recruit .op-year > .p1-sec{display:block;margin:0}
+  #recruit .op-year > .p1-sec > .p1-h{margin-bottom:clamp(12px,2vh,22px)}
+  #recruit .rc-cards{--rc-w:calc((100% - var(--rc-gap)) / 1.6)}
+  #recruit .op-year:not([hidden]){grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+  #recruit .op-dl{padding:2px 24px}
+  #recruit .op-dl > div{grid-template-columns:128px minmax(0,1fr);gap:12px;padding:clamp(7px,1.4vh,14px) 0}
+  #recruit .op-dl dt{gap:10px;font-size:15px}
+  #recruit .op-dl dt::before{width:30px;height:30px;background-size:16px}
+  #recruit .op-dl dd{font-size:clamp(13.5px,2.1vh,15.5px);line-height:1.55}
+  #recruit .rc-card{padding:clamp(14px,2.4vh,26px) 22px}
+  #recruit .rc-card h3{font-size:clamp(19px,3vh,24px)}
+  #recruit .rc-card dl{margin-top:clamp(8px,1.6vh,18px)}
+  #recruit .rc-card dt,#recruit .rc-card dd{padding:clamp(6px,1.1vh,12px) 0}
+  #recruit .rc-card dd{font-size:14px;line-height:1.5}
+  #recruit .rc-chips span{padding:2px 9px;font-size:13px}
+  #recruit .rc-flow span{padding:3px 9px 3px 5px;font-size:13px}
+  #recruit .rc-nav{margin-top:12px}
+  #recruit .rc-nav button{width:40px;height:40px}
+  .op-scr .op-hd,#recruit .op-hd{margin-bottom:clamp(14px,3vh,44px)}
+  /* 03 프로그램 · 분야별 워크숍 = 한 화면, 네 분야 줄 높이를 화면에 맞춤 */
+  .op-scr .op-pt{font-size:clamp(20px,3.4vh,28px)}
+  /* 화면 높이를 고정하고 남는 높이를 분야 줄 · 사진 상자가 나눠 가짐 */
+  .op-scr:has(#workshop),.op-scr:has(#mentoring){height:var(--scr)}
+  #workshop,#mentoring,#camp{flex:1 1 0;min-height:0;display:flex;flex-direction:column}
+  #workshop .op-field{flex:1 1 0;min-height:0;padding:clamp(6px,1.2vh,14px) 0;gap:24px;align-items:stretch}
+  #workshop .op-field:first-of-type{margin-top:clamp(8px,1.6vh,18px)}
+  #workshop .op-fname{align-self:center}
+  #workshop .op-cards{height:auto;min-height:0;margin-top:0}
+  /* 심화 멘토링 + 겨울캠프 = 한 화면 */
+  #mentoring + #camp{margin-top:clamp(14px,2.6vh,30px)}
+  .op-scr .op-tags{flex:1 1 0;height:auto;min-height:0;margin-top:clamp(8px,1.6vh,16px)}
+  .op-prog + .op-prog{margin-top:0}
+}
+/* 높이가 낮은 노트북(800px 이하) — 모집 및 선발 · 추진체계를 한 화면에 넣으려고 더 줄임 */
+@media (min-width:1025px) and (min-height:600px) and (max-height:800px){
+  #recruit .rc-flow{flex-wrap:nowrap;gap:3px}
+  #recruit .rc-flow .ar{font-size:11px}
+  #recruit .rc-flow span{padding:2px 7px 2px 4px;font-size:12px;white-space:nowrap}
+  #recruit .rc-flow span::before{width:16px;height:16px;font-size:10px}
+  #recruit .rc-card h3{gap:10px}
+  #recruit .rc-card h3::before{transform:scale(.8);margin:-4px}
+  #recruit .rc-chips span{padding:1px 8px;font-size:12.5px}
+  #recruit .rc-chips{gap:4px}
+  #recruit .op-hd .op-no{font-size:48px}
+  #recruit .op-hd h2{font-size:30px}
+  .op-fields .op-ph{height:calc(var(--scr) * .1)}
+  .op-steps > li{padding:12px 16px}
+  .op-steps h4{margin-top:6px}
+  .op-scr,#recruit > .op-in{padding:10px 0}
+  #recruit .op-hd{margin-bottom:12px;padding-bottom:10px}
+  #recruit .op-year > .p1-sec > .p1-h{margin-bottom:10px}
+  #recruit .rc-nav{margin-top:8px}
+  .op-org + .op-org{margin-top:16px}
+  .op-org + .op-org::before{top:-17px;height:16px}
+}
