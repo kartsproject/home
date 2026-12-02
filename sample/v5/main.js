@@ -333,7 +333,7 @@ const CONTENT_YEAR = "2026";
       const url = n.url || CONFIG.newsUrl || '#';
       const ext = press && isRealUrl(url) ? ' target="_blank" rel="noopener"' : '';
       return '<article class="ncard glass ncard--' + (press ? 'press' : 'notice') + '">' +
-        '<p class="ncard__meta"><span class="ncard__badge">' + label + '</span><span class="ncard__src">' + label + ' · ' + esc(n.source || (press ? '언론사' : '사무국')) + '</span></p>' +
+        '<p class="ncard__meta"><span class="ncard__badge">' + label + '</span><span class="ncard__src">' + esc(n.source || (press ? '언론사' : '사무국')) + '</span></p>' +
         '<h3 class="ncard__t">' + esc(n.title) + '</h3>' +
         (!press && n.summary ? '<p class="ncard__s">' + esc(n.summary) + '</p>' : '') +
         '<p class="ncard__foot"><time datetime="' + esc(String(n.date).replace(/\./g, '-')) + '">' + esc(n.date) + '</time>' +
