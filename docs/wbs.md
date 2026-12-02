@@ -385,6 +385,7 @@
 | 24.2 | 「모집 및 선발」 메뉴 · 메인 모집 띠 되살리기 | site/assets/js/common.js · site/main.html · Photos.js 이름표 | 완료 |
 | 25 | **한 페이지 사이트**로 재구성 + 디자인 다듬기 (2026-12-01 사용자, 기획안 「K예술영재_홍보사이트_기획안_Ver.1.1_20261201.hwpx」 — 11-27 피드백 반영). 메인(main.html) 한 페이지에 표지 → 프로젝트 소개 · 홍보영상 → 01 사업소개(추진목표 · 추진체계 · 추진방법, 연간로드맵 없음) → 02 모집 및 선발(연도 선택 · 모집요강 내려받기 · 선발개요 · 분야별 모집 요강) → 03 프로그램(분야별 워크숍 · 심화 멘토링 · 겨울캠프 — 사진과 제목만) → 04 소식(최신 카드) → 기관 로고 띠. 머리 메뉴 · 전체메뉴는 영역 앵커, 지금 영역 표시 · 오른쪽 영역 점 | site/main.html · assets/css/home.css · assets/js/home.js · common.js(SITEMAP) · recruit.js(연도 칸) · annotate-edit.py(home) · Pages.js(PAGE_IDS_ home) · Photos.js(S-me1~3 · S-ca1~4) · img/logo-karts.png | 완료 (2026-12-01) — 페이지 직접 편집 이름은 **home**(예전 index · 하위 페이지의 고친 글은 posts.json에 남지만 새 메인에는 안 들어감). 확인 필요: 한예종 로고 원본 파일(피드백 PPT에서 오린 저해상도), 심화 멘토링 세 번째 해시태그(임시 「#크로스오버 프로젝트」), 예전 하위 페이지 파일(about · recruit · programs · mentoring · camp.html) 지울지 |
 | 25.1 | 홍보영상 주소 넣기(home.js `VIDEO_ID` = `nxjei3R0tZk`, 2026-12-02 사용자 — 시안과 같은 영상) · 작업 브랜치를 `home/kbrain`으로 바꿈(담당자 퇴사 예정, CLAUDE.md · decisions.md · wbs.md 표기) | site/assets/js/home.js · CLAUDE.md · docs | 완료 (2026-12-02) |
+| 25.2 | 홍보영상 영역 — 왼쪽 「VIDEO」 제목 숨김(편집 열쇠 k7 보존), 영상이 검은 영역 전체 폭(16:9, 최대 한 화면 높이)으로, 화면에 들어오면 소리 끈 채 자동 재생 · 반복(벗어나면 멈춤, 움직임 줄이기 설정이면 단추로만, 재생 단추는 대기 화면으로 남김) (2026-12-02 사용자) | site/assets/css/home.css · site/assets/js/home.js | 완료 (1280 · 375 — 전체 폭 · 자동 재생 · 가로 넘침 없음) |
 
 ---
 

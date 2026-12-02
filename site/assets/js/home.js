@@ -98,16 +98,38 @@
       b.setAttribute('aria-label', '홍보영상 재생');
       b.style.backgroundImage = 'url("https://i.ytimg.com/vi/' + VIDEO_ID + '/maxresdefault.jpg")';
       b.appendChild(el('span', 'op-play-i'));
-      b.addEventListener('click', function(){
-        var f = document.createElement('iframe');
-        f.src = 'https://www.youtube-nocookie.com/embed/' + VIDEO_ID + '?autoplay=1&rel=0';
-        f.title = 'K예술영재 프로젝트 홍보영상';
-        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-        f.setAttribute('allowfullscreen', '');
+      var YT = 'https://www.youtube-nocookie.com/embed/' + VIDEO_ID;
+      var frame = null;
+      function mount(auto){
+        if(frame) return;
+        frame = document.createElement('iframe');
+        /* 자동 재생은 브라우저 규칙상 소리를 끈 채로만 된다 — 영상의 스피커 단추로 소리를 켠다 (2026-12-02 사용자, WBS 25.2) */
+        frame.src = YT + (auto
+          ? '?autoplay=1&mute=1&loop=1&playlist=' + VIDEO_ID + '&playsinline=1&rel=0&enablejsapi=1'
+          : '?autoplay=1&rel=0&playsinline=1&enablejsapi=1');
+        frame.title = 'K예술영재 프로젝트 홍보영상';
+        frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        frame.setAttribute('allowfullscreen', '');
         player.textContent = '';
-        player.appendChild(f);
-      });
+        player.appendChild(frame);
+      }
+      function cmd(fn){
+        if(frame && frame.contentWindow){
+          try{ frame.contentWindow.postMessage(JSON.stringify({event:'command', func:fn, args:''}), '*'); }catch(e){}
+        }
+      }
+      b.addEventListener('click', function(){ mount(false); });
       player.appendChild(b);
+      /* 영역이 화면에 들어오면 자동 재생, 벗어나면 멈춤. 움직임 줄이기 설정이면 단추로만 */
+      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if(!reduceMotion && 'IntersectionObserver' in window){
+        new IntersectionObserver(function(es){
+          es.forEach(function(e){
+            if(e.isIntersecting){ if(frame) cmd('playVideo'); else mount(true); }
+            else cmd('pauseVideo');
+          });
+        }, {threshold: .35}).observe(player);
+      }
     }else{
       var w = el('div', 'op-play-wait');
       w.appendChild(el('span', 'op-play-i'));
