@@ -96,7 +96,7 @@ var SITEMAP = [
   }).join('');
   var allmenu = '<div class="inner"><div class="cols">'+cols+'</div>'+snsLinks('am-sns')+'</div>';
 
-  /* 푸터 (WBS 11.3 시안 1) — 검정 띠: 왼쪽 이름 · 기관 로고 두 개(2026-11-04), 오른쪽 문의 · 운영 · SNS 아이콘, 아래 © */
+  /* 푸터 (WBS 11.3 시안 1) — 검정 띠: 왼쪽 이름 · 기관 로고 두 개(2026-11-04), 오른쪽 문의 · 운영 · SNS 아이콘 */
   var footer =
   '<div class="inner ft-in">'+
     '<div class="ft-top">'+
@@ -110,7 +110,7 @@ var SITEMAP = [
         '<div><dt>SNS</dt><dd>'+snsLinks('ft-sns')+'</dd></div>'+
       '</dl>'+
     '</div>'+
-    '<p class="ft-copy">&copy; '+new Date().getFullYear()+' '+SITE.name+'</p>'+   /* 그해 연도 (2026-11-30) */
+    /* 아래 「© 연도 K예술영재 프로젝트」 줄은 2026-12-02 사용자 요청으로 뺌(WBS 25.15) */
   '</div>';
 
   function fill(id,html,tag,cls){

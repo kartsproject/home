@@ -240,12 +240,17 @@
 (function(){
   /* 넘기는 단위 — 내용 높이를 재서 한 번에 대체로 한 화면이 보이게 나눔 (2026-12-02 사용자, WBS 25.10).
      [선택자, 몇 번째(보이는 것 중)]. 01 · 02 · 03 · 04 영역 머리는 늘 한 단위의 시작이다 */
-  var UNITS=[   /* 한 화면씩 — 표지 · 소개+영상 · 01 추진목표 · 추진체계+추진방법 · 02 모집 및 선발 · 03 워크숍 · 멘토링+캠프 · 04 소식 (WBS 25.13) */
+  var UNITS=[   /* 한 화면씩 — 표지 · 소개+영상 · 01 추진목표+추진체계 · 추진방법 · 02 모집 및 선발 · 03 워크숍 · 멘토링+캠프 · 04 소식 (WBS 25.13) */
     ['#hero'],['#intro'],['.op-scr',0],['.op-scr',1],['#recruit'],['.op-scr',2],['.op-scr',3],['#news']
   ];
+  /* 브라우저가 예전 main.html(.op-scr 묶음이 없는 것)을 기억한 채 이 파일만 새로 받으면 01 · 03을 건너뛰었다(2026-12-02) —
+     묶음이 없으면 같은 자리의 블록으로 대신한다 */
+  var FALLBACK={'.op-scr0':'#about','.op-scr1':'#method','.op-scr2':'#programs','.op-scr3':'#mentoring'};
   function pick(u){
     var list=[].slice.call(document.querySelectorAll(u[0])).filter(function(e){ return e.offsetHeight>0; });
-    return list[u[1]||0]||null;
+    var e=list[u[1]||0]||null;
+    if(!e && FALLBACK[u[0]+(u[1]||0)]) e=document.querySelector(FALLBACK[u[0]+(u[1]||0)]);
+    return e;
   }
   var hd=document.getElementById('header');
   if(!document.getElementById('hero')) return;

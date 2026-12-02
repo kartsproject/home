@@ -471,9 +471,15 @@ body[data-page="home"] #footer{margin-top:0}
 
   /* 추진목표 */
   .op-stairs{margin-top:clamp(20px,4vh,48px)}
-  .op-stairs > li:nth-child(1){min-height:calc(var(--scr) * .34)}
-  .op-stairs > li:nth-child(2){min-height:calc(var(--scr) * .34 + 60px)}
-  .op-stairs > li:nth-child(3){min-height:calc(var(--scr) * .34 + 120px)}
+  /* 추진목표 + 추진체계가 한 화면(WBS 25.14) — 계단 카드를 낮추고 간격은 화면 높이 비례 */
+  .op-stairs{margin-top:clamp(14px,2.4vh,30px)}
+  .op-stairs > li{padding:clamp(14px,2.2vh,26px) 24px}
+  .op-stairs strong{margin-top:clamp(10px,2vh,28px);font-size:clamp(26px,4.4vh,38px)}
+  .op-stairs p{margin-top:6px;font-size:clamp(13.5px,2vh,16px);line-height:1.55}
+  .op-stairs > li:nth-child(1){min-height:calc(var(--scr) * .2)}
+  .op-stairs > li:nth-child(2){min-height:calc(var(--scr) * .2 + var(--scr) * .04)}
+  .op-stairs > li:nth-child(3){min-height:calc(var(--scr) * .2 + var(--scr) * .08)}
+  .op-goal-ld{font-size:clamp(17px,min(1.6vw,3vh),24px)}
 
   /* 추진체계 + 추진방법 */
   .op-org{padding:10px 24px 10px 14px}
@@ -482,7 +488,7 @@ body[data-page="home"] #footer{margin-top:0}
   .op-fields{margin-top:22px;padding-top:26px;gap:14px}
   .op-fields::before{top:12px;height:14px}
   .op-fields::after{height:12px}
-  .op-fields .op-ph{aspect-ratio:auto;height:calc(var(--scr) * .12)}
+  .op-fields .op-ph{aspect-ratio:auto;height:calc(var(--scr) * .13)}
   .op-fields b{margin-top:8px;font-size:16px}
   .op-steps > li{padding:clamp(14px,2.4vh,26px) 18px}
   .op-steps h4{margin-top:clamp(8px,1.6vh,18px);font-size:clamp(16px,2.6vh,20px)}
@@ -547,4 +553,56 @@ body[data-page="home"] #footer{margin-top:0}
   #recruit .rc-nav{margin-top:8px}
   .op-org + .op-org{margin-top:16px}
   .op-org + .op-org::before{top:-17px;height:16px}
+}
+/* 추진방법 — 다섯 단계를 위아래 다섯 줄로: 번호 · 제목 · 세부 항목(가로 알약). 가로 다섯 칸일 때 글이 좁게 길쭉해지던 것을 바꿈 (2026-12-02 사용자, WBS 25.15)
+   PC(1025px 이상)에서만, 그보다 좁으면 예전 칸 모양 */
+@media (min-width:1025px){
+  #method .op-steps{grid-template-columns:minmax(0,1fr);gap:clamp(8px,1.4vh,14px);counter-reset:none}
+  #method .op-steps > li{display:grid;grid-template-columns:56px clamp(150px,15vw,210px) minmax(0,1fr);align-items:center;column-gap:clamp(16px,2vw,30px);
+    min-height:0;padding:clamp(12px,2.2vh,22px) clamp(20px,2.2vw,32px);border-radius:999px}
+  #method .op-steps > li:hover{transform:translateX(6px)}
+  #method .op-steps > li:not(:last-child)::after{right:auto;left:calc(clamp(20px,2.2vw,32px) + 24px);top:auto;bottom:calc(-1 * clamp(8px,1.4vh,14px) / 2 - 5px);transform:rotate(135deg);z-index:2}
+  #method .op-sn{width:48px;height:48px;font-size:19px;transform:none}
+  #method .op-steps h4{margin:0;font-size:clamp(18px,2.9vh,22px)}
+  #method .op-steps ul{flex-direction:row;flex-wrap:wrap;gap:8px;margin:0;padding:0;border:0}
+  #method .op-steps ul li{padding:6px 14px 6px 14px;border-radius:999px;background:#fff;font-size:clamp(13.5px,2.1vh,15px);font-weight:600}
+  #method .op-steps ul li::before{display:none}
+}
+
+/* ==== 분야별 모집 요강 — 분야 단추 + 한 장씩 크게(차례로 돎) · 선발개요와 같은 높이 (2026-12-02 사용자, WBS 25.15) ==== */
+.rc-tabbed{display:flex;flex-direction:column}
+.rc-tabs{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:5px;margin-bottom:14px;border-radius:999px;background:#fff;box-shadow:var(--op-sh)}
+.rc-tab{position:relative;overflow:hidden;height:42px;border:0;border-radius:999px;background:transparent;font-size:15px;font-weight:800;letter-spacing:-.03em;color:var(--gray);cursor:pointer;transition:background .3s,color .3s}
+.rc-tab:hover{color:var(--ink)}
+.rc-tab.on{background:var(--ink);color:#fff}
+.rc-tab:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+/* 돌고 있을 때 켜진 단추 아래에 다음까지 남은 시간 막대 */
+.rc-tabs.run .rc-tab.on::after{content:"";position:absolute;left:18%;right:18%;bottom:6px;height:2px;border-radius:2px;background:var(--yel);transform-origin:left;transform:scaleX(0)}
+.rc-tabs.run.tick .rc-tab.on::after{animation:rc-tick 5s linear forwards}
+@keyframes rc-tick{to{transform:scaleX(1)}}
+html:not(.ed-on) .rc-tabbed .rc-cards{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"c";overflow:visible;padding:0;margin:0;scroll-snap-type:none;flex:1 1 auto}
+html:not(.ed-on) .rc-tabbed .rc-card{grid-area:c;flex:none;width:auto;min-width:0;max-width:none;justify-self:stretch;opacity:0;visibility:hidden;transform:translateY(12px) scale(.985);pointer-events:none;
+  transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1),visibility 0s .6s}
+html:not(.ed-on) .rc-tabbed .rc-card.is-on{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1),visibility 0s}
+.rc-tabbed .rc-nav{display:none!important}
+.rc-tabbed .rc-card dl{grid-template-columns:7.2em minmax(0,1fr)}
+@media(min-width:1025px){.rc-tabbed .rc-card h3{font-size:28px}.rc-tabbed .rc-card dd{font-size:16px}}
+/* 선발개요 상자와 모집 요강 상자의 높이를 같게 */
+@media(min-width:1025px){
+  #recruit .op-year:not([hidden]){align-items:stretch}
+  #recruit .op-year > .p1-sec{display:flex;flex-direction:column}
+  #recruit .op-year > .p1-sec > .op-dl{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-around}
+  #recruit .op-year > .rc-sec > .rc-box{flex:1 1 auto;display:flex;flex-direction:column}
+  #recruit .rc-tabbed .rc-card{display:flex;flex-direction:column}
+  #recruit .rc-tabbed .rc-card dl{flex:1 1 auto;align-content:space-around}
+}
+@media(max-width:768px){.rc-tab{height:38px;font-size:13.5px}}
+/* 마지막 화면 — 04 소식 + 함께하는 기관 + 바닥이 딱 한 화면(머리 아래)이 되게. --tail(기관 띠 + 바닥 높이)은 home.js가 잰다 (WBS 25.15) */
+@media (min-width:1025px) and (min-height:600px){
+  body[data-page="home"] #footer{margin-top:0;padding:clamp(22px,3.6vh,56px) 0 clamp(18px,3vh,40px)}
+  .op-orgs{padding:clamp(14px,2.6vh,40px) 0}
+  #news{display:flex;flex-direction:column;justify-content:center;min-height:calc(var(--scr) - var(--tail,320px));padding:clamp(14px,2.6vh,40px) 0;box-sizing:border-box}
+  #news .op-hd{margin-bottom:clamp(14px,3vh,44px);padding-bottom:clamp(12px,2vh,22px)}
+  #news .op-no{font-size:clamp(52px,8vh,84px)}
+  #news .op-card{min-height:clamp(170px,26vh,300px);padding:clamp(18px,3vh,30px) 24px}
 }

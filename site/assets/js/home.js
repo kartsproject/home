@@ -290,3 +290,79 @@
   }
   if(document.readyState === 'complete') fillMarq(); else window.addEventListener('load', fillMarq);
 })();
+
+/* ---------- 분야별 모집 요강 — 위 분야 단추(음악 · 무용 · 전통예술 · 미술)로 한 장씩 크게, 누르지 않으면 차례로 돈다 (2026-12-02 사용자, WBS 25.15)
+   페이지 직접 편집(?edit=1)에서는 예전 넘김 띠 그대로 ---------- */
+(function(){
+  if(/[?&]edit=1(&|$)/.test(location.search)) return;
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  [].forEach.call(document.querySelectorAll('#recruit .rc-cards'), function(track, ti){
+    var box = track.closest('.rc-box') || track.parentNode;
+    var cards = [].slice.call(track.querySelectorAll('.rc-card'));
+    if(cards.length < 2) return;
+    box.classList.add('rc-tabbed');
+    var tabs = document.createElement('div');
+    tabs.className = 'rc-tabs';
+    tabs.setAttribute('role', 'tablist');
+    tabs.setAttribute('aria-label', '분야 고르기');
+    var btns = cards.map(function(card, i){
+      var h = card.querySelector('h3'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'rc-tab';
+      b.setAttribute('role', 'tab');
+      b.id = 'rc-tab-' + ti + '-' + i;
+      b.textContent = h ? h.textContent.replace(/\s+/g, ' ').trim() : String(i + 1);
+      card.id = card.id || ('rc-card-' + ti + '-' + i);
+      card.setAttribute('role', 'tabpanel');
+      card.setAttribute('aria-labelledby', b.id);
+      b.setAttribute('aria-controls', card.id);
+      tabs.appendChild(b);
+      return b;
+    });
+    box.insertBefore(tabs, box.firstChild);
+    var cur = -1, timer = null, held = false, inView = false;
+    function show(i){
+      cur = (i + cards.length) % cards.length;
+      cards.forEach(function(c, k){ c.classList.toggle('is-on', k === cur); c.setAttribute('aria-hidden', k === cur ? 'false' : 'true'); });
+      btns.forEach(function(b, k){ b.classList.toggle('on', k === cur); b.setAttribute('aria-selected', k === cur ? 'true' : 'false'); b.tabIndex = k === cur ? 0 : -1; });
+      tabs.style.setProperty('--t', String(cur));
+    }
+    function stop(){ if(timer){ clearInterval(timer); timer = null; } tabs.classList.remove('run'); }
+    function run(){
+      stop();
+      if(held || still || !inView || document.hidden) return;
+      tabs.classList.add('run');
+      timer = setInterval(function(){ show(cur + 1); restartBar(); }, 5000);
+      restartBar();
+    }
+    function restartBar(){ tabs.classList.remove('tick'); void tabs.offsetWidth; tabs.classList.add('tick'); }
+    btns.forEach(function(b, i){
+      b.addEventListener('click', function(){ held = true; stop(); show(i); });
+      b.addEventListener('keydown', function(e){
+        if(e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
+          e.preventDefault(); held = true; stop();
+          show(cur + (e.key === 'ArrowRight' ? 1 : -1)); btns[cur].focus();
+        }
+      });
+    });
+    /* 마우스를 올리거나 글자를 읽는 동안은 멈춤 */
+    box.addEventListener('mouseenter', stop);
+    box.addEventListener('mouseleave', run);
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){ es.forEach(function(e){ inView = e.isIntersecting; if(inView) run(); else stop(); }); }, { threshold: .4 }).observe(box);
+    }else{ inView = true; }
+    document.addEventListener('visibilitychange', function(){ if(document.hidden) stop(); else run(); });
+    show(0);
+    run();
+  });
+})();
+
+/* 마지막 화면 높이 맞춤 — 기관 띠 + 바닥 높이를 --tail로 넘겨 소식 영역이 나머지를 채우게 (WBS 25.15) */
+(function(){
+  var orgs = document.querySelector('.op-orgs'), ft = document.getElementById('footer');
+  function set(){ var t = (orgs ? orgs.offsetHeight : 0) + (ft ? ft.offsetHeight : 0); document.body.style.setProperty('--tail', t + 'px'); }
+  set();
+  window.addEventListener('resize', set);
+  window.addEventListener('load', set);
+  setTimeout(set, 800);
+})();
