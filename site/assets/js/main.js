@@ -232,38 +232,63 @@
   setTimeout(function(){ start(null); },3000);   /* 목록이 너무 늦으면 기본 사진으로 (이미 시작했으면 무시) */
 })();
 
-/* 표지 ↔ 본문만 한 번 스크롤로 이동 — 마우스 · 터치패드를 쓰는 창이면 크기와 상관없이 (휴대폰 · 태블릿 터치는 일반 스크롤).
-   표지에서 아래로 = 본문 첫 칸 위로, 본문 첫 칸 위쪽(화면 높이 15% 안)에서 위로 = 표지 맨 위로. 그 밖의 본문은 일반 스크롤
-   (2026-10-21 사용자 요청 — 예전에는 모든 칸을 한 번에 넘김).
-   시안 1(WBS 11.4)은 표지가 흰 머리 아래에서 시작하고 바로 밑에 흐르는 글자 띠가 있다 — 아래로 넘기면 그 띠가 머리 바로 밑에 오게 멈춘다 */
+/* 섹션 단위 스크롤 — 마우스 · 터치패드를 쓰는 창에서 한 번 굴리면 다음 칸(표지 → 프로젝트 소개 → 홍보영상 → 추진목표 → 추진체계 → 추진방법
+   → 모집 및 선발 → 분야별 워크숍 → 심화 멘토링 → 겨울캠프 → 소식)의 머리(흰 띠 아래)로 넘어간다 (2026-12-02 사용자, WBS 25.4).
+   화면보다 긴 칸은 칸 안에서 일반 스크롤로 내용을 다 본 뒤 다음 칸으로 넘어간다(예전 「칸마다 넘기면 내용 확인이 불편」 피드백 반영).
+   휴대폰 · 태블릿 터치, 움직임 줄이기 설정, 전체메뉴 · 크게 보기가 열려 있을 때는 일반 스크롤.
+   예전(2026-10-21 ~ 12-01)에는 표지 ↔ 본문만 한 번에 넘겼다 */
 (function(){
-  var hero=document.getElementById('hero'), next=hero && hero.nextElementSibling, hd=document.getElementById('header');
-  if(!hero || !next) return;
-  function target(){ return Math.max(0,next.offsetTop-(hd ? hd.offsetHeight : 0)); }
+  var IDS=['hero','intro','video','goal','system','method','recruit','workshop','mentoring','camp','news'];
+  var hd=document.getElementById('header');
+  if(!document.getElementById('hero')) return;
 
   var mouse=window.matchMedia('(pointer:fine)'),
       still=window.matchMedia('(prefers-reduced-motion:reduce)'),
       root=document.documentElement,
-      busy=false, waitQuiet=false, lastWheel=0;
+      busy=false, waitQuiet=false, lastWheel=0, EDGE=6;
 
-  function on(){ return mouse.matches && !still.matches && !document.body.classList.contains('menu-open'); }
+  function on(){ return mouse.matches && !still.matches && !document.body.classList.contains('menu-open') && !document.querySelector('.op-vfull') && root.style.overflow!=='hidden'; }
+  function hdH(){ return hd ? hd.offsetHeight : 0; }
+
+  /* 칸 목록: 문서 기준 시작(머리 높이만큼 위) · 끝 */
+  function units(){
+    var y=window.scrollY, h=hdH(), out=[];
+    IDS.forEach(function(id,i){
+      var e=document.getElementById(id);
+      if(!e || !e.offsetHeight) return;
+      var r=e.getBoundingClientRect();
+      out.push({top: i===0 ? 0 : Math.max(0,Math.round(r.top+y-h)), end: Math.round(r.bottom+y)});
+    });
+    out.sort(function(a,b){ return a.top-b.top; });
+    for(var i=0;i<out.length-1;i++) out[i].end=Math.min(out[i].end,out[i+1].top+h);
+    return out;
+  }
 
   /* 이동할 위치를 정해 움직이면 true, 일반 스크롤에 맡기면 false */
   function step(dir){
-    var y=window.scrollY, top=target(), to;
+    var list=units(); if(list.length<2) return false;
+    var y=window.scrollY, vh=window.innerHeight, i=0, k;
+    for(k=0;k<list.length;k++) if(list[k].top<=y+EDGE) i=k;
+    var cur=list[i];
     if(dir>0){
-      if(y>=top-2) return false;                        /* 이미 본문 — 일반 스크롤 */
-      to=top;
-    }else{
-      if(y<=2 || y>top+window.innerHeight*.15) return false;   /* 맨 위이거나 본문 깊은 곳 — 일반 스크롤 */
-      to=0;
+      if(y+vh<cur.end-EDGE) return false;               /* 긴 칸 — 남은 내용은 일반 스크롤 */
+      if(!list[i+1]) return false;                        /* 마지막 칸 뒤(기관 로고 · 바닥)는 일반 스크롤 */
+      animate(list[i+1].top); return true;
     }
-    animate(to);
+    if(y>cur.top+EDGE){                                    /* 칸 중간 — 머리 가까이면 머리로, 아니면 일반 스크롤 */
+      if(y-cur.top>vh*.9) return false;
+      animate(cur.top); return true;
+    }
+    var prev=list[i-1]; if(!prev) return false;
+    var ph=prev.end-prev.top;
+    animate(ph>vh+EDGE ? Math.max(prev.top,cur.top-vh+hdH()) : prev.top);   /* 긴 이전 칸은 마지막 화면으로 */
     return true;
   }
 
   function animate(to){
-    var from=window.scrollY, d=to-from, t0=null, dur=700;
+    to=Math.max(0,Math.min(to,root.scrollHeight-window.innerHeight));
+    var from=window.scrollY, d=to-from, t0=null, dur=750;
+    if(Math.abs(d)<2) return;
     busy=true; root.style.scrollBehavior='auto';
     requestAnimationFrame(function f(t){
       if(t0===null) t0=t;

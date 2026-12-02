@@ -100,32 +100,88 @@
       b.appendChild(el('span', 'op-play-i'));
       var YT = 'https://www.youtube-nocookie.com/embed/' + VIDEO_ID;
       var frame = null;
+      /* 배경처럼 도는 영상 — 소리 끔 · 반복 · 유튜브 조작 막대 없음. 영역보다 크게 깔고 가운데를 보여 줘
+         시작할 때 뜨는 유튜브 제목 줄 · 로고가 잘려 보이지 않게 한다 (2026-12-02 사용자, WBS 25.3) */
       function mount(auto){
         if(frame) return;
         frame = document.createElement('iframe');
-        /* 자동 재생은 브라우저 규칙상 소리를 끈 채로만 된다 — 영상의 스피커 단추로 소리를 켠다 (2026-12-02 사용자, WBS 25.2) */
         frame.src = YT + (auto
-          ? '?autoplay=1&mute=1&loop=1&playlist=' + VIDEO_ID + '&playsinline=1&rel=0&enablejsapi=1'
+          ? '?autoplay=1&mute=1&loop=1&playlist=' + VIDEO_ID + '&controls=0&disablekb=1&fs=0&iv_load_policy=3&modestbranding=1&playsinline=1&rel=0&enablejsapi=1'
           : '?autoplay=1&rel=0&playsinline=1&enablejsapi=1');
         frame.title = 'K예술영재 프로젝트 홍보영상';
         frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
         frame.setAttribute('allowfullscreen', '');
+        if(auto){
+          frame.className = 'op-vbg';
+          frame.setAttribute('tabindex', '-1');
+          frame.setAttribute('aria-hidden', 'true');
+        }
         player.textContent = '';
         player.appendChild(frame);
+        player.appendChild(big);
       }
       function cmd(fn){
         if(frame && frame.contentWindow){
           try{ frame.contentWindow.postMessage(JSON.stringify({event:'command', func:fn, args:''}), '*'); }catch(e){}
         }
       }
+
+      /* 크게 보기 — 소리 켜진 전체 화면 플레이어. 전체 화면을 지원하지 않는 기기는 화면을 덮는 창으로 */
+      var big = el('button', 'op-vbig', '크게 보기');
+      big.type = 'button';
+      big.setAttribute('aria-label', '홍보영상 크게 보기(전체 화면)');
+      var full = null, inView = false;
+      function closeFull(){
+        if(!full) return;
+        var f = full; full = null;
+        document.removeEventListener('keydown', onKey);
+        document.removeEventListener('fullscreenchange', onFs);
+        if(document.fullscreenElement === f && document.exitFullscreen){ try{ document.exitFullscreen(); }catch(e){} }
+        f.remove();
+        document.documentElement.style.overflow = '';
+        if(inView) cmd('playVideo');
+        big.focus({preventScroll: true});
+      }
+      function onKey(e){ if(e.key === 'Escape') closeFull(); }
+      function onFs(){ if(full && document.fullscreenElement !== full) closeFull(); }
+      big.addEventListener('click', function(){
+        if(full) return;
+        cmd('pauseVideo');
+        full = el('div', 'op-vfull');
+        full.setAttribute('role', 'dialog');
+        full.setAttribute('aria-modal', 'true');
+        full.setAttribute('aria-label', 'K예술영재 프로젝트 홍보영상');
+        var f = document.createElement('iframe');
+        f.src = YT + '?autoplay=1&rel=0&playsinline=1';
+        f.title = 'K예술영재 프로젝트 홍보영상';
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        f.setAttribute('allowfullscreen', '');
+        var x = el('button', 'op-vfull-x', '닫기');
+        x.type = 'button';
+        x.setAttribute('aria-label', '크게 보기 닫기');
+        x.addEventListener('click', closeFull);
+        full.appendChild(f);
+        full.appendChild(x);
+        document.body.appendChild(full);
+        document.documentElement.style.overflow = 'hidden';
+        document.addEventListener('keydown', onKey);
+        if(full.requestFullscreen){
+          full.requestFullscreen().then(function(){ document.addEventListener('fullscreenchange', onFs); }).catch(function(){});
+        }
+        x.focus({preventScroll: true});
+      });
+
       b.addEventListener('click', function(){ mount(false); });
       player.appendChild(b);
+      player.appendChild(big);
       /* 영역이 화면에 들어오면 자동 재생, 벗어나면 멈춤. 움직임 줄이기 설정이면 단추로만 */
       var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if(!reduceMotion && 'IntersectionObserver' in window){
+      if('IntersectionObserver' in window){
         new IntersectionObserver(function(es){
           es.forEach(function(e){
-            if(e.isIntersecting){ if(frame) cmd('playVideo'); else mount(true); }
+            inView = e.isIntersecting;
+            if(full) return;
+            if(inView){ if(frame) cmd('playVideo'); else if(!reduceMotion) mount(true); }
             else cmd('pauseVideo');
           });
         }, {threshold: .35}).observe(player);
