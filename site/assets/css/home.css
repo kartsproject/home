@@ -1001,3 +1001,14 @@ html.ed-on .fx-it{opacity:1!important;filter:none!important;transform:none!impor
 #workshop .op-field:nth-of-type(3) .op-fname::after{content:"TRADITIONAL ARTS";color:#6FAF8A}
 #workshop .op-field:nth-of-type(4) .op-fname::after{content:"FINE ARTS";color:#A797E0}
 html.ed-on #workshop .op-fname::after{content:none}
+/* 25.49 — 영문은 가는 글씨로 은은하게, 분야 이름 · 영문 모두 오른쪽 정렬로 사진 쪽에 붙임 */
+#workshop .op-fname{text-align:right;justify-self:stretch;align-self:flex-start}
+#workshop .op-fname::after{margin-top:6px;font-size:12px;font-weight:300;letter-spacing:.14em;opacity:.75}
+
+/* ==== 심화 멘토링 · 겨울캠프 사이 간격을 넓혀 구분 (2026-12-02 사용자, WBS 25.50) — 사진 높이가 그만큼 줄어 한 화면 유지 ==== */
+@media (min-width:1025px) and (min-height:600px){
+  #mentoring + #camp{margin-top:clamp(36px,6.5vh,80px)}
+}
+@media (min-width:769px) and (max-width:1024px), (min-width:1025px) and (max-height:599px){
+  #mentoring + #camp{margin-top:56px}
+}
