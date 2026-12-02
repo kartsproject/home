@@ -444,3 +444,23 @@
   window.addEventListener('resize', kick);
   sy = csy = scrollY; kick();
 })();
+
+/* 유리 박스 반사광 — 마우스 자리를 박스 안 좌표(--gx · --gy)로 넘겨 줌 (WBS 25.25) */
+(function(){
+  var SEL = '.op-stairs > li,.op-org,.op-steps > li,.op-dl,#recruit .rc-card,.rc-tabs,.op-card';
+  if (!window.matchMedia || !matchMedia('(hover:hover)').matches) return;
+  var cur = null, raf = 0, lx = 0, ly = 0;
+  function put(){
+    raf = 0;
+    if (!cur) return;
+    var r = cur.getBoundingClientRect();
+    cur.style.setProperty('--gx', (lx - r.left) + 'px');
+    cur.style.setProperty('--gy', (ly - r.top) + 'px');
+  }
+  document.addEventListener('pointermove', function(e){
+    var el = e.target && e.target.closest ? e.target.closest(SEL) : null;
+    if (cur && cur !== el){ cur.style.removeProperty('--gx'); cur.style.removeProperty('--gy'); }
+    cur = el; lx = e.clientX; ly = e.clientY;
+    if (cur && !raf) raf = requestAnimationFrame(put);
+  }, {passive:true});
+})();

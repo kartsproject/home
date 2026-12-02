@@ -697,3 +697,172 @@ a.op-card:hover,a.op-card:focus-visible{background:linear-gradient(135deg,rgba(2
 /* 배경 영상 화질 — 플레이어를 두 배 크기로 그리고 절반으로 줄여 보여, 유튜브가 높은 화질을 고르게 (WBS 25.20) */
 .op-player .op-vbg{width:calc(2 * max(100cqw,177.78cqh));height:calc(2 * max(100cqh,56.25cqw));transform:translate(-50%,-50%) scale(.59)}
 @media(max-width:768px){.op-player .op-vbg{transform:translate(-50%,-50%) scale(.71)}}
+
+/* ==== 아이폰식 유리(리퀴드 글래스) — 25.19의 유리를 더 또렷하게 (2026-12-02 사용자, WBS 25.22) ====
+   더 투명한 막 + 강한 뒤 흐림 · 채도(뒤 색이 맑게 번져 보임) + 왼쪽 위 반사광 + 가장자리 빛 테두리(안쪽 위 · 아래 하이라이트)
+   + 아주 얇은 바깥 윤곽(흰 바탕에서도 유리 경계가 보이게) + 부드러운 그림자 */
+.op-stairs > li,.op-org,.op-steps > li,.op-dl,#recruit .rc-card,.rc-tabs,.op-card{
+  background:
+    radial-gradient(120% 90% at 0% 0%,rgba(255,255,255,.62),rgba(255,255,255,0) 52%),
+    radial-gradient(90% 70% at 100% 100%,rgba(255,255,255,.28),rgba(255,255,255,0) 60%),
+    linear-gradient(135deg,rgba(255,255,255,.34),rgba(255,255,255,.12));
+  -webkit-backdrop-filter:blur(28px) saturate(190%) brightness(1.04);backdrop-filter:blur(28px) saturate(190%) brightness(1.04);
+  border:1px solid rgba(255,255,255,.65);
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.95),
+    inset 0 -1px 1px rgba(255,255,255,.45),
+    inset 1px 0 1px rgba(255,255,255,.35),
+    inset 0 0 24px rgba(255,255,255,.28),
+    0 0 0 .5px rgba(30,30,40,.08),
+    0 18px 44px -22px rgba(40,36,60,.32),
+    0 2px 6px -2px rgba(40,36,60,.10)}
+.op-stairs > li:nth-child(3){
+  background:
+    radial-gradient(120% 90% at 0% 0%,rgba(255,255,255,.16),rgba(255,255,255,0) 50%),
+    linear-gradient(135deg,rgba(28,30,34,.80),rgba(28,30,34,.62));
+  border-color:rgba(255,255,255,.22);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.35),inset 0 -1px 1px rgba(255,255,255,.08),inset 0 0 24px rgba(255,255,255,.05),
+    0 0 0 .5px rgba(0,0,0,.2),0 20px 48px -22px rgba(0,0,0,.5)}
+#method .op-steps ul li{background:rgba(255,255,255,.42);-webkit-backdrop-filter:blur(12px) saturate(170%);backdrop-filter:blur(12px) saturate(170%);
+  border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 .5px rgba(30,30,40,.06)}
+.op-steps > li:hover,a.op-card:hover,a.op-card:focus-visible{
+  background:radial-gradient(120% 90% at 0% 0%,rgba(255,255,255,.8),rgba(255,255,255,0) 55%),linear-gradient(135deg,rgba(255,255,255,.5),rgba(255,255,255,.22))}
+.rc-tab.on{box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 4px 12px -4px rgba(0,0,0,.35)}
+
+/* ==== 유리 두께감(입체감) — 25.22 유리에 두꺼운 판처럼 모서리 굴절 · 위 빛 / 아래 그늘 · 겹 그림자 (2026-12-02 사용자, WBS 25.23) ==== */
+.op-stairs > li,.op-org,.op-steps > li,.op-dl,#recruit .rc-card,.rc-tabs,.op-card{
+  border:1px solid rgba(255,255,255,.75);
+  box-shadow:
+    inset 0 2px 1px -1px rgba(255,255,255,1),
+    inset 0 10px 14px -10px rgba(255,255,255,.9),
+    inset 0 -3px 2px -1px rgba(120,110,150,.16),
+    inset 0 -14px 20px -14px rgba(90,80,130,.22),
+    inset 2px 0 2px -1px rgba(255,255,255,.6),
+    inset -2px 0 2px -1px rgba(120,110,150,.10),
+    inset 0 0 28px rgba(255,255,255,.3),
+    0 0 0 .5px rgba(30,30,40,.10),
+    0 1px 1px rgba(40,36,60,.06),
+    0 4px 8px -2px rgba(40,36,60,.10),
+    0 14px 26px -10px rgba(40,36,60,.18),
+    0 34px 60px -28px rgba(40,36,60,.32)}
+.op-stairs > li:nth-child(3){
+  box-shadow:inset 0 2px 1px -1px rgba(255,255,255,.5),inset 0 10px 14px -10px rgba(255,255,255,.18),
+    inset 0 -3px 2px -1px rgba(0,0,0,.35),inset 0 -14px 20px -14px rgba(0,0,0,.4),
+    0 0 0 .5px rgba(0,0,0,.25),0 4px 8px -2px rgba(0,0,0,.18),0 14px 26px -10px rgba(0,0,0,.28),0 34px 60px -28px rgba(0,0,0,.5)}
+#method .op-steps ul li{box-shadow:inset 0 1px 0 rgba(255,255,255,1),inset 0 -2px 2px -1px rgba(120,110,150,.14),0 0 0 .5px rgba(30,30,40,.06),0 3px 6px -3px rgba(40,36,60,.14)}
+
+/* ==== 유리 투명도 올리기 — 막을 얇게(속이 비쳐 보이게), 흐림은 조금 줄여 뒤 색 · 모양이 은은히 보이게 (2026-12-02 사용자, WBS 25.24) ==== */
+.op-stairs > li,.op-org,.op-steps > li,.op-dl,#recruit .rc-card,.rc-tabs,.op-card{
+  background:
+    radial-gradient(120% 90% at 0% 0%,rgba(255,255,255,.42),rgba(255,255,255,0) 48%),
+    radial-gradient(90% 70% at 100% 100%,rgba(255,255,255,.16),rgba(255,255,255,0) 60%),
+    linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.04));
+  -webkit-backdrop-filter:blur(16px) saturate(200%) brightness(1.06);backdrop-filter:blur(16px) saturate(200%) brightness(1.06)}
+.op-stairs > li:nth-child(3){
+  background:radial-gradient(120% 90% at 0% 0%,rgba(255,255,255,.14),rgba(255,255,255,0) 50%),linear-gradient(135deg,rgba(28,30,34,.66),rgba(28,30,34,.46));
+  -webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%)}
+#method .op-steps ul li{background:rgba(255,255,255,.26)}
+.op-steps > li:hover,a.op-card:hover,a.op-card:focus-visible{
+  background:radial-gradient(120% 90% at 0% 0%,rgba(255,255,255,.6),rgba(255,255,255,0) 55%),linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,.1))}
+/* 25.24 이어서 — 안쪽 흰 광 · 밝기 올림을 빼서 뿌옇지 않게(테두리 빛 · 아래 그늘 · 겹 그림자는 유지) */
+.op-stairs > li:not(:nth-child(3)),.op-org,.op-steps > li,.op-dl,#recruit .rc-card,.rc-tabs,.op-card{
+  -webkit-backdrop-filter:blur(14px) saturate(210%);backdrop-filter:blur(14px) saturate(210%);
+  border-color:rgba(255,255,255,.7);
+  box-shadow:
+    inset 0 2px 1px -1px rgba(255,255,255,.95),
+    inset 0 6px 8px -7px rgba(255,255,255,.7),
+    inset 0 -3px 2px -1px rgba(120,110,150,.16),
+    inset 0 -12px 16px -13px rgba(90,80,130,.2),
+    inset 2px 0 2px -1px rgba(255,255,255,.5),
+    inset -2px 0 2px -1px rgba(120,110,150,.10),
+    0 0 0 .5px rgba(30,30,40,.10),
+    0 1px 1px rgba(40,36,60,.06),
+    0 4px 8px -2px rgba(40,36,60,.10),
+    0 14px 26px -10px rgba(40,36,60,.18),
+    0 34px 60px -28px rgba(40,36,60,.30)}
+
+/* ==== 유리 반사광 — 마우스를 따라 움직이는 빛 (2026-12-02 사용자, WBS 25.25 · 뒤에 깔던 색 빛 덩어리는 25.26에서 뺌) ==== */
+/* 반사광 — 마우스가 박스 위를 지나면 그 자리에 빛이 맺힘(위 왼쪽이 기본 자리) */
+.op-stairs > li:not(:nth-child(3)),.op-org,.op-steps > li,.op-dl,#recruit .rc-card,.rc-tabs,.op-card{
+  background:
+    radial-gradient(220px circle at var(--gx,18%) var(--gy,0%),rgba(255,255,255,.55),rgba(255,255,255,0) 70%),
+    linear-gradient(160deg,rgba(255,255,255,.30) 0%,rgba(255,255,255,0) 38%,rgba(255,255,255,0) 72%,rgba(255,255,255,.14) 100%),
+    linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.04))}
+.op-steps > li:hover,a.op-card:hover,a.op-card:focus-visible{
+  background:
+    radial-gradient(260px circle at var(--gx,18%) var(--gy,0%),rgba(255,255,255,.75),rgba(255,255,255,0) 70%),
+    linear-gradient(160deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,0) 40%,rgba(255,255,255,0) 72%,rgba(255,255,255,.16) 100%),
+    linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.06))}
+.op-stairs > li:nth-child(3){
+  background:
+    radial-gradient(220px circle at var(--gx,18%) var(--gy,0%),rgba(255,255,255,.18),rgba(255,255,255,0) 70%),
+    linear-gradient(135deg,rgba(28,30,34,.64),rgba(28,30,34,.44))}
+
+/* ==== 두꺼운 반투명 유리판 — 사용자가 준 예시(청록 유리 카드)처럼 (2026-12-02 사용자, WBS 25.26) ====
+   유리는 바탕보다 하얗지 않다: 뒤 색을 머금어 바탕보다 살짝 짙고, 속은 뿌옇게(서리 유리)
+   + 가장자리 따라 밝은 띠(판 두께) + 위쪽 가는 빛 테두리 + 앞면을 비스듬히 지나는 옅은 그늘 + 아래 그림자 */
+.op-stairs > li,.op-stairs > li:not(:nth-child(3)),.op-org,.op-steps > li,.op-dl,#recruit .rc-card,.rc-tabs,.op-card{
+  background:
+    radial-gradient(240px circle at var(--gx,-20%) var(--gy,-20%),rgba(255,255,255,.28),rgba(255,255,255,0) 70%),
+    linear-gradient(118deg,rgba(255,255,255,0) 38%,rgba(80,64,30,.045) 52%,rgba(255,255,255,0) 68%),
+    linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.06) 45%,rgba(255,255,255,.10)),
+    rgba(214,200,170,.16);
+  -webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);
+  border:1px solid rgba(255,255,255,.55);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.95),
+    inset 0 0 0 1px rgba(255,255,255,.25),
+    inset 0 0 0 7px rgba(255,255,255,.12),
+    inset 0 0 14px 2px rgba(255,255,255,.22),
+    inset 0 -10px 18px -12px rgba(80,64,30,.14),
+    0 0 0 .5px rgba(60,50,30,.10),
+    0 4px 10px -4px rgba(60,50,30,.14),
+    0 28px 48px -22px rgba(60,50,30,.30)}
+.op-steps > li:hover,a.op-card:hover,a.op-card:focus-visible{
+  background:
+    radial-gradient(260px circle at var(--gx,-20%) var(--gy,-20%),rgba(255,255,255,.4),rgba(255,255,255,0) 70%),
+    linear-gradient(118deg,rgba(255,255,255,0) 38%,rgba(80,64,30,.04) 52%,rgba(255,255,255,0) 68%),
+    linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,.1) 45%,rgba(255,255,255,.14)),
+    rgba(214,200,170,.14)}
+.op-stairs > li:nth-child(3){
+  background:
+    radial-gradient(240px circle at var(--gx,-20%) var(--gy,-20%),rgba(255,255,255,.14),rgba(255,255,255,0) 70%),
+    linear-gradient(118deg,rgba(255,255,255,0) 38%,rgba(0,0,0,.14) 52%,rgba(255,255,255,0) 68%),
+    linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0) 45%,rgba(255,255,255,.04)),
+    rgba(30,32,36,.72);
+  border-color:rgba(255,255,255,.28);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),inset 0 0 0 7px rgba(255,255,255,.05),inset 0 0 14px 2px rgba(255,255,255,.06),
+    0 0 0 .5px rgba(0,0,0,.25),0 4px 10px -4px rgba(0,0,0,.2),0 28px 48px -22px rgba(0,0,0,.45)}
+#method .op-steps ul li{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.55);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 3px -1px rgba(60,50,30,.12)}
+
+/* ==== 04 소식 카드 그림자 잘림 없애기 + 배경의 누런 기 빼기 (2026-12-02 사용자, WBS 25.27) ====
+   ① 소식 카드 줄(.op-track)은 가로로 넘기느라 넘친 부분을 잘라서 카드 아래 그림자가 반듯하게 끊겼음
+      → 줄 아래 여백을 늘리고 같은 만큼 바깥 여백을 당겨(자리는 그대로), 카드 그림자는 짧게
+   ② 바탕 크림색 · 노랑 빛 번짐 · 유리 베이지 물 · 갈색 그림자 → 무채색에 가깝게 */
+#news .op-track{padding-bottom:34px;margin-bottom:-18px}
+#news .op-card,#news a.op-card:hover,#news a.op-card:focus-visible{
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.25),inset 0 0 0 7px rgba(255,255,255,.12),
+    inset 0 0 14px 2px rgba(255,255,255,.22),0 0 0 .5px rgba(30,34,40,.10),0 3px 8px -3px rgba(30,34,40,.12),0 14px 22px -14px rgba(30,34,40,.22)}
+body[data-page="home"]{background:#F8F8F7}
+.op-bg .b1{background:radial-gradient(closest-side,hsla(calc(46 - var(--sp) * 30),80%,66%,.07),transparent)}
+.op-bg .b2{background:radial-gradient(closest-side,hsla(calc(200 + var(--sp) * 60),60%,78%,.10),transparent)}
+.op-bg .b3{background:radial-gradient(closest-side,hsla(calc(260 - var(--sp) * 40),60%,82%,.10),transparent)}
+.op-bg path:nth-child(1){stroke:rgba(242,194,48,.18)}
+.op-bg path:nth-child(3){stroke:rgba(242,194,48,.12)}
+.op-stairs > li,.op-stairs > li:not(:nth-child(3)),.op-org,.op-steps > li,.op-dl,#recruit .rc-card,.rc-tabs,.op-card{
+  background:
+    radial-gradient(240px circle at var(--gx,-20%) var(--gy,-20%),rgba(255,255,255,.28),rgba(255,255,255,0) 70%),
+    linear-gradient(118deg,rgba(255,255,255,0) 38%,rgba(30,34,40,.035) 52%,rgba(255,255,255,0) 68%),
+    linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,.07) 45%,rgba(255,255,255,.11)),
+    rgba(200,204,212,.14);
+  -webkit-backdrop-filter:blur(22px) saturate(120%);backdrop-filter:blur(22px) saturate(120%)}
+.op-stairs > li:not(:nth-child(3)),.op-org,.op-steps > li,.op-dl,#recruit .rc-card,.rc-tabs,.op-card:not(#news .op-card){
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.25),inset 0 0 0 7px rgba(255,255,255,.12),
+    inset 0 0 14px 2px rgba(255,255,255,.22),inset 0 -10px 18px -12px rgba(30,34,40,.12),
+    0 0 0 .5px rgba(30,34,40,.10),0 4px 10px -4px rgba(30,34,40,.13),0 28px 48px -22px rgba(30,34,40,.26)}
+.op-steps > li:hover,a.op-card:hover,a.op-card:focus-visible{
+  background:
+    radial-gradient(260px circle at var(--gx,-20%) var(--gy,-20%),rgba(255,255,255,.4),rgba(255,255,255,0) 70%),
+    linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,.1) 45%,rgba(255,255,255,.15)),
+    rgba(200,204,212,.12)}
