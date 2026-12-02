@@ -379,3 +379,28 @@
     obs.observe(rec, { subtree: true, attributes: true, attributeFilter: ['class'] });
   }
 })();
+
+/* 페이지 전체에 이어지는 배경(.op-bg) — 화면 뒤에 하나 깔고, 스크롤 진행(0~1)을 --sp로 넘겨 색 · 선이 이어서 바뀌게 (WBS 25.18) */
+(function(){
+  if(/[?&]edit=1(&|$)/.test(location.search)) return;
+  var bg = document.createElement('div');
+  bg.className = 'op-bg';
+  bg.setAttribute('aria-hidden', 'true');
+  bg.innerHTML = '<svg viewBox="0 0 1600 900" preserveAspectRatio="none">' +
+    '<path d="M-50 620 C 220 520, 420 760, 700 640 S 1180 420, 1650 560"/>' +
+    '<path d="M-50 300 C 260 220, 520 420, 820 330 S 1300 180, 1650 300"/>' +
+    '<path d="M-50 760 C 300 700, 560 860, 900 780 S 1350 640, 1650 720"/>' +
+    '<path d="M-50 150 C 280 260, 600 60, 900 160 S 1380 300, 1650 170"/>' +
+    '</svg>';
+  document.body.insertBefore(bg, document.body.firstChild);
+  var raf = 0;
+  function upd(){
+    raf = 0;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    bg.style.setProperty('--sp', p.toFixed(4));
+  }
+  window.addEventListener('scroll', function(){ if(!raf) raf = requestAnimationFrame(upd); }, { passive: true });
+  window.addEventListener('resize', upd);
+  upd();
+})();

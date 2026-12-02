@@ -614,25 +614,7 @@ html:not(.ed-on) .rc-tabbed .rc-card.is-on{opacity:1;visibility:visible;transfor
    움직임 줄이기 설정이면 멈춘 그림으로 */
 .op-intro,.op-scr,#recruit > .op-in,#news > .op-in{position:relative;isolation:isolate}
 #about,#recruit,#programs,#news,.op-intro{position:relative;overflow:hidden}
-/* ① 오로라 빛 */
-.op-intro::before,#about .op-scr::before,#recruit > .op-in::before,#news > .op-in::before{content:"";position:absolute;z-index:-1;inset:-20% -30%;pointer-events:none;
-  background:
-    radial-gradient(28% 34% at 18% 28%,rgba(242,194,48,.30),transparent 70%),
-    radial-gradient(24% 30% at 82% 22%,rgba(255,170,140,.22),transparent 70%),
-    radial-gradient(30% 36% at 70% 82%,rgba(170,150,255,.18),transparent 70%),
-    radial-gradient(22% 26% at 30% 86%,rgba(120,200,190,.14),transparent 70%);
-  filter:blur(30px);animation:op-aurora 26s ease-in-out infinite alternate}
-#about .op-scr + .op-scr::before{animation-delay:-9s;transform:scaleX(-1)}
-#news > .op-in::before{animation-delay:-15s}
-@keyframes op-aurora{
-  0%{transform:translate3d(-3%,-2%,0) rotate(0deg) scale(1)}
-  50%{transform:translate3d(3%,2%,0) rotate(6deg) scale(1.08)}
-  100%{transform:translate3d(-2%,3%,0) rotate(-4deg) scale(1.03)}}
-/* 고운 점무늬 — 흰 바탕이 밋밋하지 않게 */
-#about::before,#news::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.5;
-  background:radial-gradient(rgba(33,35,38,.09) 1px,transparent 1.3px) 0 0/22px 22px;
-  -webkit-mask:linear-gradient(180deg,transparent,#000 15%,#000 85%,transparent);mask:linear-gradient(180deg,transparent,#000 15%,#000 85%,transparent)}
-#about > .op-in,#news > .op-in{position:relative;z-index:1}
+/* ① 화면마다 따로 떠다니던 오로라 빛 · 점무늬는 25.18에서 뺌 — 페이지 전체에 이어지는 배경(.op-bg)으로 바꿈 */
 /* ② 큰 윤곽 번호(01~04)는 2026-12-02 사용자 요청으로 뺌(WBS 25.17) */
 /* ③ 03 프로그램 — 밤 무대 */
 #programs{background:#121317;color:#fff}
@@ -665,5 +647,30 @@ html:not(.ed-on) .rc-tabbed .rc-card.is-on{opacity:1;visibility:visible;transfor
 #recruit .rc-tabbed{position:relative}
 #recruit .rc-tab.on{box-shadow:0 0 0 3px rgba(var(--fc),.35)}
 @media (prefers-reduced-motion:reduce){
-  .op-intro::before,#about .op-scr::before,#recruit > .op-in::before,#news > .op-in::before,#programs::before,#programs::after{animation:none}
+  #programs::before,#programs::after{animation:none}
 }
+
+/* ==== 페이지 전체에 이어지는 배경 (2026-12-02 사용자, WBS 25.18) ====
+   화면마다 끊겨 같은 무늬가 되풀이되던 오로라 대신, 화면 뒤에 고정된 배경 한 장이 스크롤을 따라 색과 모양이 천천히 바뀐다.
+   ① 색 번짐: 노랑 → 살구 → 연보라 → 민트로 스크롤 진행(--sp, 0~1)에 맞춰 자리 · 색이 옮겨 감 — 같은 무늬가 다시 나오지 않음
+   ② 흐르는 선: 가는 비단 띠 같은 곡선 네 줄이 천천히 물결치고, 스크롤에 따라 옆으로 흘러감(시안 6 포스터 · 시안 5 별자리 선에서)
+   표지 · 03 프로그램(밤 무대)은 자기 바탕이 덮는다. 움직임 줄이기 설정이면 멈춘 그림 */
+body[data-page="home"]{background:#FBFAF6}
+#about,#news,#recruit,.op-intro,.op-orgs{background:transparent}
+.op-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;--sp:0}
+.op-bg::before{content:"";position:absolute;inset:-25%;filter:blur(40px);
+  background:
+    radial-gradient(32% 38% at calc(12% + var(--sp) * 60%) calc(22% + var(--sp) * 30%),hsla(calc(46 - var(--sp) * 30),92%,62%,.32),transparent 70%),
+    radial-gradient(30% 36% at calc(88% - var(--sp) * 50%) calc(70% - var(--sp) * 40%),hsla(calc(18 + var(--sp) * 250),88%,74%,.26),transparent 70%),
+    radial-gradient(26% 30% at calc(50% + var(--sp) * 30%) calc(95% - var(--sp) * 70%),hsla(calc(260 - var(--sp) * 100),80%,78%,.22),transparent 70%);
+  animation:op-breathe 18s ease-in-out infinite alternate}
+@keyframes op-breathe{from{transform:scale(1) rotate(0)}to{transform:scale(1.06) rotate(3deg)}}
+.op-bg svg{position:absolute;left:-10%;top:0;width:120%;height:100%;transform:translateX(calc(var(--sp) * -8%))}
+.op-bg path{fill:none;stroke-linecap:round;stroke-dasharray:6 1400;stroke-dashoffset:0;animation:op-flow 22s linear infinite}
+.op-bg path:nth-child(1){stroke:rgba(242,194,48,.55);stroke-width:1.6;stroke-dasharray:none;animation:op-wave 14s ease-in-out infinite alternate}
+.op-bg path:nth-child(2){stroke:rgba(33,35,38,.12);stroke-width:1;stroke-dasharray:none;animation:op-wave 18s ease-in-out infinite alternate-reverse}
+.op-bg path:nth-child(3){stroke:rgba(242,194,48,.35);stroke-width:1;stroke-dasharray:2 10;animation:op-wave 22s ease-in-out infinite alternate}
+.op-bg path:nth-child(4){stroke:rgba(150,120,255,.22);stroke-width:1.2;stroke-dasharray:none;animation:op-wave 16s ease-in-out infinite alternate-reverse}
+@keyframes op-wave{from{transform:translateY(-14px)}to{transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){.op-bg::before,.op-bg path{animation:none}}
+html.ed-on .op-bg{display:none}
