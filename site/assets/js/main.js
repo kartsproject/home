@@ -20,8 +20,8 @@
   /* 분야마다 더 보여 줄 사진 (2026-12-02 사용자 「표지 사진을 약 3배로, 더 다양하게」, WBS 25.53) — 관리자에서 올린 분야 사진 뒤에 붙는
      고정 사진(site/assets/img/hero/). 분야를 번갈아 넘기고(음악 → 무용 → 전통예술 → 미술 → 음악 …), 사진은 차례가 가까워질 때 부른다.
      페이지 직접 편집 화면(?edit=1)에서는 빼서 관리자 사진 칸만 남긴다 */
-  var MORE={ music:['assets/img/hero/music-2.jpg','assets/img/hero/music-3.jpg'], dance:['assets/img/hero/dance-2.jpg','assets/img/hero/dance-3.jpg'],
-             trad:['assets/img/hero/trad-2.jpg','assets/img/hero/trad-3.jpg'], art:['assets/img/hero/art-2.jpg','assets/img/hero/art-3.jpg'] },
+  var MORE={ music:['assets/img/hero/music-2.jpg','assets/img/hero/music-hall.jpg'], dance:['assets/img/hero/dance-2.jpg','assets/img/hero/dance-3.jpg'],
+             trad:['assets/img/hero/trad-2.jpg','assets/img/hero/trad-3.jpg'], art:['assets/img/hero/art-3.jpg'] }   /* 25.54 — 단체 사진 · 위에서 본 드로잉은 사용자 요청으로 빼고, 한예종 공연장 사진(music-hall) 추가 */,
       editing=/[?&]edit=1(&|$)/.test(location.search);
 
   var attached=false;   /* data/posts.json photoMode 'attached' — 기본 사진 없이 올린 사진만 (2026-11-04, 관문 ImportPhotos.js) */
