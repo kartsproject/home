@@ -974,3 +974,10 @@ html.ed-on .fx-it{opacity:1!important;filter:none!important;transform:none!impor
   .op-marq-t .lg-a{height:22px}
   .op-marq-t .lg-b,.op-marq-t .lg-c{height:15px}
 }
+
+/* ==== 추진체계 — 주관 상자에서 아래 갈래선까지 세로 점선이 끊겨 있던 것 이음 (2026-12-02 사용자, WBS 25.44)
+   세로선이 .op-fields 위쪽 바깥 여백(margin-top)을 건너지 못했음 → 여백만큼 위로 올려 갈래선 윗변까지 닿게 ==== */
+.op-fields::after{top:-41px;height:62px}
+@media (min-width:1025px) and (min-height:600px){
+  .op-fields::after{top:-23px;height:36px}
+}
