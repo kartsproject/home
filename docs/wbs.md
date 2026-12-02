@@ -446,6 +446,7 @@
 | 25.60 | 로고 아래 「프로젝트」 오른쪽 정렬(글자 붙임) · 휴대폰 표지 — 두 로고는 맨 아래 양쪽 끝, SCROLL은 그 위로 | site/assets/js/common.js · site/assets/css/home.css · site/main.html | 완료 |
 | 25.61 | PC 표지 아래 두 로고를 머리줄 양끝(MENU · 마지막 SNS)에 맞춤 — 표지 폭(cqw) 기준 계산 | site/assets/css/home.css · site/main.html | 완료 |
 | 25.62 | 미술 「관찰과 탐구」 사진 학생이 보이게(그 사진일 때만 아래쪽 · 1.45배) · 겨울캠프 네 칸에 기본 사진(site/assets/img/camp/ca1~4 — 2026 여름 수업 · 공연장 무대 · 객석 · 강연, 관리자 사진이 있으면 그것이 덮음) | site/assets/css/home.css · site/assets/img/camp/ · site/main.html | 완료 |
+| 25.63 | 사진 제목의 「#」 모두 뺌(심화 멘토링 · 겨울캠프) · 분야별 워크숍 내용 → 마스터 특강 · 전공 실기 · 현장 체험 · 워크숍 중심 성장평가 · 전통예술 「전공 심화」 칸 빼고 「전공 실기」 하나로 | site/main.html | 완료 |
 
 ---
 
