@@ -1029,3 +1029,19 @@ html.ed-on #workshop .op-fname::after{content:none}
 .hero-in{container-type:inline-size}
 @media(min-width:1281px){ .h-logos{left:calc((100% - min(1540px,100cqw - 150px)) / 2);right:calc((100% - min(1540px,100cqw - 150px)) / 2)} }
 @media(min-width:769px) and (max-width:1280px){ .h-logos{left:calc((100% - (100cqw - 60px)) / 2);right:calc((100% - (100cqw - 60px)) / 2)} }
+
+/* ==== 미술 「관찰과 탐구」 사진 — 학생이 오른쪽 아래 끝에 있어, 그 사진일 때만 아래쪽을 보이고 1.45배로 당겨 학생을 가운데로 (2026-12-02 사용자, WBS 25.62).
+   관리자에서 다른 사진으로 바꾸면(주소가 달라지면) 이 규칙은 걸리지 않는다 ==== */
+.op-prog .op-cards [data-photo="ar1"] img[src*="1Pyb18RcXAx6bcI5yBvs4juMIRnC20cIL"],
+.op-prog .op-cards > li:hover [data-photo="ar1"] img[src*="1Pyb18RcXAx6bcI5yBvs4juMIRnC20cIL"]{object-position:100% 100%!important;transform:scale(1.45);transform-origin:100% 80%}
+
+/* ==== 겨울캠프 사진 — 관리자에서 올린 사진이 없을 때 보이는 기본 사진 (2026-12-02 사용자 「적절한 사진 찾아서」, WBS 25.62).
+   2026 여름 프로그램 사진 중 고름: 1 마스터클래스(강의실 수업) · 2 협연(공연장 무대) · 3 갈라 공연(객석에서 본 무대) · 4 마인드셋(강연).
+   다른 프로그램 사진과 같은 옅은 흐림. 관리자에서 사진을 올리면 그 사진(img)이 위에 덮인다 ==== */
+#camp .op-ph[data-photo^="ca"].ph-none::before,#camp .op-ph[data-photo^="ca"]:empty::before{content:"";position:absolute;inset:-6px;
+  background:var(--camp-ph) center/cover no-repeat;filter:blur(1.4px) saturate(.9) brightness(.86);transition:transform 1.1s cubic-bezier(.22,1,.36,1)}
+#camp .op-cards > li:hover .op-ph[data-photo^="ca"]::before{transform:scale(1.04)}
+#camp [data-photo="ca1"]{--camp-ph:url("../img/camp/ca1.jpg")}
+#camp [data-photo="ca2"]{--camp-ph:url("../img/camp/ca2.jpg")}
+#camp [data-photo="ca3"]{--camp-ph:url("../img/camp/ca3.jpg")}
+#camp [data-photo="ca4"]{--camp-ph:url("../img/camp/ca4.jpg")}
