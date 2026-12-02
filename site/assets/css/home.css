@@ -922,3 +922,7 @@ body[data-page="home"]{background:#F8F8F7}
   #method .op-steps h4::before{content:var(--s);font-size:11px;font-weight:800;letter-spacing:.14em;color:#9A9384}
   #method .op-steps > li:hover{transform:translateX(6px)}
 }
+
+/* ==== 분야별 모집 요강 — 뒤에 크게 번지던 분야 색을 오른쪽 위 모퉁이에 작게만 (2026-12-02 사용자, WBS 25.34) ==== */
+#recruit .rc-tabbed::before{inset:auto -18px auto auto;top:40px;width:150px;height:150px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(var(--fc),.30),rgba(var(--fc),0));filter:blur(14px)}
