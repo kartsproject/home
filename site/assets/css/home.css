@@ -376,3 +376,11 @@ body[data-page="home"] #footer{margin-top:0}
 .op-vfull-x{position:absolute;top:16px;right:16px;z-index:1;padding:10px 18px;border:1px solid rgba(255,255,255,.6);border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:15px;font-weight:700;cursor:pointer}
 .op-vfull-x:hover,.op-vfull-x:focus-visible{background:#fff;color:#000}
 @media(max-width:768px){.op-video .op-player{height:clamp(220px,56vw,360px)}.op-player .op-vbg{transform:translate(-50%,-50%) scale(1.42)}.op-vbig{padding:9px 14px 9px 12px;font-size:14px}}
+
+/* 추진목표 계단 — 제목(발굴 · 육성 · 확산)을 카드 위쪽에서 같은 간격에 두어 왼쪽에서 오른쪽으로 계단처럼 높아지게.
+   예전에는 제목을 카드 아래쪽에 붙여 설명 줄 수에 따라 제목 높이가 들쭉날쭉했다 (2026-12-02 사용자, WBS 25.5) */
+.op-stairs strong{margin-top:clamp(34px,3.4vw,52px)}
+.op-stairs > li:nth-child(1){min-height:250px}
+.op-stairs > li:nth-child(2){min-height:310px}
+.op-stairs > li:nth-child(3){min-height:370px}
+@media(max-width:768px){.op-stairs strong{margin-top:18px}.op-stairs > li:nth-child(n){min-height:0}}
