@@ -262,25 +262,103 @@ const NEWS = [
   onScroll();
 
   /* ---------------------------------------------------------
-     7. S-02 Video placeholder
+     7. S-02 배경 홍보영상 (소리 끔·반복) + 크게 보기 대화상자
      --------------------------------------------------------- */
-  var vbox = $('[data-video]');
-  if (vbox) {
-    if (CONFIG.video) {
-      var vid = encodeURIComponent(CONFIG.video);
-      vbox.innerHTML = '<button type="button" class="vbox__play" aria-label="홍보영상 재생">' +
-        '<img src="https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg" alt="" loading="lazy">' +
-        '<span class="vbox__btn" aria-hidden="true">▶</span></button>';
-      var play = $('.vbox__play', vbox);
-      if (play) play.addEventListener('click', function () {
-        vbox.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + vid + '?rel=0" title="K예술영재 프로젝트 홍보영상" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
-      });
-    } else {
-      var yt = (CONFIG.sns && CONFIG.sns.youtube) || '#';
-      vbox.innerHTML = '<div class="vbox__empty"><p>홍보영상 준비 중입니다</p>' +
-        '<a href="' + esc(yt) + '"' + (yt !== '#' ? ' target="_blank" rel="noopener"' : '') + '>유튜브 채널 바로가기 ↗</a></div>';
+  (function () {
+    var sec = document.getElementById('intro');
+    if (!sec) return;
+    var html = document.documentElement;
+    var frameBox = $('[data-bgvideo]', sec);
+    var watchBtn = $('[data-watch]', sec);
+    var vid = CONFIG.video ? encodeURIComponent(CONFIG.video) : '';
+    var YT = 'https://www.youtube-nocookie.com/embed/';
+    var bg = null, inView = false, dlg = null, lastFocus = null, prevOverflow = '';
+
+    if (watchBtn) watchBtn.hidden = !vid;
+    if (!vid) return;
+
+    function cmd(fn) {
+      if (!bg || !bg.contentWindow) return;
+      try { bg.contentWindow.postMessage(JSON.stringify({ event: 'command', func: fn, args: '' }), '*'); } catch (e) {}
     }
-  }
+    function makeBg() {
+      if (bg || !frameBox || reduce) return;
+      bg = document.createElement('iframe');
+      bg.src = YT + vid + '?autoplay=1&mute=1&loop=1&playlist=' + vid + '&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&enablejsapi=1';
+      bg.title = '';
+      bg.setAttribute('aria-hidden', 'true');
+      bg.setAttribute('tabindex', '-1');
+      bg.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
+      bg.addEventListener('load', function () {
+        setTimeout(function () {
+          frameBox.classList.add('is-on');
+          if (!inView || dlg) cmd('pauseVideo');
+        }, 1000);
+      });
+      frameBox.appendChild(bg);
+    }
+
+    if (!reduce && frameBox) {
+      if ('IntersectionObserver' in window) {
+        var near = new IntersectionObserver(function (es) {
+          if (es[0] && es[0].isIntersecting) { makeBg(); near.disconnect(); }
+        }, { rootMargin: '100% 0px 100% 0px' });
+        near.observe(sec);
+        new IntersectionObserver(function (es) {
+          if (!es[0]) return;
+          inView = es[0].isIntersecting;
+          if (dlg) return;
+          cmd(inView ? 'playVideo' : 'pauseVideo');
+        }, { threshold: 0 }).observe(sec);
+      } else {
+        inView = true; makeBg();
+      }
+    }
+
+    function closeDialog() {
+      if (!dlg) return;
+      if (dlg.parentNode) dlg.parentNode.removeChild(dlg);
+      dlg = null;
+      html.style.overflow = prevOverflow;
+      if (lenis) lenis.start();
+      document.removeEventListener('keydown', onKey, true);
+      if (inView) cmd('playVideo');
+      focusNoScroll(lastFocus || watchBtn);
+    }
+    function onKey(e) {
+      if (!dlg) return;
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeDialog(); return; }
+      if (e.key === 'Tab') {
+        var f = $$('iframe, button', dlg);
+        var i = f.indexOf(document.activeElement);
+        e.preventDefault();
+        focusNoScroll(f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length]);
+      }
+    }
+    function openDialog() {
+      if (dlg) return;
+      lastFocus = document.activeElement;
+      dlg = document.createElement('div');
+      dlg.className = 'video-dialog';
+      dlg.setAttribute('role', 'dialog');
+      dlg.setAttribute('aria-modal', 'true');
+      dlg.setAttribute('aria-label', 'K예술영재 프로젝트 홍보영상');
+      dlg.innerHTML = '<div class="video-dialog__box"><iframe src="' + YT + vid + '?autoplay=1&rel=0&playsinline=1" title="K예술영재 프로젝트 홍보영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>' +
+        '<button class="video-dialog__close" type="button" aria-label="영상 닫기">×</button>';
+      dlg.addEventListener('click', function (e) { if (e.target === dlg) closeDialog(); });
+      var x = $('.video-dialog__close', dlg);
+      if (x) x.addEventListener('click', closeDialog);
+      document.body.appendChild(dlg);
+      prevOverflow = html.style.overflow;
+      html.style.overflow = 'hidden';
+      if (lenis) lenis.stop();
+      cmd('pauseVideo');
+      document.addEventListener('keydown', onKey, true);
+      requestAnimationFrame(function () { if (dlg) dlg.classList.add('is-open'); });
+      focusNoScroll(x);
+    }
+    if (watchBtn) watchBtn.addEventListener('click', openDialog);
+  })();
 
   /* ---------------------------------------------------------
      8. S-08 News cards (render before sliders)

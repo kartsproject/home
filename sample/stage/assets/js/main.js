@@ -58,20 +58,6 @@
     if (isExt(u)) { newsAll.target = '_blank'; newsAll.rel = 'noopener'; }
   }
 
-  /* ---------------- S-02 video ---------------- */
-  const vbox = $('[data-video]');
-  if (vbox) {
-    const vid = String(CFG.video || '').trim();
-    if (vid) {
-      vbox.innerHTML = '<button type="button" class="video__play" aria-label="홍보영상 재생"><img src="assets/img/hero-music.jpg" alt=""><span class="video__btn" aria-hidden="true">▶</span></button>';
-      const play = $('.video__play', vbox);
-      if (play) play.addEventListener('click', () => {
-        // 클릭 시에만 iframe 삽입 (자동재생 없음)
-        vbox.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(vid)}?rel=0" title="K예술영재 프로젝트 홍보영상" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
-      });
-    }
-  }
-
   /* ---------------- S-08 news cards ---------------- */
   const newsList = $('[data-news-list]');
   if (newsList) {
@@ -108,6 +94,91 @@
     const top = typeof target === 'number' ? target : target.getBoundingClientRect().top + scrollY + offset;
     scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
   };
+
+  /* ---------------- S-02 intro: 소리 끈 배경 영상 + 크게 보기 대화상자 ---------------- */
+  (() => {
+    const sec = $('#intro');
+    if (!sec) return;
+    const bg = $('[data-intro-bg]', sec);
+    const openBtn = $('[data-video-open]', sec);
+    const dlg = $('[data-video-dialog]');
+    const player = dlg ? $('[data-video-player]', dlg) : null;
+    const closeBtn = dlg ? $('[data-video-close]', dlg) : null;
+    const id = String(CFG.video || '').trim();
+    if (!id) { if (openBtn) openBtn.hidden = true; return; }
+    const YT = 'https://www.youtube-nocookie.com';
+    const enc = encodeURIComponent(id);
+    let frame = null, ready = false, visible = false, dlgOpen = false, lastFocus = null, prevOverflow = '';
+
+    const cmd = fn => {
+      if (!frame || !ready || !frame.contentWindow) return;
+      try { frame.contentWindow.postMessage(JSON.stringify({ event: 'command', func: fn, args: '' }), YT); } catch (e) { /* ignore */ }
+    };
+    const sync = () => cmd(visible && !dlgOpen ? 'playVideo' : 'pauseVideo');
+    function makeFrame() {
+      if (frame || !bg || reduce) return;
+      const f = document.createElement('iframe');
+      f.className = 'intro__frame';
+      f.src = `${YT}/embed/${enc}?autoplay=1&mute=1&loop=1&playlist=${enc}&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&enablejsapi=1`;
+      f.title = 'K예술영재 프로젝트 홍보영상(배경)';
+      f.setAttribute('aria-hidden', 'true');
+      f.setAttribute('tabindex', '-1');
+      f.allow = 'autoplay; encrypted-media; picture-in-picture';
+      f.addEventListener('load', () => {
+        ready = true;
+        setTimeout(() => { f.classList.add('is-on'); sync(); }, 1000);
+      });
+      bg.appendChild(f);
+      frame = f;
+    }
+
+    if (!reduce && bg) {
+      if ('IntersectionObserver' in window) {
+        const near = new IntersectionObserver(es => {
+          if (es.some(e => e.isIntersecting)) { makeFrame(); near.disconnect(); }
+        }, { rootMargin: '100% 0px' });
+        near.observe(sec);
+        new IntersectionObserver(es => {
+          es.forEach(e => { visible = e.isIntersecting; });
+          sync();
+        }, { threshold: 0 }).observe(sec);
+      } else { visible = true; makeFrame(); }
+    }
+
+    if (!openBtn || !dlg || !player) { if (openBtn) openBtn.hidden = true; return; }
+    function openDlg() {
+      if (dlgOpen) return;
+      dlgOpen = true;
+      lastFocus = document.activeElement;
+      const f = document.createElement('iframe');
+      f.src = `${YT}/embed/${enc}?autoplay=1&rel=0&playsinline=1`;
+      f.title = 'K예술영재 프로젝트 홍보영상';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      player.textContent = '';
+      player.appendChild(f);
+      dlg.hidden = false;
+      prevOverflow = root.style.overflow;
+      root.style.overflow = 'hidden';
+      if (lenis) lenis.stop();
+      sync();
+      if (closeBtn) setTimeout(() => closeBtn.focus({ preventScroll: true }), 30);
+    }
+    function closeDlg() {
+      if (!dlgOpen) return;
+      dlgOpen = false;
+      player.textContent = '';
+      dlg.hidden = true;
+      root.style.overflow = prevOverflow;
+      if (lenis) lenis.start();
+      sync();
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    }
+    openBtn.addEventListener('click', openDlg);
+    if (closeBtn) closeBtn.addEventListener('click', closeDlg);
+    dlg.addEventListener('click', e => { if (e.target === dlg) closeDlg(); });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && dlgOpen) closeDlg(); });
+  })();
 
   /* ---------------- full menu ---------------- */
   const menuBtn = $('.menu-btn');
@@ -234,7 +305,7 @@
     document.addEventListener('mouseover', e => {
       const t = e.target.closest('a,button,select');
       cursor.classList.toggle('is-hover', !!t);
-      const lab = e.target.closest('.video__play') ? 'PLAY' : '';
+      const lab = e.target.closest('[data-video-open]') ? 'PLAY' : '';
       cursor.classList.toggle('is-label', !!lab);
       label.textContent = lab;
     });
@@ -342,7 +413,7 @@
   });
 
   /* ---------------- reveal targets ---------------- */
-  const revealSel = ['.sec-head', '.blk-title', '.intro__grid', '.video__box', '.goal__text', '.stair', '.system__node', '.system__fields li', '.mcard', '.overview li', '.wrow', '.hcard', '.partners', '.footer__row'];
+  const revealSel = ['.sec-head', '.blk-title', '.intro__grid','.goal__text', '.stair', '.system__node', '.system__fields li', '.mcard', '.overview li', '.wrow', '.hcard', '.partners', '.footer__row'];
   if (hasGSAP && !reduce) $$(revealSel.join(',')).forEach(el => el.classList.add('rv'));
 
   /* ---------------- GSAP choreography ---------------- */

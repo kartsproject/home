@@ -166,24 +166,24 @@
   <a href="#intro" class="hero__scroll" aria-label="프로젝트 소개로 이동"><span>SCROLL</span><i></i></a>
 </section>
 
-<!-- ============ S-02 INTRO + VIDEO ============ -->
+<!-- ============ S-02 INTRO (홍보영상 배경 한 화면) ============ -->
 <section class="intro" id="intro" data-spy="about">
+  <div class="intro__bg" aria-hidden="true" data-intro-bg>
+    <img class="intro__poster" src="assets/img/hero-music.jpg" alt="" loading="lazy" decoding="async">
+  </div>
+  <div class="intro__scrim" aria-hidden="true"></div>
+
   <div class="intro__wrap">
+    <p class="intro__label">Project <i aria-hidden="true">·</i> 프로젝트 소개</p>
     <h2 class="intro__en" data-inview><span>K-Arts Gifted Youth Project</span></h2>
     <div class="intro__grid">
       <p class="intro__sub">‘K예술영재 프로젝트, 재능을 넘어 자신만의 무대를 만드는 예술가로’</p>
       <div class="intro__body">
-        <p class="intro__text" data-reveal-words>K예술영재 프로젝트는 예술적 잠재력을 가진 청소년을 발굴하여, 단계별 집중 교육과 전문 무대 경험을 통해 스스로 예술적 정체성을 찾고 미래 예술인재로 성장할 수 있도록 지원합니다.</p>
-        <a href="#about" class="btn btn--line magnetic"><span>사업소개 보기</span><i>→</i></a>
-      </div>
-    </div>
-  </div>
-  <div class="video">
-    <p class="video__label"><i>▶</i> VIDEO</p>
-    <div class="video__box" data-video>
-      <div class="video__empty">
-        <p>홍보영상 준비 중입니다</p>
-        <a href="#" data-sns-link="youtube" target="_blank" rel="noopener">유튜브 채널 바로가기 ↗</a>
+        <p class="intro__text">K예술영재 프로젝트는 예술적 잠재력을 가진 청소년을 발굴하여, 단계별 집중 교육과 전문 무대 경험을 통해 스스로 예술적 정체성을 찾고 미래 예술인재로 성장할 수 있도록 지원합니다.</p>
+        <div class="intro__btns">
+          <a href="#about" class="btn btn--solid magnetic"><span>사업소개 보기</span><i>→</i></a>
+          <button type="button" class="btn btn--line magnetic" data-video-open><i aria-hidden="true">▶</i><span>영상 보기</span></button>
+        </div>
       </div>
     </div>
   </div>
@@ -440,6 +440,14 @@
     <a href="#top" class="totop magnetic">TOP ↑</a>
   </div>
 </footer>
+
+<!-- 홍보영상 크게 보기 (S-02 [영상 보기]) -->
+<div class="video-dialog" role="dialog" aria-modal="true" aria-label="K예술영재 프로젝트 홍보영상" hidden data-video-dialog>
+  <div class="video-dialog__box">
+    <button class="video-dialog__close" type="button" aria-label="영상 닫기" data-video-close><span aria-hidden="true">×</span></button>
+    <div class="video-dialog__player" data-video-player></div>
+  </div>
+</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>

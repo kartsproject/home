@@ -108,7 +108,8 @@ const CONTENT_YEAR = "2026";
     e.preventDefault();
     const head = $('.site-head, header');
     const off = head ? head.getBoundingClientRect().height : 0;
-    const y = Math.max(0, t.getBoundingClientRect().top + window.scrollY - (id === 'top' ? 0 : off));
+    const full = id === 'top' || id === 'intro';   // 한 화면 섹션은 머리 높이만큼 빼지 않고 딱 맞춤
+    const y = Math.max(0, t.getBoundingClientRect().top + window.scrollY - (full ? 0 : off));
     window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
     if (history.replaceState) history.replaceState(null, '', '#' + id);
   });
@@ -138,34 +139,90 @@ const CONTENT_YEAR = "2026";
     }, 4600);
   }
 
-  /* ---------- S-02 video ---------- */
-  const vbox = $('[data-video]');
-  if (vbox) {
-    const empty = $('[data-video-empty]', vbox);
-    const play = $('[data-video-play]', vbox);
-    const id = String(CONFIG.video || '').trim();
-    if (!id) {
-      if (empty) empty.hidden = false;
-      if (play) play.hidden = true;
-    } else {
-      if (empty) empty.hidden = true;
-      vbox.style.backgroundImage = 'linear-gradient(rgba(5,7,26,.35),rgba(5,7,26,.35)),url("https://i.ytimg.com/vi/' + encodeURIComponent(id) + '/hqdefault.jpg")';
-      if (play) {
-        play.hidden = false;
-        play.addEventListener('click', () => {
-          const f = document.createElement('iframe');
-          f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?rel=0';
-          f.title = 'K예술영재 프로젝트 홍보영상';
-          f.allow = 'accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen';
-          f.setAttribute('allowfullscreen', '');
-          vbox.textContent = '';
-          vbox.style.backgroundImage = '';
-          vbox.classList.add('is-playing');
-          vbox.appendChild(f);
-        });
-      }
+  /* ---------- S-02 intro: 배경 홍보영상 + 크게 보기 대화상자 ---------- */
+  (function introVideo() {
+    const intro = $('#intro');
+    if (!intro) return;
+    const media = $('[data-intro-media]', intro);
+    const openBtn = $('[data-video-open]', intro);
+    const vid = String(CONFIG.video || '').trim();
+    if (!vid) { if (openBtn) openBtn.hidden = true; return; }
+    const YT = 'https://www.youtube-nocookie.com/embed/';
+    const enc = encodeURIComponent(vid);
+    let bg = null, inView = false, dlg = null, prevOverflow = '';
+
+    const cmd = (frame, fn) => {
+      if (!frame || !frame.contentWindow) return;
+      try { frame.contentWindow.postMessage(JSON.stringify({ event: 'command', func: fn, args: '' }), '*'); } catch (e) {}
+    };
+    function makeBg() {
+      if (bg || !media) return;
+      bg = document.createElement('iframe');
+      bg.className = 'intro__yt';
+      bg.src = YT + enc + '?autoplay=1&mute=1&loop=1&playlist=' + enc + '&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&enablejsapi=1';
+      bg.title = 'K예술영재 프로젝트 홍보영상 (배경)';
+      bg.allow = 'autoplay; encrypted-media; picture-in-picture';
+      bg.setAttribute('aria-hidden', 'true');
+      bg.setAttribute('tabindex', '-1');
+      bg.addEventListener('load', () => {
+        setTimeout(() => { if (bg) bg.classList.add('is-on'); }, 1000);
+        if (!inView || dlg) cmd(bg, 'pauseVideo');
+      });
+      media.appendChild(bg);
     }
-  }
+
+    if (!reduce && media) {
+      if ('IntersectionObserver' in window) {
+        const near = new IntersectionObserver((es) => {
+          es.forEach((e) => { if (e.isIntersecting) { makeBg(); near.disconnect(); } });
+        }, { rootMargin: '100% 0px 100% 0px' });
+        near.observe(intro);
+        new IntersectionObserver((es) => {
+          es.forEach((e) => {
+            inView = e.isIntersecting;
+            if (!dlg) cmd(bg, inView ? 'playVideo' : 'pauseVideo');
+          });
+        }).observe(intro);
+      } else { inView = true; makeBg(); }
+    }
+
+    function onKey(e) { if (e.key === 'Escape') { e.preventDefault(); closeDlg(); } }
+    function closeDlg() {
+      if (!dlg) return;
+      document.removeEventListener('keydown', onKey);
+      dlg.remove();
+      dlg = null;
+      html.style.overflow = prevOverflow;
+      if (inView) cmd(bg, 'playVideo');
+      if (openBtn) openBtn.focus({ preventScroll: true });
+    }
+    function openDlg() {
+      if (dlg) return;
+      dlg = document.createElement('div');
+      dlg.className = 'video-dialog';
+      dlg.setAttribute('role', 'dialog');
+      dlg.setAttribute('aria-modal', 'true');
+      dlg.setAttribute('aria-label', 'K예술영재 프로젝트 홍보영상');
+      dlg.innerHTML = '<div class="video-dialog__box"><div class="video-dialog__frame"></div>' +
+        '<button type="button" class="video-dialog__x" aria-label="영상 닫기"><span aria-hidden="true">×</span></button></div>';
+      const f = document.createElement('iframe');
+      f.src = YT + enc + '?autoplay=1&rel=0&playsinline=1';
+      f.title = 'K예술영재 프로젝트 홍보영상';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.setAttribute('allowfullscreen', '');
+      $('.video-dialog__frame', dlg).appendChild(f);
+      const x = $('.video-dialog__x', dlg);
+      x.addEventListener('click', closeDlg);
+      dlg.addEventListener('click', (e) => { if (e.target === dlg) closeDlg(); });
+      document.body.appendChild(dlg);
+      document.addEventListener('keydown', onKey);
+      prevOverflow = html.style.overflow;
+      html.style.overflow = 'hidden';
+      cmd(bg, 'pauseVideo');
+      x.focus({ preventScroll: true });
+    }
+    if (openBtn) openBtn.addEventListener('click', openDlg);
+  })();
 
   /* ---------- horizontal slider (recruit cards · news) ---------- */
   function makeSlider(rootEl, onChange) {

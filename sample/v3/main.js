@@ -253,33 +253,102 @@ const NEWS = [
   document.addEventListener('visibilitychange', schedule);
   schedule();
 
-  /* ---------------- video ---------------- */
-  var vbox = $('[data-video]');
-  if (vbox) {
-    vbox.textContent = '';
-    if (!CONFIG.video) {
-      var vr = document.createElement('div'); vr.className = 'video__ready';
-      var vm = document.createElement('p'); vm.className = 'video__msg'; vm.textContent = '홍보영상 준비 중입니다';
-      var va = document.createElement('a'); va.className = 'pill video__link'; va.textContent = '유튜브 채널 바로가기 ↗';
-      va.href = link(CONFIG.sns && CONFIG.sns.youtube); ext(va);
-      vr.appendChild(vm); vr.appendChild(va); vbox.appendChild(vr);
-    } else {
-      var vb = document.createElement('button');
-      vb.type = 'button'; vb.className = 'video__play'; vb.setAttribute('aria-label', '홍보영상 재생');
-      vb.innerHTML = '<span aria-hidden="true">▶</span>PLAY';
-      vb.addEventListener('click', function () {
-        var f = document.createElement('iframe');
-        f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(CONFIG.video) + '?rel=0';
-        f.title = 'K예술영재 프로젝트 홍보영상';
-        f.allow = 'accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen';
-        f.setAttribute('allowfullscreen', '');
-        vbox.textContent = '';
-        vbox.classList.add('is-playing');
-        vbox.appendChild(f);
-      });
-      vbox.appendChild(vb);
+  /* ---------------- S-02 배경 홍보영상 (소리 끔·반복) + 크게 보기 대화상자 ---------------- */
+  (function () {
+    var sec = document.getElementById('intro');
+    if (!sec) return;
+    var frameBox = $('[data-bgvideo]', sec);
+    var watchBtn = $('[data-watch]', sec);
+    var vid = CONFIG.video ? encodeURIComponent(CONFIG.video) : '';
+    var YT = 'https://www.youtube-nocookie.com/embed/';
+    var bg = null, inView = false, dlg = null, lastFocus = null, prevOverflow = '';
+    function focusNoScroll(el) { if (!el || !el.focus) return; try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } }
+
+    if (watchBtn) watchBtn.hidden = !vid;
+    if (!vid) return;
+
+    function cmd(fn) {
+      if (!bg || !bg.contentWindow) return;
+      try { bg.contentWindow.postMessage(JSON.stringify({ event: 'command', func: fn, args: '' }), '*'); } catch (e) {}
     }
-  }
+    function makeBg() {
+      if (bg || !frameBox || RM) return;
+      bg = document.createElement('iframe');
+      bg.src = YT + vid + '?autoplay=1&mute=1&loop=1&playlist=' + vid + '&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&enablejsapi=1';
+      bg.title = '';
+      bg.setAttribute('aria-hidden', 'true');
+      bg.setAttribute('tabindex', '-1');
+      bg.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
+      bg.addEventListener('load', function () {
+        setTimeout(function () {
+          frameBox.classList.add('is-on');
+          if (!inView || dlg) cmd('pauseVideo');
+        }, 1000);
+      });
+      frameBox.appendChild(bg);
+    }
+
+    if (!RM && frameBox) {
+      if ('IntersectionObserver' in window) {
+        var near = new IntersectionObserver(function (es) {
+          if (es[0] && es[0].isIntersecting) { makeBg(); near.disconnect(); }
+        }, { rootMargin: '100% 0px 100% 0px' });
+        near.observe(sec);
+        new IntersectionObserver(function (es) {
+          if (!es[0]) return;
+          inView = es[0].isIntersecting;
+          if (dlg) return;
+          cmd(inView ? 'playVideo' : 'pauseVideo');
+        }, { threshold: 0 }).observe(sec);
+      } else {
+        inView = true; makeBg();
+      }
+    }
+
+    function closeDialog() {
+      if (!dlg) return;
+      if (dlg.parentNode) dlg.parentNode.removeChild(dlg);
+      dlg = null;
+      root.style.overflow = prevOverflow;
+      if (lenis) lenis.start();
+      document.removeEventListener('keydown', onKey, true);
+      if (inView) cmd('playVideo');
+      focusNoScroll(lastFocus || watchBtn);
+    }
+    function onKey(e) {
+      if (!dlg) return;
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeDialog(); return; }
+      if (e.key === 'Tab') {
+        var f = $$('iframe, button', dlg);
+        var i = f.indexOf(document.activeElement);
+        e.preventDefault();
+        focusNoScroll(f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length]);
+      }
+    }
+    function openDialog() {
+      if (dlg) return;
+      lastFocus = document.activeElement;
+      dlg = document.createElement('div');
+      dlg.className = 'video-dialog';
+      dlg.setAttribute('role', 'dialog');
+      dlg.setAttribute('aria-modal', 'true');
+      dlg.setAttribute('aria-label', 'K예술영재 프로젝트 홍보영상');
+      dlg.innerHTML = '<div class="video-dialog__box"><iframe src="' + YT + vid + '?autoplay=1&rel=0&playsinline=1" title="K예술영재 프로젝트 홍보영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>' +
+        '<button class="video-dialog__close" type="button" aria-label="영상 닫기">×</button>';
+      dlg.addEventListener('click', function (e) { if (e.target === dlg) closeDialog(); });
+      var x = $('.video-dialog__close', dlg);
+      if (x) x.addEventListener('click', closeDialog);
+      document.body.appendChild(dlg);
+      prevOverflow = root.style.overflow;
+      root.style.overflow = 'hidden';
+      if (lenis) lenis.stop();
+      cmd('pauseVideo');
+      document.addEventListener('keydown', onKey, true);
+      requestAnimationFrame(function () { if (dlg) dlg.classList.add('is-open'); });
+      focusNoScroll(x);
+    }
+    if (watchBtn) watchBtn.addEventListener('click', openDialog);
+  })();
 
   /* ---------------- news cards ---------------- */
   var newsTrack = $('[data-news]');
@@ -497,7 +566,7 @@ const NEWS = [
   $$('[data-rv-stagger]').forEach(function (el) {
     pop(el.children, { y: 70, opacity: 0, scale: 0.85, rotation: function () { return rand(-8, 8); }, stagger: 0.09, ease: 'back.out(1.8)' }, el, 'top 86%');
   });
-  ['.goal', '.intro__txt', '.ov', '.recruit__empty', '.video__box', '.sys__node'].forEach(function (s) {
+  ['.goal', '.intro__txt', '.ov', '.recruit__empty', '.sys__node'].forEach(function (s) {
     $$(s).forEach(function (el) { pop(el, { y: 50, opacity: 0 }, el, 'top 90%'); });
   });
 

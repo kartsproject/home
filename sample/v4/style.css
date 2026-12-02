@@ -361,41 +361,61 @@ html.lenis, html.lenis body { height: auto; }
 @keyframes wheel { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(12px); opacity: 0; } 100% { opacity: 0; } }
 
 /* =========================================================
-   S-02 INTRO · VIDEO
+   S-02 INTRO — 홍보영상 배경 + 소개 (한 화면)
    ========================================================= */
-.ibento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); }
-.itile { grid-column: span 12; padding: clamp(28px, 4.4vw, 64px); }
-.itile > * { position: relative; z-index: 1; }
-.intro__title { margin-top: 14px; font-size: clamp(34px, 6.6vw, 108px); font-weight: 850; letter-spacing: -.06em; line-height: 1.04; }
+.intro { position: relative; display: flex; min-height: 100vh; padding: 12px; }
+.intro__tile {
+  position: relative; flex: 1; display: flex; align-items: center; min-height: calc(100vh - 24px);
+  border-radius: clamp(24px, 3vw, 40px); overflow: hidden; isolation: isolate; background: #0c0c15; color: #fff; box-shadow: var(--shadow-hi);
+}
+.intro__media { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; container-type: size; }
+.intro__poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.intro__yt {
+  position: absolute; left: 50%; top: 50%; border: 0; pointer-events: none; opacity: 0; transition: opacity 1.6s var(--ease);
+  width: 100vw; height: 56.25vw; min-width: 177.78vh; min-height: 100vh; transform: translate(-50%, -50%) scale(1.02);
+}
+@supports (width: 1cqw) {
+  .intro__yt { width: max(100cqw, 177.78cqh); height: max(100cqh, 56.25cqw); min-width: 0; min-height: 0; }
+}
+.intro__yt.is-on { opacity: 1; }
+.intro__scrim {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    radial-gradient(60% 70% at 8% 100%, rgba(91, 91, 246, .38), transparent 70%),
+    radial-gradient(50% 60% at 95% 0%, rgba(244, 63, 117, .26), transparent 70%),
+    linear-gradient(90deg, rgba(8, 8, 18, .86) 0%, rgba(8, 8, 18, .62) 50%, rgba(8, 8, 18, .38) 100%),
+    linear-gradient(180deg, rgba(8, 8, 18, .35), rgba(8, 8, 18, .55));
+}
+.intro__body { position: relative; z-index: 2; padding-block: calc(var(--hd) + 16px) 48px; }
+.intro__copy { max-width: 980px; }
+.intro__kicker { color: rgba(255, 255, 255, .72); }
+.intro__title { margin-top: 14px; font-size: clamp(34px, 6.6vw, 108px); font-weight: 850; letter-spacing: -.06em; line-height: 1.04; text-shadow: 0 10px 40px rgba(0, 0, 0, .3); }
 .intro__ul {
   background-image: linear-gradient(90deg, rgba(245, 158, 11, .75), rgba(244, 63, 117, .75), rgba(91, 91, 246, .75));
   background-size: 100% .16em; background-repeat: no-repeat; background-position: 0 90%;
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
 .intro__sub { margin-top: clamp(20px, 2.4vw, 32px); font-size: clamp(21px, 2.1vw, 32px); font-weight: 750; letter-spacing: -.045em; line-height: 1.4; max-width: 26em; }
-.intro__txt { margin: 16px 0 clamp(26px, 3vw, 40px); font-size: clamp(16.5px, 1.35vw, 19px); font-weight: 550; color: var(--ink-2); line-height: 1.75; max-width: 46em; }
-.vtile { grid-column: span 12; display: grid; grid-template-columns: minmax(0, .3fr) minmax(0, 1fr); gap: clamp(22px, 3.4vw, 48px); align-items: start; padding: clamp(24px, 3.4vw, 48px); }
-.vtile > * { position: relative; z-index: 1; }
-.vtile > .vtile__aurora { position: absolute; z-index: -1; }
-.vtile__aurora, .s3__aurora {
+.intro__txt { margin: 16px 0 clamp(26px, 3vw, 40px); font-size: clamp(16.5px, 1.35vw, 19px); font-weight: 550; color: rgba(255, 255, 255, .84); line-height: 1.75; max-width: 46em; }
+.intro__btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn--frost { background: rgba(255, 255, 255, .14); color: #fff; border: 1px solid rgba(255, 255, 255, .34); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); }
+.btn--frost:hover { background: rgba(255, 255, 255, .26); }
+.intro__play { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #fff; color: var(--ink); font-size: 10px; padding-left: 2px; }
+
+/* 영상 크게 보기 대화상자 */
+.video-dialog { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: clamp(16px, 4vw, 56px); background: rgba(6, 6, 14, .88); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.video-dialog__box { position: relative; width: min(1200px, 100%, calc((100vh - 120px) * 16 / 9)); }
+.video-dialog__frame { position: relative; aspect-ratio: 16 / 9; border-radius: var(--r-sm); overflow: hidden; background: #000; box-shadow: 0 40px 120px -30px rgba(0, 0, 0, .8), 0 0 0 1px rgba(255, 255, 255, .1); }
+.video-dialog__frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-dialog__x { position: absolute; right: 0; bottom: calc(100% + 12px); display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: #fff; color: var(--ink); font-size: 26px; line-height: 1; transition: transform .45s var(--spring); }
+.video-dialog__x:hover { transform: rotate(90deg); }
+
+.s3__aurora {
   inset: -30%;
   background: radial-gradient(40% 40% at 20% 80%, rgba(245, 158, 11, .45), transparent 70%), radial-gradient(40% 40% at 80% 85%, rgba(244, 63, 117, .4), transparent 70%), radial-gradient(45% 45% at 70% 30%, rgba(91, 91, 246, .45), transparent 70%);
   filter: blur(30px); animation: slowSpin 24s linear infinite;
 }
 @keyframes slowSpin { to { transform: rotate(360deg); } }
-.vtile__lbl { font-family: var(--mono); font-size: clamp(22px, 2.4vw, 34px); font-weight: 600; letter-spacing: .1em; }
-.vtile__lbl span { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 50%; background: #fff; color: var(--ink); font-size: .6em; vertical-align: middle; margin-right: .3em; }
-.vbox {
-  position: relative; aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden; display: grid; place-items: center; text-align: center; padding: 20px;
-  background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .14); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-}
-.vbox.is-playing { padding: 0; background: #000; }
-.vbox iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.vbox__ready { display: flex; flex-direction: column; align-items: center; gap: 18px; }
-.vbox__msg { font-size: clamp(20px, 2.2vw, 30px); font-weight: 750; letter-spacing: -.04em; }
-.vbox__play { display: flex; flex-direction: column; align-items: center; gap: 12px; font-family: var(--mono); font-size: 12px; letter-spacing: .2em; color: #fff; }
-.vbox__play span { display: grid; place-items: center; width: clamp(76px, 8vw, 104px); aspect-ratio: 1; border-radius: 50%; background: #fff; color: var(--ink); font-size: 26px; box-shadow: 0 0 0 10px rgba(255, 255, 255, .12); transition: transform .5s var(--spring), box-shadow .5s; }
-.vbox__play:hover span { transform: scale(1.08); box-shadow: 0 0 0 18px rgba(255, 255, 255, .1); }
 
 /* =========================================================
    S-03 ABOUT
@@ -644,7 +664,6 @@ html:not(.js) .seg { display: none; }
   .menu__col { min-height: 0; }
 
   .hero__scroll { display: none; }
-  .vtile { grid-template-columns: 1fr; }
   .steps3 { grid-template-columns: 1fr; align-items: stretch; }
   .s3--1, .s3--2, .s3--3 { min-height: 0; }
   .s3 { display: grid; grid-template-columns: auto 1fr; column-gap: 20px; align-items: center; }
@@ -692,8 +711,14 @@ html:not(.js) .seg { display: none; }
   .shead-row { flex-direction: column; align-items: flex-start; }
   .rsel select { height: 46px; }
   .btn--md { height: 46px; padding: 0 18px; font-size: 14.5px; }
-  .vtile { padding: 20px; }
-  .vbox { border-radius: 16px; }
+  .intro { min-height: 100svh; padding: 8px; }
+  .intro__tile { min-height: calc(100svh - 16px); border-radius: 24px; }
+  .intro__body { padding-block: calc(var(--hd) + 12px) 32px; }
+  .intro__scrim { background: linear-gradient(180deg, rgba(8, 8, 18, .6), rgba(8, 8, 18, .78) 60%, rgba(8, 8, 18, .88)); }
+  .intro__txt { font-size: 15.5px; line-height: 1.7; }
+  .intro__btns { gap: 8px; }
+  .intro__btns .btn { height: 48px; padding: 0 20px; font-size: 15px; }
+  .video-dialog__x { width: 42px; height: 42px; }
 
   .mcards { grid-template-columns: 1fr; gap: 34px; }
   .mcard { min-height: 0; }

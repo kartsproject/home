@@ -5,7 +5,7 @@
    ========================================================= */
 const CONFIG = {
   email: "kgifted2026@naver.com",
-  video: "nxjei3R0tZk",                     // 유튜브 영상 ID (비면 준비 중 표시)
+  video: "nxjei3R0tZk",                     // 유튜브 영상 ID (비면 포스터만, [영상 보기] 숨김)
   newsUrl: "#",
   recruitFiles: { 2026: "#", 2027: "" },
   sns: { youtube: "#", instagram: "#", threads: "#", tiktok: "#" }
@@ -234,41 +234,95 @@ const NEWS = [
   }
 
   /* ---------------------------------------------------------
-     S-02 video placeholder / click-to-load
+     S-02 intro — muted background video + full-screen dialog
      --------------------------------------------------------- */
   function setupVideo() {
-    const box = $('[data-video]');
-    if (!box) return;
+    const sec = $('#intro');
+    if (!sec) return;
+    const bg = $('[data-intro-bg]', sec);
+    const openBtn = $('[data-video-open]', sec);
+    const dlg = $('[data-video-dialog]');
+    const player = dlg ? $('[data-video-player]', dlg) : null;
+    const closeBtn = dlg ? $('[data-video-close]', dlg) : null;
     const id = String(CONFIG.video || '').trim();
-    const empty = $('[data-video-empty]', box);
-    const play = $('[data-video-play]', box);
-    const frame = $('[data-video-frame]', box);
-    const yt = $('[data-video-yt]', box);
-    if (!id) {
-      if (empty) empty.hidden = false;
-      if (play) play.hidden = true;
-      if (yt) {
-        const u = (CONFIG.sns && CONFIG.sns.youtube) || '#';
-        yt.href = u;
-        if (!isRealUrl(u)) { yt.removeAttribute('target'); yt.removeAttribute('rel'); }
-      }
-      return;
+    if (!id) { if (openBtn) openBtn.hidden = true; return; }
+    const YT = 'https://www.youtube-nocookie.com';
+    const enc = encodeURIComponent(id);
+    let frame = null, ready = false, visible = false, dlgOpen = false, lastFocus = null, prevOverflow = '';
+
+    function cmd(fn) {
+      if (!frame || !ready || !frame.contentWindow) return;
+      try { frame.contentWindow.postMessage(JSON.stringify({ event: 'command', func: fn, args: '' }), YT); } catch (e) { /* ignore */ }
     }
-    if (empty) empty.hidden = true;
-    if (!play || !frame) return;
-    play.hidden = false;
-    play.addEventListener('click', () => {
+    function sync() { cmd(visible && !dlgOpen ? 'playVideo' : 'pauseVideo'); }
+    function makeFrame() {
+      if (frame || !bg || reduced) return;
       const f = doc.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?rel=0';
+      f.className = 'intro__frame';
+      f.src = YT + '/embed/' + enc + '?autoplay=1&mute=1&loop=1&playlist=' + enc +
+        '&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&enablejsapi=1';
+      f.title = 'K예술영재 프로젝트 홍보영상(배경)';
+      f.setAttribute('aria-hidden', 'true');
+      f.setAttribute('tabindex', '-1');
+      f.allow = 'autoplay; encrypted-media; picture-in-picture';
+      f.addEventListener('load', () => {
+        ready = true;
+        setTimeout(() => { f.classList.add('is-on'); sync(); }, 1000);
+      });
+      bg.appendChild(f);
+      frame = f;
+    }
+
+    if (!reduced && bg) {
+      if ('IntersectionObserver' in window) {
+        const near = new IntersectionObserver(es => {
+          if (es.some(e => e.isIntersecting)) { makeFrame(); near.disconnect(); }
+        }, { rootMargin: '100% 0px' });
+        near.observe(sec);
+        const seen = new IntersectionObserver(es => {
+          es.forEach(e => { visible = e.isIntersecting; });
+          sync();
+        }, { threshold: 0 });
+        seen.observe(sec);
+      } else {
+        visible = true;
+        makeFrame();
+      }
+    }
+
+    if (!openBtn || !dlg || !player) { if (openBtn) openBtn.hidden = true; return; }
+    function openDlg() {
+      if (dlgOpen) return;
+      dlgOpen = true;
+      lastFocus = doc.activeElement;
+      const f = doc.createElement('iframe');
+      f.src = YT + '/embed/' + enc + '?autoplay=1&rel=0&playsinline=1';
       f.title = 'K예술영재 프로젝트 홍보영상';
-      f.allow = 'accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
       f.allowFullscreen = true;
-      f.loading = 'lazy';
-      frame.textContent = '';
-      frame.appendChild(f);
-      box.classList.add('is-playing');
-      play.hidden = true;
-    });
+      player.textContent = '';
+      player.appendChild(f);
+      dlg.hidden = false;
+      prevOverflow = root.style.overflow;
+      root.style.overflow = 'hidden';
+      if (lenis) lenis.stop();
+      sync();
+      if (closeBtn) setTimeout(() => closeBtn.focus({ preventScroll: true }), 30);
+    }
+    function closeDlg() {
+      if (!dlgOpen) return;
+      dlgOpen = false;
+      player.textContent = '';
+      dlg.hidden = true;
+      root.style.overflow = prevOverflow;
+      if (lenis) lenis.start();
+      sync();
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    }
+    openBtn.addEventListener('click', openDlg);
+    if (closeBtn) closeBtn.addEventListener('click', closeDlg);
+    dlg.addEventListener('click', e => { if (e.target === dlg) closeDlg(); });
+    doc.addEventListener('keydown', e => { if (e.key === 'Escape' && dlgOpen) closeDlg(); });
   }
 
   /* ---------------------------------------------------------

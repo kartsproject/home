@@ -138,20 +138,22 @@
 </section>
 
 <!-- ============ S-02 프로젝트 소개 · 홍보영상 ============ -->
-<section class="sec intro" id="intro">
-  <div class="wrap">
-    <div class="ibento">
-      <article class="tile tile--glass itile rv spot" style="--c:var(--art)">
-        <p class="t-kicker">Project</p>
+<section class="intro" id="intro">
+  <div class="intro__tile">
+    <div class="intro__media" data-intro-media aria-hidden="true">
+      <img class="intro__poster" src="../shared/img/hero-music.jpg" alt="" loading="lazy" decoding="async">
+    </div>
+    <span class="intro__scrim" aria-hidden="true"></span>
+    <div class="wrap intro__body">
+      <div class="intro__copy rv">
+        <p class="t-kicker intro__kicker">Project · 프로젝트 소개</p>
         <h2 class="intro__title" lang="en"><span class="intro__ul">K-Arts Gifted</span> Youth Project</h2>
         <p class="intro__sub">‘K예술영재 프로젝트, 재능을 넘어 자신만의 무대를 만드는 예술가로’</p>
         <p class="intro__txt">K예술영재 프로젝트는 예술적 잠재력을 가진 청소년을 발굴하여, 단계별 집중 교육과 전문 무대 경험을 통해 스스로 예술적 정체성을 찾고 미래 예술인재로 성장할 수 있도록 지원합니다.</p>
-        <a href="#about" class="btn btn--ink magnetic"><span>사업소개 보기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </article>
-      <div class="tile tile--ink vtile rv spot" style="--c:var(--dance)">
-        <span class="vtile__aurora" aria-hidden="true"></span>
-        <p class="vtile__lbl"><span aria-hidden="true">▶</span> VIDEO</p>
-        <div class="vbox" data-video><p class="vbox__msg">홍보영상 준비 중입니다</p></div>
+        <div class="intro__btns">
+          <a href="#about" class="btn btn--white magnetic"><span>사업소개 보기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <button type="button" class="btn btn--frost magnetic" data-video-open aria-haspopup="dialog"><span class="intro__play" aria-hidden="true">▶</span><span>영상 보기</span></button>
+        </div>
       </div>
     </div>
   </div>
