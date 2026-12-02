@@ -984,7 +984,10 @@ html.ed-on .fx-it{opacity:1!important;filter:none!important;transform:none!impor
 
 /* ==== 모집 및 선발 아이콘 색 — 선발개요 왼쪽 아이콘 원은 회색, 분야별 카드 아이콘 원은 그 분야 색 (2026-12-02 사용자, WBS 25.45) ==== */
 #recruit .op-dl dt::before{background-color:#E4E2DD}
-.rc-card[data-f="music"] h3::before{background-color:#E2CB86}
-.rc-card[data-f="dance"] h3::before{background-color:#DDB3BF}
-.rc-card[data-f="trad"] h3::before{background-color:#A9C2B1}
-.rc-card[data-f="art"] h3::before{background-color:#BDB5D6}
+/* 25.47 — 25.46이 너무 흐려 중간 톤으로, 모집대상 연도 막대 양끝 점도 같은 분야 색 */
+.rc-card[data-f="music"]{--fk:#E8C25A}
+.rc-card[data-f="dance"]{--fk:#E59AB4}
+.rc-card[data-f="trad"]{--fk:#6FAF8A}
+.rc-card[data-f="art"]{--fk:#A797E0}
+.rc-card[data-f] h3::before{background-color:var(--fk,var(--yel))}
+.rc-card[data-f] .rc-age .axis i::before,.rc-card[data-f] .rc-age .axis i::after{background-color:var(--fk,var(--yel))}
