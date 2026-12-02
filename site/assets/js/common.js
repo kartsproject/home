@@ -83,7 +83,7 @@ var SITEMAP = [
       '<span class="ham-i" aria-hidden="true"><span></span><span></span><span></span></span><span class="ham-t" aria-hidden="true">MENU</span>'+
     '</button>'+
     '<a href="main.html" class="logo" aria-label="'+SITE.name+' 처음으로">'+
-      '<img class="nm" src="assets/img/logo-main.png" alt="'+SITE.brand+'" width="130" height="40"/>'+   /* 로고 그림(2026-10-29 차장님 피드백, 1872×576 투명 PNG) */
+      '<img class="nm" src="assets/img/logo-main.svg" alt="'+SITE.brand+'" width="130" height="40"/>'+   /* 로고 그림(2026-10-29 차장님 피드백, 1872×576 투명 PNG) */
     '</a>'+
     '<div class="hd-r"><nav><ul id="gnb">'+gnb+'</ul></nav>'+snsLinks('hd-sns')+'</div>'+
   '</div>';
@@ -102,7 +102,7 @@ var SITEMAP = [
     '<div class="ft-top">'+
       '<div class="ft-info">'+
         '<p class="ft-name">'+SITE.brand+'</p>'+
-        '<p class="ft-org"><img src="assets/img/logo-mcst-w.png" alt="'+SITE.host+'" class="lg-mcst"><img src="assets/img/logo-kriga-w.png" alt="'+SITE.org+'" class="lg-kriga"></p>'+   /* 「주최」「주관」 글자 대신 로고(2026-11-04) */
+        '<p class="ft-org"><img src="assets/img/logo-mcst-w.svg" alt="'+SITE.host+'" class="lg-mcst"><img src="assets/img/logo-kriga-w.svg" alt="'+SITE.org+'" class="lg-kriga"></p>'+   /* 「주최」「주관」 글자 대신 로고(2026-11-04) */
       '</div>'+
       '<dl class="ft-dl">'+
         '<div><dt>문의</dt><dd><a href="mailto:'+SITE.mail+'" data-site="mail">'+SITE.mail+'</a></dd></div>'+
