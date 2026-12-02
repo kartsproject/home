@@ -232,13 +232,26 @@
   setTimeout(function(){ start(null); },3000);   /* 목록이 너무 늦으면 기본 사진으로 (이미 시작했으면 무시) */
 })();
 
-/* 섹션 단위 스크롤 — 마우스 · 터치패드를 쓰는 창에서 한 번 굴리면 다음 칸(표지 → 프로젝트 소개 → 홍보영상 → 추진목표 → 추진체계 → 추진방법
-   → 모집 및 선발 → 분야별 워크숍 → 심화 멘토링 → 겨울캠프 → 소식)의 머리(흰 띠 아래)로 넘어간다 (2026-12-02 사용자, WBS 25.4).
+/* 섹션 단위 스크롤 — 마우스 · 터치패드를 쓰는 창에서 한 번 굴리면 다음 단위(아래 UNITS)의 머리(흰 띠 아래)로 넘어간다
+   (2026-12-02 사용자, WBS 25.4 · 25.10).
    화면보다 긴 칸은 칸 안에서 일반 스크롤로 내용을 다 본 뒤 다음 칸으로 넘어간다(예전 「칸마다 넘기면 내용 확인이 불편」 피드백 반영).
    휴대폰 · 태블릿 터치, 움직임 줄이기 설정, 전체메뉴 · 크게 보기가 열려 있을 때는 일반 스크롤.
    예전(2026-10-21 ~ 12-01)에는 표지 ↔ 본문만 한 번에 넘겼다 */
 (function(){
-  var IDS=['hero','intro','video','goal','system','method','recruit','workshop','mentoring','camp','news'];
+  /* 넘기는 단위 — 내용 높이를 재서 한 번에 대체로 한 화면이 보이게 나눔 (2026-12-02 사용자, WBS 25.10).
+     [선택자, 몇 번째(보이는 것 중)]. 01 · 02 · 03 · 04 영역 머리는 늘 한 단위의 시작이다 */
+  var UNITS=[
+    ['#hero'],['#intro'],['#video'],
+    ['#about'],['#system'],['#method'],                       /* 01 사업소개(+추진목표) · 추진체계 · 추진방법 */
+    ['#recruit'],['#recruit .rc-sec'],                         /* 02 모집 및 선발(+선발개요) · 분야별 모집 요강 */
+    ['#programs'],['#workshop .op-field',2],                   /* 03 프로그램(+워크숍 음악 · 무용) · 워크숍 전통예술 · 미술 */
+    ['#mentoring'],                                            /* 심화 멘토링 + 겨울캠프(둘이 한 화면) */
+    ['#news']                                                  /* 04 소식(+함께하는 기관 · 바닥) */
+  ];
+  function pick(u){
+    var list=[].slice.call(document.querySelectorAll(u[0])).filter(function(e){ return e.offsetHeight>0; });
+    return list[u[1]||0]||null;
+  }
   var hd=document.getElementById('header');
   if(!document.getElementById('hero')) return;
 
@@ -253,9 +266,9 @@
   /* 칸 목록: 문서 기준 시작(머리 높이만큼 위) · 끝 */
   function units(){
     var y=window.scrollY, h=hdH(), out=[];
-    IDS.forEach(function(id,i){
-      var e=document.getElementById(id);
-      if(!e || !e.offsetHeight) return;
+    UNITS.forEach(function(u,i){
+      var e=pick(u);
+      if(!e) return;
       var r=e.getBoundingClientRect();
       out.push({top: i===0 ? 0 : Math.max(0,Math.round(r.top+y-h)), end: Math.round(r.bottom+y)});
     });
@@ -271,7 +284,11 @@
     for(k=0;k<list.length;k++) if(list[k].top<=y+EDGE) i=k;
     var cur=list[i];
     if(dir>0){
-      if(y+vh<cur.end-EDGE) return false;               /* 긴 칸 — 남은 내용은 일반 스크롤 */
+      var rest=cur.end-(y+vh);
+      if(rest>140){                                        /* 화면보다 조금 긴 단위 — 남은 부분을 한 번에 보여 줌, 아주 길면 일반 스크롤(남은 게 여백 정도면 바로 다음 단위로) */
+        if(rest<vh*.8){ animate(cur.end-vh); return true; }
+        return false;
+      }
       if(!list[i+1]) return false;                        /* 마지막 칸 뒤(기관 로고 · 바닥)는 일반 스크롤 */
       animate(list[i+1].top); return true;
     }
