@@ -873,3 +873,52 @@ body[data-page="home"]{background:#F8F8F7}
 .op-bg.live path:nth-child(2){stroke:rgba(33,35,38,.04);stroke-width:1}
 .op-bg.live path:nth-child(3){stroke:rgba(242,194,48,.09)}
 .op-bg.live path:nth-child(4){stroke:rgba(150,120,255,.08);stroke-width:1}
+
+/* ==== 추진방법 — 줄마다 제목은 윗줄, 세부 항목은 아랫줄 가로 한 줄 → 다섯 줄 모두 같은 높이 (2026-12-02 사용자, WBS 25.31) ==== */
+@media (min-width:1025px){
+  #method .op-steps > li{grid-template-columns:52px minmax(0,1fr);grid-template-rows:auto auto;row-gap:clamp(6px,1vh,10px);
+    padding:clamp(12px,1.9vh,18px) clamp(20px,2.2vw,32px);border-radius:28px}
+  #method .op-sn{grid-row:1 / span 2;align-self:center}
+  #method .op-steps h4{grid-column:2;line-height:1.25}
+  #method .op-steps ul{grid-column:2;flex-wrap:nowrap;gap:6px;min-width:0;overflow:hidden}
+  #method .op-steps ul li{flex:none;white-space:nowrap;padding:4px 10px;font-size:min(clamp(12.5px,1.95vh,14px),1.02vw)}
+}
+
+/* ==== 추진목표 박스 속 빈 여백 없애고, 그만큼 추진체계를 크게 (2026-12-02 사용자, WBS 25.32) ====
+   계단(최소 높이)을 화면 높이에 비례시켜 큰 화면에서 「확산」 박스 속이 최대 90px 넘게 비었음
+   → 세 박스를 내용에 맞는 같은 높이로(제목도 같은 줄 — 25.6 때 사용자가 「동일한 높이」도 괜찮다고 함), 남는 높이는 분야 사진 · 기관 알약에 */
+@media (min-width:1025px) and (min-height:600px){
+  .op-stairs{align-items:stretch}
+  .op-stairs > li:nth-child(n){min-height:0}
+  .op-org{padding:12px 30px 12px 16px;gap:16px}
+  .op-lg-mcst{height:34px}
+  .op-lg-kriga{height:23px}
+  .op-fields .op-ph{height:min(calc(var(--scr) * .55 - 310px),320px)}
+  .op-fields b{font-size:17px}
+}
+@media (min-width:1025px) and (min-height:600px) and (max-height:800px){
+  .op-org{padding:10px 26px 10px 14px}
+  .op-lg-mcst{height:30px}
+  .op-lg-kriga{height:20px}
+  .op-fields .op-ph{height:calc(var(--scr) * .11 + 6px)}
+}
+
+/* ==== 추진방법 — 세로 타임라인: 번호 원을 잇는 가는 선 + STEP 표시, 색은 노랑 한 가지로 차분하게 (2026-12-02 사용자, WBS 25.33) ==== */
+@media (min-width:1025px){
+  #method .op-steps{position:relative}
+  #method .op-steps > li:nth-child(1){--s:"STEP 01"}
+  #method .op-steps > li:nth-child(2){--s:"STEP 02"}
+  #method .op-steps > li:nth-child(3){--s:"STEP 03"}
+  #method .op-steps > li:nth-child(4){--s:"STEP 04"}
+  #method .op-steps > li:nth-child(5){--s:"STEP 05"}
+  /* 번호 원을 잇는 선 — 카드 뒤로 지나가 카드 사이 틈에서만 보임 */
+  #method .op-steps::before{content:"";position:absolute;z-index:-1;top:24px;bottom:24px;left:calc(clamp(20px,2.2vw,32px) + 26px);width:2px;border-radius:2px;
+    background:linear-gradient(180deg,rgba(242,194,48,.9),rgba(242,194,48,.35));}
+  #method .op-steps > li:not(:last-child)::after{display:none}
+  #method .op-sn{width:52px;height:52px;font-size:20px;font-weight:800;color:var(--ink);
+    background:radial-gradient(120% 120% at 30% 20%,rgba(255,255,255,.55),rgba(255,255,255,0) 50%),var(--yel);
+    box-shadow:0 0 0 5px rgba(242,194,48,.16),0 6px 14px -5px rgba(200,150,20,.5),inset 0 -2px 3px rgba(0,0,0,.08)}
+  #method .op-steps h4{display:flex;align-items:baseline;gap:10px}
+  #method .op-steps h4::before{content:var(--s);font-size:11px;font-weight:800;letter-spacing:.14em;color:#9A9384}
+  #method .op-steps > li:hover{transform:translateX(6px)}
+}
