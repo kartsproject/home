@@ -681,10 +681,10 @@ html.webgl #cosmos{opacity:1}
 @media (max-width:767px){.brand__logo{height:28px}}
 
 /* 로고의 '술영재' 아래에 '프로젝트' — K의 꼬리 옆 빈자리에 맞춰 양끝 정렬 */
-.brand:has(.brand__logo){position:relative;display:inline-block;--lh:clamp(44px,6.6vh,56px);padding-bottom:0}
+.brand:has(.brand__logo){position:relative;display:inline-block;--lh:clamp(32px,4.8vh,40px);padding-bottom:0}
 .brand:has(.brand__logo) .brand__logo{height:var(--lh)}
 .brand__sfx{position:absolute;right:2%;top:calc(var(--lh) * .7);display:block;text-align:right;letter-spacing:.06em;font-family:var(--display);font-weight:700;font-size:calc(var(--lh) * .23);line-height:1;color:#fff;white-space:nowrap;text-shadow:0 0 10px rgba(169,149,255,.35)}
-@media (max-width:767px){.brand:has(.brand__logo){--lh:42px}}
+@media (max-width:767px){.brand:has(.brand__logo){--lh:34px}}
 .brand__sfx i{font-style:normal}
 
 /* 상단 메뉴 4개 대신 MENU 하나로 통합 — SNS 아이콘 왼쪽 */
@@ -702,3 +702,28 @@ html.webgl #cosmos{opacity:1}
 .scroll-cue i::after{content:"";position:absolute;left:-1.5px;top:-8px;width:4px;height:8px;border-radius:4px;background:#fff;box-shadow:0 0 10px #b7c6ff;animation:drop 2.2s var(--ease) infinite}
 .menu-open .scroll-cue{opacity:0;visibility:hidden}
 @media (max-width:767px){.scroll-cue{display:none}}
+/* ==== 서체: 명조·세리프(궁서 느낌) → 고딕 계열(Pretendard)로 통일 — 2026-12-02 요청 ==== */
+:root{--serif:var(--kr);--mono:var(--kr);--display:var(--kr)}
+.fm-col__no,.hero__en,.intro__title,.ov__addr,.prow__name em,.shead__en,em{font-style:normal}
+h1,h2,h3,h4,.shead__ko,.blk-t,.hero__title,.goal__stmt,.stair__t,.gcard h3,.ncard__t,.step__t,.prow__name b{letter-spacing:-.035em}
+.hero__title,.shead__ko{font-weight:800}
+.intro__title{font-weight:800;letter-spacing:-.04em;line-height:1.05}
+.shead__no{font-weight:800;letter-spacing:-.04em}
+.hero__en,.prow__name em,.ov__addr{font-weight:600;letter-spacing:-.01em}
+.goal__stmt{font-weight:600}
+.goal__stmt strong{font-weight:800}
+.brand__sfx{font-weight:800;letter-spacing:.12em}
+
+/* ==== 글라스 한 단계 더: 더 투명하게, 서리 낀 유리 + 가장자리 반사광 ==== */
+.glass,.sysm__l,.sysm__r{
+  background:linear-gradient(135deg,rgba(255,255,255,.085) 0%,rgba(255,255,255,.02) 50%,rgba(255,255,255,.05) 100%);
+  -webkit-backdrop-filter:blur(10px) saturate(125%) brightness(1.06);backdrop-filter:blur(10px) saturate(125%) brightness(1.06);
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.42),inset 0 -1px 1px rgba(255,255,255,.08),inset 1px 0 1px rgba(255,255,255,.12),0 10px 40px -12px rgba(0,0,0,.35);
+  overflow:hidden;
+}
+.glass::after,.sysm__l::after,.sysm__r::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(120% 60% at 0% 0%,rgba(255,255,255,.16),transparent 55%),linear-gradient(180deg,rgba(255,255,255,.06),transparent 30%)}
+.glass>*,.sysm__l>*,.sysm__r>*{position:relative;z-index:1}
+.stair--hi{background:linear-gradient(135deg,rgba(255,255,255,.24),rgba(255,255,255,.08) 55%,rgba(255,255,255,.14))}
+.sys__node{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.2)}
