@@ -609,7 +609,6 @@ html:not(.ed-on) .rc-tabbed .rc-card.is-on{opacity:1;visibility:visible;transfor
 
 /* ==== 아래쪽 화면에 움직임과 색 더하기 — 시안에서 가져온 효과 (2026-12-02 사용자, WBS 25.16) ====
    ① 오로라 빛(시안 4): 화면마다 노랑 · 살구 · 연보라 빛 덩어리가 천천히 떠다님
-   ② 큰 윤곽 번호(시안 1 잡지 · 시안 8 전시): 01 · 02 · 03 · 04가 배경에 크게, 스크롤에 따라 살짝 움직임(--py, home.js)
    ③ 밤 무대(시안 5 · 7): 03 프로그램 두 화면은 짙은 바탕 + 별가루 + 위에서 비추는 조명 — 밝은 화면과 번갈아 리듬
    ④ 분야 색(시안 5): 모집 요강에서 켜진 분야 색(음악 노랑 · 무용 분홍 · 전통예술 초록 · 미술 보라)으로 뒤 빛이 바뀜
    움직임 줄이기 설정이면 멈춘 그림으로 */
@@ -634,14 +633,7 @@ html:not(.ed-on) .rc-tabbed .rc-card.is-on{opacity:1;visibility:visible;transfor
   background:radial-gradient(rgba(33,35,38,.09) 1px,transparent 1.3px) 0 0/22px 22px;
   -webkit-mask:linear-gradient(180deg,transparent,#000 15%,#000 85%,transparent);mask:linear-gradient(180deg,transparent,#000 15%,#000 85%,transparent)}
 #about > .op-in,#news > .op-in{position:relative;z-index:1}
-/* ② 큰 윤곽 번호 */
-#about .op-scr:first-child::after,#recruit > .op-in::after,#programs .op-scr:first-child::after,#news > .op-in::after{position:absolute;z-index:-1;right:-2%;top:50%;pointer-events:none;
-  font-size:clamp(220px,34vw,520px);font-weight:800;line-height:.8;letter-spacing:-.06em;color:rgba(33,35,38,.025);-webkit-text-stroke:1.5px rgba(33,35,38,.13);
-  transform:translateY(calc(-50% + var(--py,0px)));transition:transform .2s linear}
-#about .op-scr:first-child::after{content:"01"}
-#recruit > .op-in::after{content:"02";right:auto;left:-3%}
-#programs .op-scr:first-child::after{content:"03";color:rgba(255,255,255,.03);-webkit-text-stroke-color:rgba(255,255,255,.14)}
-#news > .op-in::after{content:"04";right:auto;left:-3%}
+/* ② 큰 윤곽 번호(01~04)는 2026-12-02 사용자 요청으로 뺌(WBS 25.17) */
 /* ③ 03 프로그램 — 밤 무대 */
 #programs{background:#121317;color:#fff}
 #programs::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
@@ -674,7 +666,4 @@ html:not(.ed-on) .rc-tabbed .rc-card.is-on{opacity:1;visibility:visible;transfor
 #recruit .rc-tab.on{box-shadow:0 0 0 3px rgba(var(--fc),.35)}
 @media (prefers-reduced-motion:reduce){
   .op-intro::before,#about .op-scr::before,#recruit > .op-in::before,#news > .op-in::before,#programs::before,#programs::after{animation:none}
-}
-@media (max-width:768px){
-  #about .op-scr:first-child::after,#recruit > .op-in::after,#programs .op-scr:first-child::after,#news > .op-in::after{font-size:180px;top:12%}
 }
