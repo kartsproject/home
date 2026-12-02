@@ -429,6 +429,7 @@
 | 25.43 | 맨 아래 기관 로고 띠 — 위아래 여백 · 로고 크기를 줄여 가늘게(1280×720에서 띠 높이 51px) | site/assets/css/home.css · site/main.html | 완료 |
 | 25.44 | 추진체계 — 주관 상자에서 분야 갈래선까지 끊겨 있던 세로 점선을 이음 | site/assets/css/home.css · site/main.html | 완료 |
 | 25.45 | 모집 및 선발 아이콘 — 선발개요 왼쪽 아이콘 원은 노랑 대신 회색, 분야별 카드 아이콘 원은 분야 색(음악 노랑 · 무용 분홍 · 전통예술 초록 · 미술 보라) | site/assets/css/home.css · site/main.html | 완료 |
+| 25.46 | 분야별 카드 아이콘 색을 톤다운(차분한 황토 · 먼지 분홍 · 세이지 초록 · 회보라) — 너무 알록달록하다는 사용자 의견 | site/assets/css/home.css · site/main.html | 완료 |
 
 ---
 
