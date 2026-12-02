@@ -434,6 +434,7 @@
 | 25.48 | 분야별 워크숍 — 분야 이름을 사진 줄 왼쪽 위에 맞추고 아래에 분야 색 영문(MUSIC · DANCE · TRADITIONAL ARTS · FINE ARTS, CSS 글자라 편집 대상 아님) | site/assets/css/home.css · site/main.html | 완료 |
 | 25.49 | 워크숍 분야 영문을 가는 글씨(300)로 은은하게, 분야 이름 · 영문 모두 오른쪽 정렬로 사진 쪽에 붙임 | site/assets/css/home.css · site/main.html | 완료 |
 | 25.50 | 심화 멘토링 · 겨울캠프 사이 간격을 넓혀 구분(1280×720에서 47px, 사진이 그만큼 줄어 한 화면 유지) | site/assets/css/home.css · site/main.html | 완료 |
+| 25.51 | 프로그램 사진(워크숍 · 심화 멘토링 · 겨울캠프) — 얼굴이 또렷하게 드러나지 않게 살짝 흐림 + 빛바랜 색 + 고운 망점 덧씌움, 마우스를 올려도 흐림 유지 | site/assets/css/home.css · site/main.html | 완료 |
 
 ---
 
