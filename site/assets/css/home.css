@@ -399,3 +399,35 @@ body[data-page="home"] #footer{margin-top:0}
 #workshop .op-cards > li > b{position:absolute;left:16px;right:16px;bottom:14px;z-index:1;margin:0;color:#fff;font-size:16px;font-weight:800;line-height:1.35;letter-spacing:-.035em;text-shadow:0 1px 6px rgba(0,0,0,.35)}
 #workshop .op-cards .op-ph.ph-none,#workshop .op-cards .op-ph:empty{background:linear-gradient(150deg,#2B2D33,#4B4436)}
 @media(max-width:768px){#workshop .op-cards > li > b{left:12px;right:12px;bottom:11px;font-size:14px}}
+
+/* ==== 프로그램 사진 — 시안 5 방식: 같은 폭의 박스를 사진 수만큼 대각선으로 나누고 제목은 사진 안 (2026-12-02 사용자, WBS 25.11)
+   분야별 워크숍은 줄마다 한 상자(왼쪽 분야 이름), 심화 멘토링 · 겨울캠프는 더 높은 한 상자. 마우스를 올린 칸이 넓어진다.
+   768px 이하는 두 칸 격자 · 대각선 없음 ==== */
+.op-prog .op-cards{--sk:clamp(22px,2.4vw,40px);--gap:6px;--sh:clamp(150px,22vh,230px);display:flex;gap:0;width:100%;height:var(--sh);margin-top:0}
+.op-prog .op-tags{--sh:clamp(230px,44vh,420px);--sk:clamp(34px,3.6vw,60px);--gap:8px;margin-top:26px}
+.op-prog .op-cards > li{position:relative;flex:1 1 0;min-width:0;margin-left:calc(var(--sk) * -1 + var(--gap));border-radius:0;overflow:hidden;background:#2B2D33;
+  clip-path:polygon(var(--sk) 0,100% 0,calc(100% - var(--sk)) 100%,0 100%);transition:flex-grow .7s cubic-bezier(.22,1,.36,1)}
+.op-prog .op-cards > li:first-child{margin-left:0;clip-path:polygon(0 0,100% 0,calc(100% - var(--sk)) 100%,0 100%);border-radius:14px 0 0 14px}
+.op-prog .op-cards > li:last-child{clip-path:polygon(var(--sk) 0,100% 0,100% 100%,0 100%);border-radius:0 14px 14px 0}
+.op-prog .op-cards > li:only-child{clip-path:none;border-radius:14px}
+.op-prog .op-cards .op-ph{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0}
+.op-prog .op-cards .op-ph img{width:100%;height:100%;object-fit:cover;filter:saturate(.9) brightness(.86);transition:transform 1.1s cubic-bezier(.22,1,.36,1),filter .6s}
+.op-prog .op-cards > li::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.45) 66%,rgba(0,0,0,.82))}
+.op-prog .op-cards > li > b{position:absolute;z-index:1;left:clamp(12px,1.2vw,18px);right:calc(var(--sk) + 8px);bottom:clamp(12px,1.6vh,16px);margin:0;color:#fff;font-size:clamp(14px,1.15vw,16px);font-weight:800;line-height:1.35;letter-spacing:-.035em;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.op-prog .op-cards > li:not(:first-child) > b{left:calc(var(--sk) + 4px)}
+.op-prog .op-cards > li:last-child > b{right:clamp(12px,1.2vw,18px)}
+.op-prog .op-tags > li > b{font-size:clamp(17px,1.6vw,22px);bottom:clamp(16px,2.6vh,26px)}
+.op-prog .op-tags > li:first-child > b{left:clamp(18px,1.8vw,26px)}
+#camp .op-tags .op-ph,#mentoring .op-tags .op-ph{aspect-ratio:auto}
+@media(hover:hover) and (min-width:769px){
+  .op-prog .op-cards:hover > li{flex-grow:.88}
+  .op-prog .op-cards > li:hover{flex-grow:1.5}
+  .op-prog .op-cards > li:hover .op-ph img{transform:scale(1.05);filter:none}
+}
+@media(max-width:768px){
+  .op-prog .op-cards,.op-prog .op-tags,#mentoring .op-tags,#camp .op-tags{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;height:auto}
+  .op-prog .op-cards > li,.op-prog .op-cards > li:first-child,.op-prog .op-cards > li:last-child{margin:0;clip-path:none;border-radius:12px;height:140px}
+  .op-prog .op-tags > li{height:170px}
+  #mentoring .op-tags > li:first-child{grid-column:1 / -1}
+  .op-prog .op-cards > li > b,.op-prog .op-cards > li:not(:first-child) > b,.op-prog .op-cards > li:last-child > b,.op-prog .op-tags > li > b,.op-prog .op-tags > li:first-child > b{left:12px;right:12px;bottom:10px;font-size:14px}
+}
