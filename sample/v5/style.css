@@ -676,3 +676,6 @@ html.webgl #cosmos{opacity:1}
 .stair--hi p{color:rgba(255,255,255,.92);font-weight:500}
 /* 유리 위 글자 가독성 */
 .glass p,.glass dd,.glass li,.sysm__r .step__d{text-shadow:0 1px 6px rgba(5,7,26,.45)}
+/* K예술영재 공식 로고(흰색) */
+.brand__logo{display:block;height:clamp(34px,5vh,46px);width:auto;filter:drop-shadow(0 0 12px rgba(169,149,255,.35))}
+@media (max-width:767px){.brand__logo{height:28px}}
