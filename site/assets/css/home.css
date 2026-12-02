@@ -953,3 +953,12 @@ html.fx .fx-u:not(.fx-in) .fx-it{transition-delay:0s;transition-duration:.35s}
 html.fx .fx-u .op-hd.fx-it{transform-origin:left center}
 html.fx .fx-u:not(.fx-in) .op-hd.fx-it{transform:translateX(-30px);filter:blur(8px)}
 html.ed-on .fx-it{opacity:1!important;filter:none!important;transform:none!important}
+
+/* ==== 프로그램 사진 줄 — 대각선으로 맞닿는 이음새는 둥글리지 않고 줄의 바깥 네 모서리만 둥글게 (2026-12-02 사용자, WBS 25.42)
+   #workshop .op-cards > li{border-radius:16px}(앞쪽 규칙)가 칸마다 모서리를 둥글려 이음새가 깎여 보였음 ==== */
+@media (min-width:769px){
+  .op-prog .op-cards > li,#workshop .op-cards > li{border-radius:0}
+  .op-prog .op-cards > li:first-child,#workshop .op-cards > li:first-child{border-radius:14px 0 0 14px}
+  .op-prog .op-cards > li:last-child,#workshop .op-cards > li:last-child{border-radius:0 14px 14px 0}
+  .op-prog .op-cards > li:only-child,#workshop .op-cards > li:only-child{border-radius:14px}
+}
