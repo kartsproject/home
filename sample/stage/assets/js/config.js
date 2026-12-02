@@ -7,7 +7,7 @@ window.SITE_CONFIG = {
   email: 'kgifted2026@naver.com',
 
   // 홍보영상 유튜브 영상 ID (비우면 「홍보영상 준비 중입니다」 표시)
-  video: '',
+  video: 'nxjei3R0tZk',
 
   // 소식 「전체 보기」 링크
   newsUrl: '#',

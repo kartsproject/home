@@ -6,7 +6,7 @@
 /* ---- 사이트 설정: 해마다 바뀔 수 있는 값은 여기만 수정 ---- */
 const CONFIG = {
   email: "kgifted2026@naver.com",
-  video: "",                     // 유튜브 영상 ID (비면 준비 중 표시)
+  video: "nxjei3R0tZk",                     // 유튜브 영상 ID (비면 준비 중 표시)
   newsUrl: "#",
   recruitFiles: { 2026: "#", 2027: "" },
   sns: { youtube: "#", instagram: "#", threads: "#", tiktok: "#" }

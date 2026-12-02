@@ -6,7 +6,7 @@
    ========================================================= */
 const CONFIG = {
   email: "kgifted2026@naver.com",
-  video: "",                     // 유튜브 영상 ID (비면 준비 중 표시)
+  video: "nxjei3R0tZk",                     // 유튜브 영상 ID (비면 준비 중 표시)
   newsUrl: "#",
   recruitFiles: { 2026: "#", 2027: "" },
   sns: { youtube: "#", instagram: "#", threads: "#", tiktok: "#" }
@@ -533,7 +533,7 @@ const NEWS = [
 
   if (window.Lenis) {
     try {
-      lenis = new window.Lenis({ lerp: .085, smoothWheel: true, wheelMultiplier: 1 });
+      lenis = new window.Lenis({ lerp: .085, smoothWheel: true, wheelMultiplier: 1 }); window.__lenis = lenis;
       lenis.on('scroll', ScrollTrigger.update);
       lenis.on('scroll', requestScroll);
       gsap.ticker.add(function (t) { lenis.raf(t * 1000); });

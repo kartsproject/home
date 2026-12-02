@@ -5,7 +5,7 @@
    ===================================================================== */
 const CONFIG = {
   email: "kgifted2026@naver.com",
-  video: "",                     // 유튜브 영상 ID (비면 준비 중 표시)
+  video: "nxjei3R0tZk",                     // 유튜브 영상 ID (비면 준비 중 표시)
   newsUrl: "#",
   recruitFiles: { 2026: "#", 2027: "" },
   sns: { youtube: "#", instagram: "#", threads: "#", tiktok: "#" }
@@ -39,7 +39,7 @@ const NEWS = [
      ------------------------------------------------------------------ */
   let lenis = null;
   if (!reduced && typeof window.Lenis === 'function') {
-    try { lenis = new window.Lenis({ lerp: 0.09, smoothWheel: true, wheelMultiplier: 0.95 }); } catch (e) { lenis = null; }
+    try { lenis = new window.Lenis({ lerp: 0.09, smoothWheel: true, wheelMultiplier: 0.95 }); window.__lenis = lenis; } catch (e) { lenis = null; }
   }
   const frameFns = [];
   function tick(t) {
