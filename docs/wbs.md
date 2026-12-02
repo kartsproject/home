@@ -438,6 +438,7 @@
 | 25.52 | 프로그램 사진 효과 고침 — 망점이 표지처럼 보여 어색하다는 의견에 망점 · 빛바램을 빼고 작은 사진에 맞게 아주 옅은 흐림(1.4px)만 | site/assets/css/home.css · site/main.html | 완료 |
 | 25.53 | 표지 사진을 4장 → 12장으로 — 관리자에서 올린 분야 사진 뒤에 분야마다 2장씩(site/assets/img/hero/, 운영사진 원본에서 얼굴이 크게 드러나지 않는 장면 위주로 2400px). 분야를 번갈아 넘기고 분야 목록은 네 칸 그대로(지금 분야 표시), 사진은 차례가 가까울 때 불러옴. 페이지 직접 편집 화면에서는 빠짐 | site/assets/js/main.js · site/assets/img/hero/ · site/main.html | 완료 |
 | 25.54 | 표지 사진 조정 — 공연장 단체 사진 · 위에서 본 미술 드로잉 사진을 빼고(파일 삭제, 사용자 요청), 한예종 공연장 사진(아카이빙 웹사이트/한예종 사진/KARTS (7)) 추가 → 모두 11장 | site/assets/js/main.js · site/assets/img/hero/ · site/main.html | 완료 |
+| 25.55 | 표지 사진 보정 — 무대 첼로(music-2) · 계단 풍물(trad-2) 수평 맞춤(약 2° 회전), 잔디 국악 연주(trad-3)는 위쪽 나무를 잘라 학생들이 가운데 아래에 오게(상하가 좁은 화면에서도 보이게) | site/assets/img/hero/ · site/assets/js/main.js · site/main.html | 완료 |
 
 ---
 
