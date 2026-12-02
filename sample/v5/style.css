@@ -655,3 +655,24 @@ html.webgl #cosmos{opacity:1}
 
 /* 추진목표 강조 문구 — 그라데이션 대신 밝은 단색으로 가독성 확보 */
 .goal__stmt .iri{background:none;-webkit-text-fill-color:#ffe2a6;color:#ffe2a6;font-weight:700;filter:none;text-shadow:0 0 18px rgba(255,208,138,.35)}
+
+/* ==== 글라스 효과 (애플식 반투명 유리) — 2026-12-02 사용자 요청: 박스가 배경을 다 가리지 않게 ==== */
+.glass,
+.sysm__l,.sysm__r{
+  position:relative;border-radius:24px;
+  background:linear-gradient(150deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,.05) 42%,rgba(150,160,255,.07) 100%);
+  -webkit-backdrop-filter:blur(26px) saturate(175%) brightness(1.04);backdrop-filter:blur(26px) saturate(175%) brightness(1.04);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.06),inset 0 0 0 1px rgba(255,255,255,.12),0 24px 60px -30px rgba(0,0,0,.55);
+}
+.glass::before{background:linear-gradient(140deg,rgba(255,255,255,.45),rgba(255,255,255,.04) 35%,rgba(255,255,255,.02) 65%,rgba(255,255,255,.22))}
+/* 추진체계·추진방법: 박스를 깔아 글씨가 또렷하게 */
+.sysm__l,.sysm__r{padding:clamp(16px,2.6vh,30px) clamp(18px,2vw,32px)}
+.sysm__l .blk-t,.sysm__r .blk-t{text-shadow:0 1px 10px rgba(5,7,26,.6)}
+.sys__node{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.28);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%)}
+.step__no{background:rgba(20,26,80,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+/* 강조 카드(확산)도 불투명한 흰 판 대신 밝은 유리 */
+.stair--hi{background:linear-gradient(150deg,rgba(255,255,255,.34),rgba(225,215,255,.2) 60%,rgba(255,255,255,.26));color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 0 0 1px rgba(255,255,255,.3),0 0 60px -14px rgba(169,149,255,.7)}
+.stair--hi .stair__no{color:#ffe2a6}
+.stair--hi p{color:rgba(255,255,255,.92);font-weight:500}
+/* 유리 위 글자 가독성 */
+.glass p,.glass dd,.glass li,.sysm__r .step__d{text-shadow:0 1px 6px rgba(5,7,26,.45)}
