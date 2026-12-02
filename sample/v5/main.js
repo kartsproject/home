@@ -521,3 +521,37 @@ const CONTENT_YEAR = "2026";
   onScroll();
   requestAnimationFrame(tick);
 })();
+
+/* ---------- 공통 SCROLL 표시: 표지 이후 모든 화면 가운데 아래(마지막 화면 제외), 누르면 다음 화면 ---------- */
+(function () {
+  const screens = Array.prototype.slice.call(document.querySelectorAll('[data-screen]'));
+  if (screens.length < 2) return;
+  const cue = document.createElement('a');
+  cue.href = '#';
+  cue.className = 'scroll-cue';
+  cue.setAttribute('aria-label', '다음 화면으로 이동');
+  cue.innerHTML = '<i></i><span>SCROLL</span>';
+  document.body.appendChild(cue);
+  const idx = () => {
+    const y = window.scrollY + window.innerHeight * 0.4;
+    let k = 0;
+    screens.forEach((s, i) => { if (s.getBoundingClientRect().top + window.scrollY <= y) k = i; });
+    return k;
+  };
+  let raf = 0;
+  const update = () => {
+    raf = 0;
+    const k = idx();
+    cue.classList.toggle('is-on', k > 0 && k < screens.length - 1);
+  };
+  window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+  cue.addEventListener('click', (e) => {
+    e.preventDefault();
+    const next = screens[Math.min(idx() + 1, screens.length - 1)];
+    const y = next.getBoundingClientRect().top + window.scrollY;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+  });
+})();

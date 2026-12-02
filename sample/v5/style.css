@@ -693,3 +693,12 @@ html.webgl #cosmos{opacity:1}
 @media (max-width:767px){.menu-btn{height:42px;padding:0 14px}.menu-btn__t{font-size:12px;letter-spacing:.18em}}
 /* 전체 메뉴 하단(이름·SNS)은 상단 로고·SNS와 중복 → 상단 SNS가 숨는 휴대폰에서만 표시 */
 @media (min-width:768px){.fullmenu__foot{display:none}}
+
+/* 공통 SCROLL 표시 (표지 이후 ~ 마지막 화면 전) */
+.scroll-cue{position:fixed;left:50%;bottom:clamp(8px,1.6vh,16px);z-index:40;display:flex;flex-direction:column;align-items:center;gap:8px;transform:translate(-50%,10px);font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.3em;color:var(--ink3);opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s,transform .5s var(--ease),color .3s;text-shadow:0 1px 8px rgba(5,7,26,.7)}
+.scroll-cue.is-on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.scroll-cue:hover{color:#fff}
+.scroll-cue i{position:relative;width:1px;height:30px;background:linear-gradient(rgba(255,255,255,.05),rgba(255,255,255,.35));overflow:hidden}
+.scroll-cue i::after{content:"";position:absolute;left:-1.5px;top:-8px;width:4px;height:8px;border-radius:4px;background:#fff;box-shadow:0 0 10px #b7c6ff;animation:drop 2.2s var(--ease) infinite}
+.menu-open .scroll-cue{opacity:0;visibility:hidden}
+@media (max-width:767px){.scroll-cue{display:none}}
