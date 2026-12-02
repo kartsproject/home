@@ -465,27 +465,34 @@
   }, {passive:true});
 })();
 
-/* 배경 선을 마우스에 따라 살아 움직이게 (2026-12-02 사용자, WBS 25.28)
-   네 줄을 매 프레임 다시 그림: ① 줄마다 제 박자로 출렁임 ② 마우스 근처에서는 줄이 마우스 쪽으로 당겨져 휨(현을 튕기듯)
-   ③ 마우스를 빨리 움직이면 출렁임이 커졌다가 천천히 가라앉음. 화면이 안 보이거나 움직임 줄이기 설정이면 멈춤 */
+/* 배경 선 — 마우스에 따라 휘고 출렁이며(WBS 25.28~25.30), 화면(섹션)마다 줄 배치가 바뀜(WBS 25.37) */
 (function(){
   var bg = document.querySelector('.op-bg'); if (!bg) return;
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var svg = bg.querySelector('svg'), paths = svg ? svg.querySelectorAll('path') : [];
-  if (!paths.length) return;
+  if (paths.length < 4) return;
   bg.classList.add('live');
-  var W = 1600, N = 56;
-  var L = [ // 기준 높이, 출렁임 크기, 물결 수, 박자, 당김 세기
-    {y:600, a:34, f:2.2, s:.00018, k:.62, ph:0},
-    {y:300, a:28, f:1.7, s:.00015, k:.55, ph:1.7},
-    {y:760, a:24, f:2.8, s:.00022, k:.5, ph:3.1},
-    {y:160, a:30, f:1.9, s:.00016, k:.58, ph:4.6}];
-  var mx = -9999, my = -9999, smx = -9999, smy = -9999, lastX = 0, lastY = 0, energy = 0, on = false, raf = 0;
-  function toSvg(x, y){
-    var m = svg.getScreenCTM(); if (!m) return [x, y];
-    var p = svg.createSVGPoint(); p.x = x; p.y = y; p = p.matrixTransform(m.inverse());
-    return [p.x, p.y];
+  var W = 1600, M = 120, TAU = Math.PI * 2;
+  /* 화면마다 줄 배치 [기준 높이, 출렁임, 물결 수] × 4줄 */
+  var SETS = {
+    intro:   [[600,34,2.2],[300,28,1.7],[760,24,2.8],[160,30,1.9]],
+    goal:    [[700,26,1.4],[220,36,2.4],[830,30,1.8],[420,20,3.0]],
+    method:  [[560,40,2.8],[140,22,1.3],[760,28,2.1],[340,34,1.6]],
+    recruit: [[740,30,1.6],[380,26,2.6],[200,36,1.9],[600,22,2.3]],
+    dark:    [[620,30,2.0],[280,26,1.8],[780,24,2.4],[150,28,2.1]],
+    news:    [[640,24,1.9],[300,34,1.5],[820,28,2.5],[160,20,2.0]]
+  };
+  var SPD = [.00018, .00015, .00022, .00016], PH = [0, 1.7, 3.1, 4.6], K = [.62, .55, .5, .58];
+  var scrs = document.querySelectorAll('.op-scr');
+  var SECS = [['#hero','intro'],['#intro','intro'],[scrs[0],'goal'],[scrs[1],'method'],['#recruit','recruit'],[scrs[2],'dark'],[scrs[3],'dark'],['#news','news']]
+    .map(function(x){ return [typeof x[0] === 'string' ? document.querySelector(x[0]) : x[0], x[1]]; }).filter(function(x){ return x[0]; });
+  var cur = SETS.intro.map(function(r){ return r.slice(); }), P = [];
+  function active(){
+    var c = innerHeight * 0.5;
+    for (var i = 0; i < SECS.length; i++){ var r = SECS[i][0].getBoundingClientRect(); if (r.top <= c && r.bottom > c) return SECS[i][1]; }
+    return 'intro';
   }
+  var lastX = 0, lastY = 0, energy = 0, on = false, smx = -9999, smy = -9999, raf = 0;
   window.addEventListener('pointermove', function(e){
     if (e.pointerType !== 'mouse') return;
     var dx = e.clientX - lastX, dy = e.clientY - lastY;
@@ -495,30 +502,59 @@
   document.addEventListener('mouseleave', function(){ on = false; });
   function frame(t){
     raf = requestAnimationFrame(frame);
-    if (on){ var p = toSvg(lastX, lastY); mx = p[0]; my = p[1]; }
-    if (smx < -9000 && on){ smx = mx; smy = my; }
-    smx += ((on ? mx : smx) - smx) * .035; smy += ((on ? my : smy) - smy) * .035;
+    if (on){
+      var ctm = svg.getScreenCTM();
+      if (ctm){ var q = svg.createSVGPoint(); q.x = lastX; q.y = lastY; q = q.matrixTransform(ctm.inverse());
+        if (smx < -9000){ smx = q.x; smy = q.y; } smx += (q.x - smx) * .035; smy += (q.y - smy) * .035; }
+    }
     energy *= .985;
-    var pull = on ? 1 : 0;
-    for (var i = 0; i < paths.length && i < L.length; i++){
-      var l = L[i], d = '';
-      for (var j = 0; j <= N; j++){
-        var x = -60 + (W + 120) * j / N;
-        var w = Math.sin(x / W * Math.PI * l.f + t * l.s * 6.283 + l.ph);
-        var y = l.y + w * l.a * (1 + energy * 1.6)
-              + Math.sin(x / W * Math.PI * l.f * 2.3 - t * l.s * 4 + l.ph) * l.a * .35;
-        if (pull){
-          var gx = Math.exp(-((x - smx) * (x - smx)) / (2 * 300 * 300));
-          var near = Math.max(0, 1 - Math.abs(smy - y) / 760);
-          y += (smy - y) * l.k * gx * near;
+    var set = SETS[active()] || SETS.intro;
+    for (var i = 0; i < 4; i++) for (var k = 0; k < 3; k++) cur[i][k] += (set[i][k] - cur[i][k]) * .02;
+    for (var li = 0; li < 4; li++){
+      var l = cur[li], j, d;
+      for (j = 0; j < M; j++){
+        var x = -60 + (W + 120) * j / (M - 1);
+        var y = l[0] + Math.sin(x / W * Math.PI * l[2] + t * SPD[li] * TAU + PH[li]) * l[1] * (1 + energy * 1.6)
+              + Math.sin(x / W * Math.PI * l[2] * 2.3 - t * SPD[li] * 4 + PH[li]) * l[1] * .35;
+        if (on){
+          var gx = Math.exp(-((x - smx) * (x - smx)) / (2 * 300 * 300)), near = Math.max(0, 1 - Math.abs(smy - y) / 760);
+          y += (smy - y) * K[li] * gx * near;
         }
-        d += (j ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+        P[j] = [x, y];
       }
-      paths[i].setAttribute('d', d);
+      d = 'M' + P[0][0].toFixed(1) + ' ' + P[0][1].toFixed(1);
+      for (j = 1; j < M - 1; j++) d += 'Q' + P[j][0].toFixed(1) + ' ' + P[j][1].toFixed(1) + ' ' + ((P[j][0] + P[j+1][0]) / 2).toFixed(1) + ' ' + ((P[j][1] + P[j+1][1]) / 2).toFixed(1);
+      d += 'L' + P[M-1][0].toFixed(1) + ' ' + P[M-1][1].toFixed(1);
+      paths[li].setAttribute('d', d);
     }
   }
   function start(){ if (!raf) raf = requestAnimationFrame(frame); }
   function stop(){ if (raf){ cancelAnimationFrame(raf); raf = 0; } }
   document.addEventListener('visibilitychange', function(){ document.hidden ? stop() : start(); });
   start();
+})();
+
+/* 화면이 바뀔 때 박스 등장 — 시안 5처럼 흐림에서 또렷해지며 살짝 기울어진 채 떠오름, 차례로(2026-12-02 사용자, WBS 25.38)
+   화면(한 번 스크롤 단위)에 들어올 때마다 다시 재생. PC 폭(1025px 이상)에서만, 편집 화면 · 움직임 줄이기 설정이면 끔 */
+(function(){
+  if (/[?&]edit=1(&|$)/.test(location.search)) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!('IntersectionObserver' in window)) return;
+  var units = [].slice.call(document.querySelectorAll('#intro, .op-scr, #recruit, #news'));
+  if (!units.length) return;
+  var SEL = '.op-hd, .op-goal-ld, .op-stairs > li, .op-org, .op-fields > li, .op-steps > li, .op-dl, .rc-tabs, .rc-tabbed .rc-card, .op-news .op-card, .op-field, .op-intro-v, .op-video';
+  function wide(){ return innerWidth >= 1025; }
+  units.forEach(function(u){
+    u.classList.add('fx-u');
+    [].slice.call(u.querySelectorAll(SEL)).forEach(function(el, i){ el.classList.add('fx-it'); el.style.setProperty('--fi', Math.min(i, 12)); });
+  });
+  document.documentElement.classList.toggle('fx', wide());
+  window.addEventListener('resize', function(){ document.documentElement.classList.toggle('fx', wide()); });
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if (e.intersectionRatio >= .45) e.target.classList.add('fx-in');
+      else if (e.intersectionRatio < .06) e.target.classList.remove('fx-in');
+    });
+  }, {threshold:[0, .06, .45, .7]});
+  units.forEach(function(u){ io.observe(u); });
 })();

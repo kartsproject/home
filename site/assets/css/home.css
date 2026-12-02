@@ -926,3 +926,28 @@ body[data-page="home"]{background:#F8F8F7}
 /* ==== 분야별 모집 요강 — 뒤에 크게 번지던 분야 색을 오른쪽 위 모퉁이에 작게만 (2026-12-02 사용자, WBS 25.34) ==== */
 #recruit .rc-tabbed::before{inset:auto -18px auto auto;top:40px;width:150px;height:150px;border-radius:50%;
   background:radial-gradient(closest-side,rgba(var(--fc),.30),rgba(var(--fc),0));filter:blur(14px)}
+
+/* ==== 표지 영문 한 줄을 필기체로 (2026-12-02 사용자, WBS 25.35) — Great Vibes(구글 글꼴) ==== */
+.mn-sub{font-family:"Great Vibes",cursive;font-style:normal;font-weight:400;font-size:clamp(28px,2.8vw,44px);letter-spacing:.01em;line-height:1.2;margin-top:18px;opacity:.95;
+  text-shadow:0 2px 18px rgba(0,0,0,.35)}
+@media(max-width:768px){.mn-sub{font-size:26px}}
+
+/* ==== 추진목표 · 추진체계 사이를 넓혀 구분, 넓힌 만큼 분야 사진을 낮춤 (2026-12-02 사용자, WBS 25.36) ==== */
+@media (min-width:1025px) and (min-height:600px){
+  .op-scr #system{margin-top:clamp(40px,7vh,84px)}
+  .op-fields .op-ph{height:min(calc(var(--scr) * .55 - 310px - 3vh),300px)}
+}
+@media (min-width:1025px) and (min-height:600px) and (max-height:800px){
+  .op-fields .op-ph{height:calc(var(--scr) * .11 + 6px - 3vh)}
+}
+
+/* ==== 화면이 바뀔 때 박스 등장 — 흐림에서 또렷하게 · 살짝 기울어진 채 떠오름 · 차례로, 화면에 들어올 때마다 다시 (2026-12-02 사용자, WBS 25.38, 시안 5 참고) ==== */
+html.fx .fx-u .fx-it{transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1.15s cubic-bezier(.2,.9,.25,1.05),filter 1s cubic-bezier(.2,.8,.2,1),
+  background .4s,box-shadow .4s;transition-delay:calc(var(--fi,0) * 85ms + 120ms)}
+html.fx .fx-u:not(.fx-in) .fx-it{opacity:0;filter:blur(12px);transform:perspective(900px) translateY(46px) rotateX(16deg) scale(.94)}
+html.fx .fx-u.fx-in .fx-it{opacity:1;filter:none;transform:none}
+html.fx .fx-u:not(.fx-in) .fx-it{transition-delay:0s;transition-duration:.35s}
+/* 머리 줄은 왼쪽에서 그어지듯 */
+html.fx .fx-u .op-hd.fx-it{transform-origin:left center}
+html.fx .fx-u:not(.fx-in) .op-hd.fx-it{transform:translateX(-30px);filter:blur(8px)}
+html.ed-on .fx-it{opacity:1!important;filter:none!important;transform:none!important}
