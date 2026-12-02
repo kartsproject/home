@@ -869,7 +869,7 @@ body[data-page="home"]{background:#F8F8F7}
 
 /* ==== 배경 선 — 마우스를 따라 휘고 출렁임(home.js가 매 프레임 그림, WBS 25.28) — 예전 위아래 흔들기 애니메이션은 끔 ==== */
 .op-bg.live path{animation:none;stroke-linejoin:round}
-.op-bg.live path:nth-child(1){stroke:rgba(242,194,48,.42);stroke-width:1.7}
-.op-bg.live path:nth-child(2){stroke:rgba(33,35,38,.13);stroke-width:1.1}
-.op-bg.live path:nth-child(3){stroke:rgba(242,194,48,.30)}
-.op-bg.live path:nth-child(4){stroke:rgba(150,120,255,.24);stroke-width:1.3}
+.op-bg.live path:nth-child(1){stroke:rgba(242,194,48,.22);stroke-width:1.4}
+.op-bg.live path:nth-child(2){stroke:rgba(33,35,38,.06);stroke-width:1}
+.op-bg.live path:nth-child(3){stroke:rgba(242,194,48,.14)}
+.op-bg.live path:nth-child(4){stroke:rgba(150,120,255,.12);stroke-width:1.1}

@@ -476,10 +476,10 @@
   bg.classList.add('live');
   var W = 1600, N = 56;
   var L = [ // 기준 높이, 출렁임 크기, 물결 수, 박자, 당김 세기
-    {y:600, a:34, f:2.2, s:.00042, k:.62, ph:0},
-    {y:300, a:28, f:1.7, s:.00034, k:.55, ph:1.7},
-    {y:760, a:24, f:2.8, s:.00052, k:.5, ph:3.1},
-    {y:160, a:30, f:1.9, s:.00038, k:.58, ph:4.6}];
+    {y:600, a:34, f:2.2, s:.00028, k:.62, ph:0},
+    {y:300, a:28, f:1.7, s:.00023, k:.55, ph:1.7},
+    {y:760, a:24, f:2.8, s:.00034, k:.5, ph:3.1},
+    {y:160, a:30, f:1.9, s:.00025, k:.58, ph:4.6}];
   var mx = -9999, my = -9999, smx = -9999, smy = -9999, lastX = 0, lastY = 0, energy = 0, on = false, raf = 0;
   function toSvg(x, y){
     var m = svg.getScreenCTM(); if (!m) return [x, y];
@@ -497,8 +497,8 @@
     raf = requestAnimationFrame(frame);
     if (on){ var p = toSvg(lastX, lastY); mx = p[0]; my = p[1]; }
     if (smx < -9000 && on){ smx = mx; smy = my; }
-    smx += ((on ? mx : smx) - smx) * .12; smy += ((on ? my : smy) - smy) * .12;
-    energy *= .965;
+    smx += ((on ? mx : smx) - smx) * .06; smy += ((on ? my : smy) - smy) * .06;
+    energy *= .975;
     var pull = on ? 1 : 0;
     for (var i = 0; i < paths.length && i < L.length; i++){
       var l = L[i], d = '';
