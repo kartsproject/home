@@ -946,33 +946,3 @@ html.fx .fx-u:not(.fx-in) .fx-it{transition-delay:0s;transition-duration:.35s}
 html.fx .fx-u .op-hd.fx-it{transform-origin:left center}
 html.fx .fx-u:not(.fx-in) .op-hd.fx-it{transform:translateX(-30px);filter:blur(8px)}
 html.ed-on .fx-it{opacity:1!important;filter:none!important;transform:none!important}
-
-/* ==== 화면마다 유리로 만든 분야 오브제 — 떠서 천천히 흔들리고 마우스 쪽으로 살짝 기울어짐 (2026-12-02 사용자, WBS 25.39) ==== */
-.op-obj{display:none}
-@media (min-width:1025px){
-  .fx-u{position:relative;isolation:isolate}
-  .op-obj{display:block;position:absolute;z-index:-1;pointer-events:none;perspective:700px}
-  .op-obj svg{display:block;width:100%;height:auto;overflow:visible;
-    transform:rotateY(calc(var(--obx,0) * 16deg)) rotateX(calc(var(--oby,0) * -14deg));animation:ob-float 7s ease-in-out infinite alternate}
-  .op-obj-dance svg{animation-duration:8s;animation-delay:-2s}
-  .op-obj-trad svg{animation-duration:6.5s;animation-delay:-4s}
-  .op-obj-art svg{animation-duration:7.5s;animation-delay:-1s}
-  @keyframes ob-float{from{translate:0 -6px;rotate:-3deg}to{translate:0 8px;rotate:3deg}}
-  .ob-edge{fill:none;stroke:rgba(110,92,50,.16);stroke-linecap:round;stroke-linejoin:round}
-  .ob-body{fill:none;stroke-linecap:round;stroke-linejoin:round}
-  .ob-hi{fill:none;stroke:rgba(255,255,255,.95);stroke-linecap:round;stroke-linejoin:round}
-  .ob-rim{fill:none;stroke:rgba(110,92,50,.18);stroke-width:1.4}
-  .ob-rim2{fill:none;stroke:rgba(255,255,255,.95);stroke-width:1.6;stroke-dasharray:22 200;stroke-linecap:round}
-  /* 25.39 크게 · 흐리게 — 배경으로 */
-  html,body{overflow-x:clip}
-  .op-obj{opacity:.42;filter:blur(1.5px)}
-  .op-obj-music{left:-3%;bottom:-10%;width:min(64vh,46vw)}
-  .op-obj-dance{left:-7%;top:4%;width:min(88vh,52vw)}
-  .op-obj-trad{left:30%;top:-4%;width:min(60vh,40vw)}
-  .op-obj-art{left:26%;top:-10%;width:min(60vh,40vw)}
-  /* 등장 — 박스처럼 흐림에서 또렷하게 떠오름 */
-  .op-obj{transition:opacity 1s ease .3s,filter 1s ease .3s,transform 1.2s cubic-bezier(.2,1.4,.4,1) .3s}
-  .fx-u:not(.fx-in) > .op-obj{opacity:0;filter:blur(10px);transform:translateY(30px) scale(.8);transition-duration:.35s;transition-delay:0s}
-  @media (prefers-reduced-motion:reduce){.op-obj svg{animation:none;transform:none}}
-}
-html.ed-on .op-obj{display:none}

@@ -533,65 +533,6 @@
   document.addEventListener('visibilitychange', function(){ document.hidden ? stop() : start(); });
   start();
 })();
-
-/* 화면마다 유리로 만든 분야 오브제 — 박스와 같은 유리 느낌(투명한 몸 · 밝은 테 · 반사광 · 그림자)으로, 빈 모퉁이에 떠서 천천히 흔들리고
-   마우스 쪽으로 살짝 기울어짐 (2026-12-02 사용자, WBS 25.39)
-   추진목표 → 음표, 추진방법 → 무용수, 모집 및 선발 → 장구, 소식 → 팔레트 · 붓. 등장은 「박스 등장」과 같은 .fx-in. PC 폭에서만(CSS)
-   t: 유리관(굵은 선, w=굵기) · f: 유리판(채운 모양). 좌표는 100×100 칸 */
-(function(){
-  if (/[?&]edit=1(&|$)/.test(location.search)) return;
-  var OBJ = {
-    music: [ {t:'M38 75 L38 24', w:9}, {t:'M78 67 L78 16', w:9}, {t:'M38 22 L78 14', w:12},
-             {f:'M17 81 C 13 73 23 65 33 67 C 43 69 45 78 37 83 C 30 87 20 87 17 81 Z'}, {f:'M57 73 C 53 65 63 57 73 59 C 83 61 85 70 77 75 C 70 79 60 79 57 73 Z'} ],
-    dance: [ {t:'M50 56 Q 53 74 55 93', w:10}, {t:'M50 56 Q 34 51 14 44', w:10}, {t:'M60 31 L50 56', w:12},
-             {t:'M59 34 Q 70 25 84 17', w:8}, {t:'M57 36 Q 46 33 32 37', w:8}, {f:'M66 8 a9 9 0 1 0 0.01 0 Z'} ],
-    trad:  [ {f:'M20 31 C 34 35 44 44 50 46 C 56 44 66 35 80 31 L 80 69 C 66 65 56 56 50 54 C 44 56 34 65 20 69 Z'},
-             {f:'M8 50 C 8 34 12 26 17 26 C 22 26 26 34 26 50 C 26 66 22 74 17 74 C 12 74 8 66 8 50 Z'},
-             {f:'M74 50 C 74 34 78 26 83 26 C 88 26 92 34 92 50 C 92 66 88 74 83 74 C 78 74 74 66 74 50 Z'}, {t:'M66 14 L95 4', w:5} ],
-    art:   [ {f:'M22 70 C 8 52 20 26 48 24 C 74 22 88 36 86 52 C 84 64 70 62 66 70 C 62 78 70 86 56 88 C 40 90 28 80 22 70 Z M58 72 a5 5 0 1 0 0.01 0 Z', ev:1},
-             {f:'M30 44 a5 5 0 1 0 0.01 0 Z'}, {f:'M47 36 a5 5 0 1 0 0.01 0 Z'}, {f:'M27 60 a5 5 0 1 0 0.01 0 Z'},
-             {t:'M64 58 L93 12', w:6}, {f:'M58 68 C 58 62 62 56 66 54 L 70 58 C 68 62 64 68 58 68 Z'} ]
-  };
-  var UNITS = [['.op-scr', 0, 'music'], ['.op-scr', 1, 'dance'], ['#recruit', 0, 'trad'], ['#news', 0, 'art']];
-  var n = 0;
-  UNITS.forEach(function(u){
-    var el = document.querySelectorAll(u[0])[u[1]], parts = OBJ[u[2]]; if (!el || !parts) return;
-    var id = 'og' + (n++);
-    var h = '<div class="op-obj op-obj-' + u[2] + '" aria-hidden="true"><svg viewBox="-10 -10 120 120">' +
-      '<defs><linearGradient id="' + id + 'b" x1="0" y1="0" x2="1" y2="1">' +
-        '<stop offset="0" stop-color="#fff" stop-opacity=".92"/><stop offset=".45" stop-color="#fff" stop-opacity=".38"/>' +
-        '<stop offset=".8" stop-color="#F2C230" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity=".55"/></linearGradient>' +
-      '<filter id="' + id + 's" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#3c3220" flood-opacity=".18"/></filter></defs>' +
-      '<g class="ob-g" filter="url(#' + id + 's)">';
-    parts.forEach(function(p){
-      if (p.t){
-        h += '<path class="ob-edge" d="' + p.t + '" stroke-width="' + (p.w + 2) + '"/>' +
-             '<path class="ob-body" d="' + p.t + '" stroke="url(#' + id + 'b)" stroke-width="' + p.w + '"/>' +
-             '<path class="ob-hi" d="' + p.t + '" stroke-width="' + Math.max(1.6, p.w * .24).toFixed(1) + '" transform="translate(' + (-p.w * .18).toFixed(1) + ' ' + (-p.w * .2).toFixed(1) + ')"/>';
-      } else {
-        h += '<path class="ob-fill" d="' + p.f + '" fill="url(#' + id + 'b)"' + (p.ev ? ' fill-rule="evenodd"' : '') + '/>' +
-             '<path class="ob-rim" d="' + p.f + '"/>' +
-             '<path class="ob-rim2" d="' + p.f + '" transform="translate(-1 -1.2)"/>';
-      }
-    });
-    h += '</g></svg></div>';
-    el.insertAdjacentHTML('afterbegin', h);
-  });
-  if (!n) return;
-  /* 마우스 쪽으로 살짝 기울기 */
-  var tx = 0, ty = 0, cx = 0, cy = 0, raf = 0, root = document.documentElement;
-  function step(){
-    raf = 0; cx += (tx - cx) * .06; cy += (ty - cy) * .06;
-    root.style.setProperty('--obx', cx.toFixed(3)); root.style.setProperty('--oby', cy.toFixed(3));
-    if (Math.abs(tx - cx) > .002 || Math.abs(ty - cy) > .002) raf = requestAnimationFrame(step);
-  }
-  window.addEventListener('pointermove', function(e){
-    if (e.pointerType !== 'mouse') return;
-    tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1;
-    if (!raf) raf = requestAnimationFrame(step);
-  }, {passive:true});
-})();
-
 /* 화면이 바뀔 때 박스 등장 — 시안 5처럼 흐림에서 또렷해지며 살짝 기울어진 채 떠오름, 차례로(2026-12-02 사용자, WBS 25.38)
    화면(한 번 스크롤 단위)에 들어올 때마다 다시 재생. PC 폭(1025px 이상)에서만, 편집 화면 · 움직임 줄이기 설정이면 끔 */
 (function(){
