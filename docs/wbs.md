@@ -444,6 +444,7 @@
 | 25.58 | 표지 첫 사진을 한예종 공연장 사진(music-hall)으로 — 그 뒤는 분야를 번갈아 넘김, 첫 장은 사진을 받은 뒤 보임(편집 화면은 그대로) | site/assets/js/main.js · site/main.html | 완료 |
 | 25.59 | 머리 로고 「술영재」 아래에 「프로젝트」 — 로고 SVG 안 글자(술~재 폭에 맞춰 벌림, 색은 로고와 같이 바뀜) | site/assets/js/common.js · site/main.html | 완료 |
 | 25.60 | 로고 아래 「프로젝트」 오른쪽 정렬(글자 붙임) · 휴대폰 표지 — 두 로고는 맨 아래 양쪽 끝, SCROLL은 그 위로 | site/assets/js/common.js · site/assets/css/home.css · site/main.html | 완료 |
+| 25.61 | PC 표지 아래 두 로고를 머리줄 양끝(MENU · 마지막 SNS)에 맞춤 — 표지 폭(cqw) 기준 계산 | site/assets/css/home.css · site/main.html | 완료 |
 
 ---
 

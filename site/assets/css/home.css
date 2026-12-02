@@ -1023,3 +1023,9 @@ html.ed-on #workshop .op-fname::after{content:none}
   .h-logos{bottom:26px}
   .h-down{bottom:68px}
 }
+
+/* ==== 표지 아래 두 로고를 머리줄 양끝(MENU 왼쪽 끝 · 마지막 SNS 오른쪽 끝)에 맞춤 (2026-12-02 사용자, WBS 25.61)
+   머리줄 폭(common.css .inner)은 표지 글자 칸(.mn-in)보다 넓어서, 표지 폭(100cqw) 기준으로 같은 폭을 계산한다 ==== */
+.hero-in{container-type:inline-size}
+@media(min-width:1281px){ .h-logos{left:calc((100% - min(1540px,100cqw - 150px)) / 2);right:calc((100% - min(1540px,100cqw - 150px)) / 2)} }
+@media(min-width:769px) and (max-width:1280px){ .h-logos{left:calc((100% - (100cqw - 60px)) / 2);right:calc((100% - (100cqw - 60px)) / 2)} }
