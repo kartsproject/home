@@ -691,3 +691,7 @@ a.op-card:hover,a.op-card:focus-visible{background:linear-gradient(135deg,rgba(2
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   .op-stairs > li,.op-org,.op-steps > li,.op-dl,#recruit .rc-card,.rc-tabs,.op-card{background:rgba(255,255,255,.88)}
 }
+
+/* 배경 영상 화질 — 플레이어를 두 배 크기로 그리고 절반으로 줄여 보여, 유튜브가 높은 화질을 고르게 (WBS 25.20) */
+.op-player .op-vbg{width:calc(2 * max(100cqw,177.78cqh));height:calc(2 * max(100cqh,56.25cqw));transform:translate(-50%,-50%) scale(.59)}
+@media(max-width:768px){.op-player .op-vbg{transform:translate(-50%,-50%) scale(.71)}}

@@ -106,8 +106,8 @@
         if(frame) return;
         frame = document.createElement('iframe');
         frame.src = YT + (auto
-          ? '?autoplay=1&mute=1&loop=1&playlist=' + VIDEO_ID + '&controls=0&disablekb=1&fs=0&iv_load_policy=3&modestbranding=1&playsinline=1&rel=0&enablejsapi=1'
-          : '?autoplay=1&rel=0&playsinline=1&enablejsapi=1');
+          ? '?autoplay=1&mute=1&loop=1&playlist=' + VIDEO_ID + '&controls=0&disablekb=1&fs=0&iv_load_policy=3&modestbranding=1&playsinline=1&rel=0&enablejsapi=1&vq=hd1080'
+          : '?autoplay=1&rel=0&playsinline=1&enablejsapi=1&vq=hd1080');
         frame.title = 'K예술영재 프로젝트 홍보영상';
         frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
         frame.setAttribute('allowfullscreen', '');
@@ -116,9 +116,22 @@
           frame.setAttribute('tabindex', '-1');
           frame.setAttribute('aria-hidden', 'true');
         }
+        frame.addEventListener('load', function(){ hq(frame); });
         player.textContent = '';
         player.appendChild(frame);
         player.appendChild(big);
+      }
+      /* 가장 높은 화질로 — 유튜브는 플레이어 크기와 회선 속도로 화질을 고르므로, 배경 영상은 실제보다 두 배 크게 그려 줄여 보이고(CSS)
+         불러온 뒤 최고 화질(1080p)을 요청한다. 회선이 느리면 유튜브가 낮출 수 있다 (2026-12-02 사용자, WBS 25.20) */
+      function hq(fr){
+        [0, 1500, 4000].forEach(function(t){
+          setTimeout(function(){
+            try{
+              fr.contentWindow.postMessage(JSON.stringify({event:'command', func:'setPlaybackQualityRange', args:['hd1080','highres']}), '*');
+              fr.contentWindow.postMessage(JSON.stringify({event:'command', func:'setPlaybackQuality', args:['hd1080']}), '*');
+            }catch(e){}
+          }, t);
+        });
       }
       function cmd(fn){
         if(frame && frame.contentWindow){
@@ -152,7 +165,8 @@
         full.setAttribute('aria-modal', 'true');
         full.setAttribute('aria-label', 'K예술영재 프로젝트 홍보영상');
         var f = document.createElement('iframe');
-        f.src = YT + '?autoplay=1&rel=0&playsinline=1';
+        f.src = YT + '?autoplay=1&rel=0&playsinline=1&enablejsapi=1&vq=hd1080';
+        f.addEventListener('load', function(){ hq(f); });
         f.title = 'K예술영재 프로젝트 홍보영상';
         f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
         f.setAttribute('allowfullscreen', '');
