@@ -9,8 +9,18 @@ import * as THREE from 'three';
 
 const TAU = Math.PI * 2;
 const KS = (window.KSTAR = window.KSTAR || { scene: 'hero', progress: 0, sfocus: -1, ffocus: -1 });
-// fields section: card index (KS.ffocus, set by main.js) → constellation state
+// recruit / programs: field index (KS.ffocus, set by main.js) → constellation state
 const FIELD_ORDER = ['music', 'dance', 'trad', 'art'];
+// section data-scene (main.js → KS.scene) → constellation state; unknown names fall back to 'logo'
+const SCENE_STATE = {
+  intro: 'gallery',     // loose halo — keeps the video band readable
+  about: 'about',       // 발굴·육성·확산 three orbits
+  method: 'journey',    // the path (5 steps)
+  recruit: 'fields',    // four fields diamond (until a card is focused)
+  programs: 'fields',
+  mentoring: 'mentor',  // binary star
+  news: 'join'          // everything condenses into one bright star
+};
 
 /* ---------- small helpers ---------- */
 const hex = (h) => { const n = parseInt(h.slice(1), 16); return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255]; };
@@ -142,8 +152,9 @@ function shapeDefs() {
       ],
       clusters: [{ c: [0, 0, 0], r: 0.09, n: 40, color: '#ffffff', size: 6, pow: 1.4 }],
       halo: { r0: 1.35, r1: 2.6, flat: 0.5 },
-      lay: { x: 0, y: 0.02, s: 0.62, w: 0.6 },
-      mlay: { x: 0, y: 0.05, s: 0.42, w: 0.62 }
+      // hero: emblem sits around the photo porthole (CSS .porthole top:33vh)
+      lay: { x: 0, y: 0.34, s: 0.46, w: 0.5 },
+      mlay: { x: 0, y: 0.34, s: 0.36, w: 0.62 }
     };
   }
 
@@ -280,21 +291,26 @@ function shapeDefs() {
     };
   }
 
-  /* --- strengths: triangle (three lights) — one vertex per strength --- */
+  /* --- mentoring · camp: binary star (mentor ↔ mentee) — two orbits joined by a bright bridge --- */
   {
-    const tips = []; for (let k = 0; k < 3; k++) { const a = Math.PI / 2 + k * TAU / 3; tips.push([Math.cos(a) * 0.95, Math.sin(a) * 0.95 - 0.1, 0]); }
-    const tipC = [C.music, C.dance, C.trad];
-    // inner (inverted) triangle through the edge midpoints for a richer star figure
-    const mids = tips.map((p, k) => { const q = tips[(k + 1) % 3]; return [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2, 0]; });
-    defs.strengths = {
-      color: '#d9d2ff',
-      strokes: tips.map((p, k) => ({ pts: [p, tips[(k + 1) % 3]], spacing: 0.15, colorFn: () => mix(hex(tipC[k]), hex(tipC[(k + 1) % 3]), 0.5) }))
-        .concat(mids.map((p, k) => ({ pts: [p, mids[(k + 1) % 3]], spacing: 0.2, color: '#b9b2ff', dust: 0.4 })))
-        .concat([{ pts: circle(0, -0.1, 1.1, 50), closed: true, spacing: 0.3, color: '#8f9cff', dust: 0.5 }]),
-      clusters: tips.map((p, k) => ({ c: p, r: 0.07, n: 28, color: tipC[k], size: 5, pow: 1.4 }))
-        .concat([{ c: [0, -0.1, 0], r: 0.08, n: 30, color: '#fff4dc', size: 5, pow: 1.5 }]),
-      anchors: tips,
-      halo: { r0: 1.3, r1: 2.4, flat: 0.45 },
+    const ringA = [], ringB = [];
+    for (let i = 0; i < 28; i++) {
+      const a = (i / 28) * TAU;
+      ringA.push(rotX([-0.5 + Math.cos(a) * 0.38, Math.sin(a) * 0.38, 0], 0.5));
+      ringB.push(rotX([0.5 + Math.cos(a) * 0.3, Math.sin(a) * 0.3, 0], -0.5));
+    }
+    defs.mentor = {
+      color: C.gold,
+      strokes: [
+        { pts: ringA, closed: true, spacing: 0.13, color: C.music },
+        { pts: ringB, closed: true, spacing: 0.12, color: C.dance },
+        { pts: [[-0.5, 0, 0], [0, 0.08, 0], [0.5, 0, 0]], spacing: 0.12, color: '#fff4dc', dust: 0.6 }
+      ],
+      clusters: [
+        { c: [-0.5, 0, 0], r: 0.1, n: 44, color: '#e6f3ff', size: 6, pow: 1.5 },
+        { c: [0.5, 0, 0], r: 0.08, n: 34, color: '#ffe3f1', size: 5.5, pow: 1.5 }
+      ],
+      halo: { r0: 1.2, r1: 2.4, flat: 0.45, color: '#7a6bff' }, intensity: 0.85,
       lay: { x: 0.55, y: 0.0, s: 0.6, w: 0.36 }, mlay: { x: 0, y: 0.5, s: 0.32, w: 0.62 }
     };
   }
@@ -591,7 +607,7 @@ function init() {
     const tilt = 1.08, ct = Math.cos(tilt), st = Math.sin(tilt);
     states.galaxy = {
       name: 'galaxy', pos, size, col, lines: null, orbiters: [], anchorSlots: [],
-      lay: { x: 0, y: 0, s: 0.7, w: 0.6 }, mlay: { x: 0, y: 0.04, s: 0.5, w: 0.7 }, intensity: 1, glow: '#7c6bff',
+      lay: { x: 0, y: 0.34, s: 0.5, w: 0.5 }, mlay: { x: 0, y: 0.34, s: 0.4, w: 0.7 }, intensity: 1, glow: '#7c6bff',
       update(t) {
         for (let i = 0; i < P; i++) {
           const a = gA[i] + t * (0.55 / (0.3 + gR[i]));
@@ -660,7 +676,8 @@ function init() {
     // choose state
     let name = KS.scene || 'hero';
     if (name === 'hero') name = (reduce || now - t0 > 2.4) ? 'logo' : 'galaxy';
-    else if (name === 'fields' && KS.ffocus >= 0) name = FIELD_ORDER[KS.ffocus] || 'fields';
+    else if ((name === 'recruit' || name === 'programs') && KS.ffocus >= 0) name = FIELD_ORDER[KS.ffocus] || 'fields';
+    else name = SCENE_STATE[name] || name;
     const st = states[name] || states.logo;
     if (st !== active) { active = st; activeSince = now; }
     if (active.update) active.update(t);

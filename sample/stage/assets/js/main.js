@@ -1,5 +1,6 @@
 /* =========================================================
-   K예술영재 프로젝트 — THE STAGE · interactions (간결판)
+   K예술영재 프로젝트 — THE STAGE · interactions
+   (화면구성 콘티 Ver.1.0 · S-01 ~ S-08)
    ========================================================= */
 (() => {
   'use strict';
@@ -19,6 +20,19 @@
     { key: 'art', color: '#5d7dff' }
   ];
 
+  /* 소식 샘플 데이터 (실제 운영 시 관리자 연동) — 최대 8개 노출 */
+  const NEWS = [
+    { type: 'notice', title: '2027 K예술영재 프로젝트 모집 일정 안내', summary: '2027년 모집요강은 확정되는 대로 이곳에 공지합니다.', date: '2026.11.28', url: '#' },
+    { type: 'press', source: '언론사', title: 'K예술영재, 분야별 워크숍으로 첫걸음', date: '2026.11.20', url: '#' },
+    { type: 'notice', title: '겨울캠프 참가자 안내', summary: '심화 멘토링 이수자를 대상으로 겨울캠프를 운영합니다.', date: '2026.11.14', url: '#' },
+    { type: 'press', source: '언론사', title: '예술영재와 정상급 예술가가 만나는 1:1 심화 멘토링', date: '2026.11.07', url: '#' },
+    { type: 'notice', title: '심화 멘토링 운영 안내', summary: '분야별 멘토와 개인 맞춤 코칭이 진행됩니다.', date: '2026.10.30', url: '#' },
+    { type: 'press', source: '언론사', title: '음악·무용·전통예술·미술, 네 분야 예술영재 한자리에', date: '2026.10.15', url: '#' }
+  ];
+
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const isExt = u => /^https?:\/\//.test(u || '');
+
   /* ---------------- config → DOM ---------------- */
   const ICONS = {
     youtube: '<path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.8 15.1V8.9l5.8 3.1-5.8 3.1Z"/>',
@@ -26,27 +40,54 @@
     threads: '<path d="M17.7 11.1c-.1 0-.2-.1-.3-.1-.2-3-1.8-4.7-4.6-4.7h-.1c-1.6 0-3 .7-3.9 2l1.5 1c.7-1 1.7-1.2 2.4-1.2 1 0 1.7.3 2.2.9.3.4.6 1 .7 1.7-.8-.1-1.7-.2-2.6-.1-2.6.2-4.3 1.7-4.2 3.8.1 1.1.6 2 1.5 2.6.8.5 1.8.8 2.9.7 1.4-.1 2.5-.6 3.3-1.6.6-.8 1-1.7 1.1-2.9.7.4 1.2.9 1.5 1.6.5 1.1.5 2.9-.9 4.3-1.3 1.3-2.8 1.8-5.1 1.8-2.6 0-4.5-.8-5.8-2.4-1.2-1.5-1.8-3.6-1.8-6.4s.6-4.9 1.8-6.4c1.3-1.6 3.2-2.4 5.8-2.4s4.6.8 5.9 2.4c.6.8 1.1 1.8 1.4 2.9l1.8-.5c-.4-1.4-1-2.6-1.8-3.6C17.2 1.3 14.9.3 12 .3 9 .3 6.7 1.3 5.1 3.3 3.7 5.1 3 7.6 3 10.9v.1c0 3.2.7 5.8 2.1 7.6 1.6 2 3.9 3 6.9 3 2.6 0 4.5-.7 6.1-2.3 2.1-2.1 2-4.7 1.3-6.3-.5-1.1-1.4-2-2.6-2.6l.9.7Zm-4.4 4.2c-1.1.1-2.3-.4-2.3-1.5 0-.8.6-1.7 2.4-1.8h.6c.6 0 1.3.1 1.8.2-.2 2.5-1.4 3-2.5 3.1Z"/>',
     tiktok: '<path d="M19.6 6.7a4.8 4.8 0 0 1-3.8-4.3V2h-3.5v13.7a2.9 2.9 0 1 1-2-2.8V9.4a6.4 6.4 0 1 0 5.5 6.3V8.8a8.3 8.3 0 0 0 4.8 1.5V6.9l-1-.2Z"/>'
   };
+  const SNS_NAME = { youtube: '유튜브', instagram: '인스타그램', threads: '스레드', tiktok: '틱톡' };
   const sns = CFG.sns || {};
+  const snsUrl = k => sns[k] || '#';
   $$('[data-sns]').forEach(box => {
-    box.innerHTML = Object.keys(ICONS).filter(k => sns[k]).map(k =>
-      `<a href="${sns[k]}" target="_blank" rel="noopener" aria-label="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg></a>`).join('');
+    box.innerHTML = Object.keys(ICONS).map(k => {
+      const u = snsUrl(k);
+      return `<a href="${esc(u)}"${isExt(u) ? ' target="_blank" rel="noopener"' : ''} aria-label="${SNS_NAME[k]}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg></a>`;
+    }).join('');
   });
+  $$('[data-sns-link]').forEach(a => { a.href = snsUrl(a.dataset.snsLink); });
   $$('[data-mail]').forEach(a => { if (CFG.email) { a.href = 'mailto:' + CFG.email; a.textContent = CFG.email; } });
-  $$('[data-link]').forEach(a => {
-    const k = a.dataset.link;
-    const url = k === 'mail' ? (CFG.email ? 'mailto:' + CFG.email : '') : (CFG.links || {})[k];
-    if (url) { a.href = url; if (/^https?:/.test(url)) { a.target = '_blank'; a.rel = 'noopener'; } }
-    else a.href = '#join';
-  });
+  const newsAll = $('[data-news-all]');
+  if (newsAll) {
+    const u = CFG.newsUrl || '#';
+    newsAll.href = u;
+    if (isExt(u)) { newsAll.target = '_blank'; newsAll.rel = 'noopener'; }
+  }
 
-  /* gallery (한 줄, 6~8장 권장) */
-  const gal = CFG.gallery || {};
-  $$('[data-gallery-row]').forEach(track => {
-    const list = (Array.isArray(gal) ? gal : gal[track.dataset.galleryRow]) || [];
-    const html = list.map(n => `<button type="button" data-full="assets/img/${n}.jpg" aria-label="사진 크게 보기"><img src="assets/img/${n}.jpg" alt="K예술영재 프로젝트 현장 사진" loading="lazy"></button>`).join('');
-    // 무한 흐름용 복제본은 보조기기·탭 순서에서 제외
-    track.innerHTML = html + html.replace(/aria-label="사진 크게 보기"/g, 'aria-hidden="true" tabindex="-1"');
-  });
+  /* ---------------- S-02 video ---------------- */
+  const vbox = $('[data-video]');
+  if (vbox) {
+    const vid = String(CFG.video || '').trim();
+    if (vid) {
+      vbox.innerHTML = '<button type="button" class="video__play" aria-label="홍보영상 재생"><img src="assets/img/hero-music.jpg" alt=""><span class="video__btn" aria-hidden="true">▶</span></button>';
+      const play = $('.video__play', vbox);
+      if (play) play.addEventListener('click', () => {
+        // 클릭 시에만 iframe 삽입 (자동재생 없음)
+        vbox.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(vid)}?rel=0" title="K예술영재 프로젝트 홍보영상" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+      });
+    }
+  }
+
+  /* ---------------- S-08 news cards ---------------- */
+  const newsList = $('[data-news-list]');
+  if (newsList) {
+    newsList.innerHTML = NEWS.slice(0, 8).map(n => {
+      const notice = n.type === 'notice';
+      const link = notice
+        ? `<a href="${esc(n.url || '#')}">자세히 →</a>`
+        : `<a href="${esc(n.url || '#')}" target="_blank" rel="noopener">기사 보기 ↗</a>`;
+      return `<article class="ncard ${notice ? 'ncard--notice' : 'ncard--press'}">
+        <p class="ncard__meta"><span class="ncard__badge">${notice ? '공지사항' : '언론홍보'}</span>${notice ? '' : `<span>언론홍보 · ${esc(n.source || '언론사')}</span>`}</p>
+        <h4>${esc(n.title)}</h4>
+        ${notice && n.summary ? `<p class="ncard__sum">${esc(n.summary)}</p>` : ''}
+        <div class="ncard__foot"><time>${esc(n.date)}</time>${link}</div>
+      </article>`;
+    }).join('');
+  }
 
   /* ---------------- smooth scroll ---------------- */
   let lenis = null;
@@ -62,72 +103,127 @@
     }
   }
   const scrollToEl = target => {
-    if (lenis) lenis.scrollTo(target, { offset: 0, duration: 1.6 });
-    else if (typeof target === 'number') scrollTo({ top: target, behavior: reduce ? 'auto' : 'smooth' });
-    else target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    const offset = (target && target.nodeType === 1 && target.tagName !== 'SECTION') ? -90 : 0;
+    if (lenis) { lenis.scrollTo(target, { offset, duration: 1.6 }); return; }
+    const top = typeof target === 'number' ? target : target.getBoundingClientRect().top + scrollY + offset;
+    scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
   };
 
-  /* ---------------- menu ---------------- */
+  /* ---------------- full menu ---------------- */
   const menuBtn = $('.menu-btn');
   const fullmenu = $('#fullmenu');
   function closeMenu() {
     if (!document.body.classList.contains('menu-open')) return;
     document.body.classList.remove('menu-open');
-    menuBtn && menuBtn.setAttribute('aria-expanded', 'false');
-    fullmenu && fullmenu.setAttribute('aria-hidden', 'true');
-    lenis && lenis.start();
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+    if (fullmenu) fullmenu.setAttribute('aria-hidden', 'true');
+    if (lenis) lenis.start();
   }
   if (menuBtn) menuBtn.addEventListener('click', () => {
     if (document.body.classList.contains('menu-open')) return closeMenu();
     document.body.classList.add('menu-open');
     menuBtn.setAttribute('aria-expanded', 'true');
-    fullmenu && fullmenu.setAttribute('aria-hidden', 'false');
-    lenis && lenis.stop();
+    if (fullmenu) fullmenu.setAttribute('aria-hidden', 'false');
+    if (lenis) lenis.stop();
   });
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
 
-  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  // 같은 페이지 앵커: 메뉴 닫고 부드럽게 이동. "#" 자리표시 링크는 이동하지 않음
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
     const id = a.getAttribute('href');
-    const el = id === '#top' || id === '#' ? 0 : $(id);
+    if (id === '#') { e.preventDefault(); return; }
+    const el = id === '#top' ? 0 : document.getElementById(id.slice(1));
     if (el === null) return;
     e.preventDefault();
     closeMenu();
     scrollToEl(el);
-  }));
+  });
 
-  /* ---------------- lightbox ---------------- */
-  const lb = $('.lightbox'), lbImg = lb && lb.querySelector('img');
-  function closeLightbox() {
-    if (!lb || !lb.classList.contains('is-open')) return;
-    lb.classList.remove('is-open'); lb.setAttribute('aria-hidden', 'true'); lenis && lenis.start();
-  }
-  if (lb && lbImg) {
-    document.addEventListener('click', e => {
-      const b = e.target.closest('[data-full]');
-      if (!b) return;
-      lbImg.src = b.dataset.full; lb.classList.add('is-open'); lb.setAttribute('aria-hidden', 'false'); lenis && lenis.stop();
-    });
-    lb.addEventListener('click', e => { if (e.target !== lbImg) closeLightbox(); });
-  }
-  addEventListener('keydown', e => { if (e.key === 'Escape') { closeMenu(); closeLightbox(); } });
-
-  /* ---------------- header state ---------------- */
+  /* ---------------- header + scrollspy + dots ---------------- */
   const header = $('.header');
-  if (header) {
-    let lastY = 0;
-    addEventListener('scroll', () => {
-      const y = scrollY;
-      header.classList.toggle('is-scrolled', y > 40);
-      header.classList.toggle('is-hidden', y > lastY && y > innerHeight * 0.9 && !document.body.classList.contains('menu-open'));
-      lastY = y;
-    }, { passive: true });
+  const spySecs = $$('[data-spy]');
+  const dots = $$('.dots a');
+  const gnbItems = $$('.gnb [data-group]');
+  let spyTick = false;
+  function onScroll() {
+    spyTick = false;
+    const y = scrollY;
+    if (header) header.classList.toggle('is-scrolled', y > 40);
+    if (!spySecs.length) return;
+    const line = innerHeight * 0.4;
+    let cur = 0;
+    spySecs.forEach((s, i) => { if (s.getBoundingClientRect().top <= line) cur = i; });
+    if (innerHeight + y >= root.scrollHeight - 4) cur = spySecs.length - 1;
+    const sec = spySecs[cur];
+    dots.forEach(d => d.classList.toggle('is-on', d.getAttribute('href') === '#' + sec.id));
+    const group = sec.dataset.spy;
+    gnbItems.forEach(li => li.classList.toggle('is-on', li.dataset.group === group));
   }
+  addEventListener('scroll', () => { if (!spyTick) { spyTick = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
 
-  const navLinks = $$('.gnb a');
-  const sections = navLinks.map(a => $(a.getAttribute('href'))).filter(Boolean);
-  const io = new IntersectionObserver(ents => ents.forEach(en => {
-    if (en.isIntersecting) navLinks.forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === '#' + en.target.id));
-  }), { rootMargin: '-45% 0px -50% 0px' });
-  sections.forEach(s => io.observe(s));
+  /* ---------------- sliders (모집요강 카드 · 소식) ---------------- */
+  $$('[data-slider]').forEach(sl => {
+    const vp = $('[data-viewport]', sl);
+    if (!vp) return;
+    const prev = $('[data-prev]', sl), next = $('[data-next]', sl);
+    const count = $('[data-count]', sl), prog = $('[data-progress]', sl);
+    const items = () => [...vp.children];
+    const step = () => {
+      const it = items();
+      return it.length > 1 ? (it[1].offsetLeft - it[0].offsetLeft) || vp.clientWidth : vp.clientWidth;
+    };
+    const pad = n => String(n).padStart(2, '0');
+    let tick = false;
+    function update() {
+      tick = false;
+      const n = items().length;
+      if (!n) return;
+      const max = vp.scrollWidth - vp.clientWidth;
+      let i = Math.round(vp.scrollLeft / Math.max(1, step()));
+      if (max > 0 && vp.scrollLeft >= max - 4) i = n - 1;
+      i = Math.max(0, Math.min(n - 1, i));
+      if (count) count.textContent = `${pad(i + 1)} / ${pad(n)}`;
+      if (prog) prog.style.transform = `scaleX(${(i + 1) / n})`;
+      if (prev) prev.disabled = vp.scrollLeft <= 2;
+      if (next) next.disabled = max <= 2 || vp.scrollLeft >= max - 2;
+    }
+    const go = dir => vp.scrollBy({ left: dir * step(), behavior: reduce ? 'auto' : 'smooth' });
+    if (prev) prev.addEventListener('click', () => go(-1));
+    if (next) next.addEventListener('click', () => go(1));
+    vp.addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener('resize', update);
+    update();
+  });
+
+  /* ---------------- S-05 recruit year ---------------- */
+  const yearSel = $('[data-year]');
+  const fileBtn = $('[data-recruit-file]');
+  const yearPanels = $$('[data-year-panel]');
+  function setYear(y, initial) {
+    yearPanels.forEach(p => { p.hidden = p.dataset.yearPanel !== y; });
+    $$('[data-year-label]').forEach(el => { el.textContent = y; });
+    if (fileBtn) {
+      const f = (CFG.recruitFiles || {})[y];
+      fileBtn.hidden = !f;
+      if (f) {
+        fileBtn.href = f;
+        if (f !== '#') fileBtn.setAttribute('download', ''); else fileBtn.removeAttribute('download');
+        const label = $('span', fileBtn);
+        if (label) label.textContent = `${y} 모집요강 내려받기`;
+      }
+    }
+    if (initial) return;
+    if (hasGSAP) ScrollTrigger.refresh();
+    $$('[data-slider]').forEach(sl => { const vp = $('[data-viewport]', sl); if (vp) vp.dispatchEvent(new Event('scroll')); });
+  }
+  if (yearSel) {
+    yearSel.addEventListener('change', () => setYear(yearSel.value));
+    setYear(yearSel.value, true);
+  }
 
   /* ---------------- cursor + magnetic ---------------- */
   const cursor = $('.cursor'), dot = $('.cursor__dot'), ring = $('.cursor__ring'), label = $('.cursor__label');
@@ -136,9 +232,9 @@
     addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; dot.style.transform = `translate(${mx}px,${my}px) translate(-50%,-50%)`; });
     (function loop() { rx += (mx - rx) * 0.16; ry += (my - ry) * 0.16; ring.style.transform = `translate(${rx}px,${ry}px) translate(-50%,-50%)`; requestAnimationFrame(loop); })();
     document.addEventListener('mouseover', e => {
-      const t = e.target.closest('a,button');
+      const t = e.target.closest('a,button,select');
       cursor.classList.toggle('is-hover', !!t);
-      const lab = e.target.closest('.grow__track button') ? 'VIEW' : (e.target.closest('.field') && root.classList.contains('h-scroll') ? 'SCROLL' : '');
+      const lab = e.target.closest('.video__play') ? 'PLAY' : '';
       cursor.classList.toggle('is-label', !!lab);
       label.textContent = lab;
     });
@@ -151,6 +247,26 @@
     el.addEventListener('mouseleave', () => { el.style.transform = ''; });
     el.style.transition = 'transform .5s cubic-bezier(.2,.8,.2,1), color .4s';
   });
+
+  /* glow cards (추진목표 3단) */
+  if (!isTouch && !reduce) $$('.glow-card').forEach(c => {
+    c.addEventListener('mousemove', e => {
+      const r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX - r.left) / r.width * 100 + '%');
+      c.style.setProperty('--my', (e.clientY - r.top) / r.height * 100 + '%');
+    });
+  });
+
+  /* in-view 표시 (영문 제목 밑줄 등) */
+  const inview = $$('[data-inview]');
+  if (inview.length) {
+    if ('IntersectionObserver' in window) {
+      const vio = new IntersectionObserver(ents => ents.forEach(en => {
+        if (en.isIntersecting) { en.target.classList.add('is-in'); vio.unobserve(en.target); }
+      }), { rootMargin: '0px 0px -15% 0px' });
+      inview.forEach(el => vio.observe(el));
+    } else inview.forEach(el => el.classList.add('is-in'));
+  }
 
   /* ---------------- hero: particle morph canvas ---------------- */
   const particles = (() => {
@@ -199,152 +315,62 @@
       requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
-    new IntersectionObserver(e => { running = e[0].isIntersecting; }).observe(cv);
+    if ('IntersectionObserver' in window) new IntersectionObserver(e => { running = e[0].isIntersecting; }).observe(cv);
     return { setMode(m) { mode = m; target = hex(FIELDS[m].color); P.forEach(p => { p.x += (Math.random() - 0.5) * 80; p.y += (Math.random() - 0.5) * 80; }); } };
   })();
 
-  /* ---------------- hero: slides + word swap ---------------- */
+  /* ---------------- hero: 4분야 사진 순환 ---------------- */
   const slides = $$('.hero__slide');
-  const words = $$('.hero__swap span');
   const idx = $$('.hero__index li');
   const DUR = 6000;
   let cur = 0, timer = null;
   root.style.setProperty('--dur', DUR / 1000 + 's');
   function setField(i) {
-    const prev = cur; cur = (i + 4) % 4;
+    cur = (i + 4) % 4;
     slides.forEach((s, k) => s.classList.toggle('is-active', k === cur));
-    words.forEach((w, k) => { w.classList.toggle('is-on', k === cur); w.classList.toggle('is-out', k === prev && prev !== cur); });
-    const sw = words[cur] && words[cur].getBoundingClientRect().width;
-    if (sw) words[cur].parentElement.style.setProperty('--sw', sw + 'px');
     idx.forEach((li, k) => { li.classList.remove('is-active'); if (k === cur) { void li.offsetWidth; li.classList.add('is-active'); } });
     root.style.setProperty('--field', FIELDS[cur].color);
-    particles && particles.setMode(cur);
+    if (particles) particles.setMode(cur);
     clearTimeout(timer);
     timer = setTimeout(() => setField(cur + 1), DUR);
   }
-  idx.forEach((li, k) => { const b = li.querySelector('button'); b && b.addEventListener('click', () => setField(k)); });
-  // 폰트 로드 후 단어 폭 다시 계산
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => {
-    const w = words[cur];
-    if (w && w.getBoundingClientRect().width) w.parentElement.style.setProperty('--sw', w.getBoundingClientRect().width + 'px');
-  });
+  idx.forEach((li, k) => { const b = li.querySelector('button'); if (b) b.addEventListener('click', () => setField(k)); });
 
-  /* ---------------- about: word split (GSAP 있을 때만) ---------------- */
+  /* ---------------- intro: word split (GSAP 있을 때만) ---------------- */
   if (hasGSAP && !reduce) $$('[data-reveal-words]').forEach(el => {
-    el.innerHTML = el.textContent.trim().split(/\s+/).map(w => `<span class="word">${w}</span>`).join(' ');
+    el.innerHTML = el.textContent.trim().split(/\s+/).map(w => `<span class="word">${esc(w)}</span>`).join(' ');
   });
 
   /* ---------------- reveal targets ---------------- */
-  const revealSel = ['.sec-label', '.h2', '.about__meta > div', '.vcard', '.drow', '.join__list li', '.join__cta', '.join__org', '.footer__row'];
+  const revealSel = ['.sec-head', '.blk-title', '.intro__grid', '.video__box', '.goal__text', '.stair', '.system__node', '.system__fields li', '.mcard', '.overview li', '.wrow', '.hcard', '.partners', '.footer__row'];
   if (hasGSAP && !reduce) $$(revealSel.join(',')).forEach(el => el.classList.add('rv'));
-
-  /* ---------------- vision tilt ---------------- */
-  if (!isTouch && !reduce) $$('.tilt').forEach(c => {
-    c.addEventListener('mousemove', e => {
-      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      c.style.setProperty('--mx', x * 100 + '%'); c.style.setProperty('--my', y * 100 + '%');
-      c.style.transform = `rotateY(${(x - 0.5) * 10}deg) rotateX(${(0.5 - y) * 10}deg) translateZ(0)`;
-    });
-    c.addEventListener('mouseleave', () => { c.style.transform = ''; });
-  });
-
-  /* ---------------- strengths hover image ---------------- */
-  const flo = $('.diff__float'), floImg = flo && flo.querySelector('img');
-  if (flo && floImg && !isTouch) {
-    let fx = 0, fy = 0, tx = 0, ty = 0;
-    $$('.drow').forEach(r => {
-      r.addEventListener('mouseenter', () => { if (r.dataset.img) floImg.src = r.dataset.img; flo.classList.add('is-on'); });
-      r.addEventListener('mouseleave', () => flo.classList.remove('is-on'));
-    });
-    addEventListener('mousemove', e => { tx = e.clientX + 170; ty = e.clientY; });
-    (function l() { fx += (tx - fx) * 0.12; fy += (ty - fy) * 0.12; flo.style.left = fx + 'px'; flo.style.top = fy + 'px'; requestAnimationFrame(l); })();
-  }
-
-  /* ---------------- journey (works with or without GSAP) ---------------- */
-  const jsteps = $$('.jstep'), jvs = $$('.jv'), jno = $('.journey__step-no span'), jlist = $('.journey__steps');
-  // 모바일용: 단계마다 해당 이미지를 본문에 함께 넣음 (CSS로 모바일에서만 표시)
-  jsteps.forEach((s, k) => {
-    const src = jvs[k] && jvs[k].style.backgroundImage.replace(/^url\(["']?|["']?\)$/g, '');
-    const no = s.querySelector('.jstep__no');
-    if (src && no) no.insertAdjacentHTML('afterend', `<figure class="jstep__img"><img src="${src}" alt="" loading="lazy"></figure>`);
-  });
-  const setStep = i => {
-    if (i < 0) return;
-    jsteps.forEach((s, k) => s.classList.toggle('is-on', k === i));
-    jvs.forEach((v, k) => v.classList.toggle('is-on', k === i));
-    if (jno) jno.textContent = String(i + 1).padStart(2, '0');
-  };
-  if (jsteps.length) {
-    const jio = new IntersectionObserver(ents => ents.forEach(en => { if (en.isIntersecting) setStep(jsteps.indexOf(en.target)); }), { rootMargin: '-48% 0px -48% 0px' });
-    jsteps.forEach(s => jio.observe(s));
-  }
 
   /* ---------------- GSAP choreography ---------------- */
   function intro() {
     setField(0);
     if (!hasGSAP || reduce) return;
     const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
-    tl.from('.hero__title .w', { yPercent: 110, duration: 1.4, stagger: 0.12 })
-      .from('.hero__eyebrow', { opacity: 0, x: -30, duration: 1 }, 0.3)
-      .from('.hero__lead, .hero__cta', { opacity: 0, y: 30, duration: 1.1, stagger: 0.1 }, 0.6)
-      .from('.hero__index li', { opacity: 0, x: 40, duration: 1, stagger: 0.08 }, 0.7);
+    if ($('.hero__title .w')) tl.from('.hero__title .w', { yPercent: 110, duration: 1.4, stagger: 0.12 });
+    if ($('.hero__en')) tl.from('.hero__en', { opacity: 0, y: 30, duration: 1.1 }, 0.6);
+    if ($('.hero__index li')) tl.from('.hero__index li', { opacity: 0, x: 40, duration: 1, stagger: 0.08 }, 0.7);
+    if ($('.hero__orgs .org')) tl.from('.hero__orgs .org', { opacity: 0, y: 20, duration: 1, stagger: 0.1 }, 0.8);
     if (header) tl.from(header, { yPercent: -100, duration: 1 }, 0.5);
   }
 
   if (hasGSAP) {
     gsap.registerPlugin(ScrollTrigger);
     const hero = $('.hero');
-
     if (!reduce) {
-      // generic reveals
       if ($('.rv')) ScrollTrigger.batch('.rv', {
         start: 'top 88%',
         onEnter: b => gsap.to(b, { opacity: 1, y: 0, duration: 1.2, ease: 'expo.out', stagger: 0.08, overwrite: true })
       });
-
-      // hero parallax out
-      if (hero) {
+      if (hero && $('.hero__inner')) {
         gsap.to('.hero__inner', { yPercent: -30, opacity: 0, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
         gsap.to('.hero__slides', { yPercent: 18, scale: 1.08, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
       }
-
-      // about words light up
-      const ws = $$('.about__text .word');
-      if (ws.length) gsap.to(ws, { opacity: 1, stagger: 0.05, ease: 'none', scrollTrigger: { trigger: '.about__text', start: 'top 80%', end: 'bottom 50%', scrub: true } });
-
-      // journey progress line
-      if (jlist) ScrollTrigger.create({ trigger: jlist, start: 'top 50%', end: 'bottom 50%', onUpdate: s => jlist.style.setProperty('--p', s.progress.toFixed(3)) });
-
-      // gallery tilt drift
-      if ($('.gallery__rows')) gsap.fromTo('.gallery__rows', { rotate: -4 }, { rotate: 1, ease: 'none', scrollTrigger: { trigger: '.gallery', start: 'top bottom', end: 'bottom top', scrub: true } });
-
-      // join title
-      if ($('.join__title span')) gsap.from('.join__title span', { yPercent: 60, opacity: 0, stagger: 0.15, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.join__title', start: 'top 85%' } });
-    }
-
-    // horizontal fields (desktop only; CSS falls back to a vertical stack)
-    const track = $('.fields__track'), pin = $('.fields__pin'), progress = $('.fields__progress b');
-    if (track && pin) {
-      const mm = gsap.matchMedia();
-      mm.add('(min-width: 901px)', () => {
-        root.classList.add('h-scroll');
-        const dist = () => Math.max(0, track.scrollWidth - innerWidth);
-        const tween = gsap.to(track, {
-          x: () => -dist(), ease: 'none',
-          scrollTrigger: {
-            trigger: pin, start: 'center center', end: () => '+=' + dist(), pin: true, scrub: 0.8, invalidateOnRefresh: true, anticipatePin: 1,
-            onUpdate: s => { if (progress) gsap.set(progress, { scaleX: s.progress }); }
-          }
-        });
-        if (!reduce) $$('.field', track).forEach(f => {
-          $$('figure', f).forEach((fig, k) => gsap.fromTo(fig, { x: 60 + k * 40 }, { x: -30 - k * 30, ease: 'none', scrollTrigger: { trigger: f, containerAnimation: tween, start: 'left right', end: 'right left', scrub: true } }));
-          const bg = $('.field__bg', f);
-          if (bg) gsap.fromTo(bg, { x: 200 }, { x: -200, ease: 'none', scrollTrigger: { trigger: f, containerAnimation: tween, start: 'left right', end: 'right left', scrub: true } });
-          const txt = $$('.field__no, .field__name, .field__tag, .chips', f);
-          if (txt.length) gsap.from(txt, { opacity: 0, y: 40, stagger: 0.08, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: f, containerAnimation: tween, start: 'left 75%' } });
-        });
-        return () => root.classList.remove('h-scroll');
-      });
+      const ws = $$('.intro__text .word');
+      if (ws.length) gsap.to(ws, { opacity: 1, stagger: 0.05, ease: 'none', scrollTrigger: { trigger: '.intro__text', start: 'top 82%', end: 'bottom 55%', scrub: true } });
     }
   }
 

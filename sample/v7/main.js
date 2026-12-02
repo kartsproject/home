@@ -1,54 +1,67 @@
 /* =========================================================
-   K예술영재 프로젝트 — 시안 7 "THE PREMIERE" (간결판)
-   매년 바뀔 수 있는 값은 아래 CONFIG 에서만 수정합니다.
-   (본문에는 특정 일시 · 장소 · 연도별 수치를 넣지 않았습니다)
+   K예술영재 프로젝트 — 시안 7 "THE PREMIERE"
+   화면구성 콘티 Ver.1.0 (S-01 ~ S-08) 기준
+   운영 중 바뀌는 값은 아래 CONFIG · NEWS 에서만 수정합니다.
    ========================================================= */
 const CONFIG = {
-  // 문의 메일
-  email: 'kgifted2026@naver.com',
-
-  // 버튼 링크 — 비워 두면 '참여 안내' 장면으로 이동합니다
-  links: {
-    notice: ''    // 모집 공고 URL
-  },
-
-  // SNS — 비워 두면 아이콘이 표시되지 않습니다
-  sns: {
-    youtube: 'https://www.youtube.com/',
-    instagram: 'https://www.instagram.com/',
-    threads: 'https://www.threads.net/',
-    tiktok: 'https://www.tiktok.com/'
-  }
+  email: "kgifted2026@naver.com",
+  video: "",                     // 유튜브 영상 ID (비면 준비 중 표시)
+  newsUrl: "#",
+  recruitFiles: { 2026: "#", 2027: "" },
+  sns: { youtube: "#", instagram: "#", threads: "#", tiktok: "#" }
 };
+
+/* 샘플 소식 (실제 운영 시 관리자 연동) — 최대 8개 */
+const NEWS = [
+  { type: "notice", title: "2027 K예술영재 프로젝트 모집 일정 안내", summary: "2027년 모집요강은 확정되는 대로 이곳에 공지합니다.", date: "2026.11.28", url: "" },
+  { type: "press", source: "언론사", title: "K예술영재, 분야별 워크숍으로 첫걸음", date: "2026.11.20", url: "" },
+  { type: "notice", title: "겨울캠프 참가자 안내", summary: "심화 멘토링 이수자를 대상으로 겨울캠프를 운영합니다.", date: "2026.11.14", url: "" },
+  { type: "press", source: "언론사", title: "예술영재와 정상급 예술가가 만나는 1:1 심화 멘토링", date: "2026.11.07", url: "" },
+  { type: "notice", title: "심화 멘토링 운영 안내", summary: "분야별 멘토와 개인 맞춤 코칭이 진행됩니다.", date: "2026.10.30", url: "" },
+  { type: "press", source: "언론사", title: "음악·무용·전통예술·미술, 네 분야 예술영재 한자리에", date: "2026.10.15", url: "" }
+];
 
 (() => {
   'use strict';
 
-  const docEl = document.documentElement;
-  const $ = (s, c = document) => (c ? c.querySelector(s) : null);
-  const $$ = (s, c = document) => (c ? Array.from(c.querySelectorAll(s)) : []);
+  const doc = document;
+  const root = doc.documentElement;
+  const $ = (s, c) => (c || doc).querySelector(s);
+  const $$ = (s, c) => Array.from((c || doc).querySelectorAll(s));
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const pad2 = n => String(n).padStart(2, '0');
-
   const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const hasGsap = !!(window.gsap && window.ScrollTrigger);
-  let ANIM = hasGsap && !reduced && !docEl.classList.contains('static');
-  let lenis = null;
-  let filmOn = !reduced;
-
-  function goStatic() {
-    ANIM = false;
-    docEl.classList.remove('anim', 'intro');
-    docEl.classList.add('static');
-  }
-  if (ANIM) window.__v7ready = true;
-  else goStatic();
-
-  const bars = $$('.lb');
-  const lbBase = () => parseFloat(getComputedStyle(docEl).getPropertyValue('--lb')) || 52;
+  const hasGsap = typeof window.gsap !== 'undefined';
 
   /* ---------------------------------------------------------
-     CONFIG bindings (links · mail · sns)
+     Smooth scroll (Lenis, optional)
+     --------------------------------------------------------- */
+  let lenis = null;
+  if (!reduced && typeof window.Lenis === 'function') {
+    try { lenis = new window.Lenis({ duration: 1.1, smoothWheel: true }); } catch (e) { lenis = null; }
+  }
+  if (lenis) {
+    if (hasGsap) {
+      window.gsap.ticker.add(t => { if (lenis) lenis.raf(t * 1000); });
+      window.gsap.ticker.lagSmoothing(0);
+    } else {
+      const raf = t => { if (lenis) lenis.raf(t); requestAnimationFrame(raf); };
+      requestAnimationFrame(raf);
+    }
+  }
+
+  const head = $('[data-head]');
+  const headH = () => (head ? head.offsetHeight : 0);
+
+  function goTo(el) {
+    if (!el) return;
+    const y = el.id === 'top' ? 0 : Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - headH() + 1);
+    if (lenis) lenis.scrollTo(y, { duration: 1.4, force: true });
+    else window.scrollTo({ top: y, behavior: reduced ? 'auto' : 'smooth' });
+  }
+
+  /* ---------------------------------------------------------
+     CONFIG → DOM (mail · sns · links)
      --------------------------------------------------------- */
   const SNS_ICONS = {
     youtube: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg>',
@@ -56,580 +69,387 @@ const CONFIG = {
     threads: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16zm.2 4.3c-2.2 0-3.7 1.6-3.7 3.7s1.5 3.7 3.7 3.7c1.3 0 2.3-.5 2.9-1.4l-1.5-1c-.3.5-.8.7-1.4.7-1 0-1.7-.8-1.7-2s.7-2 1.7-2c.9 0 1.5.6 1.6 1.6h2c-.1-2-1.5-3.3-3.6-3.3z"/></svg>',
     tiktok: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3c.3 2.2 1.6 3.6 3.8 3.8v3a7 7 0 0 1-3.8-1.2v6.1A5.7 5.7 0 1 1 10.8 9v3.1a2.7 2.7 0 1 0 2.7 2.7V3h3z"/></svg>'
   };
-  const SNS_LABEL = { youtube: 'YouTube', instagram: 'Instagram', threads: 'Threads', tiktok: 'TikTok' };
+  const SNS_LABEL = { youtube: '유튜브', instagram: '인스타그램', threads: '스레드', tiktok: '틱톡' };
+  const isRealUrl = u => !!u && u !== '#';
 
   function bindConfig() {
-    $$('[data-link]').forEach(a => {
-      const key = a.getAttribute('data-link');
-      if (key === 'mail') {
-        if (CONFIG.email) a.href = 'mailto:' + CONFIG.email;
-        return;
-      }
-      const url = CONFIG.links && CONFIG.links[key];
-      if (url) {
-        a.href = url;
-        a.target = '_blank';
-        a.rel = 'noopener';
-      } else {
-        a.href = '#join';
-      }
-    });
     $$('[data-mail]').forEach(a => {
       if (!CONFIG.email) return;
       a.href = 'mailto:' + CONFIG.email;
       a.textContent = CONFIG.email;
     });
     $$('[data-sns]').forEach(box => {
-      box.innerHTML = '';
-      Object.keys(CONFIG.sns || {}).forEach(k => {
-        const url = CONFIG.sns[k];
-        if (!url || !SNS_ICONS[k]) return;
-        const a = document.createElement('a');
+      box.textContent = '';
+      ['youtube', 'instagram', 'threads', 'tiktok'].forEach(k => {
+        const url = (CONFIG.sns && CONFIG.sns[k]) || '#';
+        const a = doc.createElement('a');
         a.href = url;
-        a.target = '_blank';
-        a.rel = 'noopener';
-        a.setAttribute('aria-label', SNS_LABEL[k] || k);
+        if (isRealUrl(url)) { a.target = '_blank'; a.rel = 'noopener'; }
+        a.setAttribute('aria-label', SNS_LABEL[k]);
         a.innerHTML = SNS_ICONS[k];
         box.appendChild(a);
       });
     });
+    const all = $('[data-news-all]');
+    if (all) {
+      all.href = CONFIG.newsUrl || '#';
+      if (isRealUrl(CONFIG.newsUrl)) { all.target = '_blank'; all.rel = 'noopener'; }
+    }
   }
 
   /* ---------------------------------------------------------
-     Scroll helpers
+     Full-screen MENU overlay
      --------------------------------------------------------- */
-  function topOf(el) {
-    if (!el) return 0;
-    const p = el.parentElement;
-    const ref = (p && p.classList.contains('pin-spacer')) ? p : el;
-    return ref.getBoundingClientRect().top + window.pageYOffset;
-  }
-  function scrollToY(y, immediate) {
-    y = Math.max(0, y);
-    if (lenis) {
-      lenis.scrollTo(y, { duration: immediate ? 0 : 1.6, immediate: !!immediate, force: true });
-    } else {
-      window.scrollTo({ top: y, behavior: (reduced || immediate) ? 'auto' : 'smooth' });
+  const menu = $('#site-menu');
+  const menuBtns = $$('[data-menu-open]');
+  const menuIsOpen = () => root.classList.contains('menu-open');
+  function setMenu(open) {
+    if (!menu) return;
+    if (open === menuIsOpen()) return;
+    root.classList.toggle('menu-open', open);
+    menu.setAttribute('aria-hidden', String(!open));
+    menuBtns.forEach(b => {
+      b.setAttribute('aria-expanded', String(open));
+      b.setAttribute('aria-label', open ? '전체 메뉴 닫기' : '전체 메뉴 열기');
+    });
+    if (lenis) { if (open) lenis.stop(); else lenis.start(); }
+    if (open) {
+      const first = $('a', menu);
+      if (first) setTimeout(() => first.focus({ preventScroll: true }), 60);
     }
   }
+  menuBtns.forEach(b => b.addEventListener('click', () => setMenu(!menuIsOpen())));
+
+  /* in-page anchors */
+  doc.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const href = a.getAttribute('href');
+    if (href === '#') { e.preventDefault(); return; }
+    const t = doc.getElementById(href.slice(1));
+    if (!t) return;
+    e.preventDefault();
+    setMenu(false);
+    goTo(t);
+  });
+
+  /* ---------------------------------------------------------
+     Sections · scrollspy · scene dots · HUD
+     --------------------------------------------------------- */
+  const secs = $$('[data-sec]');
+  const spyLinks = $$('[data-spy]');
+  const dotsBox = $('[data-dots]');
+  const dots = [];
+  const hud = $('.hud__scene');
+  const hudCode = $('[data-scene-code]');
+  const hudTitle = $('[data-scene-title]');
+  let cur = -1;
+
+  if (dotsBox) {
+    secs.forEach((s, i) => {
+      const b = doc.createElement('button');
+      b.type = 'button';
+      b.className = 'sdot';
+      b.setAttribute('aria-label', 'SCENE ' + (s.dataset.code || pad2(i + 1)) + ' ' + (s.dataset.label || '') + ' 영역으로 이동');
+      const n = doc.createElement('i');
+      n.textContent = s.dataset.code || pad2(i + 1);
+      const l = doc.createElement('span');
+      l.textContent = s.dataset.label || '';
+      b.appendChild(n);
+      b.appendChild(l);
+      b.addEventListener('click', () => goTo(s));
+      dotsBox.appendChild(b);
+      dots.push(b);
+    });
+  }
+
+  function currentIdx() {
+    const mark = window.innerHeight * 0.4;
+    let idx = 0;
+    for (let i = 0; i < secs.length; i++) {
+      if (secs[i].getBoundingClientRect().top <= mark) idx = i;
+    }
+    return idx;
+  }
+
+  function onScroll() {
+    const y = window.pageYOffset;
+    if (head) head.classList.toggle('is-solid', y > 24);
+    if (!secs.length) return;
+    const idx = currentIdx();
+    if (idx === cur) return;
+    cur = idx;
+    const s = secs[idx];
+    const nav = s.dataset.nav || '';
+    spyLinks.forEach(a => {
+      const on = a.dataset.spy === nav;
+      a.classList.toggle('is-active', on);
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+    dots.forEach((d, k) => d.classList.toggle('is-on', k === idx));
+    if (hudCode) hudCode.textContent = 'SCENE ' + (s.dataset.code || pad2(idx + 1));
+    if (hudTitle) hudTitle.textContent = s.dataset.label || '';
+    if (hud) { hud.classList.remove('flick'); void hud.offsetWidth; hud.classList.add('flick'); }
+  }
+  let sq = false;
+  window.addEventListener('scroll', () => {
+    if (sq) return;
+    sq = true;
+    requestAnimationFrame(() => { sq = false; onScroll(); });
+  }, { passive: true });
 
   /* ---------------------------------------------------------
      Film FX toggle
      --------------------------------------------------------- */
   const filmBtn = $('.film-toggle');
+  let filmOn = !reduced;
   function setFilm(on) {
     filmOn = on;
-    docEl.classList.toggle('film-off', !on);
+    root.classList.toggle('film-off', !on);
     if (filmBtn) {
       filmBtn.setAttribute('aria-pressed', String(on));
       const b = $('b', filmBtn);
       if (b) b.textContent = on ? 'ON' : 'OFF';
     }
   }
+  if (filmBtn) filmBtn.addEventListener('click', () => setFilm(!filmOn));
 
   /* ---------------------------------------------------------
-     Scene menu
+     S-01 hero — 4-photo reel rotation
      --------------------------------------------------------- */
-  const menuBtn = $('.menu-btn');
-  const menu = $('#scenes-menu');
-  function openMenu() {
-    if (!menuBtn || !menu) return;
-    docEl.classList.add('menu-open');
-    menuBtn.setAttribute('aria-expanded', 'true');
-    menu.setAttribute('aria-hidden', 'false');
-    if (lenis) lenis.stop();
-    const first = $('a', menu);
-    if (first) setTimeout(() => first.focus({ preventScroll: true }), 60);
+  const slides = $$('[data-hero-slide]');
+  const heroLabel = $('[data-hero-label]');
+  const heroCount = $('[data-hero-count]');
+  let hi = -1;
+  function showSlide(i) {
+    if (!slides.length) return;
+    hi = (i + slides.length) % slides.length;
+    slides.forEach((s, k) => s.classList.toggle('is-on', k === hi));
+    if (heroLabel) heroLabel.textContent = slides[hi].dataset.name || '';
+    if (heroCount) heroCount.textContent = pad2(hi + 1);
   }
-  function closeMenu() {
-    if (!docEl.classList.contains('menu-open')) return;
-    docEl.classList.remove('menu-open');
-    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
-    if (menu) menu.setAttribute('aria-hidden', 'true');
-    if (lenis && !lbIsOpen()) lenis.start();
+  showSlide(0);
+  if (slides.length > 1 && !reduced) {
+    setInterval(() => { if (!doc.hidden && filmOn) showSlide(hi + 1); }, 5500);
   }
 
   /* ---------------------------------------------------------
-     Lightbox + loupe (contact sheet)
+     S-02 video placeholder / click-to-load
      --------------------------------------------------------- */
-  const frames = $$('.frame');
-  const lb = $('.lightbox');
-  const lbImg = $('.lightbox__fig img');
-  const lbFrame = $('.lightbox__frame');
-  const lbCap = $('.lightbox__cap');
-  const loupe = $('.loupe');
-  let lbIdx = 0;
-  let lastFocus = null;
-  const lbIsOpen = () => !!(lb && lb.classList.contains('is-open'));
-
-  function hideLoupe() { if (loupe) loupe.classList.remove('is-on'); }
-
-  function showLb(i) {
-    if (!frames.length || !lbImg) return;
-    lbIdx = (i + frames.length) % frames.length;
-    const f = frames[lbIdx];
-    const im = $('img', f);
-    if (!im) return;
-    lbImg.src = im.currentSrc || im.src;
-    lbImg.alt = im.alt;
-    if (lbFrame) lbFrame.textContent = 'FRAME ' + pad2(lbIdx + 1);
-    if (lbCap) lbCap.textContent = f.dataset.cap || '';
-  }
-  function openLb(i) {
-    if (!lb) return;
-    lastFocus = document.activeElement;
-    showLb(i);
-    lb.classList.add('is-open');
-    lb.setAttribute('aria-hidden', 'false');
-    hideLoupe();
-    if (lenis) lenis.stop();
-    const c = $('.lightbox__close', lb);
-    if (c) c.focus({ preventScroll: true });
-  }
-  function closeLb() {
-    if (!lbIsOpen()) return;
-    lb.classList.remove('is-open');
-    lb.setAttribute('aria-hidden', 'true');
-    if (lenis && !docEl.classList.contains('menu-open')) lenis.start();
-    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
-  }
-
-  function setupGallery() {
-    if (!lb || !lbImg || !frames.length) return;
-    frames.forEach((f, i) => f.addEventListener('click', () => openLb(i)));
-    const closeBtn = $('.lightbox__close', lb);
-    const prev = $('.lightbox__nav--prev', lb);
-    const next = $('.lightbox__nav--next', lb);
-    if (closeBtn) closeBtn.addEventListener('click', closeLb);
-    if (prev) prev.addEventListener('click', () => showLb(lbIdx - 1));
-    if (next) next.addEventListener('click', () => showLb(lbIdx + 1));
-    lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
-
-    const fine = !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
-    if (!loupe || !fine || reduced) return;
-    const Z = 2.6;
-    const R = 95;
-    frames.forEach(f => {
-      const im = $('img', f);
-      if (!im) return;
-      f.addEventListener('mouseenter', () => {
-        loupe.style.backgroundImage = 'url("' + (im.currentSrc || im.src) + '")';
-      });
-      f.addEventListener('mouseleave', hideLoupe);
-      f.addEventListener('mousemove', e => {
-        const r = im.getBoundingClientRect();
-        if (!r.width) return;
-        const nw = im.naturalWidth || 3;
-        const nh = im.naturalHeight || 2;
-        const s = Math.max(r.width / nw, r.height / nh);
-        const dw = nw * s;
-        const dh = nh * s;
-        const ox = (r.width - dw) / 2;
-        const oy = (r.height - dh) / 2;
-        const x = clamp(e.clientX - r.left, 0, r.width);
-        const y = clamp(e.clientY - r.top, 0, r.height);
-        loupe.style.backgroundSize = (dw * Z).toFixed(1) + 'px ' + (dh * Z).toFixed(1) + 'px';
-        loupe.style.backgroundPosition = (-((x - ox) * Z - R)).toFixed(1) + 'px ' + (-((y - oy) * Z - R)).toFixed(1) + 'px';
-        loupe.style.left = (e.clientX - R) + 'px';
-        loupe.style.top = (e.clientY - R) + 'px';
-        loupe.classList.add('is-on');
-      });
-    });
-    window.addEventListener('scroll', hideLoupe, { passive: true });
-  }
-
-  /* ---------------------------------------------------------
-     Scene tracker · HUD · progress bar
-     The HUD label is always derived from the section whose box
-     covers the vertical centre of the viewport (pin-safe), plus
-     an optional data-sub (e.g. the field currently cut to).
-     --------------------------------------------------------- */
-  const scenes = $$('main > section[data-scene]');
-  const hudScene = $('.hud__scene');
-  const hudSc = $('.hud__sc');
-  const hudTitle = $('.hud__title');
-  const scrub = $('.scrub');
-  const fill = $('.scrub__fill');
-  const marksWrap = $('.scrub__marks');
-  const marks = [];
-  let scenePos = [];
-  let maxScroll = 1;
-  let curScene = -1;
-  let hudLabel = '';
-
-  function sceneLabel(s) {
-    const t = s.dataset.title || '';
-    return s.dataset.sub ? t + ' · ' + s.dataset.sub : t;
-  }
-
-  function buildMarks() {
-    if (!scrub || !marksWrap) return;
-    scenes.forEach((s, i) => {
-      const label = s.dataset.scene + ' · ' + s.dataset.title;
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'scrub__mark';
-      b.setAttribute('aria-label', '장면 이동: ' + label);
-      const sp = document.createElement('span');
-      sp.textContent = label;
-      b.appendChild(sp);
-      b.addEventListener('click', e => {
-        e.stopPropagation();
-        scrollToY(i === 0 ? 0 : (scenePos[i] || 0) + 2);
-      });
-      marksWrap.appendChild(b);
-      marks.push(b);
-    });
-    scrub.addEventListener('click', e => {
-      const r = scrub.getBoundingClientRect();
-      if (!r.width) return;
-      scrollToY(clamp((e.clientX - r.left) / r.width, 0, 1) * maxScroll);
-    });
-  }
-
-  function layoutMarks() {
-    maxScroll = Math.max(1, docEl.scrollHeight - window.innerHeight);
-    scenePos = scenes.map(topOf);
-    marks.forEach((m, i) => { m.style.left = (clamp(scenePos[i] / maxScroll, 0, 1) * 100).toFixed(3) + '%'; });
-  }
-
-  function currentSceneIndex() {
-    const mid = window.innerHeight * 0.5;
-    let idx = 0;
-    for (let i = 0; i < scenes.length; i++) {
-      if (scenes[i].getBoundingClientRect().top <= mid) idx = i;
-    }
-    return idx;
-  }
-
-  function updateScene() {
-    if (!scenes.length) return;
-    const idx = currentSceneIndex();
-    const s = scenes[idx];
-    const changed = idx !== curScene;
-    const first = curScene === -1;
-    curScene = idx;
-
-    const label = s.dataset.scene + '|' + sceneLabel(s);
-    if (label !== hudLabel) {
-      hudLabel = label;
-      if (hudSc) hudSc.textContent = s.dataset.scene || '';
-      if (hudTitle) hudTitle.textContent = sceneLabel(s);
-      if (hudScene && changed) {
-        hudScene.classList.remove('flick');
-        void hudScene.offsetWidth;
-        hudScene.classList.add('flick');
+  function setupVideo() {
+    const box = $('[data-video]');
+    if (!box) return;
+    const id = String(CONFIG.video || '').trim();
+    const empty = $('[data-video-empty]', box);
+    const play = $('[data-video-play]', box);
+    const frame = $('[data-video-frame]', box);
+    const yt = $('[data-video-yt]', box);
+    if (!id) {
+      if (empty) empty.hidden = false;
+      if (play) play.hidden = true;
+      if (yt) {
+        const u = (CONFIG.sns && CONFIG.sns.youtube) || '#';
+        yt.href = u;
+        if (!isRealUrl(u)) { yt.removeAttribute('target'); yt.removeAttribute('rel'); }
       }
+      return;
     }
-    if (changed) {
-      marks.forEach((m, k) => m.classList.toggle('is-on', k === idx));
-      if (!first) cut();
-    }
-    if (fill) {
-      const progress = clamp(window.pageYOffset / maxScroll, 0, 1);
-      fill.style.width = (progress * 100).toFixed(3) + '%';
-    }
-  }
-
-  let scrollQueued = false;
-  function onScroll() {
-    if (scrollQueued) return;
-    scrollQueued = true;
-    requestAnimationFrame(() => { scrollQueued = false; updateScene(); });
-  }
-
-  /* letterbox "cut" between scenes */
-  let cutTl = null;
-  function cut(strength) {
-    if (!ANIM || !filmOn || !bars.length || docEl.classList.contains('intro')) return;
-    const base = lbBase();
-    const extra = window.innerHeight * (strength || 0.12);
-    if (cutTl) cutTl.kill();
-    cutTl = gsap.timeline({ onComplete: () => gsap.set(bars, { clearProps: 'height' }) })
-      .to(bars, { height: base + extra, duration: 0.34, ease: 'power3.in' })
-      .to(bars, { height: base, duration: 0.9, ease: 'expo.out' });
-  }
-
-  /* ---------------------------------------------------------
-     SCENE 03 — Fields (one pinned scene, 4 cuts)
-     --------------------------------------------------------- */
-  const F = { sec: $('#fields'), panels: [], dots: [], cur: -1, st: null };
-
-  function setField(i) {
-    if (!F.panels.length || i === F.cur) return;
-    const first = F.cur === -1;
-    F.cur = i;
-    F.panels.forEach((p, k) => p.classList.toggle('is-on', k === i));
-    F.dots.forEach((d, k) => {
-      d.classList.toggle('is-on', k === i);
-      if (k === i) d.setAttribute('aria-current', 'true');
-      else d.removeAttribute('aria-current');
-    });
-    F.sec.dataset.sub = F.panels[i].dataset.name || '';
-    updateScene();
-    if (!first) cut(0.08);
-  }
-
-  function setupFields() {
-    if (!F.sec) return;
-    F.panels = $$('.field', F.sec);
-    F.dots = $$('.fdots button', F.sec);
-    F.dots.forEach((d, i) => d.addEventListener('click', () => {
-      const n = F.panels.length;
-      if (F.st && n) {
-        scrollToY(F.st.start + ((i + 0.5) / n) * (F.st.end - F.st.start));
-      } else if (F.panels[i]) {
-        scrollToY(topOf(F.panels[i]));
-      }
-    }));
-  }
-
-  function buildFields() {
-    if (!F.sec || !F.panels.length) return;
-    const n = F.panels.length;
-    const idxOf = p => Math.min(n - 1, Math.floor(p * n));
-    setField(0);
-    F.st = ScrollTrigger.create({
-      trigger: F.sec,
-      start: 'top top',
-      end: () => '+=' + window.innerHeight * 0.7 * n,
-      pin: true,
-      anticipatePin: 1,
-      onUpdate: self => setField(idxOf(self.progress)),
-      onRefresh: self => setField(idxOf(self.progress))
+    if (empty) empty.hidden = true;
+    if (!play || !frame) return;
+    play.hidden = false;
+    play.addEventListener('click', () => {
+      const f = doc.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?rel=0';
+      f.title = 'K예술영재 프로젝트 홍보영상';
+      f.allow = 'accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      f.loading = 'lazy';
+      frame.textContent = '';
+      frame.appendChild(f);
+      box.classList.add('is-playing');
+      play.hidden = true;
     });
   }
 
   /* ---------------------------------------------------------
-     SCENE 04 — Journey (4-clip editing timeline)
+     Horizontal scroller (recruit cards · news carousel)
      --------------------------------------------------------- */
-  const J = { sec: $('#journey'), clips: [], imgs: [], steps: [], ph: null, cur: -1, st: null };
-
-  function activateJourney(i) {
-    if (i === J.cur) return;
-    J.cur = i;
-    J.clips.forEach((c, k) => {
-      c.classList.toggle('is-on', k === i);
-      c.setAttribute('aria-pressed', String(k === i));
-    });
-    J.imgs.forEach((m, k) => m.classList.toggle('is-on', k === i));
-    J.steps.forEach((d, k) => d.classList.toggle('is-on', k === i));
-  }
-
-  function setJourneyP(p) {
-    const n = J.steps.length;
-    if (!n) return;
-    if (J.ph) J.ph.style.left = (clamp(p, 0, 1) * 100).toFixed(3) + '%';
-    activateJourney(Math.min(n - 1, Math.floor(clamp(p, 0, 1) * n)));
-  }
-
-  function setupJourney() {
-    if (!J.sec) return;
-    J.clips = $$('.clip', J.sec);
-    J.imgs = $$('.mon-img', J.sec);
-    J.steps = $$('.step', J.sec);
-    J.ph = $('.tl__playhead', J.sec);
-    J.clips.forEach((c, i) => c.addEventListener('click', () => {
-      const n = J.clips.length;
-      if (J.st && n) {
-        scrollToY(J.st.start + ((i + 0.5) / n) * (J.st.end - J.st.start));
-      } else {
-        activateJourney(i);
-      }
-    }));
-  }
-
-  function buildJourney() {
-    if (!J.sec || !J.steps.length) return;
-    J.st = ScrollTrigger.create({
-      trigger: J.sec,
-      start: 'top top',
-      end: () => '+=' + window.innerHeight * 0.55 * J.steps.length,
-      pin: true,
-      anticipatePin: 1,
-      onUpdate: self => setJourneyP(self.progress),
-      onRefresh: self => setJourneyP(self.progress)
-    });
-    setJourneyP(0);
-  }
-
-  /* ---------------------------------------------------------
-     SCENE 05 — Strengths (3 interview beats)
-     --------------------------------------------------------- */
-  function buildStrengths() {
-    const sec = $('#strengths');
-    if (!sec) return;
-    const items = $$('.iv', sec);
-    const bgs = $$('.iv__bg', sec);
-    const cnt = $('.iv__count b', sec);
-    const n = items.length;
-    if (!n) return;
-    let cur = -1;
-    const set = i => {
-      if (i === cur) return;
-      const first = cur === -1;
-      cur = i;
-      items.forEach((x, k) => x.classList.toggle('is-on', k === i));
-      bgs.forEach((x, k) => x.classList.toggle('is-on', k === i));
-      if (cnt) cnt.textContent = pad2(i + 1);
-      if (!first) cut(0.06);
+  function makeScroller(box) {
+    if (!box) return null;
+    const track = $('[data-track]', box);
+    if (!track) return null;
+    const prev = $('[data-prev]', box);
+    const next = $('[data-next]', box);
+    const count = $('[data-count]', box);
+    const prog = $('[data-progress]', box);
+    const items = () => Array.from(track.children);
+    const step = () => {
+      const it = items();
+      if (it.length < 2) return track.clientWidth;
+      return Math.max(1, it[1].offsetLeft - it[0].offsetLeft);
     };
-    set(0);
-    ScrollTrigger.create({
-      trigger: sec,
-      start: 'top top',
-      end: () => '+=' + window.innerHeight * 0.6 * n,
-      pin: true,
-      anticipatePin: 1,
-      onUpdate: self => set(Math.min(n - 1, Math.floor(self.progress * n)))
+    function update() {
+      const it = items();
+      const n = it.length;
+      const max = track.scrollWidth - track.clientWidth;
+      const x = track.scrollLeft;
+      const atEnd = x >= max - 4;
+      let idx = atEnd ? n - 1 : Math.round(x / step());
+      idx = clamp(idx, 0, Math.max(0, n - 1));
+      if (count) count.textContent = pad2(n ? idx + 1 : 0) + ' / ' + pad2(n);
+      if (prog) prog.style.transform = 'scaleX(' + (n ? (idx + 1) / n : 0).toFixed(3) + ')';
+      if (prev) prev.disabled = x <= 4;
+      if (next) next.disabled = atEnd;
+    }
+    const go = d => track.scrollBy({ left: d * step(), behavior: reduced ? 'auto' : 'smooth' });
+    if (prev) prev.addEventListener('click', () => go(-1));
+    if (next) next.addEventListener('click', () => go(1));
+    let q = false;
+    track.addEventListener('scroll', () => {
+      if (q) return;
+      q = true;
+      requestAnimationFrame(() => { q = false; update(); });
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+    return { update };
+  }
+
+  /* ---------------------------------------------------------
+     S-05 recruit — year select
+     --------------------------------------------------------- */
+  let recruitSlider = null;
+  function setupRecruit() {
+    const sel = $('[data-year-select]');
+    const dl = $('[data-recruit-dl]');
+    const dlText = $('[data-dl-text]');
+    const pending = $('[data-year-pending]');
+    const panels = $$('[data-year-panel]');
+    function setYear(y) {
+      let has = false;
+      panels.forEach(p => {
+        const on = p.dataset.yearPanel === y;
+        p.hidden = !on;
+        if (on) has = true;
+      });
+      if (pending) {
+        pending.hidden = has;
+        pending.textContent = y + '년 모집요강 추후 공지';
+      }
+      $$('[data-year-label]').forEach(e => { e.textContent = y; });
+      const f = CONFIG.recruitFiles ? CONFIG.recruitFiles[y] : '';
+      if (dl) {
+        if (f) {
+          dl.hidden = false;
+          dl.href = f;
+          if (isRealUrl(f)) dl.setAttribute('download', ''); else dl.removeAttribute('download');
+          if (dlText) dlText.textContent = y + ' 모집요강 내려받기';
+        } else {
+          dl.hidden = true;
+        }
+      }
+      if (recruitSlider) recruitSlider.update();
+    }
+    if (sel) {
+      sel.addEventListener('change', () => setYear(sel.value));
+      setYear(sel.value || '2026');
+    }
+  }
+
+  /* ---------------------------------------------------------
+     S-08 news cards
+     --------------------------------------------------------- */
+  function renderNews() {
+    const box = $('[data-news]');
+    const track = box ? $('[data-track]', box) : null;
+    if (!track) return;
+    track.textContent = '';
+    NEWS.slice(0, 8).forEach(n => {
+      const press = n.type === 'press';
+      const art = doc.createElement('article');
+      art.className = 'ncard' + (press ? ' ncard--press' : '');
+      const top = doc.createElement('p');
+      top.className = 'ncard__top';
+      const badge = doc.createElement('span');
+      badge.className = 'ncard__badge';
+      badge.textContent = press ? '언론홍보' : '공지사항';
+      const meta = doc.createElement('span');
+      meta.className = 'ncard__meta';
+      meta.textContent = press ? '언론홍보 · ' + (n.source || '언론사') : '공지사항';
+      top.appendChild(badge);
+      top.appendChild(meta);
+      const h = doc.createElement('h3');
+      h.className = 'ncard__title';
+      h.textContent = n.title;
+      art.appendChild(top);
+      art.appendChild(h);
+      if (!press && n.summary) {
+        const p = doc.createElement('p');
+        p.className = 'ncard__sum';
+        p.textContent = n.summary;
+        art.appendChild(p);
+      }
+      const foot = doc.createElement('p');
+      foot.className = 'ncard__foot';
+      const d = doc.createElement('time');
+      d.textContent = n.date;
+      d.setAttribute('datetime', String(n.date).replace(/\./g, '-'));
+      const a = doc.createElement('a');
+      a.className = 'ncard__link';
+      const url = n.url || (press ? '#' : (CONFIG.newsUrl || '#'));
+      a.href = url;
+      a.textContent = press ? '기사 보기 ↗' : '자세히 →';
+      if (press && isRealUrl(url)) { a.target = '_blank'; a.rel = 'noopener'; }
+      a.setAttribute('aria-label', n.title + ' ' + (press ? '기사 보기(새 창)' : '자세히 보기'));
+      foot.appendChild(d);
+      foot.appendChild(a);
+      art.appendChild(foot);
+      track.appendChild(art);
     });
   }
 
   /* ---------------------------------------------------------
-     Simple reveals (about · vision · gallery · join)
+     Partners marquee (clone the list once for a seamless loop)
      --------------------------------------------------------- */
-  function buildReveals() {
-    $$('.reveal').forEach(el => {
-      gsap.fromTo(el, { y: 36, opacity: 0 }, {
-        y: 0, opacity: 1, duration: 1.1, ease: 'power3.out',
-        scrollTrigger: { trigger: el, start: 'top 90%', toggleActions: 'play none none reverse' }
-      });
+  function setupOrgs() {
+    const track = $('[data-orgs]');
+    if (!track || track.dataset.cloned) return;
+    Array.from(track.children).forEach(li => {
+      const c = li.cloneNode(true);
+      c.setAttribute('aria-hidden', 'true');
+      track.appendChild(c);
     });
-    $$('.filmroll').forEach((r, i) => {
-      const dir = i % 2 ? 1 : -1;
-      gsap.fromTo(r, { xPercent: dir * 10, opacity: 0 }, {
-        xPercent: 0, opacity: 1, duration: 1.2, ease: 'power3.out',
-        scrollTrigger: { trigger: r, start: 'top 92%', toggleActions: 'play none none reverse' }
-      });
-    });
-    const pt = $$('.post__title .mask > span');
-    if (pt.length) {
-      gsap.fromTo(pt, { yPercent: 105 }, {
-        yPercent: 0, duration: 1.3, ease: 'expo.out', stagger: 0.12,
-        scrollTrigger: { trigger: '.post__title', start: 'top 85%', toggleActions: 'play none none reverse' }
-      });
-    }
+    track.dataset.cloned = '1';
+    track.classList.add('is-running');
   }
 
   /* ---------------------------------------------------------
-     Cold-open intro (≈4.5s, skippable)
+     Reveals (IntersectionObserver; content stays visible without it)
      --------------------------------------------------------- */
-  let introDone = false;
-  let introTl = null;
-  function splitChars(el) {
-    const text = el.textContent;
-    el.textContent = '';
-    const out = [];
-    for (const ch of text) {
-      const s = document.createElement('span');
-      s.className = 'ch';
-      s.textContent = ch;
-      el.appendChild(s);
-      out.push(s);
-    }
-    return out;
-  }
-  function endIntro() {
-    if (introDone) return;
-    introDone = true;
-    docEl.classList.remove('intro');
-    if (window.gsap) {
-      gsap.set(bars, { clearProps: 'height' });
-      gsap.set($$('.hero__card > *'), { clearProps: 'all' });
-    }
-    updateScene();
-  }
-  function runIntro() {
-    const pro = $('.prologue');
-    if (!docEl.classList.contains('intro') || !pro || window.pageYOffset > 40) { endIntro(); return; }
-    const ko = $('.sub__ko', pro);
-    const en = $('.sub__en', pro);
-    const chars = ko ? splitChars(ko) : [];
-    if (ko) gsap.set(ko, { opacity: 1 });
-    if (chars.length) gsap.set(chars, { opacity: 0 });
-    const cardItems = $$('.hero__card > *');
-
-    const tl = gsap.timeline({ delay: 0.25 });
-    introTl = tl;
-    if (chars.length) tl.to(chars, { opacity: 1, duration: 0.01, stagger: 0.05 }, 0);
-    if (en) tl.fromTo(en, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.6 }, '>-0.1');
-    tl.to(pro, { opacity: 0, duration: 0.45, ease: 'power2.in' }, '>+0.5')
-      .addLabel('open')
-      .to(bars, { height: () => lbBase(), duration: 1.3, ease: 'expo.inOut' }, 'open-=0.1');
-    if (cardItems.length) {
-      tl.fromTo(cardItems, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.1 }, 'open+=0.45');
-    }
-
-    const onScrollSkip = () => { if (window.pageYOffset > 40) skip(); };
-    const cleanup = () => {
-      window.removeEventListener('wheel', skip);
-      window.removeEventListener('touchmove', skip);
-      window.removeEventListener('keydown', skip);
-      window.removeEventListener('scroll', onScrollSkip);
-    };
-    function skip() {
-      if (introDone) return;
-      tl.progress(1);
-      endIntro();
-      cleanup();
-    }
-    tl.eventCallback('onComplete', () => { endIntro(); cleanup(); });
-
-    const btn = $('.prologue__skip', pro);
-    if (btn) btn.addEventListener('click', skip);
-    window.addEventListener('wheel', skip, { passive: true });
-    window.addEventListener('touchmove', skip, { passive: true });
-    window.addEventListener('keydown', skip);
-    window.addEventListener('scroll', onScrollSkip, { passive: true });
-  }
-
-  /* ---------------------------------------------------------
-     ANIMATED BUILD
-     --------------------------------------------------------- */
-  function initAnim() {
-    gsap.registerPlugin(ScrollTrigger);
-    ScrollTrigger.config({ ignoreMobileResize: true });
-
-    if (window.Lenis) {
-      lenis = new window.Lenis({
-        duration: 1.1,
-        easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        smoothWheel: true
+  function setupReveals() {
+    if (reduced || !('IntersectionObserver' in window)) return;
+    const els = $$('.reveal');
+    if (!els.length) return;
+    root.classList.add('anim');
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
       });
-      lenis.on('scroll', ScrollTrigger.update);
-      gsap.ticker.add(time => { if (lenis) lenis.raf(time * 1000); });
-      gsap.ticker.lagSmoothing(0);
-    }
-
-    // created in document order (top → bottom) so pin spacing resolves correctly
-    buildFields();
-    buildJourney();
-    buildStrengths();
-    buildReveals();
-
-    ScrollTrigger.addEventListener('refresh', () => { layoutMarks(); updateScene(); });
-    runIntro();
-
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => { if (ANIM) ScrollTrigger.refresh(); });
-    }
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    els.forEach(el => io.observe(el));
   }
 
-  function bailToStatic(err) {
-    if (window.console) console.error('[v7] animation init failed, falling back to static', err);
+  /* hero entrance (GSAP if present, CSS otherwise) */
+  function heroIntro() {
+    if (reduced) return;
+    root.classList.add('hero-in');
+    if (!hasGsap) return;
+    const lines = $$('.hero__title .mask > span');
+    const rest = $$('.hero__reelno, .hero__en, .hero__credits');
     try {
-      if (window.ScrollTrigger) ScrollTrigger.getAll().forEach(t => t.kill(true));
-      if (introTl) introTl.kill();
-      if (lenis) { lenis.destroy(); lenis = null; }
-      if (window.gsap) {
-        gsap.set($$('.lb, .prologue, .prologue .ch, .prologue .sub__ko, .prologue .sub__en, .hero__card > *, .reveal, .filmroll, .post__title .mask > span'), { clearProps: 'all' });
-      }
+      window.gsap.fromTo(lines, { yPercent: 110 }, { yPercent: 0, duration: 1.3, ease: 'expo.out', stagger: 0.14, delay: 0.5 });
+      window.gsap.fromTo(rest, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', stagger: 0.1, delay: 1.1 });
     } catch (e) { /* ignore */ }
-    F.st = null;
-    J.st = null;
-    if (F.sec) delete F.sec.dataset.sub;
-    introDone = true;
-    goStatic();
   }
 
   /* ---------------------------------------------------------
@@ -637,52 +457,17 @@ const CONFIG = {
      --------------------------------------------------------- */
   bindConfig();
   setFilm(filmOn);
-  if (filmBtn) filmBtn.addEventListener('click', () => setFilm(!filmOn));
-  if (menuBtn && menu) {
-    menuBtn.addEventListener('click', () => {
-      if (docEl.classList.contains('menu-open')) closeMenu();
-      else openMenu();
-    });
-  }
-  setupGallery();
-  setupFields();
-  setupJourney();
-  buildMarks();
+  setupVideo();
+  recruitSlider = makeScroller($('[data-slider]'));
+  setupRecruit();
+  renderNews();
+  makeScroller($('[data-news]'));
+  setupOrgs();
+  setupReveals();
+  heroIntro();
+  onScroll();
 
-  // in-page anchors (handles pinned sections correctly)
-  document.addEventListener('click', e => {
-    const a = e.target.closest && e.target.closest('a[href^="#"]');
-    if (!a) return;
-    const id = a.getAttribute('href').slice(1);
-    if (!id) { e.preventDefault(); return; }
-    const t = document.getElementById(id);
-    if (!t) return;
-    e.preventDefault();
-    closeMenu();
-    scrollToY(id === 'top' ? 0 : topOf(t) + 2);
-  });
-
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') { closeLb(); closeMenu(); }
-    if (lbIsOpen()) {
-      if (e.key === 'ArrowLeft') showLb(lbIdx - 1);
-      if (e.key === 'ArrowRight') showLb(lbIdx + 1);
-    }
-  });
-
-  if (ANIM) {
-    try { initAnim(); } catch (err) { bailToStatic(err); }
-  }
-  if (!ANIM) endIntro();
-
-  layoutMarks();
-  updateScene();
-
-  window.addEventListener('scroll', onScroll, { passive: true });
-  let rT = null;
-  window.addEventListener('resize', () => {
-    clearTimeout(rT);
-    rT = setTimeout(() => { layoutMarks(); updateScene(); }, 150);
-  });
-  window.addEventListener('load', () => { layoutMarks(); updateScene(); });
+  doc.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  window.addEventListener('resize', () => { cur = -1; onScroll(); });
+  window.addEventListener('load', () => { cur = -1; onScroll(); });
 })();

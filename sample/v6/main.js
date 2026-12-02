@@ -1,32 +1,38 @@
 /* =========================================================
-   K예술영재 프로젝트 — 시안 6 "KEY VISUAL" (간결판)
+   K예술영재 프로젝트 — 시안 6 "KEY VISUAL"
+   화면구성 콘티 Ver.1.0 구조 (S-01 ~ S-08)
    ========================================================= */
 
 /* ---------------------------------------------------------
    CONFIG — 해마다 바뀔 수 있는 값은 여기에서만 수정합니다.
-   (페이지 본문에는 특정 일시 · 장소 · 인원을 넣지 않습니다)
    --------------------------------------------------------- */
 const CONFIG = {
-  email: 'kgifted2026@naver.com',
-  // 모집 공고 링크 — 비워 두면 참여 안내 영역에 머뭅니다
-  links: {
-    notice: ''
-  },
-  // 비워 두면 표시되지 않습니다
-  sns: {
-    YouTube: 'https://www.youtube.com/',
-    Instagram: 'https://www.instagram.com/',
-    Threads: 'https://www.threads.net/',
-    TikTok: 'https://www.tiktok.com/'
-  }
+  email: "kgifted2026@naver.com",
+  video: "",                     // 유튜브 영상 ID (비면 준비 중 표시)
+  newsUrl: "#",
+  recruitFiles: { 2026: "#", 2027: "" },
+  sns: { youtube: "#", instagram: "#", threads: "#", tiktok: "#" }
 };
+
+/* 소식 샘플 데이터 (실제 운영 시 관리자 연동) — 최대 8개 표시 */
+const NEWS = [
+  { type: "notice", source: "사무국", title: "2027 K예술영재 프로젝트 모집 일정 안내", summary: "2027년 모집요강은 확정되는 대로 이곳에 공지합니다.", date: "2026.11.28", url: "" },
+  { type: "press", source: "언론사", title: "K예술영재, 분야별 워크숍으로 첫걸음", date: "2026.11.20", url: "" },
+  { type: "notice", source: "사무국", title: "겨울캠프 참가자 안내", summary: "심화 멘토링 이수자를 대상으로 겨울캠프를 운영합니다.", date: "2026.11.14", url: "" },
+  { type: "press", source: "언론사", title: "예술영재와 정상급 예술가가 만나는 1:1 심화 멘토링", date: "2026.11.07", url: "" },
+  { type: "notice", source: "사무국", title: "심화 멘토링 운영 안내", summary: "분야별 멘토와 개인 맞춤 코칭이 진행됩니다.", date: "2026.10.30", url: "" },
+  { type: "press", source: "언론사", title: "음악·무용·전통예술·미술, 네 분야 예술영재 한자리에", date: "2026.10.15", url: "" }
+];
+
+/* 선발개요·분야별 카드가 작성된 연도 (그 외 연도는 '추후 공지') */
+const CONTENT_YEAR = "2026";
 
 /* 분야 팔레트 — style.css 의 --music/--dance/--trad/--art 와 동일 */
 const FIELDS = [
-  { key: 'music', ko: '음악', en: 'Music', c: '#182a4a', a: '#e8c27a' },
-  { key: 'dance', ko: '무용', en: 'Dance', c: '#5c1a2c', a: '#f1b3a1' },
-  { key: 'trad', ko: '전통예술', en: 'Traditional Arts', c: '#0f4a49', a: '#f0d9a0' },
-  { key: 'art', ko: '미술', en: 'Visual Arts', c: '#3b4122', a: '#d9e27b' }
+  { key: 'music', en: 'Music', c: '#182a4a', a: '#e8c27a' },
+  { key: 'dance', en: 'Dance', c: '#5c1a2c', a: '#f1b3a1' },
+  { key: 'trad', en: 'Traditional Arts', c: '#0f4a49', a: '#f0d9a0' },
+  { key: 'art', en: 'Visual Arts', c: '#3b4122', a: '#d9e27b' }
 ];
 
 (function () {
@@ -40,33 +46,59 @@ const FIELDS = [
   const hasST = hasGSAP && typeof window.ScrollTrigger !== 'undefined';
   const motion = hasGSAP && !reduce;
   if (hasST) gsap.registerPlugin(ScrollTrigger);
+  const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+  const pad = (n) => String(n).padStart(2, '0');
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const isRealUrl = (u) => !!u && u !== '#';
 
   /* ---------- CONFIG → DOM ---------- */
-  $$('[data-mail]').forEach((a) => {
-    if (!CONFIG.email) return;
-    a.setAttribute('href', 'mailto:' + CONFIG.email);
-    if (a.hasAttribute('data-mail-text')) a.textContent = CONFIG.email;
-  });
-  $$('[data-link]').forEach((a) => {
-    const url = CONFIG.links[a.getAttribute('data-link')];
-    if (url) {
-      a.setAttribute('href', url);
-      a.setAttribute('target', '_blank');
-      a.setAttribute('rel', 'noopener');
-    }
-  });
-  $$('[data-sns]').forEach((box) => {
-    Object.keys(CONFIG.sns).forEach((name) => {
-      const url = CONFIG.sns[name];
-      if (!url) return;
+  const SNS = [
+    ['youtube', '유튜브', '<rect x="3" y="6" width="18" height="12" rx="4"/><path d="M10.5 9.6v4.8l4-2.4z" fill="currentColor"/>'],
+    ['instagram', '인스타그램', '<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r=".8" fill="currentColor"/>'],
+    ['threads', '스레드', '<path d="M16.4 11.3c-.4-2.5-2-3.9-4.5-3.9-2.9 0-4.6 2-4.6 4.7s1.8 4.8 4.7 4.8c2.2 0 3.6-1.1 3.6-2.7 0-1.6-1.3-2.5-3.2-2.5-1.7 0-2.8.7-2.8 1.9 0 1 .8 1.6 2 1.6 2 0 3-1.6 3-4.2"/><path d="M19.6 12c0 4.6-3 8-7.7 8C7.4 20 4.4 16.6 4.4 12S7.4 4 11.9 4c3.4 0 6 1.8 7 4.8"/>'],
+    ['tiktok', '틱톡', '<path d="M14 4v10.4a3.6 3.6 0 1 1-3.6-3.6"/><path d="M14 4c.4 2.4 2.1 4 4.6 4.2"/>']
+  ];
+  $$('[data-sns-list]').forEach((box) => {
+    SNS.forEach(([key, label, icon]) => {
       const a = document.createElement('a');
+      const url = (CONFIG.sns && CONFIG.sns[key]) || '#';
       a.href = url;
-      a.target = '_blank';
-      a.rel = 'noopener';
-      a.textContent = name;
+      a.className = 'sns__a';
+      a.setAttribute('aria-label', label);
+      if (isRealUrl(url)) { a.target = '_blank'; a.rel = 'noopener'; }
+      a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + icon + '</svg>';
       box.appendChild(a);
     });
   });
+  $$('[data-sns-link]').forEach((a) => {
+    const url = (CONFIG.sns && CONFIG.sns[a.getAttribute('data-sns-link')]) || '#';
+    a.href = url;
+    if (isRealUrl(url)) { a.target = '_blank'; a.rel = 'noopener'; }
+  });
+  $$('[data-mail]').forEach((a) => { if (CONFIG.email) a.href = 'mailto:' + CONFIG.email; });
+  $$('[data-mail-text]').forEach((el) => { el.textContent = CONFIG.email || ''; });
+  $$('[data-news-url]').forEach((a) => {
+    a.href = CONFIG.newsUrl || '#';
+    if (isRealUrl(CONFIG.newsUrl)) { a.target = '_blank'; a.rel = 'noopener'; }
+  });
+
+  /* ---------- S-08 news cards (rendered before reveals are set up) ---------- */
+  const newsTrack = $('[data-news]');
+  if (newsTrack) {
+    newsTrack.innerHTML = NEWS.slice(0, 8).map((n) => {
+      const press = n.type === 'press';
+      const label = press ? '언론홍보' : '공지사항';
+      const url = n.url || CONFIG.newsUrl || '#';
+      const ext = press && isRealUrl(url) ? ' target="_blank" rel="noopener"' : '';
+      return '<article class="ncard ncard--' + (press ? 'press' : 'notice') + '">' +
+        '<p class="ncard__meta"><span class="ncard__badge">' + label + '</span><span class="ncard__src">' + label + ' · ' + esc(n.source || (press ? '언론사' : '사무국')) + '</span></p>' +
+        '<h3 class="ncard__t">' + esc(n.title) + '</h3>' +
+        (!press && n.summary ? '<p class="ncard__s">' + esc(n.summary) + '</p>' : '') +
+        '<p class="ncard__foot"><time datetime="' + esc(String(n.date).replace(/\./g, '-')) + '">' + esc(n.date) + '</time>' +
+        '<a href="' + esc(url) + '"' + ext + '>' + (press ? '기사 보기 ↗' : '자세히 →') + '</a></p>' +
+        '</article>';
+    }).join('');
+  }
 
   /* ---------- Smooth scroll (Lenis) ---------- */
   let lenis = null;
@@ -84,34 +116,34 @@ const FIELDS = [
     } catch (e) { lenis = null; }
   }
 
+  const hdr = $('#hdr');
   function scrollToTarget(hash) {
     const isTop = hash === '#top';
     const el = isTop ? null : document.getElementById(hash.slice(1));
     if (!isTop && !el) return false;
+    const off = (!el || el.tagName === 'SECTION') ? 0 : -((hdr ? hdr.offsetHeight : 70) + 16);
     if (lenis) {
-      lenis.scrollTo(isTop ? 0 : el, { duration: 1.4 });
+      lenis.scrollTo(isTop ? 0 : el, { duration: 1.4, offset: off });
     } else {
-      const y = isTop ? 0 : el.getBoundingClientRect().top + window.pageYOffset;
+      const y = isTop ? 0 : el.getBoundingClientRect().top + window.pageYOffset + off;
       window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
     }
     return true;
   }
 
-  /* ---------- Header / menu ---------- */
-  const hdr = $('#hdr');
+  /* ---------- full menu ---------- */
   const burger = $('.burger');
   const mnav = $('#mnav');
-
   function openMenu() {
     if (!mnav || !burger) return;
     mnav.classList.add('is-open');
     mnav.setAttribute('aria-hidden', 'false');
     burger.setAttribute('aria-expanded', 'true');
-    burger.setAttribute('aria-label', '메뉴 닫기');
+    burger.setAttribute('aria-label', '전체 메뉴 닫기');
     document.body.classList.add('menu-open');
     if (lenis) lenis.stop();
     if (motion) {
-      gsap.fromTo($$('.mnav__list a'), { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .8, stagger: .05, delay: .25, ease: 'expo.out', overwrite: true });
+      gsap.fromTo($$('.mcol', mnav), { yPercent: 30, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .8, stagger: .06, delay: .25, ease: 'expo.out', overwrite: true });
     }
   }
   function closeMenu() {
@@ -119,7 +151,7 @@ const FIELDS = [
     mnav.classList.remove('is-open');
     mnav.setAttribute('aria-hidden', 'true');
     burger.setAttribute('aria-expanded', 'false');
-    burger.setAttribute('aria-label', '메뉴 열기');
+    burger.setAttribute('aria-label', '전체 메뉴 열기');
     document.body.classList.remove('menu-open');
     if (lenis) lenis.start();
   }
@@ -128,68 +160,70 @@ const FIELDS = [
       if (mnav.classList.contains('is-open')) closeMenu(); else openMenu();
     });
   }
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
 
   document.addEventListener('click', (e) => {
-    const a = e.target.closest('a[href^="#"]');
+    const a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
     if (!a) return;
     const hash = a.getAttribute('href');
-    if (!hash || hash.length < 2) return;
+    if (!hash || hash.length < 2) { e.preventDefault(); return; }   // placeholder "#" links stay put
     if (hash !== '#top' && !document.getElementById(hash.slice(1))) return;
     e.preventDefault();
     closeMenu();
     scrollToTarget(hash);
   });
 
-  if (hdr) {
-    let lastSolid = null;
-    const onScroll = () => {
-      const solid = window.pageYOffset > 40;
-      if (solid !== lastSolid) { hdr.classList.toggle('is-solid', solid); lastSolid = solid; }
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-  }
-
-  // 현재 섹션 표시
-  const navLinks = $$('.gnb a');
-  if ('IntersectionObserver' in window && navLinks.length) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (!en.isIntersecting) return;
-        const id = '#' + en.target.id;
-        navLinks.forEach((a) => a.classList.toggle('is-on', a.getAttribute('href') === id));
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    navLinks.forEach((a) => {
-      const s = document.getElementById(a.getAttribute('href').slice(1));
-      if (s) io.observe(s);
+  /* ---------- header · scrollspy · dots ---------- */
+  const sections = $$('main > section[id]');
+  const NAV_OF = { top: '', intro: 'about', about: 'about', method: 'about', recruit: 'recruit', programs: 'programs', mentoring: 'programs', news: 'news' };
+  const navLinks = $$('.gnb [data-nav]');
+  const dotLinks = $$('[data-dot]');
+  let current = null, lastSolid = null, ticking = false;
+  function onScroll() {
+    ticking = false;
+    const y = window.pageYOffset;
+    const solid = y > 40;
+    if (hdr && solid !== lastSolid) { hdr.classList.toggle('is-solid', solid); lastSolid = solid; }
+    if (!sections.length) return;
+    const mark = window.innerHeight * 0.45;
+    let found = sections[0];
+    for (let i = 0; i < sections.length; i++) {
+      if (sections[i].getBoundingClientRect().top <= mark) found = sections[i];
+    }
+    if (found.id === current) return;
+    current = found.id;
+    const nav = NAV_OF[current] || '';
+    navLinks.forEach((a) => a.classList.toggle('is-on', a.getAttribute('data-nav') === nav));
+    dotLinks.forEach((a) => {
+      const on = a.getAttribute('data-dot') === current;
+      a.classList.toggle('is-on', on);
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
     });
   }
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  window.addEventListener('resize', () => { current = null; onScroll(); });
+  onScroll();
 
   /* =========================================================
-     KEY VISUAL — 4 field palettes
+     S-01 KEY VISUAL — 4 field palettes / photos rotate
      ========================================================= */
   const kv = $('.kv');
   const kvBgs = $$('.kv__bg i');
   const kvSlides = $$('.kv__slide');
   const kvCaps = $$('.kv__cap > span');
   const lus = $$('.lu');
-  const kvNum = $('[data-kv-num]');
-  const kvEn = $('[data-kv-en]');
   const metaTheme = $('meta[name="theme-color"]');
   let cur = -1;
 
-  function setField(i, fromUser) {
+  function setField(i) {
     i = ((i % FIELDS.length) + FIELDS.length) % FIELDS.length;
     if (i === cur) return;
-    const first = cur === -1;
     cur = i;
     const f = FIELDS[i];
     root.style.setProperty('--fc', f.c);
     root.style.setProperty('--fa', f.a);
     root.setAttribute('data-field', f.key);
     if (metaTheme) metaTheme.setAttribute('content', f.c);
-
     kvBgs.forEach((el, k) => el.classList.toggle('is-on', k === i));
     kvSlides.forEach((el, k) => el.classList.toggle('is-on', k === i));
     kvCaps.forEach((el, k) => el.classList.toggle('is-on', k === i));
@@ -198,42 +232,25 @@ const FIELDS = [
       const b = $('.lu__h', el);
       if (b) b.setAttribute('aria-pressed', k === i ? 'true' : 'false');
     });
-    if (kvNum) kvNum.textContent = String(i + 1).padStart(2, '0');
-    if (kvEn) kvEn.textContent = f.en;
-
-    if (motion && !first) {
-      const tag = lus[i] ? $('.lu__tag', lus[i]) : null;
-      if (tag) gsap.fromTo(tag, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .6, ease: 'power3.out', overwrite: true });
-      const counter = [kvNum, kvEn].filter(Boolean);
-      if (counter.length) gsap.fromTo(counter, { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .7, ease: 'expo.out', overwrite: true });
-      const scriptEm = $('.kv__script em');
-      if (fromUser && scriptEm) {
-        gsap.fromTo(scriptEm, { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 1, ease: 'expo.out', overwrite: true });
-      }
-    }
   }
 
   if (kv && lus.length) {
     lus.forEach((el, k) => {
       const btn = $('.lu__h', el);
-      if (btn) btn.addEventListener('click', () => setField(k, true));
+      if (btn) btn.addEventListener('click', () => setField(k));
       const bar = $('.lu__bar', el);
       // 진행 막대 애니메이션이 끝나면 다음 분야로 (CSS 애니메이션이 타이머 역할)
       if (bar && !reduce) bar.addEventListener('animationend', () => { if (k === cur) setField(cur + 1); });
     });
     setField(0);
-
     if ('IntersectionObserver' in window) {
       new IntersectionObserver((entries) => {
         entries.forEach((en) => kv.classList.toggle('is-paused', !en.isIntersecting));
       }, { threshold: 0.12 }).observe(kv);
     }
-    document.addEventListener('visibilitychange', () => {
-      kv.classList.toggle('is-hidden-tab', document.hidden);
-    });
+    document.addEventListener('visibilitychange', () => kv.classList.toggle('is-hidden-tab', document.hidden));
   }
 
-  /* ---------- text split helper ---------- */
   function splitChars(el, cls) {
     const text = el.textContent;
     el.textContent = '';
@@ -248,63 +265,136 @@ const FIELDS = [
     return $$('.' + cls, el);
   }
 
-  /* ---------- Intro ---------- */
   if (motion && kv) {
     kv.classList.add('is-hold');
     $$('.kv__w').forEach((w) => splitChars(w, 'kv__ch'));
     const archin = $('.kv__archin');
-    const script = $('.kv__script em');
-
-    const tl = gsap.timeline({
-      defaults: { ease: 'expo.out' },
-      onComplete: () => kv.classList.remove('is-hold')
-    });
+    const tl = gsap.timeline({ defaults: { ease: 'expo.out' }, onComplete: () => kv.classList.remove('is-hold') });
     if (hdr) tl.from(hdr, { y: -30, opacity: 0, duration: 1, clearProps: 'transform,opacity' }, 0);
     tl.from('.kv__top > *', { y: 14, opacity: 0, duration: .9, stagger: .08 }, .1);
     if (archin) tl.fromTo(archin, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.7, ease: 'expo.inOut', clearProps: 'clipPath' }, .05);
-    tl.from('.kv__ring', { opacity: 0, scale: .92, transformOrigin: '50% 100%', duration: 1.6 }, .7)
-      .from('.kv__ch', { yPercent: 118, duration: 1.3, stagger: .035 }, .35);
-    if (script) tl.fromTo(script, { clipPath: 'inset(-40% 100% -40% -10%)' }, { clipPath: 'inset(-40% -10% -40% -10%)', duration: 1.6, ease: 'power2.inOut', clearProps: 'clipPath' }, 1.0);
-    tl.from('.kv__ko > *', { y: 28, opacity: 0, duration: 1.1, stagger: .1, clearProps: 'transform,opacity' }, 1.0)
-      .from('.lineup__hd, .lu__h, .lu__tag', { x: 36, opacity: 0, duration: 1.1, stagger: .05, clearProps: 'transform,opacity' }, .8)
+    tl.from('.kv__ring', { opacity: 0, scale: .92, transformOrigin: '50% 100%', duration: 1.6 }, .7);
+    if ($('.kv__ch')) tl.from('.kv__ch', { yPercent: 118, duration: 1.3, stagger: .025 }, .35);
+    tl.from('.kv__name > span', { y: 28, opacity: 0, duration: 1.1, stagger: .12, clearProps: 'transform,opacity' }, 1.0)
+      .from('.lineup__hd, .lu__h', { x: 36, opacity: 0, duration: 1.1, stagger: .05, clearProps: 'transform,opacity' }, .8)
       .from('.kv__cap', { y: 20, opacity: 0, duration: 1, clearProps: 'transform,opacity' }, 1.4)
       .from('.kv__foot', { opacity: 0, y: 16, duration: 1, clearProps: 'transform,opacity' }, 1.3);
-
-    // 키 비주얼 스크롤 패럴랙스
     if (hasST) {
       gsap.to('.kv__arch', { yPercent: 10, ease: 'none', scrollTrigger: { trigger: kv, start: 'top top', end: 'bottom top', scrub: true } });
       gsap.to('.kv__title', { yPercent: -14, ease: 'none', scrollTrigger: { trigger: kv, start: 'top top', end: 'bottom top', scrub: true } });
     }
   }
 
-  /* ---------- Scroll reveals ---------- */
-  if (motion && hasST) {
-    $$('[data-split]').forEach((el) => {
-      const text = el.textContent.trim();
-      el.setAttribute('aria-label', text);
-      el.textContent = '';
-      const line = document.createElement('span');
-      line.className = 'split-line';
-      line.setAttribute('aria-hidden', 'true');
-      el.appendChild(line);
-      line.textContent = text;
-      const chars = splitChars(line, 'split-ch');
-      gsap.from(chars, {
-        yPercent: 115, duration: 1.2, stagger: .04, ease: 'expo.out',
-        scrollTrigger: { trigger: el, start: 'top 88%', once: true }
-      });
-    });
-
-    const stmt = $('.about__stmt');
-    if (stmt) {
-      $$('.ln > span', stmt).forEach((s, i) => {
-        gsap.from(s, {
-          yPercent: 110, duration: 1.3, ease: 'expo.out', delay: i * .1,
-          scrollTrigger: { trigger: stmt, start: 'top 82%', once: true }
+  /* ---------- S-02 video ---------- */
+  const vbox = $('[data-video]');
+  if (vbox) {
+    const empty = $('[data-video-empty]', vbox);
+    const play = $('[data-video-play]', vbox);
+    const id = String(CONFIG.video || '').trim();
+    if (!id) {
+      if (empty) empty.hidden = false;
+      if (play) play.hidden = true;
+    } else {
+      if (empty) empty.hidden = true;
+      vbox.style.backgroundImage = 'linear-gradient(rgba(14,12,10,.35),rgba(14,12,10,.35)),url("https://i.ytimg.com/vi/' + encodeURIComponent(id) + '/hqdefault.jpg")';
+      if (play) {
+        play.hidden = false;
+        play.addEventListener('click', () => {
+          const f = document.createElement('iframe');
+          f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?rel=0';
+          f.title = 'K예술영재 프로젝트 홍보영상';
+          f.allow = 'accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+          f.setAttribute('allowfullscreen', '');
+          vbox.textContent = '';
+          vbox.style.backgroundImage = '';
+          vbox.classList.add('is-playing');
+          vbox.appendChild(f);
         });
+      }
+    }
+  }
+
+  /* ---------- horizontal slider (recruit cards · news) ---------- */
+  function makeSlider(rootEl) {
+    if (!rootEl) return null;
+    const track = $('[data-track]', rootEl);
+    if (!track) return null;
+    const prev = $('[data-prev]', rootEl), next = $('[data-next]', rootEl);
+    const count = $('[data-count]', rootEl), bar = $('[data-bar]', rootEl);
+    let raf = 0;
+    const step = () => {
+      const k = track.children;
+      if (k.length < 2) return track.clientWidth || 1;
+      return Math.max(1, k[1].offsetLeft - k[0].offsetLeft);
+    };
+    function update() {
+      raf = 0;
+      const n = track.children.length;
+      if (!n) return;
+      const max = track.scrollWidth - track.clientWidth;
+      const x = track.scrollLeft;
+      let i = max <= 2 ? 0 : (x >= max - 2 ? n - 1 : Math.round(x / step()));
+      i = clamp(i, 0, n - 1);
+      if (prev) prev.disabled = x <= 2;
+      if (next) next.disabled = max <= 2 || x >= max - 2;
+      if (count) count.textContent = pad(i + 1) + ' / ' + pad(n);
+      if (bar) {
+        const f = max <= 2 ? 1 : (1 + (n - 1) * clamp(x / max, 0, 1)) / n;
+        bar.style.transform = 'scaleX(' + f.toFixed(4) + ')';
+      }
+    }
+    const go = (d) => track.scrollBy({ left: d * step(), behavior: reduce ? 'auto' : 'smooth' });
+    if (prev) prev.addEventListener('click', () => go(-1));
+    if (next) next.addEventListener('click', () => go(1));
+    track.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+    });
+    window.addEventListener('resize', update);
+    update();
+    return { update };
+  }
+  makeSlider($('[data-slider="news"]'));
+  const guide = makeSlider($('[data-slider="guide"]'));
+
+  /* ---------- S-05 recruit: year select ---------- */
+  const yearSel = $('[data-year]');
+  const yearPanel = $('[data-year-panel]');
+  const yearTbd = $('[data-year-tbd]');
+  function setYear(y) {
+    y = String(y);
+    const file = CONFIG.recruitFiles ? CONFIG.recruitFiles[y] : '';
+    $$('[data-recruit-file]').forEach((a) => {
+      if (file) { a.hidden = false; a.href = file; } else { a.hidden = true; }
+    });
+    $$('[data-year-label]').forEach((el) => { el.textContent = y; });
+    const ok = y === CONTENT_YEAR;
+    if (yearPanel) yearPanel.hidden = !ok;
+    if (yearTbd) { yearTbd.hidden = ok; yearTbd.textContent = y + '년 모집요강 추후 공지'; }
+    if (ok && guide) guide.update();
+    if (hasST) ScrollTrigger.refresh();
+  }
+  if (yearSel) {
+    yearSel.addEventListener('change', () => setYear(yearSel.value));
+    setYear(yearSel.value);
+  }
+
+  /* ---------- S-08 partners marquee (clone to fill; CSS pauses on hover) ---------- */
+  const pTrack = $('[data-partners]');
+  if (pTrack && pTrack.children.length) {
+    const base = Array.prototype.slice.call(pTrack.children);
+    for (let s = 1; s < 8; s++) {
+      base.forEach((el) => {
+        const c = el.cloneNode(true);
+        c.setAttribute('aria-hidden', 'true');
+        pTrack.appendChild(c);
       });
     }
+  }
 
+  /* ---------- scroll reveals ---------- */
+  if (motion && hasST) {
     $$('[data-rv]').forEach((el) => {
       gsap.from(el, {
         y: 46, opacity: 0, duration: 1.1, ease: 'power3.out',
@@ -319,114 +409,6 @@ const FIELDS = [
         scrollTrigger: { trigger: el, start: 'top 88%', once: true }
       });
     });
-
-    const joinImg = $('.join__bg img');
-    if (joinImg) {
-      gsap.fromTo(joinImg, { yPercent: -6 }, {
-        yPercent: 6, ease: 'none',
-        scrollTrigger: { trigger: '.join', start: 'top bottom', end: 'bottom top', scrub: true }
-      });
-    }
-
     window.addEventListener('load', () => ScrollTrigger.refresh());
   }
-
-  /* =========================================================
-     TIMETABLE — hover image peek (desktop pointer only)
-     ========================================================= */
-  (function peek() {
-    const el = $('.tt__peek');
-    const rows = $$('.tt__row');
-    if (!el || !rows.length) return;
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    const img = $('img', el);
-    if (!img) return;
-    let px = 0, py = 0, tx = 0, ty = 0, on = false, raf = null, placed = false;
-
-    function loop() {
-      raf = null;
-      const k = reduce ? 1 : 0.16;
-      px += (tx - px) * k;
-      py += (ty - py) * k;
-      el.style.transform = 'translate3d(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px,0)';
-      if (on || Math.abs(tx - px) > .5 || Math.abs(ty - py) > .5) raf = requestAnimationFrame(loop);
-    }
-    function kick() { if (!raf) raf = requestAnimationFrame(loop); }
-    const aim = (e) => { tx = Math.min(e.clientX + 170, window.innerWidth - 140); ty = e.clientY; };
-
-    rows.forEach((r) => {
-      r.addEventListener('mouseenter', (e) => {
-        const src = r.getAttribute('data-img');
-        if (src && img.getAttribute('src') !== src) img.setAttribute('src', src);
-        aim(e);
-        if (!placed || !on) { px = tx; py = ty; placed = true; }
-        on = true;
-        el.classList.add('is-on');
-        kick();
-      });
-      r.addEventListener('mousemove', (e) => { aim(e); kick(); });
-      r.addEventListener('mouseleave', () => { on = false; el.classList.remove('is-on'); });
-    });
-    window.addEventListener('scroll', () => { if (on) { on = false; el.classList.remove('is-on'); } }, { passive: true });
-  })();
-
-  /* =========================================================
-     GALLERY — lightbox
-     ========================================================= */
-  (function lightbox() {
-    const lb = $('.lb');
-    const items = $$('.gal__item');
-    if (!lb || !items.length) return;
-    const lbImg = $('.lb__img', lb);
-    const lbCap = $('.lb__cap', lb);
-    const btnClose = $('.lb__close', lb);
-    const btnPrev = $('.lb__prev', lb);
-    const btnNext = $('.lb__next', lb);
-    if (!lbImg || !btnClose) return;
-    let gi = 0;
-    let lastFocus = null;
-
-    function show(i) {
-      gi = (i + items.length) % items.length;
-      const it = items[gi];
-      const im = $('img', it);
-      if (!im) return;
-      lbImg.src = im.currentSrc || im.src;
-      lbImg.alt = im.alt;
-      if (lbCap) lbCap.textContent = (it.getAttribute('data-cap') || '') + '  —  ' + String(gi + 1).padStart(2, '0') + ' / ' + String(items.length).padStart(2, '0');
-      if (motion) gsap.fromTo(lbImg, { opacity: 0, scale: .97 }, { opacity: 1, scale: 1, duration: .6, ease: 'power3.out', overwrite: true });
-    }
-    function open(i) {
-      lastFocus = document.activeElement;
-      show(i);
-      lb.classList.add('is-open');
-      lb.setAttribute('aria-hidden', 'false');
-      if (lenis) lenis.stop();
-      document.body.style.overflow = 'hidden';
-      btnClose.focus();
-    }
-    function close() {
-      if (!lb.classList.contains('is-open')) return;
-      lb.classList.remove('is-open');
-      lb.setAttribute('aria-hidden', 'true');
-      if (lenis) lenis.start();
-      document.body.style.overflow = '';
-      if (lastFocus && lastFocus.focus) lastFocus.focus();
-    }
-    items.forEach((it, i) => it.addEventListener('click', () => open(i)));
-    btnClose.addEventListener('click', close);
-    if (btnPrev) btnPrev.addEventListener('click', () => show(gi - 1));
-    if (btnNext) btnNext.addEventListener('click', () => show(gi + 1));
-    lb.addEventListener('click', (e) => { if (e.target === lb || e.target.classList.contains('lb__fig')) close(); });
-
-    document.addEventListener('keydown', (e) => {
-      if (!lb.classList.contains('is-open')) return;
-      if (e.key === 'Escape') close();
-      else if (e.key === 'ArrowRight') show(gi + 1);
-      else if (e.key === 'ArrowLeft') show(gi - 1);
-    });
-  })();
-
-  // Esc 로 모바일 메뉴 닫기
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
 })();

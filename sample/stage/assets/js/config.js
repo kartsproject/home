@@ -1,27 +1,25 @@
 /* =========================================================
-   K예술영재 프로젝트 — 사이트 설정
+   K예술영재 프로젝트 — 사이트 설정 (CONFIG)
    해마다 바뀔 수 있는 값은 이 파일에서만 고치면 됩니다.
-   (페이지 본문에는 특정 일시 · 장소를 넣지 않았습니다)
    ========================================================= */
 window.SITE_CONFIG = {
   // 문의 메일 (연도별 계정이 바뀌면 여기만 수정)
   email: 'kgifted2026@naver.com',
 
-  // 버튼 링크 — 비워 두면 버튼이 #join 으로 이동합니다
-  links: {
-    notice: ''    // 모집 공고 페이지 URL
-  },
+  // 홍보영상 유튜브 영상 ID (비우면 「홍보영상 준비 중입니다」 표시)
+  video: '',
 
-  // SNS (비워 두면 아이콘이 표시되지 않습니다)
+  // 소식 「전체 보기」 링크
+  newsUrl: '#',
+
+  // 연도별 모집요강 파일 (값이 없으면 내려받기 버튼 숨김)
+  recruitFiles: { 2026: '#', 2027: '' },
+
+  // SNS (빈 값이면 "#")
   sns: {
     youtube: 'https://www.youtube.com/',
     instagram: 'https://www.instagram.com/',
     threads: 'https://www.threads.net/',
     tiktok: 'https://www.tiktok.com/'
-  },
-
-  // 갤러리 사진 (assets/img 기준, 6~8장 권장). 한 줄로 흐릅니다.
-  gallery: {
-    a: ['music-6', 'dance-3', 'trad-1', 'art-4', 'music-5', 'dance-5', 'trad-3', 'art-7']
   }
 };
