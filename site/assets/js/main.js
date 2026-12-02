@@ -16,7 +16,13 @@
       MEDIA_BASE='https://kartsproject.github.io/home-media/',   /* admin.js의 MEDIA_BASE와 맞출 것 */
       PHOTO_MS=6000, VIDEO_MIN=6, VIDEO_MAX=20, VIDEO_WAIT=3000,   /* 사진 칸 6초, 영상 칸은 영상 길이(6~20초), 3초 안에 시작 못 하면 사진처럼 */
       tabsBox=hero.querySelector('.h-tabs'), anchor=hero.querySelector('.hero-in'),
-      slides=[], tabs=[], idx=0, timer, shown=false;
+      slides=[], tabs=[], tabKeys=[], idx=0, timer, shown=false;
+  /* 분야마다 더 보여 줄 사진 (2026-12-02 사용자 「표지 사진을 약 3배로, 더 다양하게」, WBS 25.53) — 관리자에서 올린 분야 사진 뒤에 붙는
+     고정 사진(site/assets/img/hero/). 분야를 번갈아 넘기고(음악 → 무용 → 전통예술 → 미술 → 음악 …), 사진은 차례가 가까워질 때 부른다.
+     페이지 직접 편집 화면(?edit=1)에서는 빼서 관리자 사진 칸만 남긴다 */
+  var MORE={ music:['assets/img/hero/music-2.jpg','assets/img/hero/music-3.jpg'], dance:['assets/img/hero/dance-2.jpg','assets/img/hero/dance-3.jpg'],
+             trad:['assets/img/hero/trad-2.jpg','assets/img/hero/trad-3.jpg'], art:['assets/img/hero/art-2.jpg','assets/img/hero/art-3.jpg'] },
+      editing=/[?&]edit=1(&|$)/.test(location.search);
 
   var attached=false;   /* data/posts.json photoMode 'attached' — 기본 사진 없이 올린 사진만 (2026-11-04, 관문 ImportPhotos.js) */
   function hasDefault(k){
@@ -38,7 +44,19 @@
     if(!list.length) list=['music'];   /* 사진이 하나도 없으면 음악 칸의 바탕색만 */
     [].slice.call(hero.querySelectorAll('.slide')).forEach(function(s){ s.parentNode.removeChild(s); });
     tabsBox.textContent='';
-    slides=list.map(function(k,i){
+    var keys=list.slice();
+    tabKeys=list.slice();
+    if(!editing){   /* 분야를 번갈아: 1번째 사진들 → 2번째 → 3번째 */
+      for(var r=0;r<2;r++) list.forEach(function(k){ if(MORE[k] && MORE[k][r]) keys.push(k+'|'+MORE[k][r]); });
+    }
+    slides=keys.map(function(key,i){
+      var k=key.split('|')[0], extra=key.split('|')[1];
+      if(extra){
+        var e=document.createElement('div');
+        e.className='slide s-'+k+' more'; e._lazy=extra;
+        hero.insertBefore(e,anchor);
+        return e;
+      }
       var s=document.createElement('div');
       s.className='slide s-'+k+(i===0?' on':'');
       /* 파일ID는 관문이 만든 영숫자라 따옴표가 들어갈 일이 없고, photoUrl이 한 번 더 인코딩한다 */
@@ -52,17 +70,17 @@
     slides.forEach(place);
     /* 분야 목록 — 작은 번호(01~, 꾸밈이라 읽지 않음) + 이름. 누르면 그 칸으로 넘어가고 자동 넘김은 그 칸부터 이어진다.
        지금 칸은 aria-current, 칸이 하나면 숨긴다 */
-    tabs=list.map(function(k,i){
+    tabs=tabKeys.map(function(k,i){
       var b=document.createElement('button'), no=document.createElement('small');
       b.type='button';
       no.textContent=(i<9?'0':'')+(i+1); no.setAttribute('aria-hidden','true');
       b.appendChild(no); b.appendChild(document.createTextNode(NAMES[k]));
-      b.addEventListener('click',function(){go(i);play()});
+      b.addEventListener('click',function(){ go(first(k)); play(); });
       tabsBox.appendChild(b);
       return b;
     });
-    tabsBox.hidden=list.length<2;
-    idx=0;
+    tabsBox.hidden=tabKeys.length<2;
+    idx=0; arm(slides[0]); arm(slides[1]);
     markTab();
     tone();
     return list[0];
@@ -167,10 +185,16 @@
     s.appendChild(v); s._v=v;
   }
 
+  function fieldOf(s){ var m=s && s.className.match(/\bs-(\w+)/); return m ? m[1] : null; }
+  function first(k){ for(var i=0;i<slides.length;i++) if(fieldOf(slides[i])===k) return i; return 0; }
+  /* 더 보여 줄 사진은 지금 칸 · 다음 칸이 될 때 부른다 (처음에 열두 장을 한꺼번에 받지 않게) */
+  function arm(s){ if(s && s._lazy){ s.style.setProperty('--img-hero-'+fieldOf(s),'url("'+new URL(s._lazy,location.href).href+'")'); s._lazy=null; } }   /* 주소는 페이지 기준으로 — CSS 변수 안의 상대 주소는 CSS 파일 기준으로 풀림 */
   function markTab(){
+    var k=fieldOf(slides[idx]);
     tabs.forEach(function(b,i){
-      b.classList.toggle('on',i===idx);
-      if(i===idx) b.setAttribute('aria-current','true'); else b.removeAttribute('aria-current');
+      var on=tabKeys[i]===k;
+      b.classList.toggle('on',on);
+      if(on) b.setAttribute('aria-current','true'); else b.removeAttribute('aria-current');
     });
   }
   function go(n){ if(!slides.length) return; idx=(n+slides.length)%slides.length;
@@ -184,6 +208,7 @@
     var s=slides[idx], single=slides.length<2;
     if(!s) return;
     slides.forEach(function(o){ if(o!==s && o._v) o._v.pause(); });
+    arm(s); if(!single) arm(slides[(idx+1)%slides.length]);
     prep(s); if(!single) prep(slides[(idx+1)%slides.length]);
     var v=s._v;
     if(!v){ if(!single) timer=setTimeout(next,PHOTO_MS); return; }
@@ -224,7 +249,7 @@
   window.__hero={
     rebuild:function(custom,videos){ started=true; clearTimeout(timer); build(custom||{},videos||{}); show(); play(); },
     current:function(){ var s=slides[idx], m=s && s.className.match(/\bs-(\w+)/); return m ? m[1] : null; },
-    show:function(k){ var i=-1; slides.forEach(function(s,n){ if(s.classList.contains('s-'+k)) i=n; }); if(i>-1){ go(i); play(); } return i>-1; },
+    show:function(k){ var i=-1; slides.forEach(function(s,n){ if(i<0 && s.classList.contains('s-'+k) && !s.classList.contains('more')) i=n; }); if(i>-1){ go(i); play(); } return i>-1; },
     names:NAMES, slots:SLOTS
   };
   if(window.Board) Board.load().then(function(d){ attached=!!(d&&d.photoMode==='attached'); start(d&&d.hero,d&&d.heroVideo); });
