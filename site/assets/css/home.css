@@ -962,3 +962,15 @@ html.ed-on .fx-it{opacity:1!important;filter:none!important;transform:none!impor
   .op-prog .op-cards > li:last-child,#workshop .op-cards > li:last-child{border-radius:0 14px 14px 0}
   .op-prog .op-cards > li:only-child,#workshop .op-cards > li:only-child{border-radius:14px}
 }
+
+/* ==== 맨 아래 기관 로고 띠 — 높이를 줄여 가늘게 (2026-12-02 사용자, WBS 25.43) ==== */
+.op-orgs,.op-scr .op-orgs{padding:12px 0}
+.op-marq-t{gap:80px;padding-right:80px}
+.op-marq-t .lg-a{height:26px}
+.op-marq-t .lg-b,.op-marq-t .lg-c{height:19px}
+@media (max-width:768px){
+  .op-orgs,.op-scr .op-orgs{padding:10px 0}
+  .op-marq-t{gap:52px;padding-right:52px}
+  .op-marq-t .lg-a{height:22px}
+  .op-marq-t .lg-b,.op-marq-t .lg-c{height:15px}
+}

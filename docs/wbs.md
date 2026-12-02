@@ -426,6 +426,7 @@
 | 25.40 | 분야별 유리 오브제(25.39)를 모두 뺌 — 사용자 요청. 추진방법 STEP 표기를 뺀 것은 그대로 둠 | site/assets/css/home.css · site/assets/js/home.js · site/main.html | 완료 |
 | 25.41 | 추진방법 번호 원 — 평소엔 연한 노랑, 마우스를 올린 줄만 지금처럼 진한 노랑 | site/assets/css/home.css · site/main.html | 완료 |
 | 25.42 | 프로그램 사진 줄 — 대각선 이음새의 둥근 모서리를 없애고 줄의 바깥 네 모서리만 둥글게(PC · 태블릿 폭) | site/assets/css/home.css · site/main.html | 완료 |
+| 25.43 | 맨 아래 기관 로고 띠 — 위아래 여백 · 로고 크기를 줄여 가늘게(1280×720에서 띠 높이 51px) | site/assets/css/home.css · site/main.html | 완료 |
 
 ---
 
