@@ -683,6 +683,13 @@ html.webgl #cosmos{opacity:1}
 /* 로고의 '술영재' 아래에 '프로젝트' — K의 꼬리 옆 빈자리에 맞춰 양끝 정렬 */
 .brand:has(.brand__logo){position:relative;display:inline-block;--lh:clamp(44px,6.6vh,56px);padding-bottom:0}
 .brand:has(.brand__logo) .brand__logo{height:var(--lh)}
-.brand__sfx{position:absolute;left:47.5%;right:2%;top:calc(var(--lh) * .7);display:flex;justify-content:space-between;font-family:var(--display);font-weight:700;font-size:calc(var(--lh) * .21);line-height:1;color:#fff;white-space:nowrap;text-shadow:0 0 10px rgba(169,149,255,.35)}
+.brand__sfx{position:absolute;right:2%;top:calc(var(--lh) * .7);display:block;text-align:right;letter-spacing:.06em;font-family:var(--display);font-weight:700;font-size:calc(var(--lh) * .23);line-height:1;color:#fff;white-space:nowrap;text-shadow:0 0 10px rgba(169,149,255,.35)}
 @media (max-width:767px){.brand:has(.brand__logo){--lh:42px}}
 .brand__sfx i{font-style:normal}
+
+/* 상단 메뉴 4개 대신 MENU 하나로 통합 — SNS 아이콘 왼쪽 */
+.menu-btn{display:inline-flex;align-items:center;gap:10px;width:auto;height:44px;padding:0 18px 0 16px;border-radius:999px;margin-left:auto}
+.menu-btn__t{font-family:var(--mono);font-weight:600;font-size:13px;letter-spacing:.22em;color:#fff;line-height:1}
+@media (max-width:767px){.menu-btn{height:42px;padding:0 14px}.menu-btn__t{font-size:12px;letter-spacing:.18em}}
+/* 전체 메뉴 하단(이름·SNS)은 상단 로고·SNS와 중복 → 상단 SNS가 숨는 휴대폰에서만 표시 */
+@media (min-width:768px){.fullmenu__foot{display:none}}
