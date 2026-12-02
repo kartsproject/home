@@ -172,7 +172,9 @@
 
   function draw(track){
     var cards = [].slice.call(track.querySelectorAll('.rc-card')), ages = [], lo = 9999, hi = 0;
-    var pnl = track.closest('.panel'), ref = pnl && /^y(\d{4})$/.test(pnl.id) ? Number(pnl.id.slice(1)) : 0;
+    // 기준 연도: 연도 칸 — 한 페이지 메인의 [data-year="2026"](WBS 25) 또는 예전 탭 패널 #y2026
+    var pnl = track.closest('[data-year], .panel'),
+        ref = !pnl ? 0 : pnl.hasAttribute('data-year') ? Number(pnl.getAttribute('data-year')) || 0 : /^y(\d{4})$/.test(pnl.id) ? Number(pnl.id.slice(1)) : 0;
     cards.forEach(function(card){
       var h = card.querySelector('h3');
       if(h) card.setAttribute('data-f', pick(FIELD, h.textContent, 'etc'));
@@ -247,6 +249,7 @@
     });
     // 숨은 연도 탭 안이면 크기가 0 — 탭을 바꾸면 다시 잰다
     document.addEventListener('click', function(e){ if(e.target.closest && e.target.closest('.yr-tabs')) setTimeout(update, 60); });
+    document.addEventListener('change', function(e){ if(e.target && e.target.id === 'op-year') setTimeout(update, 60); });   // 한 페이지 메인의 연도 선택 상자
     update(); setTimeout(update, 400);
     return update;
   }

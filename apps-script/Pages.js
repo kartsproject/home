@@ -25,7 +25,7 @@
 var PAGE_TAB_ = '페이지';
 var PAGE_HISTORY_TAB_ = '페이지기록';
 var PAGE_KEEP_VERSIONS_ = 5;
-var PAGE_IDS_ = ['index', 'about', 'recruit', 'programs', 'mentoring', 'camp', 'news'];
+var PAGE_IDS_ = ['index', 'about', 'recruit', 'programs', 'mentoring', 'camp', 'news', 'home'];   // home = 한 페이지 메인(2026-12-01 WBS 25). 예전 이름의 고친 글은 그대로 남긴다
 var PAGE_LIMITS_ = { hidden: 60, text: 3000, texts: 400, lists: 30, items: 60, itemTexts: 40, paraAnchors: 100, paras: 20, secAnchors: 60, secs: 10, secParas: 30, json: 45000 };
 var PAGE_SEC_KINDS_ = ['text', 'photo', 'table', 'cards', 'steps'];   // 시트 한 칸은 5만 자까지
 

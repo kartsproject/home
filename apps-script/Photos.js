@@ -11,7 +11,7 @@ var PHOTO_SLOTS_ = [
   { id: 'S-step1',        label: '메인 · 여정 01 워크숍' },
   { id: 'S-step2',        label: '메인 · 여정 02 심화 멘토링' },
   { id: 'S-step3',        label: '메인 · 여정 03 겨울캠프' },
-  { id: 'S-recruit',      label: '메인 · 갤러리 띠(예전 모집 띠)' },
+  { id: 'S-recruit',      label: '메인 · 모집 및 선발 띠' },
   { id: 'S-sv-about',     label: '사업소개 · 위 사진 띠' },
   { id: 'S-ab-music',     label: '사업소개 · 분야 음악' },
   { id: 'S-ab-dance',     label: '사업소개 · 분야 무용' },
@@ -37,7 +37,15 @@ var PHOTO_SLOTS_ = [
   { id: 'S-ar5',          label: '워크숍 미술 05 작품 발표 및 공유' },
   { id: 'S-sv-recruit',   label: '모집 및 선발 · 위 사진 띠' },
   { id: 'S-sv-mentoring', label: '심화 멘토링 · 위 사진 띠' },
-  { id: 'S-sv-camp',      label: '겨울캠프 · 위 사진 띠' }
+  { id: 'S-sv-camp',      label: '겨울캠프 · 위 사진 띠' },
+  // 한 페이지 메인(2026-12-01 WBS 25) — 프로그램의 심화 멘토링 · 겨울캠프 해시태그 카드
+  { id: 'S-me1',          label: '메인 · 심화 멘토링 카드 1' },
+  { id: 'S-me2',          label: '메인 · 심화 멘토링 카드 2' },
+  { id: 'S-me3',          label: '메인 · 심화 멘토링 카드 3' },
+  { id: 'S-ca1',          label: '메인 · 겨울캠프 카드 1' },
+  { id: 'S-ca2',          label: '메인 · 겨울캠프 카드 2' },
+  { id: 'S-ca3',          label: '메인 · 겨울캠프 카드 3' },
+  { id: 'S-ca4',          label: '메인 · 겨울캠프 카드 4' }
 ];
 
 var PHOTO_TAB_ = '사진';
