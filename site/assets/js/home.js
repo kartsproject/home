@@ -394,27 +394,53 @@
   }
 })();
 
-/* 페이지 전체에 이어지는 배경(.op-bg) — 화면 뒤에 하나 깔고, 스크롤 진행(0~1)을 --sp로 넘겨 색 · 선이 이어서 바뀌게 (WBS 25.18) */
+/* 페이지 전체에 이어지는 배경(.op-bg) — 화면 뒤에 하나 깔고(WBS 25.18), 마우스 · 스크롤에 따라 층마다 다르게 은은히 움직임(25.21, 시안 5처럼).
+   스크롤 진행(0~1)은 --sp로 넘겨 색이 이어서 바뀌고, 움직임은 목표값을 천천히 따라가게(부드럽게) 한다 */
 (function(){
   if(/[?&]edit=1(&|$)/.test(location.search)) return;
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var bg = document.createElement('div');
   bg.className = 'op-bg';
   bg.setAttribute('aria-hidden', 'true');
-  bg.innerHTML = '<svg viewBox="0 0 1600 900" preserveAspectRatio="none">' +
+  bg.innerHTML = '<i class="b b1"></i><i class="b b2"></i><i class="b b3"></i>' +
+    '<svg viewBox="0 0 1600 900" preserveAspectRatio="none">' +
     '<path d="M-50 620 C 220 520, 420 760, 700 640 S 1180 420, 1650 560"/>' +
     '<path d="M-50 300 C 260 220, 520 420, 820 330 S 1300 180, 1650 300"/>' +
     '<path d="M-50 760 C 300 700, 560 860, 900 780 S 1350 640, 1650 720"/>' +
     '<path d="M-50 150 C 280 260, 600 60, 900 160 S 1380 300, 1650 170"/>' +
-    '</svg>';
+    '</svg><i class="glow"></i>';
   document.body.insertBefore(bg, document.body.firstChild);
-  var raf = 0;
-  function upd(){
-    raf = 0;
-    var max = document.documentElement.scrollHeight - window.innerHeight;
-    var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-    bg.style.setProperty('--sp', p.toFixed(4));
+  var q = function(s){ return bg.querySelector(s); };
+  var b1 = q('.b1'), b2 = q('.b2'), b3 = q('.b3'), svg = q('svg'), glow = q('.glow');
+  var tx = 0, ty = 0, cx = 0, cy = 0, gx = innerWidth / 2, gy = innerHeight / 2, ggx = gx, ggy = gy, sy = 0, csy = 0, raf = 0;
+  function sp(){
+    var max = document.documentElement.scrollHeight - innerHeight;
+    return max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
   }
-  window.addEventListener('scroll', function(){ if(!raf) raf = requestAnimationFrame(upd); }, { passive: true });
-  window.addEventListener('resize', upd);
-  upd();
+  function frame(){
+    raf = 0;
+    cx += (tx - cx) * .06; cy += (ty - cy) * .06;          // 마우스 쪽으로 천천히
+    ggx += (gx - ggx) * .08; ggy += (gy - ggy) * .08;
+    csy += (sy - csy) * .08;                               // 스크롤도 부드럽게
+    var p = sp(); bg.style.setProperty('--sp', p.toFixed(4));
+    var s = csy;                                            // 스크롤 위치(px)
+    b1.style.transform = 'translate3d(' + (cx * 60) + 'px,' + (cy * 40 - s * .04) + 'px,0)';
+    b2.style.transform = 'translate3d(' + (cx * -80) + 'px,' + (cy * -50 + s * .03) + 'px,0)';
+    b3.style.transform = 'translate3d(' + (cx * 40) + 'px,' + (cy * 30 - s * .02) + 'px,0)';
+    svg.style.transform = 'translate3d(' + (cx * -24 - p * 120) + 'px,' + (cy * -16 + Math.sin(s / 900) * 30) + 'px,0)';
+    glow.style.transform = 'translate3d(' + ggx + 'px,' + ggy + 'px,0)';
+    if(Math.abs(tx - cx) > .001 || Math.abs(ty - cy) > .001 || Math.abs(gx - ggx) > .5 || Math.abs(gy - ggy) > .5 || Math.abs(sy - csy) > .5) raf = requestAnimationFrame(frame);
+  }
+  function kick(){ if(!raf) raf = requestAnimationFrame(frame); }
+  if(!still){
+    window.addEventListener('pointermove', function(e){
+      if(e.pointerType !== 'mouse') return;
+      tx = (e.clientX / innerWidth) * 2 - 1; ty = (e.clientY / innerHeight) * 2 - 1;
+      gx = e.clientX; gy = e.clientY; bg.classList.add('on'); kick();
+    }, { passive: true });
+    document.addEventListener('mouseleave', function(){ bg.classList.remove('on'); });
+  }
+  window.addEventListener('scroll', function(){ sy = scrollY; kick(); }, { passive: true });
+  window.addEventListener('resize', kick);
+  sy = csy = scrollY; kick();
 })();

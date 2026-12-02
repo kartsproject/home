@@ -658,21 +658,23 @@ html:not(.ed-on) .rc-tabbed .rc-card.is-on{opacity:1;visibility:visible;transfor
 body[data-page="home"]{background:#FBFAF6}
 #about,#news,#recruit,.op-intro,.op-orgs{background:transparent}
 .op-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;--sp:0}
-.op-bg::before{content:"";position:absolute;inset:-25%;filter:blur(40px);
-  background:
-    radial-gradient(32% 38% at calc(12% + var(--sp) * 60%) calc(22% + var(--sp) * 30%),hsla(calc(46 - var(--sp) * 30),92%,62%,.32),transparent 70%),
-    radial-gradient(30% 36% at calc(88% - var(--sp) * 50%) calc(70% - var(--sp) * 40%),hsla(calc(18 + var(--sp) * 250),88%,74%,.26),transparent 70%),
-    radial-gradient(26% 30% at calc(50% + var(--sp) * 30%) calc(95% - var(--sp) * 70%),hsla(calc(260 - var(--sp) * 100),80%,78%,.22),transparent 70%);
-  animation:op-breathe 18s ease-in-out infinite alternate}
-@keyframes op-breathe{from{transform:scale(1) rotate(0)}to{transform:scale(1.06) rotate(3deg)}}
-.op-bg svg{position:absolute;left:-10%;top:0;width:120%;height:100%;transform:translateX(calc(var(--sp) * -8%))}
-.op-bg path{fill:none;stroke-linecap:round;stroke-dasharray:6 1400;stroke-dashoffset:0;animation:op-flow 22s linear infinite}
-.op-bg path:nth-child(1){stroke:rgba(242,194,48,.55);stroke-width:1.6;stroke-dasharray:none;animation:op-wave 14s ease-in-out infinite alternate}
-.op-bg path:nth-child(2){stroke:rgba(33,35,38,.12);stroke-width:1;stroke-dasharray:none;animation:op-wave 18s ease-in-out infinite alternate-reverse}
-.op-bg path:nth-child(3){stroke:rgba(242,194,48,.35);stroke-width:1;stroke-dasharray:2 10;animation:op-wave 22s ease-in-out infinite alternate}
-.op-bg path:nth-child(4){stroke:rgba(150,120,255,.22);stroke-width:1.2;stroke-dasharray:none;animation:op-wave 16s ease-in-out infinite alternate-reverse}
-@keyframes op-wave{from{transform:translateY(-14px)}to{transform:translateY(14px)}}
-@media (prefers-reduced-motion:reduce){.op-bg::before,.op-bg path{animation:none}}
+/* 25.21 — 마우스 · 스크롤에 따라 은은하게 움직이는 배경(시안 5처럼). 색 빛 세 덩이 · 흐르는 선 · 마우스를 따라오는 옅은 빛이
+   깊이마다 다르게 따라 움직인다(home.js가 transform을 부드럽게 바꿈). 예전보다 절반 정도로 옅게 */
+.op-bg .b{position:absolute;width:60vmax;height:60vmax;margin:-30vmax 0 0 -30vmax;border-radius:50%;filter:blur(60px);will-change:transform}
+.op-bg .b1{left:18%;top:26%;background:radial-gradient(closest-side,hsla(calc(46 - var(--sp) * 30),92%,64%,.16),transparent)}
+.op-bg .b2{left:84%;top:70%;background:radial-gradient(closest-side,hsla(calc(18 + var(--sp) * 250),88%,76%,.13),transparent)}
+.op-bg .b3{left:52%;top:96%;background:radial-gradient(closest-side,hsla(calc(260 - var(--sp) * 100),80%,80%,.11),transparent)}
+.op-bg .glow{position:absolute;left:0;top:0;width:46vmax;height:46vmax;margin:-23vmax 0 0 -23vmax;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,236,170,.16),transparent);will-change:transform;opacity:0;transition:opacity .8s}
+.op-bg.on .glow{opacity:1}
+.op-bg svg{position:absolute;left:-10%;top:-5%;width:120%;height:110%;will-change:transform}
+.op-bg path{fill:none;stroke-linecap:round}
+.op-bg path:nth-child(1){stroke:rgba(242,194,48,.32);stroke-width:1.4;animation:op-wave 14s ease-in-out infinite alternate}
+.op-bg path:nth-child(2){stroke:rgba(33,35,38,.06);stroke-width:1;animation:op-wave 18s ease-in-out infinite alternate-reverse}
+.op-bg path:nth-child(3){stroke:rgba(242,194,48,.2);stroke-width:1;stroke-dasharray:2 10;animation:op-wave 22s ease-in-out infinite alternate}
+.op-bg path:nth-child(4){stroke:rgba(150,120,255,.12);stroke-width:1.1;animation:op-wave 16s ease-in-out infinite alternate-reverse}
+@keyframes op-wave{from{transform:translateY(-12px)}to{transform:translateY(12px)}}
+@media (prefers-reduced-motion:reduce){.op-bg path{animation:none}.op-bg .glow{display:none}}
 html.ed-on .op-bg{display:none}
 
 /* ==== 박스를 유리처럼 — 뒤 배경(.op-bg)이 비치게 (2026-12-02 사용자, 시안 5 글라스 방식 · WBS 25.19) ====
