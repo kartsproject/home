@@ -981,3 +981,10 @@ html.ed-on .fx-it{opacity:1!important;filter:none!important;transform:none!impor
 @media (min-width:1025px) and (min-height:600px){
   .op-fields::after{top:-23px;height:36px}
 }
+
+/* ==== 모집 및 선발 아이콘 색 — 선발개요 왼쪽 아이콘 원은 회색, 분야별 카드 아이콘 원은 그 분야 색 (2026-12-02 사용자, WBS 25.45) ==== */
+#recruit .op-dl dt::before{background-color:#E4E2DD}
+.rc-card[data-f="music"] h3::before{background-color:rgb(242,194,48)}
+.rc-card[data-f="dance"] h3::before{background-color:rgb(255,120,170)}
+.rc-card[data-f="trad"] h3::before{background-color:rgb(40,150,100)}
+.rc-card[data-f="art"] h3::before{background-color:rgb(150,120,255)}
