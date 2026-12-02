@@ -1041,3 +1041,12 @@ html.ed-on .rc-nav{display:none}
 html:not(.ed-on) .sec-off{display:none!important}
 /* 지운 글자 칸 (content.js, WBS 22.17) */
 html:not(.ed-on) .cell-off,html:not(.ed-on) .cell-off-w{display:none!important}
+
+/* 머리 로고를 벡터(SVG)로 직접 넣음 — 필터 없이 색만 바꿔 또렷하게 (2026-12-02 사용자, WBS 25.16) */
+.logo{color:var(--ink)}
+svg.nm{display:block;width:auto;height:40px;overflow:visible;transition:color .4s}
+body:not(.menu-open) #header.on-hero.tw-logo:not(.nav-open) .logo{filter:none;color:#fff}
+body:not(.menu-open) #header.on-hero.tw-logo:not(.nav-open) .logo .nm{filter:none;color:#fff}
+body:not(.menu-open) #header.on-hero.tw-logo:not(.nav-open) .logo svg.nm path,
+body:not(.menu-open) #header.on-hero.tw-logo:not(.nav-open) .logo svg.nm polygon{stroke:rgba(0,0,0,.12);stroke-width:.6px;paint-order:stroke}
+@media(max-width:768px){svg.nm{height:32px}}

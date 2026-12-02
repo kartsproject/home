@@ -366,3 +366,30 @@
   window.addEventListener('load', set);
   setTimeout(set, 800);
 })();
+
+/* 큰 윤곽 번호가 스크롤에 따라 살짝 움직이게(--py), 모집 요강 켜진 분야를 #recruit에 알림(data-f) — WBS 25.16 */
+(function(){
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var boxes = [].slice.call(document.querySelectorAll('#about .op-scr, #recruit > .op-in, #programs .op-scr, #news > .op-in'));
+  var raf = 0;
+  function move(){
+    raf = 0;
+    var vh = window.innerHeight;
+    boxes.forEach(function(b){
+      var r = b.getBoundingClientRect();
+      if(r.bottom < -200 || r.top > vh + 200) return;
+      var p = (r.top + r.height / 2 - vh / 2) / vh;   // 화면 가운데에서 얼마나 떨어졌나(-1~1)
+      b.style.setProperty('--py', Math.round(p * -90) + 'px');
+    });
+  }
+  if(!still){ window.addEventListener('scroll', function(){ if(!raf) raf = requestAnimationFrame(move); }, { passive: true }); move(); }
+  var rec = document.getElementById('recruit');
+  if(rec){
+    var F = { '음악':'music', '무용':'dance', '전통예술':'trad', '미술':'art' };
+    var obs = new MutationObserver(function(){
+      var on = rec.querySelector('.op-year:not([hidden]) .rc-tab.on');
+      if(on) rec.setAttribute('data-f', F[on.textContent.trim()] || 'music');
+    });
+    obs.observe(rec, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  }
+})();

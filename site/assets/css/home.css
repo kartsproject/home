@@ -606,3 +606,75 @@ html:not(.ed-on) .rc-tabbed .rc-card.is-on{opacity:1;visibility:visible;transfor
   #news .op-no{font-size:clamp(52px,8vh,84px)}
   #news .op-card{min-height:clamp(170px,26vh,300px);padding:clamp(18px,3vh,30px) 24px}
 }
+
+/* ==== 아래쪽 화면에 움직임과 색 더하기 — 시안에서 가져온 효과 (2026-12-02 사용자, WBS 25.16) ====
+   ① 오로라 빛(시안 4): 화면마다 노랑 · 살구 · 연보라 빛 덩어리가 천천히 떠다님
+   ② 큰 윤곽 번호(시안 1 잡지 · 시안 8 전시): 01 · 02 · 03 · 04가 배경에 크게, 스크롤에 따라 살짝 움직임(--py, home.js)
+   ③ 밤 무대(시안 5 · 7): 03 프로그램 두 화면은 짙은 바탕 + 별가루 + 위에서 비추는 조명 — 밝은 화면과 번갈아 리듬
+   ④ 분야 색(시안 5): 모집 요강에서 켜진 분야 색(음악 노랑 · 무용 분홍 · 전통예술 초록 · 미술 보라)으로 뒤 빛이 바뀜
+   움직임 줄이기 설정이면 멈춘 그림으로 */
+.op-intro,.op-scr,#recruit > .op-in,#news > .op-in{position:relative;isolation:isolate}
+#about,#recruit,#programs,#news,.op-intro{position:relative;overflow:hidden}
+/* ① 오로라 빛 */
+.op-intro::before,#about .op-scr::before,#recruit > .op-in::before,#news > .op-in::before{content:"";position:absolute;z-index:-1;inset:-20% -30%;pointer-events:none;
+  background:
+    radial-gradient(28% 34% at 18% 28%,rgba(242,194,48,.30),transparent 70%),
+    radial-gradient(24% 30% at 82% 22%,rgba(255,170,140,.22),transparent 70%),
+    radial-gradient(30% 36% at 70% 82%,rgba(170,150,255,.18),transparent 70%),
+    radial-gradient(22% 26% at 30% 86%,rgba(120,200,190,.14),transparent 70%);
+  filter:blur(30px);animation:op-aurora 26s ease-in-out infinite alternate}
+#about .op-scr + .op-scr::before{animation-delay:-9s;transform:scaleX(-1)}
+#news > .op-in::before{animation-delay:-15s}
+@keyframes op-aurora{
+  0%{transform:translate3d(-3%,-2%,0) rotate(0deg) scale(1)}
+  50%{transform:translate3d(3%,2%,0) rotate(6deg) scale(1.08)}
+  100%{transform:translate3d(-2%,3%,0) rotate(-4deg) scale(1.03)}}
+/* 고운 점무늬 — 흰 바탕이 밋밋하지 않게 */
+#about::before,#news::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.5;
+  background:radial-gradient(rgba(33,35,38,.09) 1px,transparent 1.3px) 0 0/22px 22px;
+  -webkit-mask:linear-gradient(180deg,transparent,#000 15%,#000 85%,transparent);mask:linear-gradient(180deg,transparent,#000 15%,#000 85%,transparent)}
+#about > .op-in,#news > .op-in{position:relative;z-index:1}
+/* ② 큰 윤곽 번호 */
+#about .op-scr:first-child::after,#recruit > .op-in::after,#programs .op-scr:first-child::after,#news > .op-in::after{position:absolute;z-index:-1;right:-2%;top:50%;pointer-events:none;
+  font-size:clamp(220px,34vw,520px);font-weight:800;line-height:.8;letter-spacing:-.06em;color:rgba(33,35,38,.025);-webkit-text-stroke:1.5px rgba(33,35,38,.13);
+  transform:translateY(calc(-50% + var(--py,0px)));transition:transform .2s linear}
+#about .op-scr:first-child::after{content:"01"}
+#recruit > .op-in::after{content:"02";right:auto;left:-3%}
+#programs .op-scr:first-child::after{content:"03";color:rgba(255,255,255,.03);-webkit-text-stroke-color:rgba(255,255,255,.14)}
+#news > .op-in::after{content:"04";right:auto;left:-3%}
+/* ③ 03 프로그램 — 밤 무대 */
+#programs{background:#121317;color:#fff}
+#programs::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(1.2px 1.2px at 12% 18%,rgba(255,255,255,.7),transparent),radial-gradient(1px 1px at 28% 62%,rgba(255,255,255,.5),transparent),
+    radial-gradient(1.4px 1.4px at 46% 30%,rgba(255,230,160,.8),transparent),radial-gradient(1px 1px at 63% 78%,rgba(255,255,255,.45),transparent),
+    radial-gradient(1.2px 1.2px at 78% 12%,rgba(255,255,255,.6),transparent),radial-gradient(1px 1px at 90% 54%,rgba(255,255,255,.5),transparent),
+    radial-gradient(1.3px 1.3px at 8% 84%,rgba(255,230,160,.6),transparent),radial-gradient(1px 1px at 55% 6%,rgba(255,255,255,.5),transparent);
+  background-size:520px 520px;animation:op-twinkle 7s ease-in-out infinite alternate}
+@keyframes op-twinkle{from{opacity:.55}to{opacity:1}}
+#programs::after{content:"";position:absolute;left:50%;top:-10%;width:min(1100px,90vw);height:70%;transform:translateX(-50%);pointer-events:none;z-index:0;
+  background:radial-gradient(50% 60% at 50% 0,rgba(242,194,48,.16),transparent 70%);animation:op-spot 9s ease-in-out infinite alternate}
+@keyframes op-spot{from{transform:translateX(-58%)}to{transform:translateX(-42%)}}
+#programs > .op-in{position:relative;z-index:1}
+#programs .op-hd{border-bottom-color:rgba(255,255,255,.85)}
+#programs .op-no{-webkit-text-stroke-color:#fff}
+#programs .op-kick{color:rgba(255,255,255,.55)}
+#programs .op-pt + .op-field{border-top-color:rgba(255,255,255,.6)}
+#programs .op-field{border-top-color:rgba(255,255,255,.12)}
+#programs .op-fname{color:#fff}
+#programs .op-prog .op-cards > li{background:#1d1f24}
+/* ④ 모집 요강 — 켜진 분야 색으로 뒤 빛 */
+#recruit{--fc:242,194,48;transition:--fc 1s}
+#recruit[data-f="dance"]{--fc:255,120,170}
+#recruit[data-f="trad"]{--fc:40,150,100}
+#recruit[data-f="art"]{--fc:150,120,255}
+#recruit .rc-tabbed::before{content:"";position:absolute;z-index:-1;inset:-12% -10%;pointer-events:none;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(var(--fc),.28),transparent);filter:blur(24px);transition:background .9s}
+#recruit .rc-tabbed{position:relative}
+#recruit .rc-tab.on{box-shadow:0 0 0 3px rgba(var(--fc),.35)}
+@media (prefers-reduced-motion:reduce){
+  .op-intro::before,#about .op-scr::before,#recruit > .op-in::before,#news > .op-in::before,#programs::before,#programs::after{animation:none}
+}
+@media (max-width:768px){
+  #about .op-scr:first-child::after,#recruit > .op-in::after,#programs .op-scr:first-child::after,#news > .op-in::after{font-size:180px;top:12%}
+}
