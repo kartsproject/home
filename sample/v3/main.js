@@ -141,10 +141,13 @@ const NEWS = [
   }
   var hd = $('[data-header]');
   function hdH() { return hd ? hd.offsetHeight : 0; }
+  var wideMQ = window.matchMedia ? window.matchMedia('(min-width: 768px)') : { matches: false };
   function scrollToEl(t) {
     var top = t.id === 'top';
-    if (lenis) { lenis.scrollTo(top ? 0 : t, { offset: top ? 0 : -hdH() + 2, duration: 1.3 }); return; }
-    var y = top ? 0 : t.getBoundingClientRect().top + window.pageYOffset - hdH() + 2;
+    // 데스크톱 한 화면 스크린은 화면 맨 위에 맞춤(머리 높이만큼의 여백은 스크린 안에 있음)
+    var off = (top || (wideMQ.matches && t.hasAttribute('data-screen'))) ? 0 : -hdH() + 2;
+    if (lenis) { lenis.scrollTo(top ? 0 : t, { offset: off, duration: 1.3 }); return; }
+    var y = top ? 0 : t.getBoundingClientRect().top + window.pageYOffset + off;
     window.scrollTo({ top: y, behavior: RM ? 'auto' : 'smooth' });
   }
 
@@ -194,8 +197,15 @@ const NEWS = [
   /* ---------------- header · progress · scrollspy · dots ---------------- */
   var bar = $('.progress i');
   var heroEl = $('#top');
-  var SPY = [['top', ''], ['intro', 'about'], ['about', 'about'], ['method', 'about'], ['recruit', 'recruit'], ['programs', 'programs'], ['mentoring', 'programs'], ['news', 'news']];
-  var spySecs = SPY.map(function (p) { return { id: p[0], g: p[1], el: document.getElementById(p[0]) }; }).filter(function (s) { return !!s.el; });
+  // [스크린 id, 켜질 영역 점(data-dot), 상단 메뉴 그룹] — 하위 스크린도 소속 영역 점을 켬
+  var SPY = [
+    ['top', 'top', ''], ['intro', 'intro', 'about'], ['about', 'about', 'about'], ['system', 'about', 'about'], ['method', 'method', 'about'],
+    ['recruit', 'recruit', 'recruit'], ['recruit-fields', 'recruit', 'recruit'],
+    ['programs', 'programs', 'programs'], ['programs-2', 'programs', 'programs'],
+    ['mentoring', 'mentoring', 'programs'], ['camp', 'mentoring', 'programs'],
+    ['news', 'news', 'news'], ['footer', 'news', 'news']
+  ];
+  var spySecs = SPY.map(function (p) { return { id: p[1], g: p[2], el: document.getElementById(p[0]) }; }).filter(function (s) { return !!s.el; });
   var gnbItems = $$('[data-spy]');
   var dots = $$('[data-dot]');
   var lastSpy = null, sTick = false;
@@ -442,8 +452,8 @@ const NEWS = [
   /* ---------------- recruit year ---------------- */
   var ysel = $('[data-year]');
   var yfile = $('[data-recruit-file]');
-  var ybody = $('[data-recruit-body]');
-  var yempty = $('[data-recruit-empty]');
+  var ybodies = $$('[data-recruit-body]');
+  var yempties = $$('[data-recruit-empty]');
   function setYear(y) {
     y = String(y);
     var f = CONFIG.recruitFiles ? CONFIG.recruitFiles[y] : '';
@@ -456,8 +466,8 @@ const NEWS = [
       }
     }
     var has = y === '2026';
-    if (ybody) ybody.hidden = !has;
-    if (yempty) { yempty.hidden = has; yempty.textContent = y + '년 모집요강 추후 공지'; }
+    ybodies.forEach(function (b) { b.hidden = !has; });
+    yempties.forEach(function (e) { e.hidden = has; e.textContent = y + '년 모집요강 추후 공지'; });
     if (has) renderSliders();
     if (HAS) ST.refresh();
     reqScroll();

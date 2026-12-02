@@ -57,9 +57,15 @@ const NEWS = [
   const head = $('[data-head]');
   const headH = () => (head ? head.offsetHeight : 0);
 
+  const mqScreen = window.matchMedia ? window.matchMedia('(min-width: 768px)') : null;
   function goTo(el) {
     if (!el) return;
-    const y = el.id === 'top' ? 0 : Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - headH() + 1);
+    // 데스크톱: 한 화면(data-screen) 단위 — 그 스크린 맨 위로 정확히 이동
+    const scr = el.closest ? el.closest('[data-screen]') : null;
+    let y;
+    if (el.id === 'top') y = 0;
+    else if (scr && mqScreen && mqScreen.matches) y = Math.max(0, Math.round(scr.getBoundingClientRect().top + window.pageYOffset));
+    else y = Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - headH() + 1);
     if (lenis) lenis.scrollTo(y, { duration: 1.4, force: true });
     else window.scrollTo({ top: y, behavior: reduced ? 'auto' : 'smooth' });
   }
@@ -164,29 +170,46 @@ const NEWS = [
     });
   }
 
+  /* 13 screens → 8 areas: a sub-screen (no data-sec) belongs to the area before it */
+  const screens = $$('[data-screen]');
+  const list = screens.length ? screens : secs;
+  const areaOf = [];
+  {
+    let a = 0;
+    list.forEach(s => {
+      const k = secs.indexOf(s);
+      if (k > -1) a = k;
+      areaOf.push(a);
+    });
+  }
+
   function onScroll() {
     const y = window.pageYOffset;
     if (head) head.classList.toggle('is-solid', y > 24);
-    if (!secs.length) return;
+    if (!list.length) return;
     const mark = window.innerHeight * 0.4;
     let idx = 0;
-    for (let i = 0; i < secs.length; i++) {
-      if (secs[i].getBoundingClientRect().top <= mark) idx = i;
+    for (let i = 0; i < list.length; i++) {
+      if (list[i].getBoundingClientRect().top <= mark) idx = i;
     }
-    if (planDot) {
-      const r = secs[idx].getBoundingClientRect();
+    const area = areaOf[idx] || 0;
+    if (planDot && secs.length) {
+      const group = [];
+      list.forEach((s, i) => { if (areaOf[i] === area) group.push(i); });
+      const r = list[idx].getBoundingClientRect();
       const frac = clamp((mark - r.top) / Math.max(1, r.height), 0, 1);
-      planDot.style.top = (((idx + frac) / secs.length) * 100).toFixed(2) + '%';
+      const inArea = (Math.max(0, group.indexOf(idx)) + frac) / Math.max(1, group.length);
+      planDot.style.top = (((area + inArea) / secs.length) * 100).toFixed(2) + '%';
     }
     if (idx === cur) return;
     cur = idx;
-    const nav = secs[idx].dataset.nav || '';
+    const nav = list[idx].dataset.nav || '';
     spyLinks.forEach(a => {
       const on = a.dataset.spy === nav;
       a.classList.toggle('is-active', on);
       if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
     });
-    rooms.forEach((b, k) => b.classList.toggle('is-active', k === idx));
+    rooms.forEach((b, k) => b.classList.toggle('is-active', k === area));
   }
   let sq = false;
   window.addEventListener('scroll', () => {
@@ -197,7 +220,7 @@ const NEWS = [
 
   /* ------------------------------------------------------------------
      S-01 — CSS-3D corridor: 4-field artwork rotation on the end wall,
-     camera walks in as you scroll past the hero
+     camera walks in on load / on screen entry (time-based, no scroll scrub)
      ------------------------------------------------------------------ */
   const slides = $$('[data-hero-slide]');
   const heroLabel = $('[data-hero-label]');
@@ -222,13 +245,31 @@ const NEWS = [
     if (!camEl || !hero || !can3D) { root.classList.add('no-3d'); return; }
     if (reduced) return;
 
-    const intro = { z: -520 };
-    let z = 0;
+    // 시간 기반 카메라 이동(스크롤 스크럽 없음): 로드 시 걸어 들어오고,
+    // 표지 화면에 다시 들어올 때마다 짧게 한 번 더 걸어 들어온 뒤 천천히 숨 쉬듯 움직임
+    const walk = { z: -520 };
     let lx = 0, ly = 0, tx = 0, ty = 0;
     let last = '';
+    let heroOn = true, away = false;
 
-    if (hasGsap) window.gsap.to(intro, { z: 0, duration: 2.8, delay: 0.25, ease: 'power3.out' });
-    else intro.z = 0;
+    function walkIn(from, dur, delay) {
+      if (!hasGsap) { walk.z = 0; return; }
+      window.gsap.killTweensOf(walk);
+      walk.z = from;
+      window.gsap.to(walk, { z: 0, duration: dur, delay: delay || 0, ease: 'power3.out' });
+    }
+    walkIn(-520, 2.8, 0.25);
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => {
+        es.forEach(e => {
+          heroOn = e.isIntersecting;
+          if (!e.isIntersecting) away = true;
+          else if (away && e.intersectionRatio >= 0.4) { away = false; walkIn(-260, 1.8); }
+        });
+      }, { threshold: [0, 0.4] });
+      io.observe(hero);
+    }
 
     window.addEventListener('pointermove', e => {
       if (e.pointerType === 'touch') return;
@@ -236,15 +277,12 @@ const NEWS = [
       ty = -(e.clientY / window.innerHeight - 0.5) * 3.5;
     }, { passive: true });
 
-    frameFns.push(() => {
-      const h = hero.offsetHeight || 1;
-      const y = window.pageYOffset;
-      if (y > h * 1.05 && intro.z === 0) return;   // hero off-screen: idle
-      const p = clamp(y / h, 0, 1);
-      z = lerp(z, p * 460, 0.14);
+    frameFns.push(t => {
+      if (!heroOn) return;                          // hero off-screen: idle
+      const drift = 26 - Math.cos((t || 0) / 4200) * 26;   // slow dolly 0 → 52px
       lx = lerp(lx, tx, 0.06);
       ly = lerp(ly, ty, 0.06);
-      const tf = 'translateZ(' + (z + intro.z).toFixed(1) + 'px) rotateX(' + ly.toFixed(2) + 'deg) rotateY(' + lx.toFixed(2) + 'deg)';
+      const tf = 'translateZ(' + (walk.z + drift).toFixed(1) + 'px) rotateX(' + ly.toFixed(2) + 'deg) rotateY(' + lx.toFixed(2) + 'deg)';
       if (tf !== last) { last = tf; camEl.style.transform = tf; }
     });
   }
@@ -392,7 +430,7 @@ const NEWS = [
     const sel = $('[data-year-select]');
     const dl = $('[data-recruit-dl]');
     const dlText = $('[data-dl-text]');
-    const pending = $('[data-year-pending]');
+    const pendings = $$('[data-year-pending]');
     const panels = $$('[data-year-panel]');
     function setYear(y) {
       let has = false;
@@ -401,10 +439,10 @@ const NEWS = [
         p.hidden = !on;
         if (on) has = true;
       });
-      if (pending) {
+      pendings.forEach(pending => {
         pending.hidden = has;
         pending.textContent = y + '년 모집요강 추후 공지';
-      }
+      });
       $$('[data-year-label]').forEach(e => { e.textContent = y; });
       const f = CONFIG.recruitFiles ? CONFIG.recruitFiles[y] : '';
       if (dl) {

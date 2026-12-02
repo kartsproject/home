@@ -83,7 +83,7 @@
         <a href="#recruit">모집 및 선발</a>
         <ul class="hd__sub">
           <li><a href="#recruit">선발개요</a></li>
-          <li><a href="#recruit">모집요강</a></li>
+          <li><a href="#recruit-fields">모집요강</a></li>
         </ul>
       </li>
       <li data-spy="programs">
@@ -129,7 +129,7 @@
       <a class="fullmenu__main" href="#recruit">모집 및 선발</a>
       <ul>
         <li><a href="#recruit">선발개요</a></li>
-        <li><a href="#recruit">모집요강</a></li>
+        <li><a href="#recruit-fields">모집요강</a></li>
       </ul>
     </div>
     <div class="fullmenu__col">
@@ -160,7 +160,7 @@
 <main>
 
 <!-- ================= S-01 표지 ================= -->
-<section class="ch ch--hero" id="top" data-dot="표지">
+<section class="ch ch--hero" id="top" data-screen data-dot="표지">
   <canvas class="hero__ink" aria-hidden="true"></canvas>
   <div class="hero__anchor" aria-hidden="true">
     <img class="hero__fallback" src="../shared/img/hero-music.jpg" alt="">
@@ -186,7 +186,7 @@
 </section>
 
 <!-- ================= S-02 프로젝트 소개 · 홍보영상 ================= -->
-<section class="ch ch--intro" id="intro" data-dot="프로젝트 소개" data-group="about">
+<section class="ch ch--intro" id="intro" data-screen data-dot="프로젝트 소개" data-group="about">
   <div class="intro__media" aria-hidden="true">
     <img class="intro__poster" src="../shared/img/hero-trad.jpg" alt="">
     <div class="intro__frame" data-bgvideo></div>
@@ -209,7 +209,7 @@
 </section>
 
 <!-- ================= S-03 01 사업소개 ================= -->
-<section class="ch ch--about" id="about" data-dot="사업소개" data-group="about">
+<section class="ch ch--about" id="about" data-screen data-dot="사업소개" data-group="about">
   <header class="chead">
     <span class="chead__bg" aria-hidden="true">01</span>
     <p class="chead__no"><b>1</b>About</p>
@@ -238,8 +238,13 @@
         </li>
       </ol>
     </div>
+  </div>
+</section>
 
-    <div class="blk" id="system">
+<!-- 추진체계 (S-03 하위 스크린) -->
+<section class="ch ch--sub ch--system" id="system" data-screen data-group="about">
+  <div class="ch__body">
+    <div class="blk">
       <h3 class="blk__t"><span>추진체계</span><em class="lat">System</em></h3>
       <div class="sys">
         <div class="sys__orgs rv">
@@ -260,7 +265,7 @@
 </section>
 
 <!-- ================= S-04 추진방법 ================= -->
-<section class="ch ch--method" id="method" data-dot="추진방법" data-group="about">
+<section class="ch ch--method" id="method" data-screen data-dot="추진방법" data-group="about">
   <header class="chead">
     <p class="chead__no"><b>1</b>Method</p>
     <h2 class="chead__title v"><span>추진방법</span></h2>
@@ -303,7 +308,7 @@
 </section>
 
 <!-- ================= S-05 02 모집 및 선발 ================= -->
-<section class="ch ch--recruit" id="recruit" data-dot="모집 및 선발" data-group="recruit">
+<section class="ch ch--recruit" id="recruit" data-screen data-dot="모집 및 선발" data-group="recruit">
   <header class="chead">
     <span class="chead__bg" aria-hidden="true">02</span>
     <p class="chead__no"><b>2</b>Recruit</p>
@@ -348,9 +353,18 @@
           </div>
         </dl>
       </div>
+    </div>
 
+    <p class="recruit__tba" data-year-empty hidden></p>
+  </div>
+</section>
+
+<!-- 분야별 모집 요강 (S-05 하위 스크린) -->
+<section class="ch ch--sub ch--fields" id="recruit-fields" data-screen data-group="recruit">
+  <div class="ch__body">
+    <h3 class="blk__t"><span>분야별 모집 요강</span><em class="lat">Guidelines</em></h3>
+    <div data-year-pane="2026">
       <div class="blk">
-        <h3 class="blk__t"><span>분야별 모집 요강</span><em class="lat">Guidelines</em></h3>
         <div class="slider" data-slider>
           <ul class="slider__track" data-track>
             <li class="rcard" style="--c:var(--music)">
@@ -404,15 +418,15 @@
   </div>
 </section>
 
-<!-- ================= S-06 03 프로그램 — 분야별 워크숍 (가로 두루마리) ================= -->
-<section class="ch ch--programs hs" id="programs" data-dot="프로그램" data-group="programs">
-  <div class="hs__track">
-    <header class="chead">
-      <span class="chead__bg" aria-hidden="true">03</span>
-      <p class="chead__no"><b>3</b>Programs</p>
-      <h2 class="chead__title v"><span>프로그램</span></h2>
-    </header>
+<!-- ================= S-06 03 프로그램 — 분야별 워크숍 ① ================= -->
+<section class="ch ch--programs" id="programs" data-screen data-dot="프로그램" data-group="programs">
+  <header class="chead">
+    <span class="chead__bg" aria-hidden="true">03</span>
+    <p class="chead__no"><b>3</b>Programs</p>
+    <h2 class="chead__title v"><span>프로그램</span></h2>
+  </header>
 
+  <div class="ch__body">
     <h3 class="hs__label"><span>분야별 워크숍</span><em class="lat">Workshop</em></h3>
 
     <div class="pf" style="--c:var(--music)">
@@ -434,6 +448,13 @@
         <li class="pcard"><figure class="bm mask-reveal"><img src="../shared/img/dance-4.jpg" alt="" loading="lazy"></figure><p>피지컬 트레이닝</p></li>
       </ul>
     </div>
+  </div>
+</section>
+
+<!-- 분야별 워크숍 ② (S-06 하위 스크린) -->
+<section class="ch ch--sub ch--programs2" id="programs-2" data-screen data-group="programs">
+  <div class="ch__body">
+    <h3 class="hs__label"><span>분야별 워크숍</span><em class="lat">Workshop</em><small class="hs__cont">이어서 <b>02 / 02</b></small></h3>
     <div class="pf" style="--c:var(--trad)">
       <div class="pf__swash swash" aria-hidden="true"></div>
       <h4 class="pf__name"><b>전통예술</b><em class="lat">Traditional Arts</em></h4>
@@ -457,16 +478,10 @@
       </ul>
     </div>
   </div>
-  <!-- 두루마리 축 (가로 진행) -->
-  <div class="rod" aria-hidden="true">
-    <span class="rod__knob"></span>
-    <span class="rod__line"><span class="rod__fill"></span></span>
-    <span class="rod__knob"></span>
-  </div>
 </section>
 
 <!-- ================= S-07 심화 멘토링 · 겨울캠프 ================= -->
-<section class="ch ch--mentoring" id="mentoring" data-dot="심화 멘토링·겨울캠프" data-group="programs">
+<section class="ch ch--mentoring" id="mentoring" data-screen data-dot="심화 멘토링·겨울캠프" data-group="programs">
   <header class="chead">
     <p class="chead__no"><b>3</b>Mentoring &amp; Camp</p>
     <h2 class="chead__title v"><span>심화 멘토링</span><span>겨울캠프</span></h2>
@@ -481,7 +496,13 @@
         <li class="tag"><figure class="bm mask-reveal"><img src="../shared/img/trad-6.jpg" alt="" loading="lazy"></figure><p>#크로스오버 프로젝트</p></li>
       </ul>
     </div>
-    <div class="blk" id="camp">
+  </div>
+</section>
+
+<!-- 겨울캠프 (S-07 하위 스크린) -->
+<section class="ch ch--sub ch--camp" id="camp" data-screen data-group="programs">
+  <div class="ch__body">
+    <div class="blk">
       <h3 class="blk__t"><span>겨울캠프</span><em class="lat">Winter Camp</em></h3>
       <ul class="tags tags--4">
         <li class="tag"><figure class="bm mask-reveal"><img src="../shared/img/camp-1.jpg" alt="" loading="lazy"></figure><p>#정상급 아티스트 마스터클래스</p></li>
@@ -494,7 +515,7 @@
 </section>
 
 <!-- ================= S-08 04 소식 · 함께하는 기관 ================= -->
-<section class="ch ch--news" id="news" data-dot="소식" data-group="news">
+<section class="ch ch--news" id="news" data-screen data-dot="소식" data-group="news">
   <header class="chead">
     <span class="chead__bg" aria-hidden="true">04</span>
     <p class="chead__no"><b>4</b>News</p>
@@ -516,6 +537,10 @@
   </div>
 </section>
 
+</main>
+
+<!-- ================= 함께하는 기관 + 바닥 — 마지막 스크린 ================= -->
+<div class="endscreen" id="footer" data-screen data-group="news">
 <div class="orgs">
   <p class="orgs__t">함께하는 기관</p>
   <div class="orgs__view">
@@ -526,8 +551,6 @@
     </ul>
   </div>
 </div>
-
-</main>
 
 <footer class="colophon">
   <svg class="colophon__seal seal-stamp" viewBox="0 0 120 120" aria-hidden="true"><use href="#seal-4"/></svg>
@@ -542,6 +565,7 @@
     <a class="colophon__top" href="#top"><i aria-hidden="true">↑</i> 맨 위로</a>
   </div>
 </footer>
+</div>
 
 <canvas class="splash" aria-hidden="true"></canvas>
 

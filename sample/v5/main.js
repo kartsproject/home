@@ -42,6 +42,7 @@ const CONTENT_YEAR = "2026";
   const pad = (n) => String(n).padStart(2, '0');
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const isRealUrl = (u) => !!u && u !== '#';
+  const mqWide = window.matchMedia('(min-width: 768px)');
 
   /* ---------- CONFIG → DOM ---------- */
   const SNS = [
@@ -108,7 +109,8 @@ const CONTENT_YEAR = "2026";
     e.preventDefault();
     const head = $('.site-head, header');
     const off = head ? head.getBoundingClientRect().height : 0;
-    const full = id === 'top' || id === 'intro';   // 한 화면 섹션은 머리 높이만큼 빼지 않고 딱 맞춤
+    // 한 화면 섹션(표지·소개, 데스크톱의 모든 스크린)은 머리 높이만큼 빼지 않고 딱 맞춤
+    const full = id === 'top' || id === 'intro' || (mqWide.matches && t.hasAttribute('data-screen'));
     const y = Math.max(0, t.getBoundingClientRect().top + window.scrollY - (full ? 0 : off));
     window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
     if (history.replaceState) history.replaceState(null, '', '#' + id);
@@ -287,11 +289,11 @@ const CONTENT_YEAR = "2026";
   makeSlider($('[data-slider="news"]'));
 
   /* ---------- S-05 recruit: year select + field cards ---------- */
-  let recIdx = 0, yearOK = true, progIdx = 0, current = null;
+  let recIdx = 0, yearOK = true, progIdx = 0, current = null, progHover = false;
   const guide = makeSlider($('[data-slider="guide"]'), (i) => { recIdx = i; syncFocus(); });
   const yearSel = $('[data-year]');
-  const yearPanel = $('[data-year-panel]');
-  const yearTbd = $('[data-year-tbd]');
+  const yearPanels = $$('[data-year-panel]');
+  const yearTbds = $$('[data-year-tbd]');
   function setYear(y) {
     y = String(y);
     const file = CONFIG.recruitFiles ? CONFIG.recruitFiles[y] : '';
@@ -300,27 +302,79 @@ const CONTENT_YEAR = "2026";
     });
     $$('[data-year-label]').forEach((el) => { el.textContent = y; });
     yearOK = y === CONTENT_YEAR;
-    if (yearPanel) yearPanel.hidden = !yearOK;
-    if (yearTbd) { yearTbd.hidden = yearOK; yearTbd.textContent = y + '년 모집요강 추후 공지'; }
+    yearPanels.forEach((p) => { p.hidden = !yearOK; });
+    yearTbds.forEach((t) => { t.hidden = yearOK; t.textContent = y + '년 모집요강 추후 공지'; });
     if (yearOK && guide) guide.update();
     syncFocus();
+    fitScreens();
   }
   if (yearSel) {
     yearSel.addEventListener('change', () => setYear(yearSel.value));
     setYear(yearSel.value);
   }
 
-  /* ---------- scene tracking · scrollspy · rail (feeds scene.js) ---------- */
+  /* ---------- screen fit: 내용이 한 화면보다 크면(좁은 폭 등) 그 화면만 살짝 축소 ---------- */
+  function fitScreens() {
+    $$('[data-screen]').forEach((s) => {
+      const inner = $('[data-fit]', s);
+      if (!inner) return;
+      inner.style.zoom = '';
+      if (!mqWide.matches) return;
+      const cs = window.getComputedStyle(s);
+      const avail = s.clientHeight - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0);
+      const need = inner.offsetHeight;
+      if (avail > 0 && need > avail) inner.style.zoom = Math.max(0.6, (avail - 2) / need).toFixed(3);
+    });
+  }
+  let fitT = 0;
+  window.addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(fitScreens, 120); });
+  window.addEventListener('load', fitScreens);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitScreens);
+
+  /* ---------- scene tracking · scrollspy · rail (feeds scene.js) ----------
+     13개 스크린(data-screen) 기준. 메뉴·별 인덱스는 8개 영역 기준으로, 하위 스크린에서도 그 영역이 켜짐 */
   const hdr = $('.hdr');
-  const sections = $$('main > section[id]');
-  const NAV_OF = { top: '', intro: 'about', about: 'about', method: 'about', recruit: 'recruit', programs: 'programs', mentoring: 'programs', news: 'news' };
+  const sections = $$('[data-screen]');
+  const NAV_OF = {
+    top: '', intro: 'about', about: 'about', system: 'about', method: 'about',
+    recruit: 'recruit', 'recruit-fields': 'recruit', programs: 'programs', 'programs-2': 'programs',
+    mentoring: 'programs', camp: 'programs', news: 'news', footer: 'news'
+  };
+  const RAIL_OF = {
+    top: 'top', intro: 'intro', about: 'about', system: 'about', method: 'method',
+    recruit: 'recruit', 'recruit-fields': 'recruit', programs: 'programs', 'programs-2': 'programs',
+    mentoring: 'mentoring', camp: 'mentoring', news: 'news', footer: 'news'
+  };
   const navLinks = $$('.gnb [data-nav]');
   const railLinks = $$('[data-rail]');
   const progRows = $$('.prow');
 
+  // 워크숍 화면: 두 분야 줄을 시간에 따라 번갈아 별자리로 비춤(마우스를 올리면 그 분야)
+  function screenRows(id) {
+    const s = id ? document.getElementById(id) : null;
+    return s ? progRows.filter((r) => s.contains(r)) : [];
+  }
+  function markRows() {
+    progRows.forEach((r, k) => r.classList.toggle('is-focus', k === progIdx && (current === 'programs' || current === 'programs-2')));
+  }
+  progRows.forEach((r, k) => {
+    r.addEventListener('pointerenter', () => { progHover = true; progIdx = k; syncFocus(); markRows(); });
+    r.addEventListener('pointerleave', () => { progHover = false; });
+  });
+  if (!reduce) {
+    setInterval(() => {
+      if (document.hidden || progHover || (current !== 'programs' && current !== 'programs-2')) return;
+      const rows = screenRows(current);
+      if (rows.length < 2) return;
+      const at = rows.indexOf(progRows[progIdx]);
+      progIdx = progRows.indexOf(rows[(at + 1) % rows.length]);
+      syncFocus(); markRows();
+    }, 5200);
+  }
+
   function syncFocus() {
-    if (KS.scene === 'recruit') KS.ffocus = yearOK ? recIdx : -1;
-    else if (KS.scene === 'programs') KS.ffocus = progIdx;
+    if (current === 'recruit-fields') KS.ffocus = yearOK ? recIdx : -1;
+    else if (current === 'programs' || current === 'programs-2') KS.ffocus = progIdx;
     else KS.ffocus = -1;
   }
 
@@ -331,25 +385,26 @@ const CONTENT_YEAR = "2026";
     for (let i = 0; i < sections.length; i++) {
       if (sections[i].getBoundingClientRect().top <= mark) found = sections[i];
     }
-    if (found.id === 'programs' && progRows.length) {
-      let best = 0, bd = Infinity;
-      progRows.forEach((r, k) => {
-        const b = r.getBoundingClientRect();
-        const d = Math.abs(b.top + b.height / 2 - vh / 2);
-        if (d < bd) { bd = d; best = k; }
-      });
-      progIdx = best;
-    }
+    const y = window.scrollY || window.pageYOffset;
+    if (y >= document.documentElement.scrollHeight - vh - 4) found = sections[sections.length - 1];
     if (found.id !== current) {
       current = found.id;
       KS.scene = found.getAttribute('data-scene') || current;
+      // 카메라 비행: 스크롤 양에 따라 끌려가지 않고, 스크린이 바뀔 때마다 다음 지점으로 시간 기반 이동
+      KS.progress = sections.length > 1 ? sections.indexOf(found) / (sections.length - 1) : 0;
+      if (current === 'programs' || current === 'programs-2') {
+        const rows = screenRows(current);
+        if (rows.length) progIdx = progRows.indexOf(rows[0]);
+      }
       const nav = NAV_OF[current] || '';
       navLinks.forEach((a) => a.classList.toggle('is-on', a.getAttribute('data-nav') === nav));
+      const rail = RAIL_OF[current] || current;
       railLinks.forEach((a) => {
-        const on = a.getAttribute('data-rail') === current;
+        const on = a.getAttribute('data-rail') === rail;
         a.classList.toggle('is-on', on);
         if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
       });
+      markRows();
     }
     syncFocus();
   }
@@ -388,8 +443,6 @@ const CONTENT_YEAR = "2026";
   function onScroll() {
     const vh = window.innerHeight;
     const y = window.scrollY || window.pageYOffset;
-    const max = Math.max(1, document.documentElement.scrollHeight - vh);
-    KS.progress = clamp(y / max, 0, 1);
     if (hdr) hdr.classList.toggle('is-scrolled', y > 30);
     track(vh);
   }

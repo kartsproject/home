@@ -44,7 +44,7 @@
       <li class="gnav__item"><a href="#recruit" data-spy="recruit">모집 및 선발</a>
         <ul class="gnav__sub">
           <li><a href="#recruit">선발개요</a></li>
-          <li><a href="#recruit">모집요강</a></li>
+          <li><a href="#recruit-fields">모집요강</a></li>
         </ul>
       </li>
       <li class="gnav__item"><a href="#programs" data-spy="programs">프로그램</a>
@@ -84,7 +84,7 @@
         <p class="mcol__h"><i>02</i>모집 및 선발</p>
         <ul>
           <li><a href="#recruit">선발개요</a></li>
-          <li><a href="#recruit">모집요강</a></li>
+          <li><a href="#recruit-fields">모집요강</a></li>
         </ul>
       </div>
       <div class="mcol">
@@ -120,7 +120,7 @@
 <main id="main">
 
 <!-- ================= S-01 표지 ================= -->
-<section class="hero" id="top" data-sec data-code="01" data-label="표지">
+<section class="hero" id="top" data-screen data-sec data-code="01" data-label="표지">
   <div class="hero__reel" aria-hidden="true">
     <div class="kb" data-hero-slide data-name="MUSIC · 음악" style="--x:-2%;--y:-1%;background-image:url(../shared/img/hero-music.jpg)"></div>
     <div class="kb" data-hero-slide data-name="DANCE · 무용" style="--x:2%;--y:1%;background-image:url(../shared/img/hero-dance.jpg)"></div>
@@ -144,7 +144,7 @@
 </section>
 
 <!-- ================= S-02 프로젝트 소개 · 홍보영상 ================= -->
-<section class="intro" id="intro" data-sec data-code="02" data-label="프로젝트 소개" data-nav="about">
+<section class="intro" id="intro" data-screen data-sec data-code="02" data-label="프로젝트 소개" data-nav="about">
   <div class="intro__bg" aria-hidden="true" data-intro-bg>
     <img class="intro__poster" src="../shared/img/camp-1.jpg" alt="" loading="lazy" decoding="async">
   </div>
@@ -164,13 +164,13 @@
 </section>
 
 <!-- ================= S-03 01 ABOUT 사업소개 ================= -->
-<section class="about" id="about" data-sec data-code="03" data-label="사업소개" data-nav="about">
+<section class="about" id="about" data-screen data-sec data-code="03" data-label="사업소개" data-nav="about">
   <header class="shead reveal">
     <p class="shead__no">01</p>
     <div><p class="kicker">ABOUT</p><h2 class="shead__h">사업소개</h2></div>
   </header>
 
-  <div class="block">
+  <div class="block block--goal">
     <h3 class="block__h reveal">추진목표</h3>
     <p class="goal reveal">‘재능 있는 아이’에서<br><strong>‘자신의 예술적 정체성을 갖고 미래를 준비하는 아티스트’</strong><br>로의 전환점 제공</p>
     <ol class="stairs">
@@ -179,9 +179,12 @@
       <li class="stair stair--hi reveal"><i>03</i><h4>확산</h4><p>교육기회 확대 및 데이터 기반 성과관리로 정책 수립 기여</p></li>
     </ol>
   </div>
+</section>
 
-  <div class="block" id="system">
-    <h3 class="block__h reveal">추진체계</h3>
+<!-- ---- 추진체계 (S-03 하위 스크린) ---- -->
+<section class="about is-sub" id="system" data-screen data-label="추진체계" data-nav="about">
+  <div class="block">
+    <h3 class="block__h reveal"><span class="kicker">ABOUT · SYSTEM</span>추진체계</h3>
     <div class="org reveal">
       <div class="org__node"><span class="org__k">주최</span><b>문화체육관광부</b></div>
       <i class="org__line" aria-hidden="true"></i>
@@ -198,7 +201,7 @@
 </section>
 
 <!-- ================= S-04 추진방법 ================= -->
-<section class="method" id="method" data-sec data-code="04" data-label="추진방법" data-nav="about">
+<section class="method" id="method" data-screen data-sec data-code="04" data-label="추진방법" data-nav="about">
   <header class="shead shead--sm reveal">
     <div><p class="kicker">ABOUT · METHOD</p><h2 class="shead__h">추진방법</h2></div>
   </header>
@@ -212,7 +215,7 @@
 </section>
 
 <!-- ================= S-05 02 RECRUIT 모집 및 선발 ================= -->
-<section class="recruit" id="recruit" data-sec data-code="05" data-label="모집 및 선발" data-nav="recruit">
+<section class="recruit" id="recruit" data-screen data-sec data-code="05" data-label="모집 및 선발" data-nav="recruit">
   <header class="shead shead--tools reveal">
     <p class="shead__no">02</p>
     <div><p class="kicker">RECRUIT</p><h2 class="shead__h">모집 및 선발</h2></div>
@@ -238,9 +241,15 @@
         <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>문의</dt><dd>K예술영재 프로젝트 사무국 <a class="mail" data-mail href="#">이메일</a></dd></div>
       </dl>
     </div>
+  </div>
+  <p class="pending" data-year-pending hidden>2027년 모집요강 추후 공지</p>
+</section>
 
+<!-- ---- 분야별 모집 요강 (S-05 하위 스크린, 2026만) ---- -->
+<section class="recruit is-sub" id="recruit-fields" data-screen data-label="분야별 모집 요강" data-nav="recruit" data-year-panel="2026" data-fallback="recruit">
+  <div>
     <div class="block">
-      <h3 class="block__h reveal">분야별 모집 요강</h3>
+      <h3 class="block__h reveal"><span class="kicker">RECRUIT · <span data-year-label>2026</span></span>분야별 모집 요강</h3>
       <div class="slider reveal" data-slider>
         <div class="slider__track" data-track>
           <article class="rcard">
@@ -289,16 +298,15 @@
       </div>
     </div>
   </div>
-  <p class="pending" data-year-pending hidden>2027년 모집요강 추후 공지</p>
 </section>
 
 <!-- ================= S-06 03 PROGRAMS 분야별 워크숍 ================= -->
-<section class="programs" id="programs" data-sec data-code="06" data-label="분야별 워크숍" data-nav="programs">
+<section class="programs" id="programs" data-screen data-sec data-code="06" data-label="분야별 워크숍" data-nav="programs">
   <header class="shead reveal">
     <p class="shead__no">03</p>
     <div><p class="kicker">PROGRAMS</p><h2 class="shead__h">프로그램</h2></div>
   </header>
-  <h3 class="block__h reveal">분야별 워크숍</h3>
+  <h3 class="block__h reveal"><span class="kicker">PROGRAMS · 01 / 02</span>분야별 워크숍</h3>
 
   <div class="prow reveal">
     <p class="prow__name"><span>MUSIC</span>음악</p>
@@ -317,6 +325,12 @@
       <li class="pcard"><figure><img src="../shared/img/dance-4.jpg" alt="" loading="lazy"></figure><span>피지컬 트레이닝</span></li>
     </ul>
   </div>
+</section>
+
+<!-- ---- 분야별 워크숍 ② (S-06 하위 스크린) ---- -->
+<section class="programs is-sub" id="programs-2" data-screen data-label="분야별 워크숍" data-nav="programs">
+  <h3 class="block__h block__h--cont reveal"><span class="kicker">PROGRAMS · 02 / 02</span>분야별 워크숍</h3>
+
   <div class="prow reveal">
     <p class="prow__name"><span>TRADITIONAL ARTS</span>전통예술</p>
     <ul class="pcards">
@@ -340,7 +354,7 @@
 </section>
 
 <!-- ================= S-07 심화 멘토링 · 겨울캠프 ================= -->
-<section class="stage" id="mentoring" data-sec data-code="07" data-label="심화 멘토링·겨울캠프" data-nav="programs">
+<section class="stage" id="mentoring" data-screen data-sec data-code="07" data-label="심화 멘토링·겨울캠프" data-nav="programs">
   <div class="block">
     <h3 class="block__h reveal"><span class="kicker">PROGRAMS · MENTORING</span>심화 멘토링</h3>
     <ul class="tags tags--3">
@@ -349,7 +363,11 @@
       <li class="tag reveal"><img src="../shared/img/trad-6.jpg" alt="" loading="lazy"><b>#크로스오버 프로젝트</b></li>
     </ul>
   </div>
-  <div class="block" id="camp">
+</section>
+
+<!-- ---- 겨울캠프 (S-07 하위 스크린) ---- -->
+<section class="stage is-sub" id="camp" data-screen data-label="겨울캠프" data-nav="programs">
+  <div class="block">
     <h3 class="block__h reveal"><span class="kicker">PROGRAMS · WINTER CAMP</span>겨울캠프</h3>
     <ul class="tags tags--4">
       <li class="tag reveal"><img src="../shared/img/camp-1.jpg" alt="" loading="lazy"><b>#정상급 아티스트 마스터클래스</b></li>
@@ -361,7 +379,7 @@
 </section>
 
 <!-- ================= S-08 04 NEWS 소식 ================= -->
-<section class="news" id="news" data-sec data-code="08" data-label="소식" data-nav="news">
+<section class="news" id="news" data-screen data-sec data-code="08" data-label="소식" data-nav="news">
   <header class="shead shead--tools reveal">
     <p class="shead__no">04</p>
     <div><p class="kicker">NEWS</p><h2 class="shead__h">소식</h2></div>
@@ -375,19 +393,21 @@
       <button class="arrow" type="button" data-next aria-label="다음 소식"><span aria-hidden="true">▸</span></button>
     </div>
   </div>
-
-  <div class="orgs" aria-label="함께하는 기관">
-    <p class="orgs__h kicker">함께하는 기관</p>
-    <div class="orgs__view">
-      <ul class="orgs__track" data-orgs>
-        <li>문화체육관광부</li><li>한국예술영재교육연구원</li><li>한국예술종합학교</li>
-        <li>문화체육관광부</li><li>한국예술영재교육연구원</li><li>한국예술종합학교</li>
-      </ul>
-    </div>
-  </div>
 </section>
 
 </main>
+
+<!-- ================= 함께하는 기관 + 바닥 (마지막 한 화면) ================= -->
+<div class="finale" id="footer" data-screen data-label="함께하는 기관" data-nav="news">
+<section class="orgs" aria-label="함께하는 기관">
+  <p class="orgs__h kicker">함께하는 기관</p>
+  <div class="orgs__view">
+    <ul class="orgs__track" data-orgs>
+      <li>문화체육관광부</li><li>한국예술영재교육연구원</li><li>한국예술종합학교</li>
+      <li>문화체육관광부</li><li>한국예술영재교육연구원</li><li>한국예술종합학교</li>
+    </ul>
+  </div>
+</section>
 
 <footer class="fin">
   <p class="fin__word" aria-hidden="true">FIN.</p>
@@ -404,6 +424,7 @@
     <a href="#top" class="fin__rewind"><span aria-hidden="true">◂◂</span> REWIND</a>
   </div>
 </footer>
+</div>
 
 <!-- 홍보영상 크게 보기 (S-02 [영상 보기]) -->
 <div class="video-dialog" role="dialog" aria-modal="true" aria-label="K예술영재 프로젝트 홍보영상" hidden data-video-dialog>

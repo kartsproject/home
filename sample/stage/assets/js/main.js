@@ -89,7 +89,8 @@
     }
   }
   const scrollToEl = target => {
-    const offset = (target && target.nodeType === 1 && target.tagName !== 'SECTION') ? -90 : 0;
+    // 스크린(data-screen)·섹션은 화면 맨 위에 딱 맞춤, 그 밖의 요소만 머리 높이만큼 여유
+    const offset = (target && target.nodeType === 1 && target.tagName !== 'SECTION' && !target.hasAttribute('data-screen')) ? -90 : 0;
     if (lenis) { lenis.scrollTo(target, { offset, duration: 1.6 }); return; }
     const top = typeof target === 'number' ? target : target.getBoundingClientRect().top + scrollY + offset;
     scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
@@ -205,8 +206,13 @@
     if (!a) return;
     const id = a.getAttribute('href');
     if (id === '#') { e.preventDefault(); return; }
-    const el = id === '#top' ? 0 : document.getElementById(id.slice(1));
+    let el = id === '#top' ? 0 : document.getElementById(id.slice(1));
     if (el === null) return;
+    // 숨겨진 스크린(예: 2027 선택 시 분야별 모집 요강)은 대체 스크린으로
+    if (el && el.nodeType === 1 && el.offsetParent === null && el.dataset.fallback) {
+      const fb = document.getElementById(el.dataset.fallback);
+      if (fb) el = fb;
+    }
     e.preventDefault();
     closeMenu();
     scrollToEl(el);
@@ -214,7 +220,8 @@
 
   /* ---------------- header + scrollspy + dots ---------------- */
   const header = $('.header');
-  const spySecs = $$('[data-spy]');
+  // 13개 스크린 → 8개 영역 점(data-dot) · 상단 메뉴 그룹(data-spy)
+  const spySecs = $$('[data-screen][data-spy]');
   const dots = $$('.dots a');
   const gnbItems = $$('.gnb [data-group]');
   let spyTick = false;
@@ -222,13 +229,16 @@
     spyTick = false;
     const y = scrollY;
     if (header) header.classList.toggle('is-scrolled', y > 40);
-    if (!spySecs.length) return;
+    const vis = spySecs.filter(s => s.offsetParent !== null || s.getClientRects().length);
+    if (!vis.length) return;
     const line = innerHeight * 0.4;
     let cur = 0;
-    spySecs.forEach((s, i) => { if (s.getBoundingClientRect().top <= line) cur = i; });
-    if (innerHeight + y >= root.scrollHeight - 4) cur = spySecs.length - 1;
-    const sec = spySecs[cur];
-    dots.forEach(d => d.classList.toggle('is-on', d.getAttribute('href') === '#' + sec.id));
+    vis.forEach((s, i) => { if (s.getBoundingClientRect().top <= line) cur = i; });
+    if (innerHeight + y >= root.scrollHeight - 4) cur = vis.length - 1;
+    const sec = vis[cur];
+    if (!sec) return;
+    const dotId = sec.dataset.dot || sec.id;
+    dots.forEach(d => d.classList.toggle('is-on', d.getAttribute('href') === '#' + dotId));
     const group = sec.dataset.spy;
     gnbItems.forEach(li => li.classList.toggle('is-on', li.dataset.group === group));
   }
@@ -289,6 +299,7 @@
     }
     if (initial) return;
     if (hasGSAP) ScrollTrigger.refresh();
+    onScroll();
     $$('[data-slider]').forEach(sl => { const vp = $('[data-viewport]', sl); if (vp) vp.dispatchEvent(new Event('scroll')); });
   }
   if (yearSel) {
@@ -412,9 +423,23 @@
     el.innerHTML = el.textContent.trim().split(/\s+/).map(w => `<span class="word">${esc(w)}</span>`).join(' ');
   });
 
-  /* ---------------- reveal targets ---------------- */
-  const revealSel = ['.sec-head', '.blk-title', '.intro__grid','.goal__text', '.stair', '.system__node', '.system__fields li', '.mcard', '.overview li', '.wrow', '.hcard', '.partners', '.footer__row'];
-  if (hasGSAP && !reduce) $$(revealSel.join(',')).forEach(el => el.classList.add('rv'));
+  /* ---------------- reveal — 스크린 진입 시 재생 (스크롤 스크럽·고정 없음) ---------------- */
+  const revealSel = ['.sec-head', '.blk-title', '.intro__grid', '.goal__text', '.stair', '.system__node', '.system__fields li', '.mcard', '.overview li', '.slider__viewport', '.wrow', '.hcard', '.partners', '.footer__finale', '.footer__row'];
+  const screens = $$('[data-screen]');
+  if (!reduce && 'IntersectionObserver' in window && screens.length) {
+    screens.forEach(scr => {
+      $$(revealSel.join(','), scr).forEach((el, i) => { el.classList.add('rv'); el.style.setProperty('--i', Math.min(i, 9)); });
+    });
+    const sio = new IntersectionObserver(ents => ents.forEach(en => {
+      if (!en.isIntersecting) return;
+      // 한 화면 스크린은 40% 이상, 휴대폰의 긴 스크린은 화면의 40% 이상 보이면 등장
+      if (en.intersectionRatio >= 0.4 || en.intersectionRect.height >= innerHeight * 0.4) {
+        en.target.classList.add('is-in');
+        sio.unobserve(en.target);
+      }
+    }), { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.6] });
+    screens.forEach(s => sio.observe(s));
+  } else screens.forEach(s => s.classList.add('is-in'));
 
   /* ---------------- GSAP choreography ---------------- */
   function intro() {
@@ -428,22 +453,8 @@
     if (header) tl.from(header, { yPercent: -100, duration: 1 }, 0.5);
   }
 
-  if (hasGSAP) {
-    gsap.registerPlugin(ScrollTrigger);
-    const hero = $('.hero');
-    if (!reduce) {
-      if ($('.rv')) ScrollTrigger.batch('.rv', {
-        start: 'top 88%',
-        onEnter: b => gsap.to(b, { opacity: 1, y: 0, duration: 1.2, ease: 'expo.out', stagger: 0.08, overwrite: true })
-      });
-      if (hero && $('.hero__inner')) {
-        gsap.to('.hero__inner', { yPercent: -30, opacity: 0, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
-        gsap.to('.hero__slides', { yPercent: 18, scale: 1.08, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
-      }
-      const ws = $$('.intro__text .word');
-      if (ws.length) gsap.to(ws, { opacity: 1, stagger: 0.05, ease: 'none', scrollTrigger: { trigger: '.intro__text', start: 'top 82%', end: 'bottom 55%', scrub: true } });
-    }
-  }
+  // 스크롤 스크럽 연출은 스크린 단위 이동과 충돌하므로 쓰지 않음 (등장은 위 IntersectionObserver, 표지는 로드 시 타임라인)
+  if (hasGSAP) gsap.registerPlugin(ScrollTrigger);
 
   /* ---------------- loader ---------------- */
   const bar = $('.loader__bar i');

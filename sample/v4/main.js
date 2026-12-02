@@ -201,10 +201,12 @@ const NEWS = [
   }
   var nav = $('[data-header]');
   var navPill = nav ? $('.nav__pill', nav) : null;
+  var mqWide = window.matchMedia('(min-width: 768px)');
   function navOffset() { return navPill ? navPill.getBoundingClientRect().bottom + 8 : 0; }
   function scrollToTarget(el) {
     var top = el.id === 'top';
-    var off = top ? 0 : navOffset();
+    // 데스크톱 스크린(data-screen)은 머리 여백을 이미 품고 있으므로 화면 맨 위에 맞춤
+    var off = (top || (mqWide.matches && el.hasAttribute('data-screen'))) ? 0 : navOffset();
     if (lenis) { lenis.scrollTo(top ? 0 : el, { offset: -off, duration: 1.4 }); return; }
     var y = top ? 0 : el.getBoundingClientRect().top + window.pageYOffset - off;
     window.scrollTo({ top: y, behavior: REDUCE ? 'auto' : 'smooth' });
@@ -549,8 +551,8 @@ const NEWS = [
      ========================================================= */
   var ysel = $('[data-year]');
   var yfile = $('[data-recruit-file]');
-  var ybody = $('[data-recruit-body]');
-  var yempty = $('[data-recruit-empty]');
+  var ybodies = $$('[data-recruit-body]');
+  var yempties = $$('[data-recruit-empty]');
   function setYear(y) {
     y = String(y);
     var f = CONFIG.recruitFiles ? CONFIG.recruitFiles[y] : '';
@@ -563,73 +565,35 @@ const NEWS = [
       }
     }
     var has = y === '2026';
-    if (ybody) ybody.hidden = !has;
-    if (yempty) {
+    ybodies.forEach(function (b) { b.hidden = !has; });
+    yempties.forEach(function (yempty) {
       yempty.hidden = has;
       yempty.textContent = y + '년 모집요강 추후 공지';
       if (!has && CAN_ANIMATE && !REDUCE) yempty.animate([{ opacity: 0, transform: 'translateY(16px) scale(.98)' }, { opacity: 1, transform: 'none' }], { duration: 600, easing: 'cubic-bezier(.22,1,.36,1)' });
-    }
+    });
+    fitScreens();
     if (has) renderSliders();
     if (HAS_GSAP) safe(function () { window.ScrollTrigger.refresh(); });
     reqScroll();
   }
 
   /* =========================================================
-     PROGRAMS — field tabs (segmented control + bento morph)
+     PROGRAMS — 분야별 워크숍 두 화면(음악·무용 / 전통예술·미술)
+     화면에 들어오면 사진이 차례로 피어나고, 오로라 색이 그 분야로 바뀜
      ========================================================= */
-  var psec = $('#programs');
-  var seg = $('.seg');
-  var tabs = seg ? $$('button[data-field]', seg) : [];
-  var segInd = $('.seg__ind');
-  var panels = {};
-  $$('.wpanel').forEach(function (p) { panels[p.getAttribute('data-field')] = p; });
-
-  function moveSeg() {
-    var t = null;
-    tabs.forEach(function (b) { if (b.getAttribute('data-field') === curField) t = b; });
-    if (!t || !segInd) return;
-    segInd.style.left = t.offsetLeft + 'px';
-    segInd.style.width = t.offsetWidth + 'px';
-  }
+  var progSecs = $$('[data-prog]');
+  var progState = {};
   function morphIn(p) {
     if (REDUCE || !CAN_ANIMATE || !p) return;
-    Array.prototype.forEach.call(p.children, function (t, i) {
-      t.animate([{ opacity: 0, transform: 'translateY(18px) scale(.96)' }, { opacity: 1, transform: 'none' }],
-        { duration: 700, delay: i * 55, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
-      var img = $('img', t);
-      if (img) img.animate([{ transform: 'scale(1.14)' }, { transform: 'none' }], { duration: 1100, delay: i * 55, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
+    $$('.wc img', p).forEach(function (img, i) {
+      img.animate([{ transform: 'scale(1.14)' }, { transform: 'none' }], { duration: 1100, delay: i * 55, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
     });
   }
-  function switchField(next) {
-    if (next === curField || !panels[next]) return;
-    if (panels[curField]) panels[curField].classList.remove('is-on');
-    panels[next].classList.add('is-on');
-    curField = next;
-    if (psec) psec.setAttribute('data-field', next);
-    tabs.forEach(function (b) {
-      var on = b.getAttribute('data-field') === next;
-      b.classList.toggle('is-on', on);
-      b.setAttribute('aria-selected', String(on));
-      b.tabIndex = on ? 0 : -1;
+  $$('.wrow[data-field]').forEach(function (row) {
+    row.addEventListener('pointerenter', function () {
+      curField = row.getAttribute('data-field') || curField;
+      updateAurora();
     });
-    moveSeg();
-    updateAurora();
-    morphIn(panels[next]);
-    if (HAS_GSAP) safe(function () { window.ScrollTrigger.refresh(); });
-  }
-  tabs.forEach(function (b) {
-    b.addEventListener('click', function () { switchField(b.getAttribute('data-field')); });
-  });
-  if (seg) seg.addEventListener('keydown', function (e) {
-    var i = FIELDS.indexOf(curField), n = null;
-    if (e.key === 'ArrowRight') n = FIELDS[(i + 1) % 4];
-    else if (e.key === 'ArrowLeft') n = FIELDS[(i + 3) % 4];
-    else if (e.key === 'Home') n = FIELDS[0];
-    else if (e.key === 'End') n = FIELDS[3];
-    if (!n) return;
-    e.preventDefault();
-    switchField(n);
-    tabs.forEach(function (b) { if (b.getAttribute('data-field') === n) b.focus(); });
   });
 
   /* =========================================================
@@ -643,21 +607,50 @@ const NEWS = [
           heroVis = en.isIntersecting;
           if (heroVis && !was) heroGo(hi);
           if (!heroVis) clearTimeout(hTimer);
-        } else if (en.target === psec) {
-          progVis = en.isIntersecting;
+        } else if (en.target.hasAttribute('data-prog')) {
+          var wasOn = !!progState[en.target.id];
+          progState[en.target.id] = en.isIntersecting;
+          if (en.isIntersecting) {
+            curField = en.target.getAttribute('data-prog') || curField;
+            if (!wasOn) morphIn(en.target);
+          }
+          progVis = progSecs.some(function (s) { return !!progState[s.id]; });
         }
       });
       updateAurora();
     }, { rootMargin: '-40% 0px -40% 0px' });
     if (hero) vio.observe(hero);
-    if (psec) vio.observe(psec);
+    progSecs.forEach(function (s) { vio.observe(s); });
+  }
+
+  /* =========================================================
+     SCREEN FIT — 내용이 한 화면보다 크면(좁은 폭 등) 그 화면만 살짝 축소
+     ========================================================= */
+  function fitScreens() {
+    var wide = mqWide.matches;
+    $$('[data-screen]').forEach(function (s) {
+      var inner = $('[data-fit]', s);
+      if (!inner) return;
+      inner.style.zoom = '';
+      if (!wide) return;
+      var cs = window.getComputedStyle(s);
+      var avail = s.clientHeight - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0);
+      var need = inner.offsetHeight;
+      if (avail > 0 && need > avail) inner.style.zoom = Math.max(0.6, (avail - 2) / need).toFixed(3);
+    });
   }
 
   /* =========================================================
      SCROLL — header solid · scrollspy · dots
+     영역(8개) 안의 하위 스크린에서도 그 영역 점·메뉴가 켜짐
      ========================================================= */
-  var SPY = [['top', ''], ['intro', 'about'], ['about', 'about'], ['method', 'about'], ['recruit', 'recruit'], ['programs', 'programs'], ['mentoring', 'programs'], ['news', 'news']];
-  var spySecs = SPY.map(function (p) { return { id: p[0], g: p[1], el: document.getElementById(p[0]) }; }).filter(function (s) { return !!s.el; });
+  var SPY = [
+    ['top', '', 'top'], ['intro', 'about', 'intro'], ['about', 'about', 'about'], ['system', 'about', 'about'],
+    ['method', 'about', 'method'], ['recruit', 'recruit', 'recruit'], ['recruit-fields', 'recruit', 'recruit'],
+    ['programs', 'programs', 'programs'], ['programs-2', 'programs', 'programs'], ['mentoring', 'programs', 'mentoring'],
+    ['camp', 'programs', 'mentoring'], ['news', 'news', 'news'], ['footer', 'news', 'news']
+  ];
+  var spySecs = SPY.map(function (p) { return { id: p[0], g: p[1], dot: p[2], el: document.getElementById(p[0]) }; }).filter(function (s) { return !!s.el; });
   var gnbItems = $$('[data-spy]');
   var dots = $$('[data-dot]');
   var lastSpy = null, ticking = false;
@@ -677,7 +670,7 @@ const NEWS = [
     lastSpy = cur;
     gnbItems.forEach(function (li) { li.classList.toggle('is-on', !!cur.g && li.getAttribute('data-spy') === cur.g); });
     dots.forEach(function (d) {
-      var on = d.getAttribute('data-dot') === cur.id;
+      var on = d.getAttribute('data-dot') === cur.dot;
       d.classList.toggle('is-on', on);
       if (on) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
     });
@@ -764,26 +757,17 @@ const NEWS = [
     var gsap = window.gsap, ST = window.ScrollTrigger;
     var st = $('[data-words]');
     if (st) {
+      // 스크롤 스크럽 대신 화면 진입 시 시간 기반으로 재생
       splitWords(st);
       var words = $$('.w', st);
       if (words.length) gsap.fromTo(words, { opacity: 0.16 }, {
-        opacity: 1, stagger: 0.08, ease: 'none',
-        scrollTrigger: { trigger: st, start: 'top 85%', end: 'bottom 60%', scrub: 0.6 }
+        opacity: 1, stagger: 0.07, duration: 0.7, ease: 'power2.out',
+        scrollTrigger: { trigger: st, start: 'top 85%', toggleActions: 'play none none none' }
       });
     }
-    var hb = $('.hero__body');
-    if (hero && hb) gsap.to(hb, {
-      yPercent: -14, opacity: 0.3, ease: 'none',
-      scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true }
-    });
-    var hs = $('.hero__slides');
-    if (hero && hs) gsap.to(hs, {
-      yPercent: 10, ease: 'none',
-      scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true }
-    });
     var fw = $('[data-footword]');
     if (fw) {
-      gsap.fromTo(fw, { clipPath: 'inset(0 0 100% 0)', y: 60 }, {
+      gsap.fromTo(fw, { clipPath: 'inset(0 0 100% 0)', y: 30 }, {
         clipPath: 'inset(0 0 0% 0)', y: 0, duration: 1.4, ease: 'expo.out',
         scrollTrigger: { trigger: fw, start: 'top 95%' }
       });
@@ -795,7 +779,7 @@ const NEWS = [
   /* =========================================================
      LAYOUT SYNC (fonts · resize)
      ========================================================= */
-  function sync() { moveSeg(); renderSliders(); reqScroll(); }
+  function sync() { renderSliders(); fitScreens(); reqScroll(); }
   sync();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(sync);
   window.addEventListener('load', sync);

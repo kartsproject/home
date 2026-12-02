@@ -55,7 +55,9 @@ const NEWS = [
 
   function goTo(el) {
     if (!el) return;
-    const y = el.id === 'top' ? 0 : Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - headH() + 1);
+    // 한 화면 스크린([data-screen])은 그 맨 위로 정확히 맞춤(머리 여백은 스크린 안에 포함)
+    const off = el.hasAttribute('data-screen') ? 0 : headH() - 1;
+    const y = el.id === 'top' ? 0 : Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - off);
     if (lenis) lenis.scrollTo(y, { duration: 1.4, force: true });
     else window.scrollTo({ top: y, behavior: reduced ? 'auto' : 'smooth' });
   }
@@ -126,8 +128,13 @@ const NEWS = [
     if (!a) return;
     const href = a.getAttribute('href');
     if (href === '#') { e.preventDefault(); return; }
-    const t = doc.getElementById(href.slice(1));
+    let t = doc.getElementById(href.slice(1));
     if (!t) return;
+    if (!t.getClientRects().length) {       // 숨겨진 스크린(예: 2027 선택 시 모집요강) → 대체 앵커
+      const alt = t.dataset.fallback ? doc.getElementById(t.dataset.fallback) : null;
+      if (!alt) { e.preventDefault(); setMenu(false); return; }
+      t = alt;
+    }
     e.preventDefault();
     setMenu(false);
     goTo(t);
@@ -136,7 +143,24 @@ const NEWS = [
   /* ---------------------------------------------------------
      Sections · scrollspy · scene dots · HUD
      --------------------------------------------------------- */
-  const secs = $$('[data-sec]');
+  const secs = $$('[data-sec]');                 // 8개 영역(S-01~S-08) — 점·HUD 기준
+  let screens = $$('[data-screen]');             // 13개 한 화면 스크린
+  if (!screens.length) screens = secs.slice();
+  // 각 스크린이 속한 영역 번호(앞쪽에서 가장 가까운 data-sec)
+  const screenArea = [];
+  {
+    let a = 0;
+    screens.forEach(s => {
+      const k = secs.indexOf(s);
+      if (k > -1) a = k;
+      else {
+        for (let j = secs.length - 1; j >= 0; j--) {
+          if (secs[j].compareDocumentPosition(s) & Node.DOCUMENT_POSITION_FOLLOWING) { a = j; break; }
+        }
+      }
+      screenArea.push(a);
+    });
+  }
   const spyLinks = $$('[data-spy]');
   const dotsBox = $('[data-dots]');
   const dots = [];
@@ -166,8 +190,9 @@ const NEWS = [
   function currentIdx() {
     const mark = window.innerHeight * 0.4;
     let idx = 0;
-    for (let i = 0; i < secs.length; i++) {
-      if (secs[i].getBoundingClientRect().top <= mark) idx = i;
+    for (let i = 0; i < screens.length; i++) {
+      if (!screens[i].getClientRects().length) continue;   // 숨겨진 스크린 건너뜀
+      if (screens[i].getBoundingClientRect().top <= mark) idx = i;
     }
     return idx;
   }
@@ -175,12 +200,14 @@ const NEWS = [
   function onScroll() {
     const y = window.pageYOffset;
     if (head) head.classList.toggle('is-solid', y > 24);
-    if (!secs.length) return;
-    const idx = currentIdx();
-    if (idx === cur) return;
-    cur = idx;
-    const s = secs[idx];
-    const nav = s.dataset.nav || '';
+    if (!screens.length || !secs.length) return;
+    const sIdx = currentIdx();
+    if (sIdx === cur) return;
+    cur = sIdx;
+    const scr = screens[sIdx];
+    const idx = screenArea[sIdx] || 0;
+    const s = secs[idx] || scr;
+    const nav = scr.dataset.nav || s.dataset.nav || '';
     spyLinks.forEach(a => {
       const on = a.dataset.spy === nav;
       a.classList.toggle('is-active', on);
@@ -188,7 +215,7 @@ const NEWS = [
     });
     dots.forEach((d, k) => d.classList.toggle('is-on', k === idx));
     if (hudCode) hudCode.textContent = 'SCENE ' + (s.dataset.code || pad2(idx + 1));
-    if (hudTitle) hudTitle.textContent = s.dataset.label || '';
+    if (hudTitle) hudTitle.textContent = scr.dataset.label || s.dataset.label || '';
     if (hud) { hud.classList.remove('flick'); void hud.offsetWidth; hud.classList.add('flick'); }
   }
   let sq = false;

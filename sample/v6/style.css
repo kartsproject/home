@@ -722,3 +722,138 @@ body.menu-open .hdr { background: transparent; color: var(--cream); box-shadow: 
   .kv__scroll i::after { animation: none; }
   .kv__slide img, .kv__slide.is-on img { transform: none; }
 }
+
+/* =========================================================
+   SCREENS — 데스크톱(≥768px)에서 한 화면(100vh) = 한 스크린 (13장)
+   휴대폰(≤767px)은 내용 높이대로 자연스럽게 흐름
+   ========================================================= */
+.scr__in { width: 100%; }
+.scr__kick { margin-bottom: 12px; font-family: var(--serif); font-style: italic; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--fc); transition: color 1.2s; }
+.mentoring .scr__kick, .method .scr__kick { color: var(--fa); }
+.ws-head { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 26px; }
+.ws-head .blk-t { margin: 0; }
+.ws-count { font-family: var(--serif); font-style: italic; font-size: 18px; }
+.blk-t--sm { font-size: clamp(19px, 1.7vw, 26px); }
+.system, .camp { margin-top: 0; }
+.recruit-f .guide { margin-top: 0; }
+.sys { --lk: 46px; }
+.sys__link { height: var(--lk); }
+.sys__fields { padding-top: var(--lk); }
+.sys__fields li::before { top: calc(-1 * var(--lk)); height: var(--lk); }
+/* 마지막 화면: 티커 · 함께하는 기관 · 바닥 */
+.ftr .ticker, .ftr .partners { margin-inline: calc(-1 * var(--g)); }
+.ftr .ticker { border-top: 1px solid var(--line-l); }
+.ftr .partners { padding: 26px 0 30px; margin-bottom: clamp(28px, 4vw, 56px); }
+
+@media (min-width: 768px) {
+  .scr { height: 100vh; height: 100svh; overflow: hidden; }
+  section.scr[id] { scroll-margin-top: 0; }
+  .sec.scr, .ftr.scr { display: flex; flex-direction: column; padding-top: calc(var(--hdr) + clamp(2px, 1vh, 12px)); padding-bottom: clamp(28px, 4vh, 56px); }
+  .scr__in { margin-block: auto; }
+  .ftr.scr { border-top: 0; }
+
+  /* S-01 · S-02 */
+  .kv.scr { min-height: 0; padding-top: clamp(88px, 14vh, 104px); }
+  .kv__name .kv__n1 { font-size: clamp(18px, min(2vw, 3.6vh), 32px); }
+  .kv__name .kv__n2 { font-size: clamp(22px, min(2.8vw, 5vh), 46px); }
+  .kv__ko { margin-top: clamp(14px, 3vh, 26px); }
+  .lu { padding: clamp(10px, 2.2vh, 18px) 0; }
+  .intro.scr { min-height: 0; }
+  .intro__in { padding-top: calc(var(--hdr) + 16px); padding-bottom: clamp(32px, 7vh, 90px); }
+  .intro__title { font-size: clamp(44px, min(7.4vw, 12vh), 128px); }
+  .intro__sub { font-size: clamp(18px, min(1.9vw, 3.4vh), 30px); }
+  .intro__text { margin-top: clamp(10px, 2vh, 18px); font-size: clamp(15px, min(1.2vw, 2.4vh), 18px); }
+  .intro__btns { margin-top: clamp(18px, 3.4vh, 30px); }
+
+  /* 공통 머리 */
+  .shead { padding-bottom: clamp(8px, 1.8vh, 18px); margin-bottom: clamp(14px, 3vh, 60px); }
+  .shead__no { font-size: clamp(60px, min(10vw, 13vh), 170px); }
+  .shead__ko { font-size: clamp(28px, min(4.2vw, 6.6vh), 66px); }
+  .subhd { margin-bottom: clamp(14px, 3vh, 48px); padding-bottom: clamp(8px, 1.4vh, 14px); }
+  .subhd__en { font-size: clamp(32px, min(3.6vw, 6.4vh), 56px); }
+  .subhd__ko { font-size: clamp(26px, min(3.4vw, 6vh), 52px); }
+  .blk-t { margin-bottom: clamp(10px, 2.2vh, 26px); font-size: clamp(19px, min(2vw, 3.4vh), 30px); }
+  .blk-t--sm { font-size: clamp(17px, min(1.7vw, 3vh), 26px); }
+  .ws-head { margin-bottom: clamp(6px, 1.4vh, 20px); }
+
+  /* 추진목표 */
+  .goal__stmt { font-size: clamp(19px, min(2.8vw, 4vh), 44px); line-height: 1.45; }
+  .stairs { margin-top: clamp(14px, 3.2vh, 70px); }
+  .stair { padding: clamp(14px, 2.4vh, 22px) 22px clamp(14px, 2.8vh, 26px); }
+  .stair:nth-child(1) { --h: 25vh; }
+  .stair:nth-child(2) { --h: 31vh; }
+  .stair:nth-child(3) { --h: 36vh; }
+  .stair__no { font-size: clamp(40px, min(5.4vw, 8vh), 92px); }
+  .stair__t { margin-top: clamp(8px, 1.6vh, 18px); font-size: clamp(24px, min(2.8vw, 4.6vh), 44px); }
+  .stair p { margin-top: clamp(4px, 1vh, 10px); font-size: clamp(14px, 2.1vh, 17px); }
+  .stair--hi::after { height: clamp(30px, 5vh, 46px); }
+
+  /* 추진체계 — 사진은 화면 높이의 30% 안팎 */
+  .sys { --lk: clamp(14px, 3vh, 46px); }
+  .sys__node { padding: clamp(6px, 1.2vh, 14px) 34px; }
+  .sys__node b { font-size: clamp(16px, 2.6vh, 23px); line-height: 1.4; }
+  .sys__fields { max-width: 1100px; }
+  .sys__fields li { gap: clamp(6px, 1.4vh, 12px); }
+  .sys__fields .duo { width: auto; height: 30vh; max-width: 100%; aspect-ratio: 3 / 4; }
+  .sys__fields b { font-size: clamp(16px, 2.4vh, 22px); }
+
+  /* 추진방법 */
+  .step { padding: clamp(14px, 2.6vh, 22px) 20px; }
+  .step__no { font-size: clamp(40px, min(4.4vw, 8vh), 70px); }
+  .step__t { margin-top: clamp(8px, 1.6vh, 14px); }
+  .step__d { font-size: clamp(13.5px, 2vh, 15px); }
+  .step .tags { padding-top: clamp(10px, 2vh, 18px); }
+
+  /* 선발개요 */
+  .ysel select { height: clamp(44px, 6.4vh, 54px); }
+  .shead__side .btn { height: clamp(44px, 6.4vh, 54px); }
+  .overview { padding: clamp(18px, 3vh, 44px) clamp(24px, 3vw, 44px); }
+  .ov__row { padding: clamp(7px, 1.5vh, 16px) 0; }
+  .ov dt { font-size: clamp(15px, 2.3vh, 17px); }
+  .ov dd { font-size: clamp(14.5px, 2.2vh, 16px); }
+  .tbd { padding: clamp(32px, 9vh, 100px) 24px; }
+
+  /* 분야별 모집 요강 — PC 3장 보임 */
+  .guide__head { margin-bottom: clamp(10px, 2vh, 22px); }
+  .sctl button { width: clamp(42px, 6.4vh, 50px); height: clamp(42px, 6.4vh, 50px); }
+  .gcard { flex: 0 0 calc((100% - 36px) / 3); padding: 20px clamp(20px, 2.2vw, 34px) clamp(18px, 2.8vh, 40px); }
+  .gcard__t { margin-top: clamp(10px, 2.4vh, 22px); font-size: clamp(30px, min(3.8vw, 6vh), 60px); padding-right: clamp(48px, 4.4vw, 76px); }
+  .gcard__dl { margin-top: clamp(10px, 2.2vh, 28px); grid-template-columns: minmax(0, 1fr); gap: clamp(6px, 1.2vh, 18px); }
+  .gcard__dl > div { padding-top: clamp(6px, 1.2vh, 12px); }
+  .gcard__dl dd { margin-top: 3px; font-size: clamp(14.5px, 2.2vh, 16px); }
+  .gcard__arch { top: 44px; width: clamp(40px, 3.6vw, 64px); height: clamp(54px, 4.9vw, 86px); }
+
+  /* 분야별 워크숍 */
+  .prow { padding: clamp(8px, 1.8vh, 40px) 0; }
+  .pcard .duo { aspect-ratio: auto; height: clamp(100px, 18vh, 260px); }
+  .programs--2 .pcard .duo { height: clamp(110px, 23vh, 300px); }
+  .pcard p { margin-top: clamp(4px, 1vh, 10px); font-size: clamp(13.5px, 2vh, 14.5px); }
+
+  /* 멘토링 · 캠프 */
+  .hcards--3 .hcard { aspect-ratio: auto; height: clamp(220px, 56vh, 560px); }
+  .hcards--4 .hcard { aspect-ratio: auto; height: clamp(200px, 52vh, 520px); }
+
+  /* 소식 */
+  .ncard { min-height: clamp(220px, 40vh, 320px); }
+  .sctl--end { margin-top: clamp(8px, 1.6vh, 20px); }
+
+  /* 함께하는 기관 + 바닥 */
+  .ticker { padding: clamp(10px, 2vh, 18px) 0; }
+  .ftr .partners { padding: clamp(14px, 3vh, 30px) 0 clamp(16px, 3.4vh, 34px); margin-bottom: clamp(16px, 4vh, 56px); }
+  .partners__mq { padding: clamp(10px, 2vh, 18px) 0; }
+  .ftr__poster { width: clamp(100px, min(11vw, 17vh), 168px); }
+  .ftr__bottom { margin-top: clamp(16px, 4vh, 60px); }
+}
+
+/* 높이가 낮은 화면 보정 */
+@media (min-width: 768px) and (max-height: 760px) {
+  .sec.scr, .ftr.scr { padding-bottom: 26px; }
+  .tags li { padding: 2px 9px; font-size: 12px; }
+  .pcard .duo { height: 17vh; }
+  .programs--2 .pcard .duo { height: 22vh; }
+  .hcards--3 .hcard { height: 52vh; }
+  .hcards--4 .hcard { height: 48vh; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .prow { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+}@media (min-width: 768px) { #system.scr, #camp.scr { scroll-margin-top: 0; } }

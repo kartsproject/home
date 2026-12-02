@@ -1,7 +1,8 @@
 /* =====================================================================
    K예술영재 프로젝트 — 시안 8 · THE EXHIBITION
    화이트 큐브 전시관 · 화면구성 콘티 S-01 ~ S-08
-   - S-01 : CSS-3D 복도 (끝벽 작품이 4분야로 교체, 스크롤 시 걸어 들어감)
+   - S-01 : CSS-3D 복도 (끝벽 작품이 4분야로 교체, 로드·화면 진입 시 시간 기반으로 걸어 들어감)
+   - 데스크톱: 13장 한 화면(data-screen) 단위 — 파일 끝 SCREENS 참고
    - S-02 ~ S-08 : 읽기 좋은 세로 전시 안내 레이아웃
    - 평면도(floor plan) = 오른쪽 영역 내비게이션 (PC)
    ===================================================================== */
@@ -595,6 +596,132 @@ html:not(.js) .cor-art img:first-child { opacity: 1; }
 .foot .sns a { background: transparent; border-color: rgba(255, 255, 255, .2); color: #fff; }
 .foot .sns a:hover { background: #fff; color: var(--ink); }
 .foot__copy { margin-top: 36px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .14); font-size: 11px; color: #8e8a82; }
+
+/* 마지막 화면: 함께하는 기관(어두운 바닥 위) + 크게 마무리 */
+.foot .orgs, .foot__en { max-width: var(--max); margin-left: auto; margin-right: auto; }
+.foot .orgs { margin-top: 0; margin-bottom: clamp(40px, 7vw, 80px); }
+.foot .orgs__h { color: #8e8a82; }
+.foot .orgs__view { border-top-color: rgba(255, 255, 255, .55); border-bottom-color: rgba(255, 255, 255, .14); }
+.foot .orgs__track li { color: #d8d5ce; }
+.foot .orgs__track li:hover { color: #fff; }
+.foot__en { margin-bottom: clamp(28px, 5vw, 56px); font-style: italic; font-weight: 300; font-size: clamp(28px, 5vw, 72px); letter-spacing: -.035em; line-height: 1.05; color: #fff; }
+
+@media (max-width: 767px) {
+  .room--cont { border-top: 0; padding-top: clamp(24px, 8vw, 48px); }
+}
+
+/* =====================================================================
+   SCREENS — 데스크톱(≥768px): 13장의 한 화면(100vh) 단위
+   휠 한 번 = 한 스크린 (../shared/section-scroll.js 가 [data-screen] 사용)
+   ===================================================================== */
+@media (min-width: 768px) {
+  [data-screen] { height: 100vh; height: 100svh; min-height: 0; overflow: hidden; }
+  .room[data-screen] {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: calc(var(--head) + clamp(14px, 3.2vh, 40px)) var(--g) clamp(14px, 3.2vh, 40px);
+  }
+  .room[data-screen] > * { width: 100%; flex: none; }
+  .room--intro[data-screen] { align-items: center; }
+
+  /* 공통 머리 */
+  .room-head { margin-bottom: clamp(16px, 4vh, 60px); }
+  .rh-no { font-size: clamp(54px, min(9vw, 14vh), 156px); }
+  .rh-title { font-size: clamp(32px, min(5vw, 8vh), 76px); }
+  .room-head--sm .rh-title { font-size: clamp(30px, min(4.4vw, 7vh), 62px); }
+  .block-h { gap: 6px; font-size: clamp(21px, 3.4vh, 34px); margin-bottom: clamp(12px, 2.6vh, 40px); }
+  .block-h--cont { font-size: clamp(18px, 2.6vh, 26px); }
+
+  /* 3 · 추진목표 */
+  .goal { max-width: 40em; font-size: clamp(17px, 3.2vh, 32px); line-height: 1.5; }
+  .plinths { margin-top: clamp(16px, 4vh, 64px); }
+  .pl-obj { padding: clamp(14px, 2.4vh, 34px) clamp(18px, 2vw, 34px); }
+  .plinth:nth-child(1) .pl-obj { min-height: 20vh; }
+  .plinth:nth-child(2) .pl-obj { min-height: 25vh; }
+  .plinth:nth-child(3) .pl-obj { min-height: 30vh; }
+  .pl-obj b { margin-top: 6px; font-size: clamp(32px, 6vh, 70px); }
+  .pl-obj p { padding-top: 10px; font-size: clamp(14px, 2.1vh, 18px); line-height: 1.55; }
+  .plinth::after { height: clamp(8px, 1.4vh, 14px); }
+
+  /* 4 · 추진체계 (사진 ≈ 화면 높이 28%) */
+  .org__node { gap: 4px; padding: clamp(8px, 1.6vh, 16px) 28px; }
+  .org__line { height: clamp(14px, 3.6vh, 44px); }
+  .org__fields { --fg: clamp(14px, 3.6vh, 34px); padding-top: var(--fg); }
+  .org__fields li::before { top: calc(var(--fg) * -1); height: var(--fg); }
+  .org__fields .frame img { aspect-ratio: auto; height: 28vh; }
+  .org__fields b { margin-top: clamp(6px, 1.4vh, 14px); }
+
+  /* 5 · 추진방법 */
+  .step { padding: clamp(14px, 2.6vh, 28px) clamp(14px, 1.4vw, 24px) clamp(14px, 2.4vh, 26px); }
+  .step h3 { margin-top: 6px; font-size: clamp(17px, 2.6vh, 24px); }
+  .step p { margin-top: 6px; font-size: clamp(13.5px, 2vh, 16px); line-height: 1.55; }
+  .step ul { margin-top: clamp(8px, 1.8vh, 18px); padding-top: clamp(8px, 1.4vh, 14px); gap: 4px; }
+  .step li { font-size: clamp(12.5px, 1.8vh, 15px); }
+
+  /* 6 · 선발개요 */
+  .overview > div { padding: clamp(8px, 1.9vh, 20px) 22px; }
+  .overview dt { font-size: clamp(15px, 2.3vh, 18px); }
+  .overview dd { font-size: clamp(15px, 2.3vh, 19px); }
+  .pending { padding: clamp(36px, 9vh, 110px) 20px; }
+
+  /* 7 · 분야별 모집 요강 — PC 3장 보임 */
+  .rcard { flex-basis: calc((100% - 2 * clamp(14px, 1.6vw, 24px)) / 3); padding: clamp(18px, 3.2vh, 40px) clamp(18px, 1.8vw, 32px); border-top-width: 6px; }
+  .rcard__h { font-size: clamp(24px, 4.4vh, 44px); padding-bottom: clamp(10px, 1.8vh, 18px); }
+  .rcard dl { grid-template-columns: 1fr; gap: clamp(10px, 2vh, 20px); margin-top: clamp(12px, 2.2vh, 22px); }
+  .rcard dt { margin-bottom: 3px; }
+  .rcard dd { font-size: clamp(15px, 2.3vh, 19px); line-height: 1.45; }
+  .slider__track, .carousel__track { padding: 10px 2px clamp(14px, 2.6vh, 24px); }
+  .slider__ctrl { margin-top: 4px; }
+
+  /* 8 · 9 · 분야별 워크숍 */
+  .room--works .room-head { margin-bottom: clamp(12px, 2.6vh, 40px); }
+  .gallery-room { grid-template-columns: minmax(120px, 190px) minmax(0, 1fr); gap: clamp(16px, 2.4vw, 40px); padding: clamp(8px, 1.9vh, 28px) 0; }
+  .gr-wall { min-height: 0; padding: 14px 16px 16px; }
+  .work .frame img { aspect-ratio: auto; height: clamp(84px, 15vh, 200px); }
+  #programs-2 .work .frame img { height: clamp(96px, 19vh, 250px); }
+  .label { margin-top: clamp(6px, 1.2vh, 12px); font-size: clamp(13px, 1.9vh, 16px); }
+
+  /* 10 · 11 · 심화 멘토링 / 겨울캠프 */
+  .tag, .tags--4 .tag { aspect-ratio: auto; }
+  .tags--3 .tag { height: clamp(220px, 58vh, 640px); }
+  .tags--4 .tag { height: clamp(200px, 54vh, 600px); }
+  .tag b { font-size: clamp(14px, 2.4vh, 20px); }
+
+  /* 12 · 소식 */
+  .room--news .room-head { margin-bottom: clamp(18px, 5vh, 72px); }
+  .ncard { min-height: clamp(220px, 40vh, 360px); padding: clamp(14px, 2.6vh, 24px) 20px clamp(12px, 2.2vh, 20px); }
+  .ncard__title { margin-top: clamp(10px, 2vh, 16px); }
+
+  /* 13 · 함께하는 기관 + 바닥 */
+  .foot[data-screen] {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: calc(var(--head) + clamp(16px, 4vh, 48px)) var(--g) clamp(16px, 3.4vh, 36px);
+  }
+  .foot[data-screen] > * { width: 100%; flex: none; }
+  .foot .orgs { margin-bottom: clamp(28px, 8vh, 110px); }
+  .foot__en { font-size: clamp(30px, min(4.6vw, 9vh), 104px); margin-bottom: clamp(20px, 6vh, 72px); }
+  .foot__name { font-size: clamp(22px, 4vh, 40px); }
+  .foot__copy { margin-top: clamp(16px, 4vh, 40px); }
+}
+
+/* 높이가 낮은 화면 보정 */
+@media (min-width: 768px) and (max-height: 760px) {
+  .room[data-screen] { padding-top: calc(var(--head) + 12px); padding-bottom: 12px; }
+  .room-head, .room--works .room-head, .room--news .room-head { margin-bottom: 12px; }
+  .rh-no { font-size: clamp(48px, 12vh, 90px); }
+  .rh-title { font-size: clamp(30px, 7vh, 54px); }
+  .block-h { margin-bottom: 10px; }
+  .goal { font-size: clamp(16px, 3vh, 22px); }
+  .plinth:nth-child(3) .pl-obj { min-height: 28vh; }
+  .org__fields .frame img { height: 26vh; }
+  .work .frame img { height: 14vh; }
+  #programs-2 .work .frame img { height: 18vh; }
+  .gallery-room { padding: 8px 0; }
+  .tags--3 .tag { height: 55vh; }
+  .tags--4 .tag { height: 51vh; }
+  .ncard { min-height: 38vh; }
+  .foot .orgs { margin-bottom: 4vh; }
+  .foot__en { margin-bottom: 4vh; }
+}
 
 /* =====================================================================
    REDUCED MOTION

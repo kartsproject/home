@@ -12,15 +12,23 @@ const KS = (window.KSTAR = window.KSTAR || { scene: 'hero', progress: 0, sfocus:
 // recruit / programs: field index (KS.ffocus, set by main.js) → constellation state
 const FIELD_ORDER = ['music', 'dance', 'trad', 'art'];
 // section data-scene (main.js → KS.scene) → constellation state; unknown names fall back to 'logo'
+// 13 screens (data-screen) — sub-screens share the constellation of their area
 const SCENE_STATE = {
   intro: 'gallery',     // loose halo — keeps the video band readable
   about: 'about',       // 발굴·육성·확산 three orbits
+  system: 'fields',     // 추진체계 → four fields diamond
   method: 'journey',    // the path (5 steps)
-  recruit: 'fields',    // four fields diamond (until a card is focused)
+  recruit: 'fields',    // four fields diamond
+  'recruit-fields': 'fields', // (until a card is focused)
   programs: 'fields',
+  'programs-2': 'fields',
   mentoring: 'mentor',  // binary star
-  news: 'join'          // everything condenses into one bright star
+  camp: 'mentor',
+  news: 'join',         // everything condenses into one bright star
+  footer: 'join'
 };
+// screens whose field cards / rows focus a single field constellation (KS.ffocus)
+const FIELD_SCENES = ['recruit-fields', 'programs', 'programs-2'];
 
 /* ---------- small helpers ---------- */
 const hex = (h) => { const n = parseInt(h.slice(1), 16); return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255]; };
@@ -676,7 +684,7 @@ function init() {
     // choose state
     let name = KS.scene || 'hero';
     if (name === 'hero') name = (reduce || now - t0 > 2.4) ? 'logo' : 'galaxy';
-    else if ((name === 'recruit' || name === 'programs') && KS.ffocus >= 0) name = FIELD_ORDER[KS.ffocus] || 'fields';
+    else if (FIELD_SCENES.indexOf(name) > -1 && KS.ffocus >= 0) name = FIELD_ORDER[KS.ffocus] || 'fields';
     else name = SCENE_STATE[name] || name;
     const st = states[name] || states.logo;
     if (st !== active) { active = st; activeSince = now; }

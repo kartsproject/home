@@ -29,10 +29,12 @@
   // 섹션 목록(문서 기준 top·bottom). 고정(pin)된 요소는 pin-spacer 기준으로 계산
   function sections() {
     var y = window.scrollY || window.pageYOffset, seen = [], out = [];
-    IDS.forEach(function (id) {
-      var el = document.getElementById(id);
+    // 한 화면 단위(data-screen)가 있으면 그것을 기준으로, 없으면 섹션 id 기준
+    var screens = Array.prototype.slice.call(document.querySelectorAll('[data-screen]'));
+    var items = screens.length ? screens : IDS.map(function (id) { return document.getElementById(id); });
+    items.forEach(function (el) {
       if (!el) return;
-      var box = el.tagName === 'SECTION' ? el : (el.closest('section') || el);
+      var box = (screens.length || el.tagName === 'SECTION') ? el : (el.closest('section') || el);
       var spacer = box.closest('.pin-spacer');
       if (spacer) box = spacer;
       if (seen.indexOf(box) > -1) return;
@@ -147,8 +149,8 @@
     var t = e.target, tag = t && t.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
     var dir = 0;
-    if (e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey)) dir = 1;
-    else if (e.key === 'PageUp' || (e.key === ' ' && e.shiftKey)) dir = -1;
+    if (e.key === 'PageDown' || e.key === 'ArrowDown' || (e.key === ' ' && !e.shiftKey)) dir = 1;
+    else if (e.key === 'PageUp' || e.key === 'ArrowUp' || (e.key === ' ' && e.shiftKey)) dir = -1;
     if (!dir || scrollLocked()) return;
     if (tag === 'BUTTON' && e.key === ' ') return;
     if (busy) { e.preventDefault(); return; }

@@ -284,19 +284,28 @@ const NEWS = [
     var p = el.parentElement;
     return (p && p.classList.contains('pin-spacer')) ? p : el;
   }
+  // 스크린(data-screen) 단위로 현재 위치를 찾고, 하위 스크린은 바로 앞 영역(data-dot)의 점을 켬
+  var screens = $$('[data-screen]');
+  if (!screens.length) screens = secs.slice();
+  var screenDot = [], dotCount = -1;
+  screens.forEach(function (s) {
+    if (s.hasAttribute('data-dot')) dotCount++;
+    screenDot.push(Math.max(dotCount, 0));
+  });
   var lastIdx = -1;
   function onScroll() {
     var mid = window.innerHeight * 0.4, idx = 0;
-    for (var i = 0; i < secs.length; i++) {
-      if (box(secs[i]).getBoundingClientRect().top <= mid) idx = i;
+    for (var i = 0; i < screens.length; i++) {
+      if (box(screens[i]).getBoundingClientRect().top <= mid) idx = i;
     }
-    if (secs.length && idx !== lastIdx) {
+    if (screens.length && idx !== lastIdx) {
       lastIdx = idx;
+      var di = screenDot[idx];
       dots.forEach(function (d, k) {
-        d.classList.toggle('is-on', k === idx);
-        if (k === idx) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+        d.classList.toggle('is-on', k === di);
+        if (k === di) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
       });
-      var g = secs[idx].getAttribute('data-group');
+      var g = screens[idx].getAttribute('data-group');
       navItems.forEach(function (li) { li.classList.toggle('is-on', !!g && li.getAttribute('data-spy') === g); });
     }
     if (hd) {
@@ -338,7 +347,7 @@ const NEWS = [
 
   function targetY(el) {
     if (el.id === 'top') return 0;
-    var isSec = el.classList.contains('ch');
+    var isSec = el.classList.contains('ch') || el.hasAttribute('data-screen');
     var off = isSec ? 0 : (hd ? hd.offsetHeight : 64) + 16;
     return Math.max(0, box(el).getBoundingClientRect().top + window.pageYOffset - off);
   }
@@ -517,7 +526,7 @@ const NEWS = [
   /* ---------- 10. S-05 모집 연도 선택 ---------- */
   var yearSel = $('[data-year-select]');
   var fileBtn = $('[data-recruit-file]'), fileLabel = $('[data-recruit-label]');
-  var panes = $$('[data-year-pane]'), tba = $('[data-year-empty]');
+  var panes = $$('[data-year-pane]'), tbas = $$('[data-year-empty]');
   function setYear(y) {
     var f = CONFIG.recruitFiles ? CONFIG.recruitFiles[y] : '';
     if (fileBtn) {
@@ -529,7 +538,7 @@ const NEWS = [
       var on = p.getAttribute('data-year-pane') === String(y);
       p.hidden = !on; if (on) found = true;
     });
-    if (tba) { tba.hidden = found; tba.textContent = y + '년 모집요강 추후 공지'; }
+    tbas.forEach(function (tba) { tba.hidden = found; tba.textContent = y + '년 모집요강 추후 공지'; });
     updateSliders();
     refresh();
   }
@@ -685,60 +694,21 @@ const NEWS = [
     // 추진체계 점선이 그어짐
     var sys = $('.sys');
     if (sys) gsap.from($$('.sys__dash, .sys__stem', sys), { scale: 0, transformOrigin: '0 0', duration: .9, ease: 'expo.out', stagger: .15, scrollTrigger: { trigger: sys, start: 'top 80%' } });
-    // 큰 배경 숫자 시차 (세로 영역)
+    // 큰 배경 숫자: 스크린 진입 시 한 번 스며듦(시간 기반, 스크럽 없음)
     $$('.chead__bg').forEach(function (el) {
-      if (CA && el.closest('.hs__track')) return;
-      gsap.fromTo(el, { yPercent: -10 }, {
-        yPercent: 14, ease: 'none',
-        scrollTrigger: { trigger: el.parentNode, start: 'top bottom', end: 'bottom top', scrub: true }
+      gsap.fromTo(el, { yPercent: -10, opacity: 0 }, {
+        yPercent: 0, opacity: .05, duration: 1.6, ease: 'power3.out',
+        scrollTrigger: { trigger: el.parentNode, start: 'top 75%', once: true }
       });
     });
   }
 
-  // ---- S-06 분야별 워크숍: 데스크톱에서 가로 두루마리 ----
-  function buildH() {
-    var sec = $('.hs'), track = $('.hs__track'), fill = $('.rod__fill');
-    if (!sec || !track) { reveals(null); return; }
-    var dist = function () { return Math.max(0, track.scrollWidth - window.innerWidth); };
-    hTween = gsap.to(track, {
-      x: function () { return -dist(); },
-      ease: 'none',
-      scrollTrigger: {
-        trigger: sec, start: 'top top',
-        end: function () { return '+=' + dist(); },
-        pin: true, scrub: lenis ? true : .6,
-        invalidateOnRefresh: true, anticipatePin: 1,
-        onUpdate: function (self) { if (fill) fill.style.transform = 'scaleX(' + self.progress.toFixed(4) + ')'; }
-      }
-    });
-    var CA = hTween;
-    reveals(CA);
-    var bg = $('.chead__bg', track);
-    if (bg) gsap.fromTo(bg, { xPercent: -18 }, {
-      xPercent: 22, ease: 'none',
-      scrollTrigger: { trigger: bg.parentNode, containerAnimation: CA, start: 'left right', end: 'right left', scrub: true }
-    });
-    $$('.pf__name b', track).forEach(function (el) {
-      gsap.fromTo(el, { y: -24 }, {
-        y: 24, ease: 'none',
-        scrollTrigger: { trigger: el.closest('.pf'), containerAnimation: CA, start: 'left right', end: 'right left', scrub: true }
-      });
-    });
-  }
-
-  var mm = gsap.matchMedia();
-  mm.add({
-    isH: '(min-width: 1024px) and (min-height: 560px)',
-    isV: '(max-width: 1023.98px), (max-height: 559.98px)'
-  }, function (ctx) {
-    if (ctx.conditions.isH) { html.classList.add('h-mode'); buildH(); }
-    else { hTween = null; reveals(null); }
-    requestAnimationFrame(function () {
-      ScrollTrigger.refresh();
-      if (heroInk) heroInk.remeasure();
-      onScroll();
-    });
-    return function () { html.classList.remove('h-mode'); hTween = null; };
+  // 한 화면 스크린 구성: 가로 두루마리 고정(pin)·스크럽을 없애고 모든 등장 연출은 스크린 진입 시 재생
+  reveals(null);
+  requestAnimationFrame(function () {
+    ScrollTrigger.refresh();
+    if (heroInk) heroInk.remeasure();
+    onScroll();
   });
 
   ScrollTrigger.addEventListener('refresh', function () { updateSliders(); onScroll(); });

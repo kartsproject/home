@@ -50,7 +50,7 @@
       <li class="gnb__item"><a href="#recruit" data-nav="recruit">모집 및 선발</a>
         <ul class="gnb__sub">
           <li><a href="#recruit">선발개요</a></li>
-          <li><a href="#recruit">모집요강</a></li>
+          <li><a href="#recruit-fields">모집요강</a></li>
         </ul>
       </li>
       <li class="gnb__item"><a href="#programs" data-nav="programs">프로그램</a>
@@ -92,7 +92,7 @@
         <a class="fm-col__t" href="#recruit">모집 및 선발</a>
         <ul>
           <li><a href="#recruit">선발개요</a></li>
-          <li><a href="#recruit">모집요강</a></li>
+          <li><a href="#recruit-fields">모집요강</a></li>
         </ul>
       </div>
       <div class="fm-col">
@@ -138,7 +138,7 @@
 <main>
 
 <!-- ============ S-01 표지 ============ -->
-<section class="hero" id="top" data-scene="hero">
+<section class="hero scr" id="top" data-scene="hero" data-screen>
   <figure class="porthole" aria-hidden="true">
     <span class="porthole__ring"></span>
     <span class="porthole__img" data-hero-slides>
@@ -171,7 +171,7 @@
 </section>
 
 <!-- ============ S-02 프로젝트 소개 · 홍보영상 ============ -->
-<section class="intro" id="intro" data-scene="intro">
+<section class="intro scr" id="intro" data-scene="intro" data-screen>
   <div class="intro__media" data-intro-media aria-hidden="true">
     <img class="intro__poster" src="../shared/img/hero-music.jpg" alt="" loading="lazy" decoding="async">
   </div>
@@ -190,9 +190,9 @@
   </div>
 </section>
 
-<!-- ============ S-03 01 사업소개 ============ -->
-<section class="panel about" id="about" data-scene="about">
-  <div class="wrap">
+<!-- ============ S-03 01 사업소개 · 추진목표 ============ -->
+<section class="panel about scr" id="about" data-scene="about" data-screen>
+  <div class="wrap" data-fit>
     <header class="shead rv">
       <span class="shead__no">01</span>
       <div class="shead__txt"><p class="shead__en">About</p><h2 class="shead__ko">사업소개</h2></div>
@@ -207,28 +207,32 @@
         <li class="stair stair--hi glass rv" style="--d:.2s"><span class="stair__no">03</span><h4 class="stair__t">확산</h4><p>교육기회 확대 및 데이터 기반 성과관리로 정책 수립 기여</p></li>
       </ol>
     </div>
+  </div>
+</section>
 
-    <div class="system" id="system">
-      <h3 class="blk-t rv">추진체계</h3>
-      <div class="sys">
-        <p class="sys__node rv"><small>주최</small><b>문화체육관광부</b></p>
-        <span class="sys__link" aria-hidden="true"></span>
-        <p class="sys__node sys__node--main rv"><small>주관</small><b>KRIGA 한국예술영재교육연구원</b></p>
-        <span class="sys__link" aria-hidden="true"></span>
-        <ul class="sys__fields">
-          <li class="rv" style="--d:0s;--c:var(--music)"><span class="ph"><img src="../shared/img/hero-music.jpg" alt="음악 분야" loading="lazy"></span><b>음악</b></li>
-          <li class="rv" style="--d:.08s;--c:var(--dance)"><span class="ph"><img src="../shared/img/hero-dance.jpg" alt="무용 분야" loading="lazy"></span><b>무용</b></li>
-          <li class="rv" style="--d:.16s;--c:var(--trad)"><span class="ph"><img src="../shared/img/hero-trad.jpg" alt="전통예술 분야" loading="lazy"></span><b>전통예술</b></li>
-          <li class="rv" style="--d:.24s;--c:var(--art)"><span class="ph"><img src="../shared/img/hero-art.jpg" alt="미술 분야" loading="lazy"></span><b>미술</b></li>
-        </ul>
-      </div>
+<!-- ============ 추진체계 ============ -->
+<section class="panel system scr" id="system" data-scene="system" data-screen>
+  <div class="wrap" data-fit>
+    <p class="scr__kick rv">01 · About</p>
+    <h3 class="blk-t rv">추진체계</h3>
+    <div class="sys">
+      <p class="sys__node rv"><small>주최</small><b>문화체육관광부</b></p>
+      <span class="sys__link" aria-hidden="true"></span>
+      <p class="sys__node sys__node--main rv"><small>주관</small><b>KRIGA 한국예술영재교육연구원</b></p>
+      <span class="sys__link" aria-hidden="true"></span>
+      <ul class="sys__fields">
+        <li class="rv" style="--d:0s;--c:var(--music)"><span class="ph"><img src="../shared/img/hero-music.jpg" alt="음악 분야" loading="lazy"></span><b>음악</b></li>
+        <li class="rv" style="--d:.08s;--c:var(--dance)"><span class="ph"><img src="../shared/img/hero-dance.jpg" alt="무용 분야" loading="lazy"></span><b>무용</b></li>
+        <li class="rv" style="--d:.16s;--c:var(--trad)"><span class="ph"><img src="../shared/img/hero-trad.jpg" alt="전통예술 분야" loading="lazy"></span><b>전통예술</b></li>
+        <li class="rv" style="--d:.24s;--c:var(--art)"><span class="ph"><img src="../shared/img/hero-art.jpg" alt="미술 분야" loading="lazy"></span><b>미술</b></li>
+      </ul>
     </div>
   </div>
 </section>
 
 <!-- ============ S-04 추진방법 ============ -->
-<section class="panel method" id="method" data-scene="method">
-  <div class="wrap">
+<section class="panel method scr" id="method" data-scene="method" data-screen>
+  <div class="wrap" data-fit>
     <header class="shead shead--sub rv"><p class="shead__en">Method</p><h2 class="shead__ko">추진방법</h2></header>
     <ol class="steps">
       <li class="step glass rv" style="--d:0s"><span class="step__no">01</span><h3 class="step__t">참가자 모집</h3><p class="step__d">전국 공개 모집으로 잠재력 있는 예술영재를 찾습니다</p><ul class="tags"><li>모집공고</li><li>1차 서류심사</li><li>2차 동영상심사</li></ul></li>
@@ -240,9 +244,9 @@
   </div>
 </section>
 
-<!-- ============ S-05 02 모집 및 선발 ============ -->
-<section class="panel recruit" id="recruit" data-scene="recruit">
-  <div class="wrap">
+<!-- ============ S-05 02 모집 및 선발 · 선발개요 ============ -->
+<section class="panel recruit scr" id="recruit" data-scene="recruit" data-screen>
+  <div class="wrap" data-fit>
     <header class="shead rv">
       <span class="shead__no">02</span>
       <div class="shead__txt"><p class="shead__en">Recruit</p><h2 class="shead__ko">모집 및 선발</h2></div>
@@ -268,8 +272,17 @@
           <div class="ov__row"><dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v6a2.5 2.5 0 0 1-2.5 2.5H11l-4 4v-4A2.5 2.5 0 0 1 5 12.5z"/></svg>문의</dt><dd><a href="#" data-mail class="ov__mail">K예술영재 프로젝트 사무국</a> <span class="ov__addr" data-mail-text></span></dd></div>
         </dl>
       </div>
+    </div>
+    <p class="tbd glass" data-year-tbd hidden>2027년 모집요강 추후 공지</p>
+  </div>
+</section>
 
-      <div class="guide" data-slider="guide">
+<!-- ============ 분야별 모집 요강 ============ -->
+<section class="panel recruit-f scr" id="recruit-fields" data-scene="recruit-fields" data-screen>
+  <div class="wrap" data-fit>
+    <p class="scr__kick rv">02 · Recruit</p>
+    <div data-year-panel>
+      <div class="guide rv" data-slider="guide">
         <div class="guide__head">
           <h3 class="blk-t">분야별 모집 요강</h3>
           <div class="sctl">
@@ -323,19 +336,18 @@
         <div class="sbar" aria-hidden="true"><i data-bar></i></div>
       </div>
     </div>
-
     <p class="tbd glass" data-year-tbd hidden>2027년 모집요강 추후 공지</p>
   </div>
 </section>
 
-<!-- ============ S-06 03 프로그램 — 분야별 워크숍 ============ -->
-<section class="panel programs" id="programs" data-scene="programs">
-  <div class="wrap">
+<!-- ============ S-06 03 프로그램 — 분야별 워크숍 ① 음악 · 무용 ============ -->
+<section class="panel programs scr" id="programs" data-scene="programs" data-screen>
+  <div class="wrap" data-fit>
     <header class="shead rv">
       <span class="shead__no">03</span>
       <div class="shead__txt"><p class="shead__en">Programs</p><h2 class="shead__ko">프로그램</h2></div>
     </header>
-    <h3 class="blk-t rv">분야별 워크숍</h3>
+    <div class="ws-head rv"><h3 class="blk-t">분야별 워크숍</h3><span class="ws-count" aria-hidden="true">1 / 2</span></div>
 
     <div class="prow" style="--c:var(--music)">
       <p class="prow__name rv"><b>음악</b><em>Music</em></p>
@@ -354,6 +366,14 @@
         <li class="pcard rv" style="--d:.18s"><span class="ph"><img src="../shared/img/dance-4.jpg" alt="무용 피지컬 트레이닝" loading="lazy"></span><p>피지컬 트레이닝</p></li>
       </ul>
     </div>
+  </div>
+</section>
+
+<!-- ============ 분야별 워크숍 ② 전통예술 · 미술 ============ -->
+<section class="panel programs programs--2 scr" id="programs-2" data-scene="programs-2" data-screen>
+  <div class="wrap" data-fit>
+    <p class="scr__kick rv">03 · Programs</p>
+    <div class="ws-head rv"><h3 class="blk-t blk-t--sm">분야별 워크숍</h3><span class="ws-count" aria-hidden="true">2 / 2</span></div>
     <div class="prow" style="--c:var(--trad)">
       <p class="prow__name rv"><b>전통예술</b><em>Traditional Arts</em></p>
       <ul class="prow__cards">
@@ -377,32 +397,34 @@
   </div>
 </section>
 
-<!-- ============ S-07 심화 멘토링 · 겨울캠프 ============ -->
-<section class="panel mentoring" id="mentoring" data-scene="mentoring">
-  <div class="wrap">
-    <div class="blk">
-      <header class="shead shead--sub rv"><p class="shead__en">Mentoring</p><h2 class="shead__ko">심화 멘토링</h2></header>
-      <ul class="hcards hcards--3">
-        <li class="hcard rv" style="--d:0s"><img src="../shared/img/mentor-1.jpg" alt="전공실기 1:1 심화 멘토링" loading="lazy"><p class="hcard__t">#전공실기 1:1 심화</p></li>
-        <li class="hcard rv" style="--d:.08s"><img src="../shared/img/music-4.jpg" alt="공연·창작 활동" loading="lazy"><p class="hcard__t">#공연·창작 활동</p></li>
-        <li class="hcard rv" style="--d:.16s"><img src="../shared/img/trad-6.jpg" alt="크로스오버 프로젝트" loading="lazy"><p class="hcard__t">#크로스오버 프로젝트</p></li>
-      </ul>
-    </div>
-    <div class="blk camp" id="camp">
-      <header class="shead shead--sub rv"><p class="shead__en">Winter Camp</p><h2 class="shead__ko">겨울캠프</h2></header>
-      <ul class="hcards hcards--4">
-        <li class="hcard rv" style="--d:0s"><img src="../shared/img/camp-1.jpg" alt="정상급 아티스트 마스터클래스" loading="lazy"><p class="hcard__t">#정상급 아티스트 마스터클래스</p></li>
-        <li class="hcard rv" style="--d:.06s"><img src="../shared/img/music-5.jpg" alt="국내외 거장 협연" loading="lazy"><p class="hcard__t">#국내외 거장 협연</p></li>
-        <li class="hcard rv" style="--d:.12s"><img src="../shared/img/dance-5.jpg" alt="하이라이트 갈라 공연" loading="lazy"><p class="hcard__t">#하이라이트 갈라 공연</p></li>
-        <li class="hcard rv" style="--d:.18s"><img src="../shared/img/art-6.jpg" alt="예술가 마인드셋 트레이닝" loading="lazy"><p class="hcard__t">#예술가 마인드셋 트레이닝</p></li>
-      </ul>
-    </div>
+<!-- ============ S-07 심화 멘토링 ============ -->
+<section class="panel mentoring scr" id="mentoring" data-scene="mentoring" data-screen>
+  <div class="wrap" data-fit>
+    <header class="shead shead--sub rv"><p class="shead__en">Mentoring</p><h2 class="shead__ko">심화 멘토링</h2></header>
+    <ul class="hcards hcards--3">
+      <li class="hcard rv" style="--d:0s"><img src="../shared/img/mentor-1.jpg" alt="전공실기 1:1 심화 멘토링" loading="lazy"><p class="hcard__t">#전공실기 1:1 심화</p></li>
+      <li class="hcard rv" style="--d:.08s"><img src="../shared/img/music-4.jpg" alt="공연·창작 활동" loading="lazy"><p class="hcard__t">#공연·창작 활동</p></li>
+      <li class="hcard rv" style="--d:.16s"><img src="../shared/img/trad-6.jpg" alt="크로스오버 프로젝트" loading="lazy"><p class="hcard__t">#크로스오버 프로젝트</p></li>
+    </ul>
   </div>
 </section>
 
-<!-- ============ S-08 04 소식 · 함께하는 기관 ============ -->
-<section class="panel news" id="news" data-scene="news">
-  <div class="wrap">
+<!-- ============ 겨울캠프 ============ -->
+<section class="panel camp scr" id="camp" data-scene="camp" data-screen>
+  <div class="wrap" data-fit>
+    <header class="shead shead--sub rv"><p class="shead__en">Winter Camp</p><h2 class="shead__ko">겨울캠프</h2></header>
+    <ul class="hcards hcards--4">
+      <li class="hcard rv" style="--d:0s"><img src="../shared/img/camp-1.jpg" alt="정상급 아티스트 마스터클래스" loading="lazy"><p class="hcard__t">#정상급 아티스트 마스터클래스</p></li>
+      <li class="hcard rv" style="--d:.06s"><img src="../shared/img/music-5.jpg" alt="국내외 거장 협연" loading="lazy"><p class="hcard__t">#국내외 거장 협연</p></li>
+      <li class="hcard rv" style="--d:.12s"><img src="../shared/img/dance-5.jpg" alt="하이라이트 갈라 공연" loading="lazy"><p class="hcard__t">#하이라이트 갈라 공연</p></li>
+      <li class="hcard rv" style="--d:.18s"><img src="../shared/img/art-6.jpg" alt="예술가 마인드셋 트레이닝" loading="lazy"><p class="hcard__t">#예술가 마인드셋 트레이닝</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ S-08 04 소식 ============ -->
+<section class="panel news scr" id="news" data-scene="news" data-screen>
+  <div class="wrap" data-fit>
     <header class="shead rv">
       <span class="shead__no">04</span>
       <div class="shead__txt"><p class="shead__en">News</p><h2 class="shead__ko">소식</h2></div>
@@ -416,7 +438,14 @@
         <button type="button" data-next aria-label="다음 소식"><span aria-hidden="true">→</span></button>
       </div>
     </div>
+  </div>
+</section>
 
+</main>
+
+<!-- ============ 함께하는 기관 + FOOTER (마지막 화면) ============ -->
+<footer class="ftr scr" id="footer" data-scene="footer" data-screen>
+  <div class="wrap" data-fit>
     <div class="partners">
       <h3 class="blk-t rv">함께하는 기관</h3>
       <div class="partners__mq rv">
@@ -427,14 +456,7 @@
         </div>
       </div>
     </div>
-  </div>
-</section>
-
-</main>
-
-<!-- ============ FOOTER ============ -->
-<footer class="ftr">
-  <div class="wrap">
+    <p class="ftr__word rv" aria-hidden="true">Dreaming through Art, Growing on Stage.</p>
     <div class="ftr__row">
       <a href="#top" class="brand"><svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 1 C21.6 14 26 18.4 39 20 C26 21.6 21.6 26 20 39 C18.4 26 14 21.6 1 20 C14 18.4 18.4 14 20 1Z"/><circle cx="20" cy="20" r="15.5"/></svg><span class="brand__txt">K예술영재 프로젝트<small>K-ARTS GIFTED</small></span></a>
       <div class="sns" data-sns-list></div>

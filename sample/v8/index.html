@@ -40,7 +40,7 @@
       <li class="gnav__item"><a href="#recruit" data-spy="recruit">모집 및 선발</a>
         <ul class="gnav__sub">
           <li><a href="#recruit">선발개요</a></li>
-          <li><a href="#recruit">모집요강</a></li>
+          <li><a href="#recruit-fields">모집요강</a></li>
         </ul>
       </li>
       <li class="gnav__item"><a href="#programs" data-spy="programs">프로그램</a>
@@ -80,7 +80,7 @@
         <p class="mcol__h"><i class="mono">Room 02</i>모집 및 선발</p>
         <ul>
           <li><a href="#recruit">선발개요</a></li>
-          <li><a href="#recruit">모집요강</a></li>
+          <li><a href="#recruit-fields">모집요강</a></li>
         </ul>
       </div>
       <div class="mcol">
@@ -117,7 +117,7 @@
 <main id="main">
 
 <!-- ================= S-01 표지 — 3D corridor ================= -->
-<section class="hero" id="top" data-sec data-code="01" data-label="표지">
+<section class="hero" id="top" data-sec data-screen data-code="01" data-label="표지">
   <div class="corridor" aria-hidden="true" data-corridor>
     <div class="cor-cam" data-cam>
       <div class="cor-wall cor-wall--l">
@@ -156,7 +156,7 @@
 </section>
 
 <!-- ================= S-02 프로젝트 소개 · 홍보영상 ================= -->
-<section class="room room--intro" id="intro" data-sec data-code="02" data-label="프로젝트 소개" data-nav="about">
+<section class="room room--intro" id="intro" data-sec data-screen data-code="02" data-label="프로젝트 소개" data-nav="about">
   <div class="intro-bg" aria-hidden="true" data-intro-bg>
     <img class="intro-bg__poster" src="../shared/img/camp-1.jpg" alt="" loading="lazy" decoding="async">
   </div>
@@ -175,7 +175,7 @@
 </section>
 
 <!-- ================= S-03 01 ABOUT 사업소개 ================= -->
-<section class="room" id="about" data-sec data-code="03" data-label="사업소개" data-nav="about">
+<section class="room room--goal" id="about" data-sec data-screen data-code="03" data-label="사업소개" data-nav="about">
   <header class="room-head reveal">
     <p class="rh-no">01</p>
     <div><p class="rh-code mono">About</p><h2 class="rh-title">사업소개</h2></div>
@@ -190,9 +190,12 @@
       <li class="plinth plinth--hi reveal"><div class="pl-obj"><i class="mono">03</i><b>확산</b><p>교육기회 확대 및 데이터 기반 성과관리로 정책 수립 기여</p></div></li>
     </ol>
   </div>
+</section>
 
-  <div class="block" id="system">
-    <h3 class="block-h reveal"><span class="mono">Structure</span>추진체계</h3>
+<!-- ================= 추진체계 (S-03 이어짐) ================= -->
+<section class="room room--cont" id="system" data-screen data-nav="about">
+  <div class="block">
+    <h3 class="block-h reveal"><span class="mono">About — Structure</span>추진체계</h3>
     <div class="org reveal">
       <div class="org__node"><span class="mono">주최</span><b>문화체육관광부</b></div>
       <i class="org__line" aria-hidden="true"></i>
@@ -209,7 +212,7 @@
 </section>
 
 <!-- ================= S-04 추진방법 ================= -->
-<section class="room room--stone" id="method" data-sec data-code="04" data-label="추진방법" data-nav="about">
+<section class="room room--stone" id="method" data-sec data-screen data-code="04" data-label="추진방법" data-nav="about">
   <header class="room-head room-head--sm reveal">
     <div><p class="rh-code mono">About — Method</p><h2 class="rh-title">추진방법</h2></div>
   </header>
@@ -223,7 +226,7 @@
 </section>
 
 <!-- ================= S-05 02 RECRUIT 모집 및 선발 ================= -->
-<section class="room room--desk" id="recruit" data-sec data-code="05" data-label="모집 및 선발" data-nav="recruit">
+<section class="room room--desk" id="recruit" data-sec data-screen data-code="05" data-label="모집 및 선발" data-nav="recruit">
   <header class="room-head room-head--tools reveal">
     <p class="rh-no">02</p>
     <div><p class="rh-code mono">Recruit</p><h2 class="rh-title">모집 및 선발</h2></div>
@@ -249,9 +252,15 @@
         <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>문의</dt><dd>K예술영재 프로젝트 사무국 <a class="mail" data-mail href="#">이메일</a></dd></div>
       </dl>
     </div>
+  </div>
+  <p class="pending" data-year-pending hidden>2027년 모집요강 추후 공지</p>
+</section>
 
+<!-- ================= 분야별 모집 요강 (S-05 이어짐) ================= -->
+<section class="room room--desk room--cont" id="recruit-fields" data-screen data-nav="recruit">
+  <h3 class="block-h reveal"><span class="mono">Recruit — Guidelines</span>분야별 모집 요강</h3>
+  <div data-year-panel="2026">
     <div class="block">
-      <h3 class="block-h reveal"><span class="mono">Guidelines</span>분야별 모집 요강</h3>
       <div class="slider reveal" data-slider>
         <div class="slider__track" data-track>
           <article class="rcard" data-tone="music">
@@ -304,7 +313,7 @@
 </section>
 
 <!-- ================= S-06 03 PROGRAMS 분야별 워크숍 (exhibition rooms) ================= -->
-<section class="room" id="programs" data-sec data-code="06" data-label="분야별 워크숍" data-nav="programs">
+<section class="room room--works" id="programs" data-sec data-screen data-code="06" data-label="분야별 워크숍" data-nav="programs">
   <header class="room-head reveal">
     <p class="rh-no">03</p>
     <div><p class="rh-code mono">Programs</p><h2 class="rh-title">프로그램</h2></div>
@@ -328,6 +337,11 @@
       <li class="work"><span class="frame"><img src="../shared/img/dance-4.jpg" alt="" loading="lazy"></span><p class="label"><i class="mono">B-4</i>피지컬 트레이닝</p></li>
     </ul>
   </div>
+</section>
+
+<!-- ================= 분야별 워크숍 ② (S-06 이어짐) ================= -->
+<section class="room room--works room--cont" id="programs-2" data-screen data-nav="programs">
+  <h3 class="block-h block-h--cont reveal"><span class="mono">Workshops — continued · 2 / 2</span>분야별 워크숍</h3>
   <div class="gallery-room reveal" data-tone="trad">
     <p class="gr-wall"><span class="mono">Room C — Traditional Arts</span><b>전통예술</b></p>
     <ul class="works">
@@ -351,7 +365,7 @@
 </section>
 
 <!-- ================= S-07 심화 멘토링 · 겨울캠프 ================= -->
-<section class="room room--dark" id="mentoring" data-sec data-code="07" data-label="심화 멘토링·겨울캠프" data-nav="programs">
+<section class="room room--dark" id="mentoring" data-sec data-screen data-code="07" data-label="심화 멘토링·겨울캠프" data-nav="programs">
   <div class="block">
     <h3 class="block-h reveal"><span class="mono">Programs — Mentoring</span>심화 멘토링</h3>
     <ul class="tags tags--3">
@@ -360,7 +374,11 @@
       <li class="tag reveal"><img src="../shared/img/trad-6.jpg" alt="" loading="lazy"><b>#크로스오버 프로젝트</b></li>
     </ul>
   </div>
-  <div class="block" id="camp">
+</section>
+
+<!-- ================= 겨울캠프 (S-07 이어짐) ================= -->
+<section class="room room--dark room--cont" id="camp" data-screen data-nav="programs">
+  <div class="block">
     <h3 class="block-h reveal"><span class="mono">Programs — Winter camp</span>겨울캠프</h3>
     <ul class="tags tags--4">
       <li class="tag reveal"><img src="../shared/img/camp-1.jpg" alt="" loading="lazy"><b>#정상급 아티스트 마스터클래스</b></li>
@@ -372,7 +390,7 @@
 </section>
 
 <!-- ================= S-08 04 NEWS 소식 ================= -->
-<section class="room" id="news" data-sec data-code="08" data-label="소식" data-nav="news">
+<section class="room room--news" id="news" data-sec data-screen data-code="08" data-label="소식" data-nav="news">
   <header class="room-head room-head--tools reveal">
     <p class="rh-no">04</p>
     <div><p class="rh-code mono">News</p><h2 class="rh-title">소식</h2></div>
@@ -386,7 +404,12 @@
       <button class="arrow" type="button" data-next aria-label="다음 소식">→</button>
     </div>
   </div>
+</section>
 
+</main>
+
+<!-- ================= 함께하는 기관 + 바닥 (S-08 이어짐, 마지막 화면) ================= -->
+<footer class="foot" id="footer" data-screen data-nav="news">
   <div class="orgs" aria-label="함께하는 기관">
     <p class="orgs__h mono">함께하는 기관</p>
     <div class="orgs__view">
@@ -396,11 +419,7 @@
       </ul>
     </div>
   </div>
-</section>
-
-</main>
-
-<footer class="foot">
+  <p class="foot__en" aria-hidden="true">Dreaming through Art, Growing on Stage.</p>
   <div class="foot__inner">
     <div class="foot__info">
       <p class="foot__name">K예술영재 프로젝트</p>

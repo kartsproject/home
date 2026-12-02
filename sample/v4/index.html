@@ -105,7 +105,7 @@
 <main id="main">
 
 <!-- ============ S-01 표지 ============ -->
-<section class="hero" id="top">
+<section class="hero scr scr--full" id="top" data-screen>
   <div class="hero__tile">
     <div class="hero__slides">
       <img class="is-on" data-slide data-f="music" data-label="음악 Music" src="../shared/img/hero-music.jpg" alt="무대에서 연주하는 음악 분야 학생">
@@ -138,7 +138,7 @@
 </section>
 
 <!-- ============ S-02 프로젝트 소개 · 홍보영상 ============ -->
-<section class="intro" id="intro">
+<section class="intro scr scr--full" id="intro" data-screen>
   <div class="intro__tile">
     <div class="intro__media" data-intro-media aria-hidden="true">
       <img class="intro__poster" src="../shared/img/hero-music.jpg" alt="" loading="lazy" decoding="async">
@@ -160,8 +160,8 @@
 </section>
 
 <!-- ============ S-03 01 ABOUT 사업소개 ============ -->
-<section class="sec about" id="about">
-  <div class="wrap">
+<section class="sec about scr" id="about" data-screen>
+  <div class="wrap" data-fit>
     <header class="shead rv">
       <span class="shead__no" aria-hidden="true">01</span>
       <div><p class="shead__en">About</p><h2 class="shead__ko">사업소개</h2></div>
@@ -190,8 +190,14 @@
         </ol>
       </div>
     </div>
+  </div>
+</section>
 
-    <div class="block" id="system">
+<!-- ============ 추진체계 ============ -->
+<section class="sec system scr" id="system" data-screen>
+  <div class="wrap" data-fit>
+    <p class="t-kicker scr__kick rv">01 · About</p>
+    <div class="block block--first">
       <h3 class="block__t rv"><i aria-hidden="true"></i>추진체계</h3>
       <div class="tile tile--glass sys rv" style="--c:var(--trad)">
         <div class="sys__chain">
@@ -212,8 +218,9 @@
 </section>
 
 <!-- ============ S-04 추진방법 ============ -->
-<section class="sec method" id="method">
-  <div class="wrap">
+<section class="sec method scr" id="method" data-screen>
+  <div class="wrap" data-fit>
+    <p class="t-kicker scr__kick rv">01 · About</p>
     <h2 class="h2 rv">추진<span class="grad">방법</span></h2>
     <ol class="mcards" data-stagger>
       <li class="tile tile--glass mcard rv spot" style="--c:var(--music)">
@@ -246,8 +253,8 @@
 </section>
 
 <!-- ============ S-05 02 RECRUIT 모집 및 선발 ============ -->
-<section class="sec recruit" id="recruit">
-  <div class="wrap">
+<section class="sec recruit scr" id="recruit" data-screen>
+  <div class="wrap" data-fit>
     <div class="shead-row">
       <header class="shead rv">
         <span class="shead__no" aria-hidden="true">02</span>
@@ -261,7 +268,7 @@
       </div>
     </div>
 
-    <div class="rbento" data-recruit-body>
+    <div class="rbody" data-recruit-body>
       <div class="tile tile--glass ovtile rv spot" style="--c:var(--music)">
         <h3 class="tile__t">2026 선발개요</h3>
         <dl class="ov">
@@ -272,8 +279,17 @@
           <div class="ov__row"><dt><span class="ov__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span>문의</dt><dd>K예술영재 프로젝트 사무국 <a class="ov__mail" href="#recruit" data-mail>메일 문의</a></dd></div>
         </dl>
       </div>
+    </div>
+    <div class="tile tile--glass rempty" data-recruit-empty hidden>2027년 모집요강 추후 공지</div>
+  </div>
+</section>
 
-      <div class="tile tile--glass rtile rv" id="recruit-fields" style="--c:var(--art)">
+<!-- ============ 분야별 모집 요강 ============ -->
+<section class="sec recruit-f scr" id="recruit-fields" data-screen>
+  <div class="wrap" data-fit>
+    <p class="t-kicker scr__kick rv">02 · Recruit</p>
+    <div class="rbody rbody--first" data-recruit-body>
+      <div class="tile tile--glass rtile rv" style="--c:var(--art)">
         <h3 class="tile__t">분야별 모집 요강</h3>
         <div class="slider" data-slider="cards">
           <div class="rtrack" data-track tabindex="0" aria-label="분야별 모집 요강 카드">
@@ -331,63 +347,80 @@
   </div>
 </section>
 
-<!-- ============ S-06 03 PROGRAMS 분야별 워크숍 ============ -->
-<section class="sec programs" id="programs" data-field="music">
-  <div class="wrap">
+<!-- ============ S-06 03 PROGRAMS 분야별 워크숍 ① 음악 · 무용 ============ -->
+<section class="sec programs scr" id="programs" data-screen data-prog="music">
+  <div class="wrap" data-fit>
     <header class="shead rv">
       <span class="shead__no" aria-hidden="true">03</span>
       <div><p class="shead__en">Programs</p><h2 class="shead__ko">프로그램</h2></div>
     </header>
-    <div class="block">
+    <div class="block block--ws">
       <div class="block__row">
         <h3 class="block__t rv"><i aria-hidden="true"></i>분야별 워크숍</h3>
-        <div class="seg rv" role="tablist" aria-label="분야 선택">
-          <span class="seg__ind" aria-hidden="true"></span>
-          <button type="button" role="tab" id="tab-music" aria-controls="panel-music" aria-selected="true" class="is-on" data-field="music" style="--c:var(--music)"><i></i>음악</button>
-          <button type="button" role="tab" id="tab-dance" aria-controls="panel-dance" aria-selected="false" tabindex="-1" data-field="dance" style="--c:var(--dance)"><i></i>무용</button>
-          <button type="button" role="tab" id="tab-trad" aria-controls="panel-trad" aria-selected="false" tabindex="-1" data-field="trad" style="--c:var(--trad)"><i></i>전통예술</button>
-          <button type="button" role="tab" id="tab-art" aria-controls="panel-art" aria-selected="false" tabindex="-1" data-field="art" style="--c:var(--art)"><i></i>미술</button>
-        </div>
+        <span class="wcount rv" aria-hidden="true">1 / 2</span>
       </div>
-
-      <div class="wstage rv">
-        <div class="wpanel wp-3 is-on" id="panel-music" role="tabpanel" aria-labelledby="tab-music" data-field="music" style="--c:var(--music)">
+      <div class="wrows">
+        <div class="wrow wrow--4 rv" data-field="music" style="--c:var(--music)">
           <div class="tile tile--glass wf spot"><p class="t-kicker">Music · 3</p><h4 class="wf__name" style="background-image:var(--g-music)">음악</h4></div>
-          <figure class="tile wc spot"><img src="../shared/img/music-1.jpg" alt="" loading="lazy"><figcaption>전공별 1:1 레슨</figcaption></figure>
-          <figure class="tile wc spot"><img src="../shared/img/music-2.jpg" alt="" loading="lazy"><figcaption>마스터클래스·특강</figcaption></figure>
-          <figure class="tile wc spot"><img src="../shared/img/music-3.jpg" alt="" loading="lazy"><figcaption>연주회</figcaption></figure>
+          <div class="wpics">
+            <figure class="tile wc spot"><img src="../shared/img/music-1.jpg" alt="" loading="lazy"><figcaption>전공별 1:1 레슨</figcaption></figure>
+            <figure class="tile wc spot"><img src="../shared/img/music-2.jpg" alt="" loading="lazy"><figcaption>마스터클래스·특강</figcaption></figure>
+            <figure class="tile wc spot"><img src="../shared/img/music-3.jpg" alt="" loading="lazy"><figcaption>연주회</figcaption></figure>
+          </div>
         </div>
-        <div class="wpanel wp-4" id="panel-dance" role="tabpanel" aria-labelledby="tab-dance" data-field="dance" style="--c:var(--dance)">
+        <div class="wrow rv" data-field="dance" style="--c:var(--dance)">
           <div class="tile tile--glass wf spot"><p class="t-kicker">Dance · 4</p><h4 class="wf__name" style="background-image:var(--g-dance)">무용</h4></div>
-          <figure class="tile wc wc--wide spot"><img src="../shared/img/dance-1.jpg" alt="" loading="lazy"><figcaption>발레 클라스</figcaption></figure>
-          <figure class="tile wc spot"><img src="../shared/img/dance-2.jpg" alt="" loading="lazy"><figcaption>발레 레퍼토리</figcaption></figure>
-          <figure class="tile wc spot"><img src="../shared/img/dance-3.jpg" alt="" loading="lazy"><figcaption>발레 클라스의 역사</figcaption></figure>
-          <figure class="tile wc wc--wide spot"><img src="../shared/img/dance-4.jpg" alt="" loading="lazy"><figcaption>피지컬 트레이닝</figcaption></figure>
-        </div>
-        <div class="wpanel wp-5" id="panel-trad" role="tabpanel" aria-labelledby="tab-trad" data-field="trad" style="--c:var(--trad)">
-          <div class="tile tile--glass wf spot"><p class="t-kicker">Traditional Arts · 5</p><h4 class="wf__name" style="background-image:var(--g-trad)">전통예술</h4></div>
-          <figure class="tile wc spot"><img src="../shared/img/trad-1.jpg" alt="" loading="lazy"><figcaption>전공 실기</figcaption></figure>
-          <figure class="tile wc spot"><img src="../shared/img/trad-2.jpg" alt="" loading="lazy"><figcaption>전공 심화</figcaption></figure>
-          <figure class="tile wc spot"><img src="../shared/img/trad-3.jpg" alt="" loading="lazy"><figcaption>신체·음악 표현</figcaption></figure>
-          <figure class="tile wc spot"><img src="../shared/img/trad-4.jpg" alt="" loading="lazy"><figcaption>소리 탐색 및 창작</figcaption></figure>
-          <figure class="tile wc wc--wide spot"><img src="../shared/img/trad-5.jpg" alt="" loading="lazy"><figcaption>현장 체험</figcaption></figure>
-        </div>
-        <div class="wpanel wp-5" id="panel-art" role="tabpanel" aria-labelledby="tab-art" data-field="art" style="--c:var(--art)">
-          <div class="tile tile--glass wf spot"><p class="t-kicker">Visual Arts · 5</p><h4 class="wf__name" style="background-image:var(--g-art)">미술</h4></div>
-          <figure class="tile wc spot"><img src="../shared/img/art-1.jpg" alt="" loading="lazy"><figcaption>관찰과 탐구</figcaption></figure>
-          <figure class="tile wc spot"><img src="../shared/img/art-2.jpg" alt="" loading="lazy"><figcaption>예술가 특강</figcaption></figure>
-          <figure class="tile wc spot"><img src="../shared/img/art-3.jpg" alt="" loading="lazy"><figcaption>주제 탐색</figcaption></figure>
-          <figure class="tile wc spot"><img src="../shared/img/art-4.jpg" alt="" loading="lazy"><figcaption>개별 작품 제작</figcaption></figure>
-          <figure class="tile wc wc--wide spot"><img src="../shared/img/art-5.jpg" alt="" loading="lazy"><figcaption>작품 발표·전시</figcaption></figure>
+          <div class="wpics">
+            <figure class="tile wc spot"><img src="../shared/img/dance-1.jpg" alt="" loading="lazy"><figcaption>발레 클라스</figcaption></figure>
+            <figure class="tile wc spot"><img src="../shared/img/dance-2.jpg" alt="" loading="lazy"><figcaption>발레 레퍼토리</figcaption></figure>
+            <figure class="tile wc spot"><img src="../shared/img/dance-3.jpg" alt="" loading="lazy"><figcaption>발레 클라스의 역사</figcaption></figure>
+            <figure class="tile wc spot"><img src="../shared/img/dance-4.jpg" alt="" loading="lazy"><figcaption>피지컬 트레이닝</figcaption></figure>
+          </div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ S-07 심화 멘토링 · 겨울캠프 ============ -->
-<section class="sec mentoring" id="mentoring">
-  <div class="wrap">
+<!-- ============ 분야별 워크숍 ② 전통예술 · 미술 ============ -->
+<section class="sec programs programs--2 scr" id="programs-2" data-screen data-prog="trad">
+  <div class="wrap" data-fit>
+    <p class="t-kicker scr__kick rv">03 · Programs</p>
+    <div class="block block--first">
+      <div class="block__row">
+        <h3 class="block__t block__t--sm rv"><i aria-hidden="true"></i>분야별 워크숍</h3>
+        <span class="wcount rv" aria-hidden="true">2 / 2</span>
+      </div>
+      <div class="wrows">
+        <div class="wrow rv" data-field="trad" style="--c:var(--trad)">
+          <div class="tile tile--glass wf spot"><p class="t-kicker">Traditional Arts · 5</p><h4 class="wf__name" style="background-image:var(--g-trad)">전통예술</h4></div>
+          <div class="wpics">
+            <figure class="tile wc spot"><img src="../shared/img/trad-1.jpg" alt="" loading="lazy"><figcaption>전공 실기</figcaption></figure>
+            <figure class="tile wc spot"><img src="../shared/img/trad-2.jpg" alt="" loading="lazy"><figcaption>전공 심화</figcaption></figure>
+            <figure class="tile wc spot"><img src="../shared/img/trad-3.jpg" alt="" loading="lazy"><figcaption>신체·음악 표현</figcaption></figure>
+            <figure class="tile wc spot"><img src="../shared/img/trad-4.jpg" alt="" loading="lazy"><figcaption>소리 탐색 및 창작</figcaption></figure>
+            <figure class="tile wc spot"><img src="../shared/img/trad-5.jpg" alt="" loading="lazy"><figcaption>현장 체험</figcaption></figure>
+          </div>
+        </div>
+        <div class="wrow rv" data-field="art" style="--c:var(--art)">
+          <div class="tile tile--glass wf spot"><p class="t-kicker">Visual Arts · 5</p><h4 class="wf__name" style="background-image:var(--g-art)">미술</h4></div>
+          <div class="wpics">
+            <figure class="tile wc spot"><img src="../shared/img/art-1.jpg" alt="" loading="lazy"><figcaption>관찰과 탐구</figcaption></figure>
+            <figure class="tile wc spot"><img src="../shared/img/art-2.jpg" alt="" loading="lazy"><figcaption>예술가 특강</figcaption></figure>
+            <figure class="tile wc spot"><img src="../shared/img/art-3.jpg" alt="" loading="lazy"><figcaption>주제 탐색</figcaption></figure>
+            <figure class="tile wc spot"><img src="../shared/img/art-4.jpg" alt="" loading="lazy"><figcaption>개별 작품 제작</figcaption></figure>
+            <figure class="tile wc spot"><img src="../shared/img/art-5.jpg" alt="" loading="lazy"><figcaption>작품 발표·전시</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S-07 심화 멘토링 ============ -->
+<section class="sec mentoring scr" id="mentoring" data-screen>
+  <div class="wrap" data-fit>
+    <p class="t-kicker scr__kick rv">03 · Programs</p>
     <div class="block block--first">
       <h3 class="block__t rv"><i aria-hidden="true"></i>심화 멘토링</h3>
       <ul class="hcards hcards--3" data-stagger>
@@ -396,7 +429,14 @@
         <li class="tile hc rv spot" style="--c:var(--trad)"><img src="../shared/img/trad-6.jpg" alt="" loading="lazy"><p class="hc__t">#크로스오버 프로젝트</p></li>
       </ul>
     </div>
-    <div class="block" id="camp">
+  </div>
+</section>
+
+<!-- ============ 겨울캠프 ============ -->
+<section class="sec camp scr" id="camp" data-screen>
+  <div class="wrap" data-fit>
+    <p class="t-kicker scr__kick rv">03 · Programs</p>
+    <div class="block block--first">
       <h3 class="block__t rv"><i aria-hidden="true"></i>겨울캠프</h3>
       <ul class="hcards hcards--4" data-stagger>
         <li class="tile hc rv spot" style="--c:var(--art)"><img src="../shared/img/camp-1.jpg" alt="" loading="lazy"><p class="hc__t">#정상급 아티스트 마스터클래스</p></li>
@@ -409,8 +449,8 @@
 </section>
 
 <!-- ============ S-08 04 NEWS 소식 ============ -->
-<section class="sec news" id="news">
-  <div class="wrap">
+<section class="sec news scr" id="news" data-screen>
+  <div class="wrap" data-fit>
     <div class="shead-row">
       <header class="shead rv">
         <span class="shead__no" aria-hidden="true">04</span>
@@ -425,7 +465,14 @@
         <button type="button" class="sbtn" data-next aria-label="다음 소식"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
       </div>
     </div>
+  </div>
+</section>
 
+</main>
+
+<!-- ============ 함께하는 기관 + FOOTER (마지막 화면) ============ -->
+<footer class="footer scr" id="footer" data-screen>
+  <div class="wrap" data-fit>
     <div class="partners rv">
       <p class="t-kicker partners__t">함께하는 기관</p>
       <div class="partners__mq">
@@ -435,19 +482,11 @@
         </div>
       </div>
     </div>
-  </div>
-</section>
-
-</main>
-
-<!-- ============ FOOTER ============ -->
-<footer class="footer">
-  <div class="wrap">
     <p class="footer__word" aria-hidden="true" data-footword>K-ARTS GIFTED</p>
     <div class="footer__row">
       <a href="#top" class="logo" aria-label="K예술영재 프로젝트 맨 위로"><span class="logo__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="logo__txt" aria-hidden="true">K예술영재 프로젝트</span></a>
       <dl class="footer__info">
-        <div><dt>문의</dt><dd><a data-mail href="#news">메일 문의</a></dd></div>
+        <div><dt>문의</dt><dd><a data-mail href="#footer">메일 문의</a></dd></div>
         <div><dt>운영</dt><dd>한국예술영재교육연구원</dd></div>
       </dl>
       <div class="sns sns--ft" data-sns-list></div>

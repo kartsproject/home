@@ -50,6 +50,7 @@ const FIELDS = [
   const pad = (n) => String(n).padStart(2, '0');
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const isRealUrl = (u) => !!u && u !== '#';
+  const mqWide = window.matchMedia('(min-width: 768px)');
 
   /* ---------- CONFIG → DOM ---------- */
   const SNS = [
@@ -121,7 +122,9 @@ const FIELDS = [
     const isTop = hash === '#top';
     const el = isTop ? null : document.getElementById(hash.slice(1));
     if (!isTop && !el) return false;
-    const off = (!el || el.tagName === 'SECTION') ? 0 : -((hdr ? hdr.offsetHeight : 70) + 16);
+    // 데스크톱 스크린(data-screen)은 머리 여백을 이미 품고 있으므로 화면 맨 위에 맞춤
+    const flush = !el || el.tagName === 'SECTION' || (mqWide.matches && el.hasAttribute('data-screen'));
+    const off = flush ? 0 : -((hdr ? hdr.offsetHeight : 70) + 16);
     if (lenis) {
       lenis.scrollTo(isTop ? 0 : el, { duration: 1.4, offset: off });
     } else {
@@ -174,8 +177,18 @@ const FIELDS = [
   });
 
   /* ---------- header · scrollspy · dots ---------- */
-  const sections = $$('main > section[id]');
-  const NAV_OF = { top: '', intro: 'about', about: 'about', method: 'about', recruit: 'recruit', programs: 'programs', mentoring: 'programs', news: 'news' };
+  // 13개 스크린 기준. 메뉴·점은 8개 영역 기준으로, 하위 스크린에서도 그 영역이 켜짐
+  const sections = $$('[data-screen]');
+  const NAV_OF = {
+    top: '', intro: 'about', about: 'about', system: 'about', method: 'about',
+    recruit: 'recruit', 'recruit-fields': 'recruit', programs: 'programs', 'programs-2': 'programs',
+    mentoring: 'programs', camp: 'programs', news: 'news', footer: 'news'
+  };
+  const DOT_OF = {
+    top: 'top', intro: 'intro', about: 'about', system: 'about', method: 'method',
+    recruit: 'recruit', 'recruit-fields': 'recruit', programs: 'programs', 'programs-2': 'programs',
+    mentoring: 'mentoring', camp: 'mentoring', news: 'news', footer: 'news'
+  };
   const navLinks = $$('.gnb [data-nav]');
   const dotLinks = $$('[data-dot]');
   let current = null, lastSolid = null, ticking = false;
@@ -190,12 +203,14 @@ const FIELDS = [
     for (let i = 0; i < sections.length; i++) {
       if (sections[i].getBoundingClientRect().top <= mark) found = sections[i];
     }
+    if (y >= document.documentElement.scrollHeight - window.innerHeight - 4) found = sections[sections.length - 1];
     if (found.id === current) return;
     current = found.id;
     const nav = NAV_OF[current] || '';
     navLinks.forEach((a) => a.classList.toggle('is-on', a.getAttribute('data-nav') === nav));
+    const dot = DOT_OF[current] || current;
     dotLinks.forEach((a) => {
-      const on = a.getAttribute('data-dot') === current;
+      const on = a.getAttribute('data-dot') === dot;
       a.classList.toggle('is-on', on);
       if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
     });
@@ -279,10 +294,7 @@ const FIELDS = [
       .from('.lineup__hd, .lu__h', { x: 36, opacity: 0, duration: 1.1, stagger: .05, clearProps: 'transform,opacity' }, .8)
       .from('.kv__cap', { y: 20, opacity: 0, duration: 1, clearProps: 'transform,opacity' }, 1.4)
       .from('.kv__foot', { opacity: 0, y: 16, duration: 1, clearProps: 'transform,opacity' }, 1.3);
-    if (hasST) {
-      gsap.to('.kv__arch', { yPercent: 10, ease: 'none', scrollTrigger: { trigger: kv, start: 'top top', end: 'bottom top', scrub: true } });
-      gsap.to('.kv__title', { yPercent: -14, ease: 'none', scrollTrigger: { trigger: kv, start: 'top top', end: 'bottom top', scrub: true } });
-    }
+    // (스크롤 스크럽 패럴랙스는 한 화면씩 넘기는 스크린 구조와 충돌하므로 쓰지 않음 — 로드 시 시간 기반 연출만)
   }
 
   /* ---------- S-02 intro: 배경 홍보영상 + 크게 보기 대화상자 ---------- */
@@ -418,8 +430,8 @@ const FIELDS = [
 
   /* ---------- S-05 recruit: year select ---------- */
   const yearSel = $('[data-year]');
-  const yearPanel = $('[data-year-panel]');
-  const yearTbd = $('[data-year-tbd]');
+  const yearPanels = $$('[data-year-panel]');
+  const yearTbds = $$('[data-year-tbd]');
   function setYear(y) {
     y = String(y);
     const file = CONFIG.recruitFiles ? CONFIG.recruitFiles[y] : '';
@@ -428,11 +440,30 @@ const FIELDS = [
     });
     $$('[data-year-label]').forEach((el) => { el.textContent = y; });
     const ok = y === CONTENT_YEAR;
-    if (yearPanel) yearPanel.hidden = !ok;
-    if (yearTbd) { yearTbd.hidden = ok; yearTbd.textContent = y + '년 모집요강 추후 공지'; }
+    yearPanels.forEach((p) => { p.hidden = !ok; });
+    yearTbds.forEach((t) => { t.hidden = ok; t.textContent = y + '년 모집요강 추후 공지'; });
     if (ok && guide) guide.update();
+    fitScreens();
     if (hasST) ScrollTrigger.refresh();
   }
+
+  /* ---------- screen fit: 내용이 한 화면보다 크면(좁은 폭 등) 그 화면만 살짝 축소 ---------- */
+  function fitScreens() {
+    $$('[data-screen]').forEach((s) => {
+      const inner = $('[data-fit]', s);
+      if (!inner) return;
+      inner.style.zoom = '';
+      if (!mqWide.matches) return;
+      const cs = window.getComputedStyle(s);
+      const avail = s.clientHeight - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0);
+      const need = inner.offsetHeight;
+      if (avail > 0 && need > avail) inner.style.zoom = Math.max(0.6, (avail - 2) / need).toFixed(3);
+    });
+  }
+  let fitT = 0;
+  window.addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(fitScreens, 120); });
+  window.addEventListener('load', fitScreens);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitScreens);
   if (yearSel) {
     yearSel.addEventListener('change', () => setYear(yearSel.value));
     setYear(yearSel.value);
@@ -455,7 +486,7 @@ const FIELDS = [
   if (motion && hasST) {
     $$('[data-rv]').forEach((el) => {
       gsap.from(el, {
-        y: 46, opacity: 0, duration: 1.1, ease: 'power3.out',
+        y: 22, opacity: 0, duration: 1.1, ease: 'power3.out',
         scrollTrigger: { trigger: el, start: 'top 90%', once: true }
       });
     });
@@ -463,7 +494,7 @@ const FIELDS = [
       const kids = Array.prototype.slice.call(el.children).filter((c) => !c.hidden);
       if (!kids.length) return;
       gsap.from(kids, {
-        y: 56, opacity: 0, duration: 1.05, stagger: .08, ease: 'power3.out',
+        y: 26, opacity: 0, duration: 1.05, stagger: .08, ease: 'power3.out',
         scrollTrigger: { trigger: el, start: 'top 88%', once: true }
       });
     });

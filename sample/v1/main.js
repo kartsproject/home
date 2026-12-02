@@ -35,6 +35,7 @@ const NEWS = [
   var hasGSAP = !!(window.gsap && window.ScrollTrigger);
   var motion = hasGSAP && !reduce;
   var lenis = null;
+  var wideMQ = window.matchMedia ? window.matchMedia('(min-width: 768px)') : { matches: false };
   var pad2 = function (n) { return (n < 10 ? '0' : '') + n; };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var focusNoScroll = function (el) {
@@ -91,7 +92,10 @@ const NEWS = [
       var w = inner.getBoundingClientRect().width;
       var cs = getComputedStyle(el);
       var avail = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-      if (w > 0 && avail > 0) el.style.fontSize = (100 * avail / w * 0.992) + 'px';
+      var size = 100 * avail / w * 0.992;
+      // 한 화면 스크린(데스크톱): 표지 제호가 화면 높이의 24%를 넘지 않게
+      if (el.classList.contains('mast') && wideMQ.matches) size = Math.min(size, window.innerHeight * 0.24 / 0.89);
+      if (w > 0 && avail > 0) el.style.fontSize = size + 'px';
       else el.style.fontSize = '';
     });
   }
@@ -164,7 +168,9 @@ const NEWS = [
     var target = document.getElementById(id);
     if (!target) return false;
     var isTop = id === 'top';
-    var off = isTop ? 0 : -topOffset() + 1;
+    // 데스크톱 한 화면 스크린은 화면 맨 위에 맞춤(머리 높이만큼의 여백은 스크린 안에 있음)
+    var isScreen = wideMQ.matches && target.hasAttribute('data-screen');
+    var off = (isTop || isScreen) ? 0 : -topOffset() + 1;
     if (lenis) lenis.scrollTo(isTop ? 0 : target, { offset: off, duration: 1.6 });
     else {
       var y = isTop ? 0 : target.getBoundingClientRect().top + window.pageYOffset + off;
@@ -229,21 +235,30 @@ const NEWS = [
     });
   }
   var navItems = $$('.hd__nav [data-spy]');
+  // 스크린(data-screen) 단위로 현재 위치를 찾고, 하위 스크린은 바로 앞 영역(data-dot)의 점을 켬
+  var screens = $$('[data-screen]');
+  if (!screens.length) screens = secs.slice();
+  var screenDot = [], dotCount = -1;
+  screens.forEach(function (s) {
+    if (s.hasAttribute('data-dot')) dotCount++;
+    screenDot.push(Math.max(dotCount, 0));
+  });
   var lastIdx = -1;
   function onScroll() {
     var vh = window.innerHeight;
-    if (secs.length) {
+    if (screens.length) {
       var mid = vh * 0.4, idx = 0;
-      for (var i = 0; i < secs.length; i++) {
-        if (secs[i].getBoundingClientRect().top <= mid) idx = i;
+      for (var i = 0; i < screens.length; i++) {
+        if (screens[i].getBoundingClientRect().top <= mid) idx = i;
       }
       if (idx !== lastIdx) {
         lastIdx = idx;
+        var di = screenDot[idx];
         dots.forEach(function (d, k) {
-          d.classList.toggle('is-on', k === idx);
-          if (k === idx) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+          d.classList.toggle('is-on', k === di);
+          if (k === di) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
         });
-        var g = secs[idx].getAttribute('data-group');
+        var g = screens[idx].getAttribute('data-group');
         navItems.forEach(function (li) { li.classList.toggle('is-on', !!g && li.getAttribute('data-spy') === g); });
       }
     }
@@ -432,7 +447,7 @@ const NEWS = [
   var fileBtn = $('[data-recruit-file]');
   var fileLabel = $('[data-recruit-label]');
   var panes = $$('[data-year-pane]');
-  var tba = $('[data-year-empty]');
+  var tbas = $$('[data-year-empty]');
   function setYear(y) {
     var f = CONFIG.recruitFiles ? CONFIG.recruitFiles[y] : '';
     if (fileBtn) {
@@ -449,10 +464,10 @@ const NEWS = [
       var on = p.getAttribute('data-year-pane') === String(y);
       p.hidden = !on; if (on) found = true;
     });
-    if (tba) {
+    tbas.forEach(function (tba) {
       tba.hidden = found;
       tba.textContent = y + '년 모집요강 추후 공지';
-    }
+    });
     updateSliders();
     refresh();
   }
@@ -548,7 +563,7 @@ const NEWS = [
     });
   });
 
-  // page-turn sheets between sections
+  // page-turn sheets — 스크린 진입 시 시간 기반으로 한 장 넘김(스크롤 스크럽 없음)
   $$('section.page').forEach(function (sec) {
     if (sec.classList.contains('cover')) return;
     var wrap = document.createElement('div');
@@ -557,18 +572,12 @@ const NEWS = [
     wrap.appendChild(sheet);
     sec.insertBefore(wrap, sec.firstChild);
     gsap.fromTo(sheet, { xPercent: 0 }, {
-      xPercent: 102, ease: 'power2.inOut',
-      scrollTrigger: { trigger: sec, start: 'top 98%', end: 'top 35%', scrub: 0.6 },
-      onComplete: function () { wrap.style.visibility = 'hidden'; },
-      onReverseComplete: function () { wrap.style.visibility = ''; }
+      xPercent: 102, duration: 1.1, ease: 'power2.inOut',
+      scrollTrigger: { trigger: sec, start: 'top 60%', once: true },
+      onComplete: function () { wrap.style.visibility = 'hidden'; }
     });
     var rh = $('.runline', sec);
     if (rh) gsap.from(rh, { opacity: 0, y: -10, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: rh, start: 'top 92%', once: true } });
-  });
-
-  // giant numbers drift
-  $$('.shead__no, .sec-title').forEach(function (t) {
-    gsap.to(t, { yPercent: -12, ease: 'none', scrollTrigger: { trigger: t, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
 
   // back-cover masthead
