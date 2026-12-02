@@ -16,7 +16,7 @@
 | 사진 표시 | 공개 글에 첨부된 파일만 "링크가 있는 사용자" 공개. 사진은 사이트 안에서 표시하고 확대도 사이트 안에서 한다 |
 | 첨부파일 | hwp · docx · pdf 등, 파일당 100~200KB. 방문자가 내려받을 수 있다 |
 | 기존 관리 화면 | 차장님이 만든 간이 CMS(`admin.html` · `cms.js` · `edit.js` · `edit.css` · `content.json`)는 `_legacy/`에 이름 뒤 `1`을 붙여 원본 그대로 보관하고 사용하지 않는다 |
-| 배포 | 작업 브랜치 `home/parkjiheon`에서 개발 → `main` 병합 시 반영. **배포 중인 사이트는 닫지 않는다** |
+| 배포 | 작업 브랜치 `home/kbrain`(2026-12-02까지는 `home/parkjiheon`)에서 개발 → `main` 병합 시 반영. **배포 중인 사이트는 닫지 않는다** |
 
 ---
 
@@ -212,7 +212,7 @@
 | 10.14 | [통합] 주관 로고 교체 — 「KNIGA 한국예술영재교육원」 → 「**KRIGA 한국예술영재교육연구원**」(2026-10-23 차장님 지적 「주관 로고가 잘못됨」, 사용자가 흰색 투명 PNG 전달) | assets/img · index · about · main.css · common.css (운영 + 시안 1~3) | 완료 (2026-10-23) — 받은 흰 로고 여백만 잘라 `logo-kriga-w.png`(2356×204), 흰 바탕용은 같은 모양을 짙은 회색으로 `logo-kriga.png`(공식 색 로고는 확인 필요). 로고 안에 이름 글자가 있어 옆 「한국예술영재교육연구원」 글자는 `.blind`(같은 말 두 번 적지 않음). 운영 사업소개 청록 상자는 흰 판 없이 흰 로고. 높이: 운영 표지 24 · 22 · 19px, 시안 1 · 3 표지 24/22 · 19/18, 시안 2 22 · 19. 시안 1 휴대폰 로고 줄은 두 줄 허용. 옛 `logo-kniga*.png`는 남겨 둠(지울지 사용자 확인 대기) |
 ### 11. 디자인 시안 (2026-10-23 사용자 결정) — 레퍼런스 사이트마다 시안 하나, 운영과 따로 미리보기
 - 근거: 사용자 「지금 디자인이 학생이 만든 것 같다」. 레퍼런스 사이트를 하나씩 받아 그 결로 **메인 · 사업소개 · 프로그램(음악 탭) 3페이지**만 다시 입힌 시안을 만들고, 차장님께 지금 사이트 + 시안 약 3개를 보여 드린 뒤 고른 안을 나머지 페이지까지 적용한다.
-- **이 11절과 결정 문서는 main(home/parkjiheon)에서만 고친다**(시안 브랜치끼리는 합치지 않음 — 고른 시안을 운영에 합칠 때 시안 브랜치의 문서 변경은 main 쪽을 따른다).
+- **이 11절과 결정 문서는 main(작업 브랜치 home/kbrain)에서만 고친다**(시안 브랜치끼리는 합치지 않음 — 고른 시안을 운영에 합칠 때 시안 브랜치의 문서 변경은 main 쪽을 따른다).
 - 시안 N은 통합 브랜치 `home/parkjiheon-pN`(폴더 `home-pN`) → `build-preview.mjs`로 main의 `previewN/`에 복사(검색 차단 · 관리자 페이지 제외 · 글 목록은 운영 `data/posts.json`). 운영 `/home/`은 그대로.
 - 시안 1 = 레퍼런스 ① eggiscoming.com — 흰 바탕 · 검정 글자 · 노랑(`--yel` #F2C230)만, 글꼴 Pretendard 하나, 손그림 부품(노란 붓 낙서 머리글 · 고리 화살표 · 점선 길), 지그재그 큰 사진. 시안 그림 `docs/private/v2/ref1/`(git 제외).
 
@@ -383,7 +383,8 @@
 | 24 | 사이트 오픈 준비중 첫 화면(index.html) · 진짜 메인 main.html로 · 처음으로 링크 · noindex · sitemap | index.html(새) · main.html · 하위 페이지 · common.js · admin.html · sitemap.xml | 완료 — 오픈 때 되돌리기(decisions.md) |
 | 24.1 | 실제 사이트를 site/ 폴더로(옛 주소 404 · 404.html 준비중 화면 · img/ 복사 · board.js 데이터 주소 · gateway.yml · annotate 경로) | site/ · 404.html · img/ · index.html | 완료 |
 | 24.2 | 「모집 및 선발」 메뉴 · 메인 모집 띠 되살리기 | site/assets/js/common.js · site/main.html · Photos.js 이름표 | 완료 |
-| 25 | **한 페이지 사이트**로 재구성 + 디자인 다듬기 (2026-12-01 사용자, 기획안 「K예술영재_홍보사이트_기획안_Ver.1.1_20261201.hwpx」 — 11-27 피드백 반영). 메인(main.html) 한 페이지에 표지 → 프로젝트 소개 · 홍보영상 → 01 사업소개(추진목표 · 추진체계 · 추진방법, 연간로드맵 없음) → 02 모집 및 선발(연도 선택 · 모집요강 내려받기 · 선발개요 · 분야별 모집 요강) → 03 프로그램(분야별 워크숍 · 심화 멘토링 · 겨울캠프 — 사진과 제목만) → 04 소식(최신 카드) → 기관 로고 띠. 머리 메뉴 · 전체메뉴는 영역 앵커, 지금 영역 표시 · 오른쪽 영역 점 | site/main.html · assets/css/home.css · assets/js/home.js · common.js(SITEMAP) · recruit.js(연도 칸) · annotate-edit.py(home) · Pages.js(PAGE_IDS_ home) · Photos.js(S-me1~3 · S-ca1~4) · img/logo-karts.png | 완료 (2026-12-01) — 페이지 직접 편집 이름은 **home**(예전 index · 하위 페이지의 고친 글은 posts.json에 남지만 새 메인에는 안 들어감). 확인 필요: 홍보영상 유튜브 주소(home.js VIDEO_ID), 한예종 로고 원본 파일(피드백 PPT에서 오린 저해상도), 심화 멘토링 세 번째 해시태그(임시 「#크로스오버 프로젝트」), 예전 하위 페이지 파일(about · recruit · programs · mentoring · camp.html) 지울지 |
+| 25 | **한 페이지 사이트**로 재구성 + 디자인 다듬기 (2026-12-01 사용자, 기획안 「K예술영재_홍보사이트_기획안_Ver.1.1_20261201.hwpx」 — 11-27 피드백 반영). 메인(main.html) 한 페이지에 표지 → 프로젝트 소개 · 홍보영상 → 01 사업소개(추진목표 · 추진체계 · 추진방법, 연간로드맵 없음) → 02 모집 및 선발(연도 선택 · 모집요강 내려받기 · 선발개요 · 분야별 모집 요강) → 03 프로그램(분야별 워크숍 · 심화 멘토링 · 겨울캠프 — 사진과 제목만) → 04 소식(최신 카드) → 기관 로고 띠. 머리 메뉴 · 전체메뉴는 영역 앵커, 지금 영역 표시 · 오른쪽 영역 점 | site/main.html · assets/css/home.css · assets/js/home.js · common.js(SITEMAP) · recruit.js(연도 칸) · annotate-edit.py(home) · Pages.js(PAGE_IDS_ home) · Photos.js(S-me1~3 · S-ca1~4) · img/logo-karts.png | 완료 (2026-12-01) — 페이지 직접 편집 이름은 **home**(예전 index · 하위 페이지의 고친 글은 posts.json에 남지만 새 메인에는 안 들어감). 확인 필요: 한예종 로고 원본 파일(피드백 PPT에서 오린 저해상도), 심화 멘토링 세 번째 해시태그(임시 「#크로스오버 프로젝트」), 예전 하위 페이지 파일(about · recruit · programs · mentoring · camp.html) 지울지 |
+| 25.1 | 홍보영상 주소 넣기(home.js `VIDEO_ID` = `nxjei3R0tZk`, 2026-12-02 사용자 — 시안과 같은 영상) · 작업 브랜치를 `home/kbrain`으로 바꿈(담당자 퇴사 예정, CLAUDE.md · decisions.md · wbs.md 표기) | site/assets/js/home.js · CLAUDE.md · docs | 완료 (2026-12-02) |
 
 ---
 

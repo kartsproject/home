@@ -9,8 +9,8 @@
    ============================================================ */
 (function(){
   /* 홍보영상 — 유튜브 영상 주소의 v= 뒤 11글자(예: https://www.youtube.com/watch?v=AbCdEfGhIjK → 'AbCdEfGhIjK').
-     비어 있으면 「영상 준비 중」과 유튜브 채널 링크를 보인다 (2026-12-01 영상 주소 확인 필요) */
-  var VIDEO_ID = '';
+     비어 있으면 「영상 준비 중」과 유튜브 채널 링크를 보인다 (2026-12-02 사용자 — https://youtu.be/nxjei3R0tZk) */
+  var VIDEO_ID = 'nxjei3R0tZk';
 
   var hd = document.getElementById('header');
   function hdH(){ return hd ? hd.offsetHeight : 72; }

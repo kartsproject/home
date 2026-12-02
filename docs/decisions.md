@@ -77,7 +77,7 @@
 | 관리 요청 시간 | 실측(2026-10-13): 로그인 · 목록 약 3~6초, 업로드 5~9초, 저장 · 삭제(발행 포함) 9~11초. 관리자 화면은 처리 중 표시와 중복 클릭 방지를 둔다. 업로드는 드라이브 저장을 잠금 밖에서 해 **사진 3장씩 동시에** 올린다 | 시트 읽기 · 드라이브 공유 · GitHub 커밋(2회 호출)이 한 요청에 모두 들어감 |
 | 빌드 한도 | GitHub Pages(브랜치 배포)는 시간당 빌드 10회의 소프트 한도가 있다. 넘었을 때 지연되는지 건너뛰는지는 **확인 필요** | 첫 입력 때처럼 짧은 시간에 여러 번 저장하면 걸릴 수 있음 |
 | GitHub 토큰 | Fine-grained 토큰, 이 저장소(`kartsgifted/home`)의 Contents 읽기·쓰기만. Script Properties에만 둔다. **만료 2027-03-31, 사용자가 kartsgifted 계정으로 발급** (2026-10-13). 2안: 영상 저장소 `kartsgifted/home-media`의 Contents 읽기 · 쓰기를 추가하거나, 별도 토큰을 Script Properties `MEDIA_GITHUB_TOKEN`에 (2026-10-16) **2026-10-30 저장소 이전으로 kartsproject 계정에서 다시 발급**(`kartsproject/home` · `kartsproject/home-media` Contents 읽기·쓰기, 만료 2027-03-31). kartsgifted 토큰은 폐기 | 토큰이 새어도 이 저장소 파일 쓰기 외에는 할 수 없게 함 |
-| 발행 대상 브랜치 | Script Properties 값으로 정한다. 개발 중에는 시험용 브랜치 `data-test`였고, **2026-10-14부터 `main`** (사용자가 바꿈, 첫 발행 11:48). 그래서 main에는 관문 커밋(`data/posts.json`)이 수시로 생긴다. **배포는 `git fetch origin` → `git merge origin/main` → 작업 브랜치 push → `git push origin home/parkjiheon:main` 순서로 하고, main에 강제 push하지 않는다** (공지 목록이 지워짐) | 시험 글이 작업 브랜치와 운영 사이트에 섞이지 않게 함 |
+| 발행 대상 브랜치 | Script Properties 값으로 정한다. 개발 중에는 시험용 브랜치 `data-test`였고, **2026-10-14부터 `main`** (사용자가 바꿈, 첫 발행 11:48). 그래서 main에는 관문 커밋(`data/posts.json`)이 수시로 생긴다. **배포는 `git fetch origin` → `git merge origin/main` → 작업 브랜치 push → `git push origin home/kbrain:main` 순서로 하고(작업 브랜치는 2026-12-02부터 `home/kbrain`, 그 전은 `home/parkjiheon`), main에 강제 push하지 않는다** (공지 목록이 지워짐) | 시험 글이 작업 브랜치와 운영 사이트에 섞이지 않게 함 |
 
 ---
 
