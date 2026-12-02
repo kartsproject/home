@@ -464,3 +464,61 @@
     if (cur && !raf) raf = requestAnimationFrame(put);
   }, {passive:true});
 })();
+
+/* 배경 선을 마우스에 따라 살아 움직이게 (2026-12-02 사용자, WBS 25.28)
+   네 줄을 매 프레임 다시 그림: ① 줄마다 제 박자로 출렁임 ② 마우스 근처에서는 줄이 마우스 쪽으로 당겨져 휨(현을 튕기듯)
+   ③ 마우스를 빨리 움직이면 출렁임이 커졌다가 천천히 가라앉음. 화면이 안 보이거나 움직임 줄이기 설정이면 멈춤 */
+(function(){
+  var bg = document.querySelector('.op-bg'); if (!bg) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var svg = bg.querySelector('svg'), paths = svg ? svg.querySelectorAll('path') : [];
+  if (!paths.length) return;
+  bg.classList.add('live');
+  var W = 1600, N = 56;
+  var L = [ // 기준 높이, 출렁임 크기, 물결 수, 박자, 당김 세기
+    {y:600, a:34, f:2.2, s:.00042, k:.62, ph:0},
+    {y:300, a:28, f:1.7, s:.00034, k:.55, ph:1.7},
+    {y:760, a:24, f:2.8, s:.00052, k:.5, ph:3.1},
+    {y:160, a:30, f:1.9, s:.00038, k:.58, ph:4.6}];
+  var mx = -9999, my = -9999, smx = -9999, smy = -9999, lastX = 0, lastY = 0, energy = 0, on = false, raf = 0;
+  function toSvg(x, y){
+    var m = svg.getScreenCTM(); if (!m) return [x, y];
+    var p = svg.createSVGPoint(); p.x = x; p.y = y; p = p.matrixTransform(m.inverse());
+    return [p.x, p.y];
+  }
+  window.addEventListener('pointermove', function(e){
+    if (e.pointerType !== 'mouse') return;
+    var dx = e.clientX - lastX, dy = e.clientY - lastY;
+    energy = Math.min(1, energy + Math.sqrt(dx*dx + dy*dy) / 260);
+    lastX = e.clientX; lastY = e.clientY; on = true;
+  }, {passive:true});
+  document.addEventListener('mouseleave', function(){ on = false; });
+  function frame(t){
+    raf = requestAnimationFrame(frame);
+    if (on){ var p = toSvg(lastX, lastY); mx = p[0]; my = p[1]; }
+    if (smx < -9000 && on){ smx = mx; smy = my; }
+    smx += ((on ? mx : smx) - smx) * .12; smy += ((on ? my : smy) - smy) * .12;
+    energy *= .965;
+    var pull = on ? 1 : 0;
+    for (var i = 0; i < paths.length && i < L.length; i++){
+      var l = L[i], d = '';
+      for (var j = 0; j <= N; j++){
+        var x = -60 + (W + 120) * j / N;
+        var w = Math.sin(x / W * Math.PI * l.f + t * l.s * 6.283 + l.ph);
+        var y = l.y + w * l.a * (1 + energy * 1.6)
+              + Math.sin(x / W * Math.PI * l.f * 2.3 - t * l.s * 4 + l.ph) * l.a * .35;
+        if (pull){
+          var gx = Math.exp(-((x - smx) * (x - smx)) / (2 * 300 * 300));
+          var near = Math.max(0, 1 - Math.abs(smy - y) / 760);
+          y += (smy - y) * l.k * gx * near;
+        }
+        d += (j ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+      }
+      paths[i].setAttribute('d', d);
+    }
+  }
+  function start(){ if (!raf) raf = requestAnimationFrame(frame); }
+  function stop(){ if (raf){ cancelAnimationFrame(raf); raf = 0; } }
+  document.addEventListener('visibilitychange', function(){ document.hidden ? stop() : start(); });
+  start();
+})();

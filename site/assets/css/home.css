@@ -866,3 +866,10 @@ body[data-page="home"]{background:#F8F8F7}
     radial-gradient(260px circle at var(--gx,-20%) var(--gy,-20%),rgba(255,255,255,.4),rgba(255,255,255,0) 70%),
     linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,.1) 45%,rgba(255,255,255,.15)),
     rgba(200,204,212,.12)}
+
+/* ==== 배경 선 — 마우스를 따라 휘고 출렁임(home.js가 매 프레임 그림, WBS 25.28) — 예전 위아래 흔들기 애니메이션은 끔 ==== */
+.op-bg.live path{animation:none;stroke-linejoin:round}
+.op-bg.live path:nth-child(1){stroke:rgba(242,194,48,.42);stroke-width:1.7}
+.op-bg.live path:nth-child(2){stroke:rgba(33,35,38,.13);stroke-width:1.1}
+.op-bg.live path:nth-child(3){stroke:rgba(242,194,48,.30)}
+.op-bg.live path:nth-child(4){stroke:rgba(150,120,255,.24);stroke-width:1.3}
