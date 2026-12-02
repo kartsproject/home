@@ -1017,3 +1017,9 @@ html.ed-on #workshop .op-fname::after{content:none}
    작은 사진이라 망점 대신 아주 옅은 흐림만, 색은 원래 톤 그대로. 마우스를 올려도 흐림은 유지 ==== */
 .op-prog .op-ph img,.op-prog .op-cards .op-ph img{filter:blur(1.4px) saturate(.9) brightness(.86)}
 .op-prog .op-cards > li:hover .op-ph img{filter:blur(1.2px) brightness(.95)}
+
+/* ==== 휴대폰 표지 아래 — 두 로고는 맨 아래 양쪽 끝, SCROLL은 그 위 가운데 (2026-12-02 사용자, WBS 25.60) ==== */
+@media(max-width:768px){
+  .h-logos{bottom:26px}
+  .h-down{bottom:68px}
+}
