@@ -991,3 +991,13 @@ html.ed-on .fx-it{opacity:1!important;filter:none!important;transform:none!impor
 .rc-card[data-f="art"]{--fk:#A797E0}
 .rc-card[data-f] h3::before{background-color:var(--fk,var(--yel))}
 .rc-card[data-f] .rc-age .axis i::before,.rc-card[data-f] .rc-age .axis i::after{background-color:var(--fk,var(--yel))}
+
+/* ==== 분야별 워크숍 — 분야 이름을 사진 줄 왼쪽 위에 맞추고, 아래에 분야 색 영문 (2026-12-02 사용자, WBS 25.48)
+   영문은 CSS 글자(편집 대상 아님). 분야 색은 모집 카드와 같음(25.47) ==== */
+#workshop .op-fname{align-self:flex-start;margin:0;padding-top:0;line-height:1.2}
+#workshop .op-fname::after{display:block;margin-top:8px;font-size:12.5px;font-weight:700;letter-spacing:.16em;line-height:1.4}
+#workshop .op-field:nth-of-type(1) .op-fname::after{content:"MUSIC";color:#E8C25A}
+#workshop .op-field:nth-of-type(2) .op-fname::after{content:"DANCE";color:#E59AB4}
+#workshop .op-field:nth-of-type(3) .op-fname::after{content:"TRADITIONAL ARTS";color:#6FAF8A}
+#workshop .op-field:nth-of-type(4) .op-fname::after{content:"FINE ARTS";color:#A797E0}
+html.ed-on #workshop .op-fname::after{content:none}

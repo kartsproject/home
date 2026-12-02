@@ -431,6 +431,7 @@
 | 25.45 | 모집 및 선발 아이콘 — 선발개요 왼쪽 아이콘 원은 노랑 대신 회색, 분야별 카드 아이콘 원은 분야 색(음악 노랑 · 무용 분홍 · 전통예술 초록 · 미술 보라) | site/assets/css/home.css · site/main.html | 완료 |
 | 25.46 | 분야별 카드 아이콘 색을 톤다운(차분한 황토 · 먼지 분홍 · 세이지 초록 · 회보라) — 너무 알록달록하다는 사용자 의견 | site/assets/css/home.css · site/main.html | 완료 |
 | 25.47 | 분야 색을 중간 톤으로(25.46이 너무 흐림) — 음악 #E8C25A · 무용 #E59AB4 · 전통예술 #6FAF8A · 미술 #A797E0. 모집대상 연도 막대 양끝 점도 같은 분야 색 | site/assets/css/home.css · site/main.html | 완료 |
+| 25.48 | 분야별 워크숍 — 분야 이름을 사진 줄 왼쪽 위에 맞추고 아래에 분야 색 영문(MUSIC · DANCE · TRADITIONAL ARTS · FINE ARTS, CSS 글자라 편집 대상 아님) | site/assets/css/home.css · site/main.html | 완료 |
 
 ---
 
