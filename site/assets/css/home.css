@@ -1017,21 +1017,3 @@ html.ed-on #workshop .op-fname::after{content:none}
    작은 사진이라 망점 대신 아주 옅은 흐림만, 색은 원래 톤 그대로. 마우스를 올려도 흐림은 유지 ==== */
 .op-prog .op-ph img,.op-prog .op-cards .op-ph img{filter:blur(1.4px) saturate(.9) brightness(.86)}
 .op-prog .op-cards > li:hover .op-ph img{filter:blur(1.2px) brightness(.95)}
-
-/* ==== 표지 사진 바뀜을 더 역동적으로 (2026-12-02 사용자, WBS 25.56) — 서서히 겹치던 것 대신, 새 사진이 앞 사진 위로 모양을 그리며 열린다.
-   칸마다 모양이 다름: 1 왼쪽에서 쓸어 엶 · 2 가운데서 원으로 퍼짐 · 3 오른쪽에서 사선으로 · 4 아래에서 올라옴(네 칸마다 되풀이).
-   지나간 칸은 새 칸이 다 덮은 뒤(1.4초) 닫혀서 뒤에서 보이지 않는다. 사진 속 카메라 움직임(--kb)은 그대로 ==== */
-#hero .slide{opacity:1;z-index:0;clip-path:var(--cp-a);transition:clip-path 0s 1.45s}
-#hero .slide.on{z-index:1;clip-path:var(--cp-b);transition:clip-path 1.35s cubic-bezier(.77,0,.18,1)}
-#hero.wait .slide{opacity:0}
-#hero .slide:nth-of-type(4n+1){--cp-a:inset(0 100% 0 0);--cp-b:inset(0 0 0 0)}
-#hero .slide:nth-of-type(4n+2){--cp-a:circle(0% at 50% 55%);--cp-b:circle(120% at 50% 55%)}
-#hero .slide:nth-of-type(4n+3){--cp-a:polygon(120% 0,140% 0,120% 100%,100% 100%);--cp-b:polygon(-25% 0,100% 0,100% 100%,-45% 100%)}
-#hero .slide:nth-of-type(4n+4){--cp-a:inset(100% 0 0 0);--cp-b:inset(0 0 0 0)}
-/* 새 칸은 살짝 더 크게 들어와 자리를 잡는다 */
-#hero .slide.on::after{animation:hero-in-dim 1.35s ease}
-@keyframes hero-in-dim{from{opacity:1.0;background-color:rgba(0,0,0,.25)}to{background-color:rgba(0,0,0,0)}}
-@media(prefers-reduced-motion:reduce){
-  #hero .slide,#hero .slide.on{clip-path:none;transition:opacity 1.4s ease}
-  #hero .slide{opacity:0} #hero .slide.on{opacity:1}
-}
