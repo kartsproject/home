@@ -424,6 +424,7 @@
 | 25.38 | 화면이 바뀔 때 박스 등장 — 흐림에서 또렷하게 · 살짝 기울어진 채 떠오름 · 차례로, 화면에 들어올 때마다 다시 재생(시안 5 참고), PC 폭만, 판 표시 ?v=25.38 (2026-12-02 사용자) | site/assets/js/home.js, site/assets/css/home.css, site/main.html | 완료 (재생 확인) |
 | 25.39 | 화면마다 유리로 만든 분야 오브제(음표 · 무용수 · 장구 · 팔레트)를 아주 크고 흐리게 배경으로 — 유리관 · 유리판, 천천히 떠서 흔들리고 마우스 쪽으로 기울어짐, 박스처럼 등장. 선 그림 · 픽토그램 · 별자리 시도는 뺌. 추진방법의 STEP 01~05 표기도 뺌 | site/assets/css/home.css · site/assets/js/home.js · site/main.html | 완료 |
 | 25.40 | 분야별 유리 오브제(25.39)를 모두 뺌 — 사용자 요청. 추진방법 STEP 표기를 뺀 것은 그대로 둠 | site/assets/css/home.css · site/assets/js/home.js · site/main.html | 완료 |
+| 25.41 | 추진방법 번호 원 — 평소엔 연한 노랑, 마우스를 올린 줄만 지금처럼 진한 노랑 | site/assets/css/home.css · site/main.html | 완료 |
 
 ---
 

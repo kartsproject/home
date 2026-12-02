@@ -916,6 +916,13 @@ body[data-page="home"]{background:#F8F8F7}
   #method .op-steps h4{display:flex;align-items:baseline;gap:10px}
   /* 25.39 STEP 표기 뺌 */
   #method .op-steps > li:hover{transform:translateX(6px)}
+  /* 25.41 번호 원 — 평소엔 연한 노랑, 마우스를 올린 줄만 진한 노랑 (2026-12-02 사용자) */
+  #method .op-sn{transition:background-color .3s ease,box-shadow .3s ease,color .3s ease;
+    background:radial-gradient(120% 120% at 30% 20%,rgba(255,255,255,.55),rgba(255,255,255,0) 50%),#FAE7A6;
+    box-shadow:0 0 0 5px rgba(242,194,48,.08),0 4px 10px -5px rgba(200,150,20,.25),inset 0 -2px 3px rgba(0,0,0,.04)}
+  #method .op-steps > li:hover .op-sn{
+    background:radial-gradient(120% 120% at 30% 20%,rgba(255,255,255,.55),rgba(255,255,255,0) 50%),var(--yel);
+    box-shadow:0 0 0 5px rgba(242,194,48,.16),0 6px 14px -5px rgba(200,150,20,.5),inset 0 -2px 3px rgba(0,0,0,.08)}
 }
 
 /* ==== 분야별 모집 요강 — 뒤에 크게 번지던 분야 색을 오른쪽 위 모퉁이에 작게만 (2026-12-02 사용자, WBS 25.34) ==== */
