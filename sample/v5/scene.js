@@ -11,13 +11,13 @@ const TAU = Math.PI * 2;
 const KS = (window.KSTAR = window.KSTAR || { scene: 'hero', progress: 0, sfocus: -1, ffocus: -1 });
 // recruit / programs: field index (KS.ffocus, set by main.js) → constellation state
 const FIELD_ORDER = ['music', 'dance', 'trad', 'art'];
-// section data-scene (main.js → KS.scene) → constellation state; unknown names fall back to 'logo'
-// 13 screens (data-screen) — sub-screens share the constellation of their area
+// section data-scene (main.js → KS.scene) → constellation state; unknown names fall back to 'drift'
+// 11 screens (data-screen) — sub-screens share the constellation of their area
 const SCENE_STATE = {
   intro: 'gallery',     // loose halo — keeps the video band readable
   about: 'about',       // 발굴·육성·확산 three orbits
-  system: 'fields',     // 추진체계 → four fields diamond
-  method: 'journey',    // the path (5 steps)
+  system: 'journey',    // 추진체계 + 추진방법 (one screen) → the path
+  method: 'journey',
   recruit: 'fields',    // four fields diamond
   'recruit-fields': 'fields', // (until a card is focused)
   programs: 'fields',
@@ -38,7 +38,7 @@ const rnd = (a = 0, b = 1) => a + Math.random() * (b - a);
 const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(TAU * v); };
 const WHITE = [1, 1, 1];
 const C = {
-  music: '#7cc8ff', dance: '#ff8ac6', trad: '#ffc163', art: '#7cf2cf',
+  music: '#ffd23f', dance: '#ff6fae', trad: '#23915c', art: '#a97bff',
   violet: '#a995ff', ice: '#cfe0ff', indigo: '#6f7dff', gold: '#ffd99a'
 };
 function randDir() {
@@ -138,33 +138,13 @@ const LINE_FS = /* glsl */`
 function shapeDefs() {
   const defs = {};
 
-  /* --- hero logo: four-pointed star + tilted orbit ring (text-less emblem) --- */
-  {
-    const star = [];
-    for (let i = 0; i < 64; i++) {
-      const a = (i / 64) * TAU, c = Math.cos(a), s = Math.sin(a);
-      star.push([0.62 * c * c * c, 1.0 * s * s * s, 0]);
-    }
-    const ring = [];
-    for (let i = 0; i < 40; i++) { const a = (i / 40) * TAU; ring.push(rotZ(rotX([Math.cos(a) * 1.18, Math.sin(a) * 1.18, 0], 1.22), -0.32)); }
-    const tipColor = (x, y) => {
-      if (Math.abs(y) > Math.abs(x) * 1.2) return y > 0 ? hex(C.music) : hex(C.trad);
-      return x > 0 ? hex(C.dance) : hex(C.art);
-    };
-    defs.logo = {
-      color: C.violet,
-      strokes: [
-        { pts: star, closed: true, spacing: 0.11, colorFn: (x, y) => mix(tipColor(x, y), WHITE, 0.25) },
-        { pts: ring, closed: true, spacing: 0.17, colorFn: (x, y, z) => iriAt(Math.atan2(z, x) / TAU + 0.5), dust: 1.3 },
-        { pts: circle(0, 0, 0.17, 12), closed: true, spacing: 0.09, color: '#ffffff', dust: 0.4 }
-      ],
-      clusters: [{ c: [0, 0, 0], r: 0.09, n: 40, color: '#ffffff', size: 6, pow: 1.4 }],
-      halo: { r0: 1.35, r1: 2.6, flat: 0.5 },
-      // hero: emblem sits around the photo porthole (CSS .porthole top:33vh)
-      lay: { x: 0, y: 0.34, s: 0.46, w: 0.5 },
-      mlay: { x: 0, y: 0.34, s: 0.36, w: 0.62 }
-    };
-  }
+  /* --- hero (after the galaxy intro): loose, wide drift of stars — no emblem.
+         The field photos + their constellations are drawn in the DOM (main.js · .hfield) --- */
+  defs.drift = {
+    color: C.ice, strokes: [], looseN: 34, looseR: 2.2, dustFrac: 0,
+    halo: { r0: 1.2, r1: 2.6, flat: 0.3 }, intensity: 0.55,
+    lay: { x: 0, y: 0, s: 1.0, w: 2 }, mlay: { x: 0, y: 0, s: 1.0, w: 2 }
+  };
 
   /* --- about (+vision): three orbits (발굴·육성·확산) with orbiting planets --- */
   {
@@ -615,7 +595,7 @@ function init() {
     const tilt = 1.08, ct = Math.cos(tilt), st = Math.sin(tilt);
     states.galaxy = {
       name: 'galaxy', pos, size, col, lines: null, orbiters: [], anchorSlots: [],
-      lay: { x: 0, y: 0.34, s: 0.5, w: 0.5 }, mlay: { x: 0, y: 0.34, s: 0.4, w: 0.7 }, intensity: 1, glow: '#7c6bff',
+      lay: { x: 0, y: 0.05, s: 0.5, w: 0.5 }, mlay: { x: 0, y: 0.1, s: 0.4, w: 0.7 }, intensity: 1, glow: '#7c6bff',
       update(t) {
         for (let i = 0; i < P; i++) {
           const a = gA[i] + t * (0.55 / (0.3 + gR[i]));
@@ -683,10 +663,10 @@ function init() {
 
     // choose state
     let name = KS.scene || 'hero';
-    if (name === 'hero') name = (reduce || now - t0 > 2.4) ? 'logo' : 'galaxy';
+    if (name === 'hero') name = (reduce || now - t0 > 2.4) ? 'drift' : 'galaxy';
     else if (FIELD_SCENES.indexOf(name) > -1 && KS.ffocus >= 0) name = FIELD_ORDER[KS.ffocus] || 'fields';
     else name = SCENE_STATE[name] || name;
-    const st = states[name] || states.logo;
+    const st = states[name] || states.drift;
     if (st !== active) { active = st; activeSince = now; }
     if (active.update) active.update(t);
 
@@ -739,7 +719,7 @@ function init() {
     mMat.uniforms.uTime.value = t; starMat.uniforms.uTime.value = t;
     glowCol.set(active.glow || '#6f7dff');
     glow.material.color.lerp(glowCol, Math.min(1, dt * 2));
-    glow.material.opacity += ((active.name === 'gallery' ? 0.05 : 0.22) - glow.material.opacity) * Math.min(1, dt * 2);
+    glow.material.opacity += ((active.name === 'gallery' || active.name === 'drift' ? 0.05 : 0.22) - glow.material.opacity) * Math.min(1, dt * 2);
     const isJoin = active.name === 'join';
     flare.material.opacity += ((isJoin ? 1 : 0) - flare.material.opacity) * Math.min(1, dt * (isJoin ? 1.2 : 4));
     const fs = 2.2 + (reduce ? 0 : Math.sin(t * 1.6) * 0.18);

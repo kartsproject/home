@@ -88,6 +88,11 @@ const CONTENT_YEAR = "2026";
   if (menuBtn && fullmenu) {
     menuBtn.addEventListener('click', () => setMenu(!html.classList.contains('menu-open')));
     $$('a', fullmenu).forEach((a) => a.addEventListener('click', () => setMenu(false)));
+    // 데스크톱 폭(상단 메뉴가 보이는 폭)에서는 햄버거가 없으므로 열린 전체 메뉴를 닫음
+    const mqDesk = window.matchMedia('(min-width: 1024px)');
+    const onDesk = () => { if (mqDesk.matches && html.classList.contains('menu-open')) setMenu(false); };
+    if (mqDesk.addEventListener) mqDesk.addEventListener('change', onDesk);
+    else if (mqDesk.addListener) mqDesk.addListener(onDesk);
   }
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && html.classList.contains('menu-open')) { setMenu(false); if (menuBtn) menuBtn.focus(); }
@@ -104,10 +109,15 @@ const CONTENT_YEAR = "2026";
     const a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
     if (!a) return;
     const id = a.getAttribute('href').slice(1);
-    const t = id && document.getElementById(id);
+    let t = id && document.getElementById(id);
     if (!t) return;
     e.preventDefault();
-    const head = $('.site-head, header');
+    // 데스크톱: 스크린 안쪽 앵커(#method, #footer 등)는 그 스크린 머리로 이동
+    if (mqWide.matches && !t.hasAttribute('data-screen') && t.closest) {
+      const scr = t.closest('[data-screen]');
+      if (scr) t = scr;
+    }
+    const head = $('.hdr');
     const off = head ? head.getBoundingClientRect().height : 0;
     // 한 화면 섹션(표지·소개, 데스크톱의 모든 스크린)은 머리 높이만큼 빼지 않고 딱 맞춤
     const full = id === 'top' || id === 'intro' || (mqWide.matches && t.hasAttribute('data-screen'));
@@ -125,20 +135,65 @@ const CONTENT_YEAR = "2026";
     rvs.forEach((el) => io.observe(el));
   } else { rvs.forEach((el) => el.classList.add('in')); }
 
-  /* ---------- S-01 hero: 4 field photos rotate inside the porthole ---------- */
-  const heroImgs = $$('[data-hero-slides] img');
+  /* ---------- S-01 hero: 4 field photos fade in one at a time (background) + matching constellation ----------
+     좌표는 사진 기준 0~1 (x, y). 악기·무용수 팔다리 등 사진의 눈에 띄는 지점 */
+  const HERO_CONS = {
+    music: { // 바이올린 연주자 + 피아노
+      pts: [[.405, .53], [.475, .535], [.525, .595], [.455, .665], [.445, .80], [.49, .84], [.53, .795], [.725, .565], [.712, .725]],
+      edges: [[0, 1], [1, 2], [2, 7], [7, 8], [1, 3], [3, 4], [4, 5], [5, 6], [6, 2]]
+    },
+    dance: { // 뻗은 팔·머리·발끝
+      pts: [[.146, .176], [.26, .27], [.31, .46], [.36, .88], [.48, .13], [.52, .30], [.578, .093], [.675, .27], [.835, .12]],
+      edges: [[0, 1], [1, 2], [2, 3], [1, 4], [4, 5], [5, 6], [6, 7], [7, 8]]
+    },
+    trad: { // 상모 끈·연희자·징·장구
+      pts: [[.505, .07], [.56, .35], [.425, .46], [.58, .75], [.555, .91], [.685, .45], [.855, .32], [.325, .57], [.275, .43]],
+      edges: [[0, 1], [1, 2], [1, 3], [3, 4], [1, 5], [5, 6], [2, 7], [7, 8]]
+    },
+    art: { // 마커 끝·드로잉 중심
+      pts: [[.536, .39], [.528, .555], [.375, .50], [.59, .22], [.66, .455], [.655, .60], [.145, .46], [.765, .49], [.365, .74]],
+      edges: [[6, 2], [2, 1], [1, 0], [0, 3], [0, 4], [4, 7], [1, 5], [1, 8]]
+    }
+  };
+  const heroFigs = $$('[data-hf]');
+  heroFigs.forEach((fig) => {
+    const d = HERO_CONS[fig.getAttribute('data-hf')];
+    if (!d) return;
+    const ar = String(fig.getAttribute('data-ar') || '16/9').split('/').map(Number);
+    const W = 1000, H = Math.round(1000 * (ar[1] || 9) / (ar[0] || 16));
+    const P = d.pts.map((p) => [Math.round(p[0] * W), Math.round(p[1] * H)]);
+    let s = '<svg class="hf__cons" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true">';
+    d.edges.forEach((e, j) => {
+      const a = P[e[0]], b = P[e[1]];
+      if (!a || !b) return;
+      s += '<line class="hc-line" pathLength="1" x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" style="--d:' + (0.55 + j * 0.16).toFixed(2) + 's"/>';
+    });
+    P.forEach((p, i) => {
+      const big = i % 3 === 0;
+      s += '<g class="hc-star" style="--d:' + (0.2 + i * 0.11).toFixed(2) + 's;--t:' + (1.6 + (i % 4) * 0.55).toFixed(2) + 's">' +
+        '<circle class="hc-halo" cx="' + p[0] + '" cy="' + p[1] + '" r="' + (big ? 15 : 11) + '"/>' +
+        '<circle class="hc-core" cx="' + p[0] + '" cy="' + p[1] + '" r="' + (big ? 4.6 : 3.4) + '"/></g>';
+    });
+    s += '</svg>';
+    fig.insertAdjacentHTML('beforeend', s);
+  });
   const heroCaps = $$('[data-hero-caps] span');
-  let heroIdx = 0;
+  let heroIdx = -1;
   function setHero(i) {
-    heroIdx = (i + heroImgs.length) % heroImgs.length;
-    heroImgs.forEach((im, k) => im.classList.toggle('is-on', k === heroIdx));
+    if (!heroFigs.length) return;
+    heroIdx = (i + heroFigs.length) % heroFigs.length;
+    heroFigs.forEach((f, k) => f.classList.toggle('is-on', k === heroIdx));
     heroCaps.forEach((c, k) => c.classList.toggle('is-on', k === heroIdx));
   }
-  if (heroImgs.length > 1 && !reduce) {
-    setInterval(() => {
-      if (document.hidden || KS.scene !== 'hero') return;
-      setHero(heroIdx + 1);
-    }, 4600);
+  if (heroFigs.length) {
+    // 은하 → 문구 등장 뒤에 첫 분야가 별자리와 함께 떠오름
+    setTimeout(() => setHero(0), reduce ? 0 : 2300);
+    if (heroFigs.length > 1 && !reduce) {
+      setInterval(() => {
+        if (document.hidden || KS.scene !== 'hero' || heroIdx < 0) return;
+        setHero(heroIdx + 1);
+      }, 6000);
+    }
   }
 
   /* ---------- S-02 intro: 배경 홍보영상 + 크게 보기 대화상자 ---------- */
@@ -289,8 +344,23 @@ const CONTENT_YEAR = "2026";
   makeSlider($('[data-slider="news"]'));
 
   /* ---------- S-05 recruit: year select + field cards ---------- */
-  let recIdx = 0, yearOK = true, progIdx = 0, current = null, progHover = false;
-  const guide = makeSlider($('[data-slider="guide"]'), (i) => { recIdx = i; syncFocus(); });
+  let recIdx = 0, yearOK = true, progIdx = 0, current = null, progHover = false, recHover = false;
+  // 분야별 모집 요강: 카드 4장이 한 번에 보임 — 마우스를 올린 카드(또는 시간에 따라 차례로)의 별자리를 비춤
+  const gcards = $$('[data-gcards] .gcard');
+  function markCards() {
+    gcards.forEach((c, k) => c.classList.toggle('is-focus', k === recIdx && current === 'recruit-fields'));
+  }
+  gcards.forEach((c, k) => {
+    c.addEventListener('pointerenter', () => { recHover = true; recIdx = k; syncFocus(); markCards(); });
+    c.addEventListener('pointerleave', () => { recHover = false; });
+  });
+  if (gcards.length > 1 && !reduce) {
+    setInterval(() => {
+      if (document.hidden || recHover || current !== 'recruit-fields') return;
+      recIdx = (recIdx + 1) % gcards.length;
+      syncFocus(); markCards();
+    }, 5200);
+  }
   const yearSel = $('[data-year]');
   const yearPanels = $$('[data-year-panel]');
   const yearTbds = $$('[data-year-tbd]');
@@ -304,7 +374,6 @@ const CONTENT_YEAR = "2026";
     yearOK = y === CONTENT_YEAR;
     yearPanels.forEach((p) => { p.hidden = !yearOK; });
     yearTbds.forEach((t) => { t.hidden = yearOK; t.textContent = y + '년 모집요강 추후 공지'; });
-    if (yearOK && guide) guide.update();
     syncFocus();
     fitScreens();
   }
@@ -332,18 +401,18 @@ const CONTENT_YEAR = "2026";
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitScreens);
 
   /* ---------- scene tracking · scrollspy · rail (feeds scene.js) ----------
-     13개 스크린(data-screen) 기준. 메뉴·별 인덱스는 8개 영역 기준으로, 하위 스크린에서도 그 영역이 켜짐 */
+     11개 스크린(data-screen) 기준. 메뉴·별 인덱스는 8개 영역 기준으로, 하위 스크린에서도 그 영역이 켜짐 */
   const hdr = $('.hdr');
   const sections = $$('[data-screen]');
   const NAV_OF = {
-    top: '', intro: 'about', about: 'about', system: 'about', method: 'about',
+    top: '', intro: 'about', about: 'about', system: 'about',
     recruit: 'recruit', 'recruit-fields': 'recruit', programs: 'programs', 'programs-2': 'programs',
-    mentoring: 'programs', camp: 'programs', news: 'news', footer: 'news'
+    mentoring: 'programs', camp: 'programs', news: 'news'
   };
   const RAIL_OF = {
-    top: 'top', intro: 'intro', about: 'about', system: 'about', method: 'method',
+    top: 'top', intro: 'intro', about: 'about', system: 'system',
     recruit: 'recruit', 'recruit-fields': 'recruit', programs: 'programs', 'programs-2': 'programs',
-    mentoring: 'mentoring', camp: 'mentoring', news: 'news', footer: 'news'
+    mentoring: 'mentoring', camp: 'mentoring', news: 'news'
   };
   const navLinks = $$('.gnb [data-nav]');
   const railLinks = $$('[data-rail]');
@@ -405,21 +474,9 @@ const CONTENT_YEAR = "2026";
         if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
       });
       markRows();
+      markCards();
     }
     syncFocus();
-  }
-
-  /* ---------- S-08 partners marquee (clone to fill, pauses on hover via CSS) ---------- */
-  const pTrack = $('[data-partners]');
-  if (pTrack && pTrack.children.length) {
-    const base = Array.prototype.slice.call(pTrack.children);
-    for (let s = 1; s < 8; s++) {
-      base.forEach((el) => {
-        const c = el.cloneNode(true);
-        c.setAttribute('aria-hidden', 'true');
-        pTrack.appendChild(c);
-      });
-    }
   }
 
   /* ---------- cursor ---------- */
