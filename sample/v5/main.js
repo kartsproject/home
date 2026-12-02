@@ -88,6 +88,12 @@ const CONTENT_YEAR = "2026";
   if (menuBtn && fullmenu) {
     menuBtn.addEventListener('click', () => setMenu(!html.classList.contains('menu-open')));
     $$('a', fullmenu).forEach((a) => a.addEventListener('click', () => setMenu(false)));
+    // 메뉴가 열린 상태에서 링크·단추가 아닌 빈 곳을 누르면 닫기
+    fullmenu.addEventListener('click', (e) => {
+      if (!html.classList.contains('menu-open')) return;
+      if (e.target.closest && e.target.closest('a, button, input, select, textarea')) return;
+      setMenu(false);
+    });
     // 데스크톱 폭(상단 메뉴가 보이는 폭)에서는 햄버거가 없으므로 열린 전체 메뉴를 닫음
     const mqDesk = window.matchMedia('(min-width: 1024px)');
     const onDesk = () => { if (mqDesk.matches && html.classList.contains('menu-open')) setMenu(false); };
