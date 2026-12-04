@@ -191,18 +191,15 @@
 
   /* ---------- 열람·설정 ---------- */
   function settings() {
-    var st = S.data.settings, on = st.viewCodeOn;
-    var code = h('input', { class: 'input mono', value: st.viewCode });
+    var st = S.data.settings;
     var due = h('input', { class: 'input', value: st.writeDue || '', placeholder: '예: 금요일 12:00' });
     var mf = h('input', { class: 'input', value: st.minutesFolder || '', placeholder: 'https://drive.google.com/drive/folders/…' });
     var url = KR.baseUrl() + '#/view';
     main.appendChild(h('div', { class: 'settings' }, [
       h('section', { class: 'card set-card' }, [
         h('h3', { text: '한예종 열람' }),
-        h('p', { class: 'muted', text: '열람 코드를 켜 두면 로그인 없이 코드만으로 공유된 최종본을 봅니다. 끄면 「최종본 열람」 권한이 있는 계정으로 로그인해야 합니다.' }),
-        h('div', { class: 'copyrow' }, [h('code', { text: url }), h('button', { class: 'btn sm', onclick: function () { KR.copy(url); } }, '복사')]),
-        h('div', { class: 'perm-row' }, [h('div', {}, [h('b', { text: '열람 코드 사용' }), h('small', { text: '코드를 바꾸면 이전 코드는 바로 막힙니다' })]), sw(on, function (v) { on = v; })]),
-        h('label', { class: 'field' }, [h('span', { text: '열람 코드 (6자 이상)' }), h('div', { class: 'row' }, [code, h('button', { class: 'btn sm', onclick: function () { var c = 'abcdefghjkmnpqrstuvwxyz23456789', s = 'karts-'; for (var i = 0; i < 4; i++) s += c.charAt(Math.floor(Math.random() * c.length)); code.value = s; } }, '새로 만들기')])])
+        h('p', { class: 'muted', text: '공유된 최종본은 「최종본 열람」 권한이 있는 계정으로 로그인해야 봅니다. 한예종 담당자는 「사람」 탭에서 한예종 주체로 계정을 만들어 주세요.' }),
+        h('div', { class: 'copyrow' }, [h('code', { text: url }), h('button', { class: 'btn sm', onclick: function () { KR.copy(url); } }, '복사')])
       ]),
       h('section', { class: 'card set-card' }, [
         h('h3', { text: '공개 시점' }),
@@ -229,7 +226,7 @@
       ]),
       h('div', { class: 'set-save' }, [h('button', { class: 'btn primary', onclick: async function (e) {
         KR.busy(e.target, true);
-        try { S.data.settings = await KR.call('settings.save', { viewCode: code.value, viewCodeOn: on, writeDue: due.value, minutesFolder: mf.value }); KR.toast('설정을 저장했습니다'); }
+        try { S.data.settings = await KR.call('settings.save', { writeDue: due.value, minutesFolder: mf.value }); KR.toast('설정을 저장했습니다'); }
         catch (x) { KR.toast(x.message, true); }
         KR.busy(e.target, false);
       } }, '설정 저장')])

@@ -1,37 +1,27 @@
-/* 최종본 열람 — 한예종(열람 계정 또는 열람 코드) · 운영자(로그인 상태). 기본은 문서 보기 */
+/* 최종본 열람 — 「최종본 열람」 권한이 있는 계정으로 로그인해서 봄(한예종 열람 계정 · 운영자). 기본은 문서 보기 */
 (async function () {
   'use strict';
   var KR = window.KR, R = window.KRReport, h = KR.h;
   var app = document.getElementById('app');
-  var S = { code: sessionStorage.getItem('kr4_vcode') || '', list: [], kind: 'W', key: KR.param('key'), ver: KR.param('ver'), mode: KR.param('mode') || 'doc', cur: null, mt: null, isOp: false, me: null, codeOn: true };
+  var S = { list: [], kind: 'W', key: KR.param('key'), ver: KR.param('ver'), mode: KR.param('mode') || 'doc', cur: null, mt: null, isOp: false, me: null };
+  try { sessionStorage.removeItem('kr4_vcode'); } catch (e) { }   // 예전 열람 코드 방식의 흔적 지우기
   if (S.key) S.kind = S.key[0];
 
-  // 「최종본 열람」 권한으로 로그인한 상태면 코드 없이
+  // 「최종본 열람」 권한으로 로그인한 상태여야 봄
   if (!KR.token() && KR.deviceId(false)) await KR.autoLogin();   // 자동 로그인이 켜진 기기
   if (KR.token()) { try { var b = await KR.me(); var pp = b.user.perm || {}; if (pp.view || pp.compile || pp.open || pp.admin) { S.isOp = true; S.me = b; KR.boot = b; } } catch (e) { } }
-  if (!S.isOp) { try { S.codeOn = (await KR.call('view.info')).codeOn; } catch (e) { } }
 
-  async function api(action, data) { return KR.call(action, Object.assign({ code: S.code }, data || {})); }
+  async function api(action, data) { return KR.call(action, data || {}); }
 
-  function codeForm(msg) {
+  /** 로그인이 없거나 「최종본 열람」 권한이 없을 때 */
+  function noAccess(msg) {
     app.innerHTML = '';
     KR.demoBar();
-    if (!S.codeOn) {
-      app.appendChild(h('div', { class: 'login single' }, [h('div', { class: 'login-card' }, [h('div', { class: 'eyebrow', text: 'K ARTS GIFTED PROJECT' }), h('h2', { text: '업무보고 열람' }), h('p', { text: '로그인해서 열람합니다.' }), h('a', { class: 'btn primary lg block', href: '#/login?next=view' }, '로그인')])]));
-      return;
-    }
-    var inp = h('input', { class: 'input', type: 'password', placeholder: '열람 코드', autocomplete: 'off', 'aria-label': '열람 코드' });
-    var err = h('div', { class: 'err', role: 'alert', text: msg || '' });
-    var btn = h('button', { class: 'btn primary lg', style: 'width:100%' }, '열람하기');
-    var f = h('form', { class: 'login-card narrow', onsubmit: async function (e) {
-      e.preventDefault(); err.textContent = ''; KR.busy(btn, true);
-      S.code = inp.value.trim();
-      try { await Promise.all([loadList(), R.loadMaster({ code: S.code })]); sessionStorage.setItem('kr4_vcode', S.code); start(); }
-      catch (x) { err.textContent = x.message; }
-      KR.busy(btn, false);
-    } }, [h('div', { class: 'eyebrow', text: 'K ARTS GIFTED PROJECT' }), h('h2', { text: '업무보고 열람' }), h('p', { text: '케이브레인컴퍼니에서 받은 열람 코드를 입력하세요.' }), inp, err, btn, h('a', { class: 'view-link', href: '#/login?next=view' }, '계정이 있으면 로그인 ›'), KR.DEMO ? h('div', { class: 'muted small', style: 'margin-top:10px;text-align:center', text: '체험 모드 열람 코드 · karts-demo' }) : null]);
-    app.appendChild(h('div', { class: 'login single' }, [f]));
-    inp.focus();
+    app.appendChild(h('div', { class: 'login single' }, [h('div', { class: 'login-card narrow' }, [
+      h('div', { class: 'eyebrow', text: 'K ARTS GIFTED PROJECT' }), h('h2', { text: '업무보고 열람' }),
+      h('p', { text: msg || '이 계정에는 「최종본 열람」 권한이 없습니다. 케이브레인 관리자에게 요청하세요.' }),
+      h('a', { class: 'btn primary lg block', href: '#/login?next=view' }, '다른 계정으로 로그인')
+    ])]));
   }
   async function loadList() {
     // 목록과 처음 열 보고서를 한 번에 받음
@@ -62,7 +52,7 @@
       modeSeg = h('div', { class: 'seg' }, [['doc', '문서 보기'], ['meet', '회의 화면']].map(function (m) { return h('button', { 'data-m': m[0], class: S.mode === m[0] ? 'on' : '', onclick: function () { S.mode = m[0]; syncUrl(); render(); } }, m[1]); })),
       h('button', { class: 'btn-ghost-w', onclick: function () { if (S.cur) R.print(S.cur.doc); } }, '인쇄·PDF'),
       h('button', { class: 'btn-ghost-w', onclick: function () { if (S.cur) R.hwpx(S.cur.doc, S.cur.ver).catch(function (e) { KR.toast(e.message, true); }); } }, '한글 파일 받기'),
-      S.isOp ? backLink() : h('button', { class: 'btn-ghost-w', onclick: function () { sessionStorage.removeItem('kr4_vcode'); location.reload(); } }, '나가기')
+      backLink()
     ]));
     document.body.insertBefore(top, document.body.firstChild);
     KR.demoBar(top);
@@ -122,7 +112,7 @@
     }
   }
 
-  if (S.isOp) { try { await Promise.all([loadList(), R.loadMaster()]); start(); } catch (e) { codeForm(e.message); } }
-  else if (S.code) { try { await Promise.all([loadList(), R.loadMaster({ code: S.code })]); start(); } catch (e) { sessionStorage.removeItem('kr4_vcode'); codeForm(e.code === 'code' ? '' : e.message); } }
-  else codeForm();
+  if (S.isOp) { try { await Promise.all([loadList(), R.loadMaster()]); start(); } catch (e) { noAccess(e.message); } }
+  else if (!KR.token()) KR.go('#/login?next=view');
+  else noAccess();
 })();

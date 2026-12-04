@@ -206,7 +206,7 @@
           KR.modal('공유했습니다 · v' + r.ver, [
             h('p', { style: 'margin:0 0 12px', text: '한예종 담당자에게 아래 주소를 알려 주세요. 처음 한 번만 알려 주면 이후 공유본은 같은 주소에서 바로 보입니다.' }),
             h('div', { class: 'copyrow' }, [h('code', { text: viewUrl() }), h('button', { class: 'btn sm', onclick: function () { KR.copy(viewUrl()); } }, '복사')]),
-            hub.viewCode ? h('div', { class: 'copyrow' }, [h('code', { text: '열람 코드: ' + hub.viewCode }), h('button', { class: 'btn sm', onclick: function () { KR.copy(hub.viewCode); } }, '복사')]) : h('p', { class: 'muted small', text: '열람 코드를 꺼 두었습니다. 한예종 계정으로 로그인해서 봅니다.' }),
+            h('p', { class: 'muted small', text: '한예종 담당자는 「최종본 열람」 권한이 있는 본인 계정으로 로그인해서 봅니다.' }),
             window.KROpen.can(P) ? h('div', { class: 'ob-in-modal' }, [window.KROpen.panel(key)]) : null
           ], [h('button', { class: 'btn primary', text: '확인', onclick: function () { document.querySelector('.modal-bg').close(); } })]);
         } catch (x) { KR.toast(x.message, true); }

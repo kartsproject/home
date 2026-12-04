@@ -50,7 +50,6 @@
           h('small', { text: srcOf(s) })
         ]);
       })));
-      if (r.codeOn) box.appendChild(h('p', { class: 'ob-note', text: r.codeOrg ? '열람 코드로 들어오면 ' + r.codeOrg + '과 같은 시점에 보입니다.' : '열람 코드로 들어오면 모든 주체에 열린 뒤에 보입니다.' }));
     }
     function reload() { load(key).then(draw).catch(function (e) { box.innerHTML = ''; box.appendChild(h('p', { class: 'muted small', text: e.message })); }); }
     reload();
@@ -100,7 +99,7 @@
     var m = KR.modal('공개 시점 · ' + titleOf(it), [
       h('p', { class: 'muted small', style: 'margin:0 0 14px', text: (it.ver ? '공유본 v' + it.ver + ' · ' + KR.fmtTime(it.sharedAt) + ' 공유. ' : '아직 공유 전입니다. 미리 정해 두면 공유할 때 그대로 따릅니다. ') + '정한 시각 전에는 그 주체의 열람 화면에 이 보고서가 나타나지 않습니다.' }),
       h('div', { class: 'ob-rows' }, rows.map(function (x) { return x.el; })),
-      r.codeOn ? h('p', { class: 'ob-note', text: r.codeOrg ? '열람 코드로 들어오는 사람은 ' + r.codeOrg + ' 기준을 따릅니다.' : '열람 코드로 들어오는 사람은 모든 주체에 열린 뒤에 봅니다.' }) : null
+      null
     ], [
       h('button', { class: 'btn ghost', style: 'margin-right:auto', text: '기본 규칙 바꾸기', onclick: function () { m.close(); rules({ done: function () { if (opts.reload) opts.reload(); editor(key, { done: opts.done, reload: opts.reload }); } }); } }),
       h('button', { class: 'btn', text: '취소', onclick: function () { m.close(); } }),

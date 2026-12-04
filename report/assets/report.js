@@ -204,7 +204,7 @@
     });
     return MASTER;
   }
-  /** 일정 목록 받기 (이 탭 안에 5분 기억). opts.code = 열람 코드, opts.fresh = 기억 무시 */
+  /** 일정 목록 받기 (이 탭 안에 5분 기억). opts.fresh = 기억 무시 */
   async function loadMaster(opts) {
     opts = opts || {};
     try {
@@ -212,7 +212,7 @@
       if (c && !opts.fresh && Date.now() - c.at < MASTER_TTL) { setMaster(c.r.items); return c.r; }
     } catch (e) { }
     try {
-      var r = await KR.call('sched.list', opts.code ? { code: opts.code } : {});
+      var r = await KR.call('sched.list', {});
       setMaster(r.items);
       try { sessionStorage.setItem(MASTER_KEY, JSON.stringify({ at: Date.now(), r: r })); } catch (e) { }
       return r;
