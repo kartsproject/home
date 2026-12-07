@@ -453,6 +453,7 @@
 | 25.67 | 박스 안 박스 · 꾸밈 줄이기 — 추진목표 다시 계단형 · 추진체계 주최/주관을 한 박스에 작은 글씨(이름표 상자 없음) → 분야 사진 2단 · 모집 분야 단추 상자 없이 글자+밑줄, 항목 · 분야 아이콘 원 없앰, 세부전공 알약 → 「·」 글자, 카드 번호 뺌 · 무용 아이콘 토슈즈 · 모집대상 막대 카드마다 끝까지(미술 잘림) · 프로그램 사진 제목 평소 가는 글씨 → 마우스 올리면 굵게 · 소식 카드 이름표 상자 → 글자 · 맨 아래 로고 · SNS 빼고 이름 · 문의 · 운영 한 줄 | site/main.html · site/news.html · site/assets/css/common.css · site/assets/css/home.css · site/assets/js/common.js · site/assets/js/recruit.js | 완료 |
 | 25.68 | 맨 아래 — 이름은 왼쪽, 문의 · 운영은 오른쪽 끝(휴대폰은 세 줄로) | site/assets/css/common.css · site/main.html · site/news.html | 완료 |
 | 25.69 | 사업소개 — 추진방법을 추진목표와 한 화면에, 추진체계는 다음 화면에 따로(분야 사진 크게) · 메뉴 순서도 바꿈. 표지 사진 흐림 6px→2px · 덮개 더 엷게 | site/main.html · site/news.html · site/assets/css/home.css · site/assets/js/common.js · site/assets/js/main.js | 완료 |
+| 25.70 | 추진목표 · 추진방법 사이 간격 넓힘(계단은 그리드 줄로 만들어 글 길이와 상관없이 늘 한 칸씩 커지게). 프로그램 사진 제목은 평소 반투명 흰색, 마우스를 올리면 또렷한 흰색 | site/main.html · site/assets/css/home.css | 완료 |
 
 ---
 
