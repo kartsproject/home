@@ -1045,3 +1045,44 @@ html.ed-on #workshop .op-fname::after{content:none}
 #camp [data-photo="ca2"]{--camp-ph:url("../img/camp/ca2.jpg")}
 #camp [data-photo="ca3"]{--camp-ph:url("../img/camp/ca3.jpg")}
 #camp [data-photo="ca4"]{--camp-ph:url("../img/camp/ca4.jpg")}
+
+/* ==== 추진방법 — 안내 벽면 그림처럼: 단계마다 픽토그램이 한 줄 위에 서고, 줄은 단(무대)을 오르내리며 화살표로 이어짐.
+   그 아래 큰 번호 + 제목 + 짧은 설명 (2026-12-07 사용자 「사진과 같은 느낌으로」, WBS 25.64). 그림은 main.html .mw-ic 안 SVG(글자 없음) ==== */
+#method .op-steps.op-wall{--wl:3px;--wgap:clamp(14px,2vw,32px);--wred:#E0533A;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:0 var(--wgap);counter-reset:none;position:relative}
+#method .op-steps.op-wall::before{display:none}
+#method .op-steps.op-wall > li{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:10px;align-items:start;
+  min-height:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;transform:none}
+#method .op-steps.op-wall > li::before,#method .op-steps.op-wall > li::after{display:none}
+#method .op-steps.op-wall > li:hover{transform:none;background:none;box-shadow:none}
+.op-wall .mw-ic{grid-column:1 / -1;grid-row:1;position:relative;display:flex;justify-content:center;margin-bottom:clamp(16px,2.6vh,28px);color:var(--ink)}
+.op-wall .mw-ic svg{display:block;width:min(100%,180px);height:auto;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.op-wall > li:hover .mw-ic svg{transform:translateY(-4px)}
+/* 바닥 줄 — 칸 사이 틈까지 이어 그림. 처음 칸은 그림 가운데쯤에서 시작 */
+.op-wall .mw-ic::before{content:"";position:absolute;left:calc(var(--wgap) / -2);right:calc(var(--wgap) / -2);bottom:0;height:var(--wl);background:var(--ink)}
+.op-wall > li:first-child .mw-ic::before{left:12%}
+.op-wall > li:last-child .mw-ic::before{right:12%}
+/* 칸 사이 화살표 > */
+.op-wall > li:not(:last-child) .mw-ic::after{content:"";position:absolute;right:calc(var(--wgap) / -2 - 4px);bottom:calc(var(--wl) / 2 - 7px);width:11px;height:11px;
+  border-top:var(--wl) solid var(--ink);border-right:var(--wl) solid var(--ink);transform:rotate(45deg)}
+#method .op-wall .op-sn{grid-column:1;grid-row:2 / span 2;align-self:start;width:auto;height:auto;display:block;padding:0;border-radius:0;background:none;box-shadow:none;transform:none;
+  font-size:clamp(44px,6.4vh,64px);font-weight:300;line-height:.86;letter-spacing:-.04em;color:var(--wred)}
+#method .op-wall > li:hover .op-sn{background:none;box-shadow:none}
+#method .op-wall h4{grid-column:2;grid-row:2;display:block;margin:2px 0 0;font-size:clamp(17px,2.4vh,21px);font-weight:800;line-height:1.25;letter-spacing:-.045em}
+#method .op-wall ul{grid-column:2;grid-row:3;display:flex;flex-direction:column;flex-wrap:nowrap;gap:2px;margin:8px 0 0;padding:0;border:0;overflow:visible}
+#method .op-wall ul li{flex:none;padding:0;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;
+  white-space:normal;font-size:clamp(12.5px,1.75vh,14px);font-weight:500;line-height:1.5;color:var(--gray);letter-spacing:-.03em}
+#method .op-wall ul li::before{display:none}
+/* 좁은 화면 — 위아래로: 그림 왼쪽, 번호 · 제목 · 설명 오른쪽, 그림 아래로 내려가는 화살표 */
+@media(max-width:1024px){
+  #method .op-steps.op-wall{grid-template-columns:minmax(0,1fr);gap:28px}
+  #method .op-steps.op-wall > li{grid-template-columns:clamp(96px,26vw,132px) auto minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:12px}
+  .op-wall .mw-ic{grid-column:1;grid-row:1 / span 3;margin:0;align-self:center}
+  .op-wall .mw-ic::before{left:0!important;right:0!important}
+  .op-wall > li:not(:last-child) .mw-ic::after{right:auto;left:50%;bottom:-19px;margin-left:-6px;transform:rotate(135deg)}
+  #method .op-wall .op-sn{grid-column:2;grid-row:1 / span 3;align-self:center;font-size:44px}
+  #method .op-wall h4{grid-column:3;grid-row:1;margin-top:0}
+  #method .op-wall ul{grid-column:3;grid-row:2;flex-direction:row;flex-wrap:wrap;gap:0 10px;margin-top:4px}
+  #method .op-wall ul li{font-size:13px}
+}
+@media(min-width:1025px) and (max-width:1439px){ #method .op-wall ul{grid-column:1 / -1;margin-top:10px} }
