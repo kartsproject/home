@@ -872,7 +872,7 @@ html:not(.ed-on) .rc-card{flex:0 0 var(--rc-w)}
 .rc-card h3{display:flex;align-items:center;gap:14px;margin:0;font-size:26px;font-weight:800;letter-spacing:-.05em;color:var(--ink)}
 .rc-card[data-f] h3::before{content:"";flex:0 0 58px;height:58px;border-radius:50%;background:var(--yel) var(--ic) center / 32px no-repeat}
 .rc-card[data-f="music"],.dg-f[data-f="music"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23212326' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 35V13l17-4v22'/%3E%3Cpath d='M19 19l17-4'/%3E%3Ccircle cx='14.5' cy='35' r='4.5'/%3E%3Ccircle cx='31.5' cy='31' r='4.5'/%3E%3C/svg%3E")}
-.rc-card[data-f="dance"],.dg-f[data-f="dance"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23212326' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='25' cy='9' r='3.5'/%3E%3Cpath d='M25 14v12'/%3E%3Cpath d='M12 12c5 5 9 6 13 6s8-1 13-6'/%3E%3Cpath d='M25 26l-6 14'/%3E%3Cpath d='M25 26l12 5'/%3E%3Cpath d='M14 40h10'/%3E%3C/svg%3E")}
+.rc-card[data-f="dance"],.dg-f[data-f="dance"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23212326' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='rotate(14 16 30)'%3E%3Crect x='10.5' y='19' width='11' height='24' rx='5.5'/%3E%3Cellipse cx='16' cy='25' rx='3' ry='3.6'/%3E%3C/g%3E%3Cg transform='rotate(-14 32 30)'%3E%3Crect x='26.5' y='19' width='11' height='24' rx='5.5'/%3E%3Cellipse cx='32' cy='25' rx='3' ry='3.6'/%3E%3C/g%3E%3Cpath d='M14.6 21.6C15 13 20 8 24 6.5M18.4 22C20 14 22.5 9.5 24 6.5M29.6 22C28 14 25.5 9.5 24 6.5M33.4 21.6C33 13 28 8 24 6.5'/%3E%3C/svg%3E")}   /* 무용 — 사람 대신 토슈즈 (2026-12-07 사용자, WBS 25.67) */
 .rc-card[data-f="trad"],.dg-f[data-f="trad"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23212326' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='10' cy='24' rx='4' ry='11'/%3E%3Cellipse cx='38' cy='24' rx='4' ry='11'/%3E%3Cpath d='M10 13l12 9h4l12-9M10 35l12-9h4l12 9'/%3E%3Cpath d='M22 22v4M26 22v4'/%3E%3C/svg%3E")}
 .rc-card[data-f="art"],.dg-f[data-f="art"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23212326' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M24 8C14 8 7 15 7 24s7 16 16 16c3 0 4-2 3-4s0-5 3-5h5c5 0 9-4 9-9C43 14 35 8 24 8z'/%3E%3Ccircle cx='15.5' cy='22' r='2.2'/%3E%3Ccircle cx='21' cy='15.5' r='2.2'/%3E%3Ccircle cx='29' cy='15.5' r='2.2'/%3E%3C/svg%3E")}
 .rc-card[data-f="etc"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23212326' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M24 8l4.7 9.6 10.6 1.5-7.7 7.5 1.8 10.5L24 32.1l-9.4 5 1.8-10.5-7.7-7.5 10.6-1.5z'/%3E%3C/svg%3E")}
@@ -1050,3 +1050,10 @@ body:not(.menu-open) #header.on-hero.tw-logo:not(.nav-open) .logo .nm{filter:non
 body:not(.menu-open) #header.on-hero.tw-logo:not(.nav-open) .logo svg.nm path,
 body:not(.menu-open) #header.on-hero.tw-logo:not(.nav-open) .logo svg.nm polygon{stroke:rgba(0,0,0,.12);stroke-width:.6px;paint-order:stroke}
 @media(max-width:768px){svg.nm{height:32px}}
+
+/* ==== 맨 아래 — 기관 로고 · SNS 빼고 이름 · 문의 · 운영 한 줄 (2026-12-07 사용자, WBS 25.67) ==== */
+.ft-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 28px;margin:0;color:#bbb;font-size:13px;line-height:1.7}
+.ft-line .ft-name{margin:0;color:#fff;font-size:15px;font-weight:800;letter-spacing:-.03em}
+.ft-line em{margin-right:8px;font-style:normal;color:#888;font-size:12px}
+.ft-line a{color:#ddd}
+.ft-line a:hover,.ft-line a:focus-visible{color:#fff;text-decoration:underline;text-underline-offset:3px}

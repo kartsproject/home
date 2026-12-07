@@ -187,7 +187,8 @@
         else if(kind === 'age'){ var y = years(dd); if(y){ ages.push([dd, y]); lo = Math.min(lo, y[0]); hi = Math.max(hi, y[1]); } }
       });
     });
-    ages.forEach(function(p){ age(p[0], p[1], lo, hi, ref); });
+    // 막대는 카드마다 끝에서 끝까지 — 양 끝 연도 글자와 맞게 (2026-12-07 사용자 「미술 막대가 중간에서 잘려 있어」, WBS 25.67)
+    ages.forEach(function(p){ age(p[0], p[1], p[1][0], p[1][1], ref); });
   }
 
   function slider(track){

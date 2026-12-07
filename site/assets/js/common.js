@@ -100,18 +100,11 @@ var SITEMAP = [
 
   /* 푸터 (WBS 11.3 시안 1) — 검정 띠: 왼쪽 이름 · 기관 로고 두 개(2026-11-04), 오른쪽 문의 · 운영 · SNS 아이콘 */
   var footer =
+  /* 2026-12-07 사용자(WBS 25.67): 기관 로고 · SNS(머리에 있음)는 빼고 이름 · 문의 · 운영을 한 줄로 */
   '<div class="inner ft-in">'+
-    '<div class="ft-top">'+
-      '<div class="ft-info">'+
-        '<p class="ft-name">'+SITE.brand+'</p>'+
-        '<p class="ft-org"><img src="assets/img/logo-mcst-w.svg" alt="'+SITE.host+'" class="lg-mcst"><img src="assets/img/logo-kriga-w.svg" alt="'+SITE.org+'" class="lg-kriga"></p>'+   /* 「주최」「주관」 글자 대신 로고(2026-11-04) */
-      '</div>'+
-      '<dl class="ft-dl">'+
-        '<div><dt>문의</dt><dd><a href="mailto:'+SITE.mail+'" data-site="mail">'+SITE.mail+'</a></dd></div>'+
-        '<div><dt>운영</dt><dd>'+SITE.org+'</dd></div>'+
-        '<div><dt>SNS</dt><dd>'+snsLinks('ft-sns')+'</dd></div>'+
-      '</dl>'+
-    '</div>'+
+    '<p class="ft-line"><b class="ft-name">'+SITE.brand+'</b>'+
+      '<span><em>문의</em><a href="mailto:'+SITE.mail+'" data-site="mail">'+SITE.mail+'</a></span>'+
+      '<span><em>운영</em>'+SITE.org+'</span></p>'+
     /* 아래 「© 연도 K예술영재 프로젝트」 줄은 2026-12-02 사용자 요청으로 뺌(WBS 25.15) */
   '</div>';
 

@@ -1096,3 +1096,51 @@ html.ed-on #workshop .op-fname::after{content:none}
   radial-gradient(rgba(255,255,255,.045) 1px,transparent 1.2px) 0 0/4px 4px,
   linear-gradient(180deg,rgba(20,24,48,.22),rgba(20,24,48,.06) 40%,rgba(20,24,48,.32)),
   linear-gradient(90deg,rgba(0,0,0,.2),rgba(0,0,0,0) 50%)}
+
+/* ==== 박스 안 박스 · 불필요한 꾸밈 줄이기 (2026-12-07 사용자, WBS 25.67) ==== */
+/* 추진목표 — 다시 계단: 단계마다 박스가 커짐(아래 맞춤). 주최 · 주관을 한 박스로 줄여 생긴 높이를 씀 */
+@media(min-width:769px){
+  .op-stairs{align-items:end}
+  .op-stairs > li:nth-child(1){min-height:calc(var(--scr,900px) * .2)}
+  .op-stairs > li:nth-child(2){min-height:calc(var(--scr,900px) * .2 + 44px)}
+  .op-stairs > li:nth-child(3){min-height:calc(var(--scr,900px) * .2 + 88px)}
+}
+@media (min-width:1025px) and (min-height:600px){
+  .op-stairs{align-items:end}
+  .op-stairs > li:nth-child(1){min-height:calc(var(--scr) * .2)}
+  .op-stairs > li:nth-child(2){min-height:calc(var(--scr) * .2 + 44px)}
+  .op-stairs > li:nth-child(3){min-height:calc(var(--scr) * .2 + 88px)}
+}
+/* 추진체계 — 주최 · 주관을 한 박스에 작은 글씨로(이름표 상자 없음) → 분야별 사진, 두 단계 */
+.op-host{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px clamp(22px,3vw,44px);
+  padding:12px clamp(20px,2.4vw,34px);border:1px solid rgba(255,255,255,.8);border-radius:18px;background:rgba(255,255,255,.55);
+  box-shadow:0 0 0 .5px rgba(30,30,40,.06),0 10px 24px -16px rgba(40,36,60,.3)}
+.op-o{display:flex;align-items:center;gap:10px;margin:0}
+.op-host .op-role{padding:0;border-radius:0;background:none;color:var(--gray);font-size:12.5px;font-weight:600;letter-spacing:.02em}
+.op-host .op-lg-mcst{height:24px}
+.op-host .op-lg-kriga{height:16px}
+@media(max-width:768px){ .op-host{padding:10px 16px;gap:8px 18px} .op-host .op-lg-mcst{height:20px} .op-host .op-lg-kriga{height:13px} }
+/* 모집 — 분야 단추는 상자 없이 글자 + 밑줄 */
+.rc-tabs{gap:0;padding:0;border-radius:0;background:none!important;box-shadow:none!important;border:0!important;border-bottom:1px solid #DAD7D0!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.rc-tabs::before,.rc-tabs::after{display:none!important}
+.rc-tab{border-radius:0;height:44px;background:none!important;color:var(--gray-lt);font-weight:700}
+.rc-tab.on{background:none!important;color:var(--ink);font-weight:800;box-shadow:inset 0 -2px 0 var(--ink)!important}
+.rc-tabs.run .rc-tab.on::after{left:0;right:0;bottom:0}
+/* 모집 — 안의 원 · 알약 · 번호 장식 빼기: 항목 아이콘은 원 없이, 분야 아이콘도 원 없이, 세부전공은 · 로 이은 글자 */
+#recruit .op-dl dt::before{background-color:transparent!important;width:22px;height:22px;background-size:20px}
+.rc-card[data-f] h3::before{flex-basis:34px;height:34px;border-radius:0;background:var(--ic) center / 34px no-repeat!important;transform:none!important;margin:0!important}
+.rc-card::after{display:none}
+.rc-chips span{padding:0!important;border-radius:0;background:none;font-weight:700}
+.rc-chips .grp{gap:0 4px}
+.rc-chips .grp > span + span::before{content:"·";margin:0 6px 0 2px;color:var(--gray-lt);font-weight:400}
+/* 프로그램 사진 속 제목 — 평소엔 가는 글씨, 마우스를 올리면 굵고 또렷하게 */
+:is(#workshop,#mentoring,#camp).op-prog .op-cards > li > b{font-weight:300;transition:font-weight .35s ease,text-shadow .35s ease}
+:is(#workshop,#mentoring,#camp).op-prog .op-cards > li:hover > b,:is(#workshop,#mentoring,#camp).op-prog .op-cards > li:focus-within > b{font-weight:800;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+/* 소식 카드 — 「언론홍보 · 공지사항」 검은 이름표 상자 대신 굵은 작은 글자 */
+.op-news .op-chip,.op-card .op-chip{padding:0!important;border-radius:0!important;background:none!important;border:0!important;color:var(--ink)!important;font-size:12.5px;font-weight:800}
+.op-card .op-chip + .op-cat::before{content:"·";margin:0 6px 0 0;color:var(--gray-lt)}
+@media (min-width:1025px) and (min-height:600px) and (max-height:800px){
+  .op-stairs > li:nth-child(2){min-height:calc(var(--scr) * .2 + 30px)}
+  .op-stairs > li:nth-child(3){min-height:calc(var(--scr) * .2 + 60px)}
+}
