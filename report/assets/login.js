@@ -16,7 +16,6 @@
     h('h2', { text: '로그인' }),
     h('p', { text: '이름과 본인 비밀번호로 들어갑니다. 계정은 케이브레인 관리자가 만들어 드립니다.' }),
     name, pw, rememberRow, err, go,
-    h('a', { class: 'view-link', href: '#/view' }, '한예종 담당자이신가요? 열람 코드로 보기 ›'),
     demoBox
   ]);
   app.appendChild(h('div', { class: 'login' }, [
@@ -46,7 +45,6 @@
     [['박종현', '케이브레인 · 관리자·취합'], ['김레이', '레이아웃 · 대표(업체 작성분 관리)'], ['이레이', '레이아웃 · 작성'], ['박엠비', 'MBC C&I · 홍보 분야만 작성'], ['한열람', '한예종 · 최종본 열람']].forEach(function (a) {
       box.appendChild(h('button', { type: 'button', onclick: function () { name.value = a[0]; pw.value = 'demo1234'; form.requestSubmit(); } }, [h('b', { text: a[0] }), h('span', { text: a[1] })]));
     });
-    box.appendChild(h('div', { class: 'da-h', text: '한예종 열람 코드 · karts-demo' }));
     demoBox.appendChild(box);
   }
   if (KR.token()) KR.me().then(after).catch(function () { sessionStorage.removeItem('kr4_token'); });
