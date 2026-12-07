@@ -1057,3 +1057,6 @@ body:not(.menu-open) #header.on-hero.tw-logo:not(.nav-open) .logo svg.nm polygon
 .ft-line em{margin-right:8px;font-style:normal;color:#888;font-size:12px}
 .ft-line a{color:#ddd}
 .ft-line a:hover,.ft-line a:focus-visible{color:#fff;text-decoration:underline;text-underline-offset:3px}
+/* 25.68 문의 · 운영은 오른쪽으로 (2026-12-07 사용자) */
+.ft-line .ft-name{margin-right:auto}
+@media(max-width:768px){.ft-line{flex-direction:column;align-items:flex-start;gap:2px}}
