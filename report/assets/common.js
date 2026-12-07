@@ -500,6 +500,21 @@
     ]);
   }
 
+  /* 회의록(구글 드라이브 회의록 폴더) 도우미 — 회의록 메뉴와 일정 화면이 같이 씀 */
+  var MI = {
+    /** 바로 내려받기 주소: 드라이브 파일은 uc?export=download, 구글 문서·시트·슬라이드는 내보내기 */
+    url: function (f) {
+      var id = encodeURIComponent(f.id);
+      if (/google-apps\.document/.test(f.mime)) return 'https://docs.google.com/document/d/' + id + '/export?format=docx';
+      if (/google-apps\.spreadsheet/.test(f.mime)) return 'https://docs.google.com/spreadsheets/d/' + id + '/export?format=xlsx';
+      if (/google-apps\.presentation/.test(f.mime)) return 'https://docs.google.com/presentation/d/' + id + '/export/pptx';
+      return 'https://drive.google.com/uc?export=download&id=' + id;
+    },
+    /** 파일 이름에서 앞의 날짜(261110_)와 확장자를 뺀 제목 */
+    title: function (f) { return String(f.name).replace(/^\d{6}[_\s-]*/, '').replace(/\.[A-Za-z0-9]{2,5}$/, '') || f.name; },
+    ext: function (f) { var m = String(f.name).match(/\.([A-Za-z0-9]{2,5})$/); if (m) return m[1].toUpperCase(); if (/google-apps\.document/.test(f.mime)) return '문서'; if (/google-apps\.spreadsheet/.test(f.mime)) return '시트'; return '파일'; }
+  };
+
   /** 상단 바 */
   function topbar(b, active) {
     var u = b.user, p = u.perm || {}, nav = [];
@@ -534,6 +549,6 @@
     PERMS: ['write', 'team', 'view', 'compile', 'share', 'open', 'admin'], PERM_LABEL: PERM_LABEL, PERM_DESC: PERM_DESC,
     week: week, month: month, fromKey: fromKey, current: current, currentMonth: currentMonth, dday: dday, kd: kd, md: md, ymd: ymd, parse: parse, add: add, today: today, fmtTime: fmtTime, fileBase: fileBase,
     uid: uid, emptyData: emptyData, fileUpload: fileUpload, fileDownload: fileDownload, fileItem: fileItem, fileSize: fileSize, FILE_MAX: FILE_MAX, normData: normData, blockEmpty: blockEmpty, lineKind: lineKind, dropLead: dropLead, dParse: dParse, dJoin: dJoin, SUBBOX: SUBBOX, pairRows: pairRows, parseText: parseText, catIndex: catIndex,
-    h: h, toast: toast, modal: modal, confirm: confirmBox, autosize: autosize, busy: busy, copy: copy, passwordModal: passwordModal, topbar: topbar, demoBar: demoBar, resetDemo: resetDemo
+    mi: MI, h: h, toast: toast, modal: modal, confirm: confirmBox, autosize: autosize, busy: busy, copy: copy, passwordModal: passwordModal, topbar: topbar, demoBar: demoBar, resetDemo: resetDemo
   };
 })(window);

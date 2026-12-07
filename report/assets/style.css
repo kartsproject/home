@@ -1269,3 +1269,26 @@ body.dark .modal .btn.primary:hover { background: #333336; }
 .mv-msg.err { color: #FF6961; }
 @media (max-width: 760px) { .sf-list { grid-template-columns: 1fr; } .mv-bar small { display: none; } }
 .mv-hint { color: var(--k-text-3); font-size: 12px; word-break: keep-all; }
+/* 일정 화면 · 주간회의 회의록 (초록) */
+.sc { --mi: #1F9D55; --mi-50: #E5F5EC; }
+.sc .f-mi { --c: var(--mi); --cb: var(--mi-50); }
+a.sc-ev.sc-mi { --c: var(--mi); --cb: var(--mi-50); color: var(--text); text-decoration: none; }
+a.sc-ev.sc-mi b::before { content: '📄 '; }
+a.sc-ev.sc-mi:hover { text-decoration: none; filter: brightness(.96); }
+.sc-legend .lg.mi { background: var(--mi-50); border-left: 3px solid var(--mi); }
+.sc-mins { display: grid; gap: 12px; }
+.sc-mins:empty { display: none; }
+.sc-agh .spacer { flex: 1; }
+.scm-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 8px; max-height: 420px; overflow: auto; padding: 2px; }
+.scm-it { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; align-items: center; gap: 12px; background: var(--surface); border-radius: 14px; border-left: 4px solid var(--mi); padding: 11px 14px; color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,.04); transition: transform .15s, box-shadow .15s; }
+.scm-it:hover { text-decoration: none; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(0,0,0,.08); }
+.scm-d { display: grid; line-height: 1.2; }
+.scm-d b { font-size: 18px; font-variant-numeric: tabular-nums; }
+.scm-d small { font-size: 12px; color: var(--text-3); }
+.scm-t { display: grid; gap: 2px; min-width: 0; }
+.scm-t strong { font-size: 14.5px; font-weight: 600; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.4; }
+.scm-t small { font-size: 12px; color: var(--text-3); word-break: keep-all; overflow-wrap: anywhere; }
+.scm-go { color: var(--mi); font-weight: 700; font-size: 16px; }
+/* 최종본 화면: 공통 상단 메뉴 아래 보기 도구 줄 */
+.vtop.vsub { position: static; z-index: 40; background: #1D1D1F; border-top: 1px solid rgba(255,255,255,.08); }
+.vtop.vsub .in { min-height: 48px; padding-top: 6px; padding-bottom: 6px; }

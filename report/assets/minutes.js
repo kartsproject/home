@@ -13,16 +13,7 @@
   var S = { data: null, q: '' };
 
   function dateLabel(s) { var d = KR.parse(s); return d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '.(' + WD[d.getDay()] + ')'; }
-  function title(f) { return String(f.name).replace(/^\d{6}[_\s-]*/, '').replace(/\.[A-Za-z0-9]{2,5}$/, '') || f.name; }
-  /** 바로 내려받기 주소: 드라이브 파일은 uc?export=download, 구글 문서·시트는 내보내기(docx·xlsx) */
-  function dl(f) {
-    var id = encodeURIComponent(f.id);
-    if (/google-apps\.document/.test(f.mime)) return 'https://docs.google.com/document/d/' + id + '/export?format=docx';
-    if (/google-apps\.spreadsheet/.test(f.mime)) return 'https://docs.google.com/spreadsheets/d/' + id + '/export?format=xlsx';
-    if (/google-apps\.presentation/.test(f.mime)) return 'https://docs.google.com/presentation/d/' + id + '/export/pptx';
-    return 'https://drive.google.com/uc?export=download&id=' + id;
-  }
-  function ext(f) { var m = String(f.name).match(/\.([A-Za-z0-9]{2,5})$/); if (m) return m[1].toUpperCase(); if (/google-apps\.document/.test(f.mime)) return '문서'; if (/google-apps\.spreadsheet/.test(f.mime)) return '시트'; return '파일'; }
+  var title = KR.mi.title, dl = KR.mi.url, ext = KR.mi.ext;
 
   var head = h('header', { class: 'sc-head' });
   var tools = h('div', { class: 'mi-tools' });

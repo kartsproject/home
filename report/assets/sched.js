@@ -1,5 +1,6 @@
 /* 일정 관리 — 분야별 멘토링·사업 일정을 달력과 일정표로 보고, 「취합·편집」·「관리자」 권한이면 추가·수정·삭제
- * 데이터: 백엔드 일정 탭 (sched.list · sched.save · sched.remove). 여기서 고친 일정은 취합·작성·최종본의 「다가오는 일정」 달력에도 나온다 */
+ * 데이터: 백엔드 일정 탭 (sched.list · sched.save · sched.remove). 여기서 고친 일정은 취합·작성·최종본의 「다가오는 일정」 달력에도 나온다
+ * 주간회의 회의록(minutes.list — 회의록 메뉴와 같은 드라이브 폴더)도 회의 날짜 칸과 아래 목록에 함께 보여 준다. 로그인한 사람 누구나 봄 */
 (async function () {
   'use strict';
   var KR = window.KR, R = window.KRReport, h = KR.h;
@@ -18,10 +19,10 @@
   var WD = '일월화수목금토';
   var TODAY = KR.ymd(KR.today());
 
-  var S = { items: [], canEdit: false, on: {}, cat: -1, month: '', loaded: false };
+  var S = { items: [], canEdit: false, on: {}, cat: -1, month: '', loaded: false, mins: null, minOn: true };
   FIELDS.forEach(function (f) { S.on[f] = true; });
-  try { var sv = JSON.parse(localStorage.getItem('kr4_sched_filter') || 'null'); if (sv) { FIELDS.forEach(function (f) { if (f in (sv.on || {})) S.on[f] = !!sv.on[f]; }); if (typeof sv.cat === 'number') S.cat = sv.cat; } } catch (e) { }
-  function saveFilter() { try { localStorage.setItem('kr4_sched_filter', JSON.stringify({ on: S.on, cat: S.cat })); } catch (e) { } }
+  try { var sv = JSON.parse(localStorage.getItem('kr4_sched_filter') || 'null'); if (sv) { FIELDS.forEach(function (f) { if (f in (sv.on || {})) S.on[f] = !!sv.on[f]; }); if (typeof sv.cat === 'number') S.cat = sv.cat; if (sv.minOn === false) S.minOn = false; } } catch (e) { }
+  function saveFilter() { try { localStorage.setItem('kr4_sched_filter', JSON.stringify({ on: S.on, cat: S.cat, minOn: S.minOn })); } catch (e) { } }
 
   /* ---------- 날짜 도우미 ---------- */
   function last(x) { return x.end || x.date; }
@@ -44,8 +45,9 @@
   var sumBox = h('div', { class: 'sc-sum' });
   var filt = h('div', { class: 'sc-filt' });
   var cal = h('section', { class: 'sc-cal', 'aria-label': '월간 달력' });
+  var minBox = h('section', { class: 'sc-mins', 'aria-label': '주간회의 회의록' });
   var agenda = h('section', { class: 'sc-ag', 'aria-label': '날짜순 일정표' });
-  app.appendChild(head); app.appendChild(sumBox); app.appendChild(filt); app.appendChild(cal); app.appendChild(agenda);
+  app.appendChild(head); app.appendChild(sumBox); app.appendChild(filt); app.appendChild(cal); app.appendChild(minBox); app.appendChild(agenda);
 
   function drawHead() {
     head.innerHTML = '';
@@ -57,7 +59,7 @@
         : '분야별 멘토링 회차와 캠프·공연 준비 일정입니다. 일정 수정은 취합·편집 권한이 있는 담당자가 합니다.' })
     ]));
     head.appendChild(h('div', { class: 'row' }, [
-      h('button', { class: 'btn sm', onclick: function () { load(true); } }, '새로고침'),
+      h('button', { class: 'btn sm', onclick: function () { load(true); loadMins(true); } }, '새로고침'),
       S.canEdit ? h('button', { class: 'btn primary', onclick: function () { edit(null, TODAY); } }, '+ 일정 추가') : null
     ]));
   }
@@ -104,12 +106,53 @@
       [h('option', { value: '-1', text: '전체' })].concat(KR.CAT_SHORT.map(function (n, k) { return h('option', { value: String(k), text: n }); })));
     sel.value = String(S.cat);
     filt.appendChild(sel);
+    if (minList().length) {
+      filt.appendChild(h('span', { class: 'lab sp', text: '회의록' }));
+      filt.appendChild(h('button', { type: 'button', class: 'sc-chip f-mi', 'aria-pressed': S.minOn ? 'true' : 'false', title: '달력에 주간회의 회의록 표시', onclick: function () { S.minOn = !S.minOn; saveFilter(); redraw(); } }, [h('i'), '주간회의 회의록']));
+    }
+  }
+
+  /* ---------- 주간회의 회의록 ---------- */
+  function minList() { return (S.mins && S.mins.files) || []; }
+  function minsOn(day) { return S.minOn ? minList().filter(function (f) { return f.date === day; }) : []; }
+  function minLink(f, cls, kids) { return h('a', { class: cls, href: KR.mi.url(f), download: f.name, rel: 'noopener', title: f.name + ' — 내려받기' }, kids); }
+  function drawMins() {
+    minBox.innerHTML = '';
+    var d = S.mins;
+    if (!d) return;
+    var all = minList();
+    minBox.appendChild(h('div', { class: 'sc-agh' }, [
+      h('h2', { text: '주간회의 회의록' }),
+      h('span', { class: 'muted small', text: all.length ? '지금까지 ' + all.length + '건 · 제목을 누르면 내려받습니다' : '' }),
+      h('span', { class: 'spacer' }),
+      all.length ? h('a', { class: 'btn sm', href: '#/minutes' }, '회의록 메뉴에서 찾기 ›') : null
+    ]));
+    if (!d.configured || !all.length) {
+      minBox.appendChild(h('div', { class: 'ag-empty', text: !d.configured ? '회의록 폴더가 아직 정해지지 않았습니다. 관리 → 설정의 「지난 회의록」에서 정합니다.' : '회의록 폴더에 파일이 아직 없습니다.' }));
+      return;
+    }
+    var list = h('div', { class: 'scm-list' });
+    all.forEach(function (f) {
+      var day = f.date || f.modified.slice(0, 10);
+      list.appendChild(minLink(f, 'scm-it', [
+        h('span', { class: 'scm-d' }, [h('b', { text: md(day) }), h('small', { text: f.date ? wd(day) + '요일' : '날짜 없음' })]),
+        h('span', { class: 'scm-t' }, [h('strong', { text: KR.mi.title(f) }), h('small', { text: (f.path ? f.path + ' · ' : '') + KR.mi.ext(f) + (f.size ? ' · ' + KR.fileSize(f.size) : '') })]),
+        h('span', { class: 'scm-go', 'aria-hidden': 'true', text: '↓' })
+      ]));
+    });
+    minBox.appendChild(list);
+  }
+  async function loadMins(fresh) {
+    try { S.mins = await KR.call('minutes.list', { fresh: !!fresh }); }
+    catch (e) { S.mins = null; }   // 회의록 기능이 없는 예전 백엔드면 조용히 숨김
+    if (S.loaded) redraw();
   }
 
   /* ---------- 달력 ---------- */
   function months() {
     var keys = {}, from = '2026-09', to = '2027-01';
     S.items.forEach(function (x) { keys[monthKey(x.date)] = 1; keys[monthKey(last(x))] = 1; });
+    minList().forEach(function (f) { if (f.date) keys[monthKey(f.date)] = 1; });
     var all = Object.keys(keys).concat([from, to, monthKey(TODAY)]).sort();
     var a = all[0], z = all[all.length - 1], out = [], y = +a.slice(0, 4), m = +a.slice(5, 7);
     while (true) { var k = y + '-' + (m < 10 ? '0' : '') + m; out.push(k); if (k >= z) break; m++; if (m > 12) { m = 1; y++; } }
@@ -144,6 +187,7 @@
       var cell = h('div', { class: 'sc-day' + (out ? ' out' : '') + (w === 0 || HOLI[key] ? ' sun' : '') + (w === 6 ? ' sat' : '') + (key === TODAY ? ' today' : '') + (Object.keys(sessFields).length > 1 ? ' busy' : '') });
       cell.appendChild(h('div', { class: 'dh' }, [h('span', { class: 'dn', text: String(dt.getDate()) }), HOLI[key] && !out ? h('span', { class: 'hn', text: HOLI[key] }) : null]));
       evs.forEach(function (x) { cell.appendChild(pill(x, key)); });
+      if (!out) minsOn(key).forEach(function (f) { cell.appendChild(minLink(f, 'sc-ev sc-mi', [h('b', { text: '회의록' }), h('span', { class: 't', text: KR.mi.title(f) })])); });
       if (!out && S.canEdit) (function (k) { cell.appendChild(h('button', { class: 'sc-addday', 'aria-label': md(k) + ' 일정 추가', title: '이 날 일정 추가', onclick: function () { edit(null, k); } }, '+')); })(key);
       grid.appendChild(cell);
     }
@@ -153,7 +197,8 @@
       h('span', {}, [h('i', { class: 'lg dl' }), '신청·제출·준비']),
       h('span', { text: '✓ 진행 완료' }),
       h('span', { text: '! 확인 필요' }),
-      h('span', {}, [h('i', { class: 'lg busy' }), '같은 날 2개 분야 회차'])
+      h('span', {}, [h('i', { class: 'lg busy' }), '같은 날 2개 분야 회차']),
+      minList().length && S.minOn ? h('span', {}, [h('i', { class: 'lg mi' }), '주간회의 회의록 (누르면 내려받기)']) : null
     ]));
   }
   function pill(x, key) {
@@ -261,7 +306,7 @@
 
   /* ---------- 불러오기 ---------- */
   function apply(r) { S.items = r.items || []; S.canEdit = !!r.canEdit; R.masterSaved(r); }
-  function redraw() { drawHead(); drawSummary(); drawFilters(); drawCal(); drawAgenda(); }
+  function redraw() { drawHead(); drawSummary(); drawFilters(); drawCal(); drawMins(); drawAgenda(); }
   async function load(fresh) {
     if (!S.loaded) { cal.innerHTML = '<div class="loading">불러오는 중…</div>'; }
     var r = await R.loadMaster({ fresh: !!fresh });
@@ -275,4 +320,5 @@
     if (fresh) KR.toast('최신 일정으로 고쳤습니다');
   }
   load(false);
+  loadMins(false);
 })();
