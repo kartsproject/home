@@ -1088,3 +1088,11 @@ html.ed-on #workshop .op-fname::after{content:none}
 /* 25.65 숫자 오른쪽에 제목 · 설명이 늘 한 줄로 맞게 — 숫자 칸 폭을 고정(2026-12-07 사용자 「정렬!!」) */
 #method .op-wall .op-sn{width:.6em;text-align:left}
 #method .op-steps.op-wall > li{column-gap:8px}
+
+/* ==== 표지 덮개를 더 투명하게 — 사진이 조금 더 또렷이 보이게 (2026-12-07 사용자, WBS 25.66). 얼굴이 드러나지 않게 하는 흐림은 그대로 ==== */
+#hero .slide::before,#hero .slide .fg,#hero .slide .vid{filter:blur(6px) saturate(.9) brightness(.93)}
+@media(max-width:768px){#hero .slide::before,#hero .slide .fg,#hero .slide .vid{filter:blur(4px) saturate(.9) brightness(.93)}}
+#hero .slide::after{background:
+  radial-gradient(rgba(255,255,255,.045) 1px,transparent 1.2px) 0 0/4px 4px,
+  linear-gradient(180deg,rgba(20,24,48,.22),rgba(20,24,48,.06) 40%,rgba(20,24,48,.32)),
+  linear-gradient(90deg,rgba(0,0,0,.2),rgba(0,0,0,0) 50%)}
