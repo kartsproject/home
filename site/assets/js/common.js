@@ -37,8 +37,8 @@ var SITEMAP = [
   { id:"about", sec:"about", en:"ABOUT", ko:"사업소개", href:"main.html#about", pages:["about"], sub:[
       {t:"프로젝트 소개", h:"main.html#intro"},
       {t:"추진목표",     h:"main.html#goal"},
-      {t:"추진체계",     h:"main.html#system"},
-      {t:"추진방법",     h:"main.html#method"}
+      {t:"추진방법",     h:"main.html#method"},
+      {t:"추진체계",     h:"main.html#system"}
   ]},
   /* 해마다 새 연도는 메인 「모집 및 선발」의 연도 선택 상자에 더한다 */
   { id:"recruit", sec:"recruit", en:"RECRUIT", ko:"모집 및 선발", href:"main.html#recruit", pages:["recruit"], sub:[
