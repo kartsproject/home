@@ -1085,4 +1085,6 @@ html.ed-on #workshop .op-fname::after{content:none}
   #method .op-wall ul{grid-column:3;grid-row:2;flex-direction:row;flex-wrap:wrap;gap:0 10px;margin-top:4px}
   #method .op-wall ul li{font-size:13px}
 }
-@media(min-width:1025px) and (max-width:1439px){ #method .op-wall ul{grid-column:1 / -1;margin-top:10px} }
+/* 25.65 숫자 오른쪽에 제목 · 설명이 늘 한 줄로 맞게 — 숫자 칸 폭을 고정(2026-12-07 사용자 「정렬!!」) */
+#method .op-wall .op-sn{width:.6em;text-align:left}
+#method .op-steps.op-wall > li{column-gap:8px}
