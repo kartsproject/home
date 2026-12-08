@@ -457,6 +457,7 @@
 | 25.71 | 관문 사진 올리기 「액세스가 거부됨: DriveApp」 고침 — 링크 공유(setSharing)가 관문 계정에서 막힘(드라이브 화면 공유는 됨). `shareByLink_`: DriveApp이 막히면 Drive API v3 permissions로 같은 공유. 버리기는 공유 끊기가 막혀도 휴지통으로. 점검 함수 `testPhotoUpload` | apps-script/Files.js · ImportPhotos.js · Migrate.js · CheckSetup.js | 완료 (2026-12-08, 사용자 편집기 점검으로 원인 확인) |
 | 25.72 | 프로그램 사진 흐림 필터 없앰(카드 · 겨울캠프 기본 사진, 2026-12-08 사용자) · 사이트 사진 일괄 바꾸기 — 드라이브 「사진 일괄 바꾸기」 폴더에 칸 이름 · 카드 제목으로 올리면 `applyDrivePhotos`가 칸에 붙이고 예전 사진은 휴지통, 한 번 발행(이름이 안 맞으면 「확인 필요」 폴더) | site/assets/css/home.css · main.html · apps-script/DrivePhotos.js | 완료 (2026-12-08, 파일 이름 맞추기 시험 · 화면 1280) |
 | 25.73 | 홍보영상을 홈페이지용으로 다시 편집 — 유튜브 원본(9분 44초)에서 자막 · 제목 화면 없는 수업 장면 16컷(음악 → 무용 → 전통 → 미술)을 골라 35초 반복 영상(소리 없음, 채널 로고 잘라 냄, 1920×820 · 8.2MB)으로. 배경 띠는 이 영상, [크게 보기]는 유튜브 원본 그대로 | site/assets/video/promo-loop.mp4 · .jpg · assets/js/home.js · home.css · main.html | 완료 (2026-12-08, 사용자 「유튜브에서 받아줘」) |
+| 25.74 | 홍보영상 다시 편집 — 분야가 섞이게(무용 · 음악 · 전통 · 미술 차례로 4번), 장면마다 1.3~1.8배 슬로우모션(프레임 보간), 0.8초 겹쳐 넘김, 40초 · 9.7MB | site/assets/video/promo-loop.mp4 · .jpg · home.js · main.html | 완료 (2026-12-08 사용자) |
 
 ---
 

@@ -12,9 +12,9 @@
      비어 있으면 「영상 준비 중」과 유튜브 채널 링크를 보인다 (2026-12-02 사용자 — https://youtu.be/nxjei3R0tZk) */
   var VIDEO_ID = 'nxjei3R0tZk';
   /* 배경으로 도는 홈페이지용 짧은 영상(소리 없음 · 반복). 유튜브 원본에서 자막 · 제목 화면 없이 수업 장면만 골라 다시 편집함
-     (2026-12-08 사용자 「홈페이지 용으로 재편집」, WBS 25.73 — 음악 → 무용 → 전통 → 미술 16컷, 35초, 채널 로고는 잘라 냄).
+     (2026-12-08 사용자 「홈페이지 용으로 재편집」, WBS 25.73 → 25.74 「전환은 느리게 · 슬로우모션 · 분야가 섞이게」 — 무용 · 음악 · 전통 · 미술을 돌아가며 16컷, 1.3~1.8배 느리게, 0.8초 겹쳐 넘김, 40초, 채널 로고는 잘라 냄).
      비우면 예전처럼 유튜브를 배경으로 돌린다. [크게 보기] · 재생 단추는 늘 유튜브 원본(소리 있음) */
-  var LOOP = 'assets/video/promo-loop.mp4', LOOP_POSTER = 'assets/video/promo-loop.jpg';
+  var LOOP = 'assets/video/promo-loop.mp4?v=25.74', LOOP_POSTER = 'assets/video/promo-loop.jpg?v=25.74';
 
   var hd = document.getElementById('header');
   function hdH(){ return hd ? hd.offsetHeight : 72; }
