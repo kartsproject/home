@@ -43,7 +43,7 @@ function handleUpload_(req) {
   // 번호 매기기와 시트 기록만 잠근다. 잠금을 못 잡으면 올린 파일을 버리고 BUSY.
   // 게시판별 하위 폴더에 둔다(Folders.js). board가 없거나 모르는 값이면 첨부 폴더 바로 아래
   var file = getBoardFolder_(req.board).createFile(Utilities.newBlob(bytes, mimeType, name));
-  file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  shareByLink_(file);
 
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(20000)) {
@@ -94,13 +94,36 @@ function discardAttachment_(a) {
 }
 
 // 공유를 끊고 휴지통으로 보낸다. 이미 지워졌거나 열 수 없는 파일은 넘어간다.
+// 공유 끊기가 막혀도(아래 shareByLink_와 같은 DriveApp 거부) 휴지통으로는 보낸다 (2026-12-08)
 function discardFile_(fileId) {
   try {
     var file = DriveApp.getFileById(fileId);
-    file.setSharing(DriveApp.Access.PRIVATE, DriveApp.Permission.NONE);
+    try { file.setSharing(DriveApp.Access.PRIVATE, DriveApp.Permission.NONE); } catch (err) { console.warn(err); }
     file.setTrashed(true);
   } catch (err) {
     console.error(err);
+  }
+}
+
+// 「링크가 있는 사용자 — 보기」로 공유한다. 사이트 방문자가 사진을 보려면 꼭 필요하다.
+// 2026-12-08: 관문 계정에서 DriveApp setSharing이 「액세스가 거부됨: DriveApp」으로 막힘(드라이브 화면에서는 공유됨, WBS 25.71).
+// 먼저 DriveApp으로 하고, 막히면 Drive API(v3 permissions)로 같은 공유를 만든다. 둘 다 막히면 오류를 그대로 던진다
+function shareByLink_(file) {
+  try {
+    file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+    return;
+  } catch (err) {
+    console.warn('DriveApp 공유 실패 → Drive API로 다시: ' + err.message);
+  }
+  var res = UrlFetchApp.fetch('https://www.googleapis.com/drive/v3/files/' + file.getId() + '/permissions?supportsAllDrives=true', {
+    method: 'post',
+    contentType: 'application/json',
+    payload: JSON.stringify({ role: 'reader', type: 'anyone', allowFileDiscovery: false }),
+    headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() },
+    muteHttpExceptions: true
+  });
+  if (res.getResponseCode() >= 300) {
+    throw new Error('링크 공유 실패(Drive API ' + res.getResponseCode() + '): ' + res.getContentText().slice(0, 200));
   }
 }
 

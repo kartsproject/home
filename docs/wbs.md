@@ -454,6 +454,7 @@
 | 25.68 | 맨 아래 — 이름은 왼쪽, 문의 · 운영은 오른쪽 끝(휴대폰은 세 줄로) | site/assets/css/common.css · site/main.html · site/news.html | 완료 |
 | 25.69 | 사업소개 — 추진방법을 추진목표와 한 화면에, 추진체계는 다음 화면에 따로(분야 사진 크게) · 메뉴 순서도 바꿈. 표지 사진 흐림 6px→2px · 덮개 더 엷게 | site/main.html · site/news.html · site/assets/css/home.css · site/assets/js/common.js · site/assets/js/main.js | 완료 |
 | 25.70 | 추진목표 · 추진방법 사이 간격 넓힘(계단은 그리드 줄로 만들어 글 길이와 상관없이 늘 한 칸씩 커지게). 프로그램 사진 제목은 평소 반투명 흰색, 마우스를 올리면 또렷한 흰색 | site/main.html · site/assets/css/home.css | 완료 |
+| 25.71 | 관문 사진 올리기 「액세스가 거부됨: DriveApp」 고침 — 링크 공유(setSharing)가 관문 계정에서 막힘(드라이브 화면 공유는 됨). `shareByLink_`: DriveApp이 막히면 Drive API v3 permissions로 같은 공유. 버리기는 공유 끊기가 막혀도 휴지통으로. 점검 함수 `testPhotoUpload` | apps-script/Files.js · ImportPhotos.js · Migrate.js · CheckSetup.js | 완료 (2026-12-08, 사용자 편집기 점검으로 원인 확인) |
 
 ---
 

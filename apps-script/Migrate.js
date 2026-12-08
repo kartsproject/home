@@ -35,7 +35,7 @@ function moveAttachments() {
         var file = DriveApp.getFileById(id);
         if (parentIds_(file).some(function (p) { return here[p]; })) return id;
         var copy = file.makeCopy(file.getName(), folder);
-        if (a['구분'] !== '동영상') copy.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+        if (a['구분'] !== '동영상') shareByLink_(copy);
         return copy.getId();
       });
       if (newIds.join(',') === ids.join(',')) { already++; continue; }

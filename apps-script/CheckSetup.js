@@ -87,3 +87,26 @@ function checkSetup() {
 
   Logger.log('— 결과: 통과 ' + ok + ' · 확인 필요 ' + bad + (bad ? ' (❌ 줄의 → 안내대로 고친 뒤 다시 실행)' : ' — 준비 끝'));
 }
+
+/**
+ * 사진 올리기 점검 (2026-12-08, WBS 25.71). 관리자 화면이 사진을 올릴 때와 같은 순서로
+ * 사이트 사진 폴더 열기 → 시험 파일 만들기 → 링크 공유(shareByLink_)를 해 보고, 어느 단계에서 막히는지 남긴다.
+ * 시험 파일은 끝나면 휴지통으로 보낸다. 사이트 · 시트에는 아무것도 쓰지 않는다.
+ */
+function testPhotoUpload() {
+  Logger.log('실행 계정: ' + Session.getEffectiveUser().getEmail());
+  var step = '1 사이트 사진 폴더 열기', file = null;
+  try {
+    var folder = getBoardFolder_('photo');
+    Logger.log('✅ ' + step + ' — ' + folder.getName() + ' / 소유자: ' + (folder.getOwner() ? folder.getOwner().getEmail() : '(없음)'));
+    step = '2 시험 파일 만들기';
+    file = folder.createFile(Utilities.newBlob('test', 'text/plain', '점검용_지워도됨.txt'));
+    Logger.log('✅ ' + step);
+    step = '3 링크 공유 설정';
+    shareByLink_(file);
+    Logger.log('✅ ' + step + ' — 사진 올리기 준비 끝');
+  } catch (err) {
+    Logger.log('❌ ' + step + ' 실패: ' + err.message);
+  }
+  if (file) { file.setTrashed(true); Logger.log('시험 파일은 휴지통으로 보냄'); }
+}
