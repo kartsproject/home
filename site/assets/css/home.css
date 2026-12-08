@@ -1212,3 +1212,8 @@ html.ed-on #workshop .op-fname::after{content:none}
   .op-scr #method{margin-top:26px}
   .op-wall .mw-ic svg{width:min(100%,calc(var(--scr) * .1))}
 }
+
+/* ==== 프로그램 사진 흐림 필터 없앰 (2026-12-08 사용자 「흐리게 보이는 필터는 삭제」, WBS 25.72).
+   25.51~52의 흐림(얼굴이 또렷하지 않게)과 어둡게를 모두 뺀다 — 카드 · 겨울캠프 기본 사진 같음. 제목 글씨는 카드의 아래 그라데이션이 받친다 ==== */
+.op-prog .op-ph img,.op-prog .op-cards .op-ph img,.op-prog .op-cards > li:hover .op-ph img{filter:none}
+#camp .op-ph[data-photo^="ca"].ph-none::before,#camp .op-ph[data-photo^="ca"]:empty::before{filter:none;inset:0}
