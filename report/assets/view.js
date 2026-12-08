@@ -53,7 +53,7 @@
       h('button', { class: 'btn-ghost-w', onclick: function () { if (S.cur) R.hwpx(S.cur.doc, S.cur.ver).catch(function (e) { KR.toast(e.message, true); }); } }, '한글 파일 받기')
     ]));
     document.body.insertBefore(top, document.body.firstChild);
-    KR.topbar(S.me, 'view');   // 다른 화면과 같은 상단 메뉴(최종본 · 일정 · 회의록 …) — 체험 막대도 여기서
+    KR.topbar(S.me, 'view');   // 다른 화면과 같은 상단 메뉴(일정 · 주간회의자료 · 회의록 …) — 체험 막대도 여기서
     stage = h('div', { class: 'vstage' });
     app.appendChild(stage);
     fillList(); open();

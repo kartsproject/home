@@ -512,7 +512,32 @@
     },
     /** 파일 이름에서 앞의 날짜(261110_)와 확장자를 뺀 제목 */
     title: function (f) { return String(f.name).replace(/^\d{6}[_\s-]*/, '').replace(/\.[A-Za-z0-9]{2,5}$/, '') || f.name; },
-    ext: function (f) { var m = String(f.name).match(/\.([A-Za-z0-9]{2,5})$/); if (m) return m[1].toUpperCase(); if (/google-apps\.document/.test(f.mime)) return '문서'; if (/google-apps\.spreadsheet/.test(f.mime)) return '시트'; return '파일'; }
+    ext: function (f) { var m = String(f.name).match(/\.([A-Za-z0-9]{2,5})$/); if (m) return m[1].toUpperCase(); if (/google-apps\.document/.test(f.mime)) return '문서'; if (/google-apps\.spreadsheet/.test(f.mime)) return '시트'; return '파일'; },
+    /** 회의 날짜 읽기: 파일 이름(261110_ · 20261026 · 2026년 12월 7일) → 없으면 하위 폴더 이름에서 */
+    dateOf: function (f) {
+      function pick(s) {
+        s = String(s || ''); var m;
+        if ((m = s.match(/(20\d{2})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일/))) return ymdOf(+m[1], +m[2], +m[3]);
+        if ((m = s.match(/(?:^|\D)(20\d{2})[.\-]?(\d{2})[.\-]?(\d{2})(?!\d)/))) return ymdOf(+m[1], +m[2], +m[3]);
+        if ((m = s.match(/(?:^|\D)(\d{2})(\d{2})(\d{2})(?!\d)/))) return ymdOf(2000 + +m[1], +m[2], +m[3]);
+        return '';
+      }
+      function ymdOf(y, mo, d) { return mo >= 1 && mo <= 12 && d >= 1 && d <= 31 ? y + '-' + (mo < 10 ? '0' : '') + mo + '-' + (d < 10 ? '0' : '') + d : ''; }
+      if (f.date) return f.date;
+      var r = pick(f.name); if (r) return r;
+      var parts = String(f.path || '').split(' / ');
+      for (var i = parts.length - 1; i >= 0; i--) { r = pick(parts[i]); if (r) return r; }
+      return '';
+    },
+    /** 파일 종류: 회의록 · 녹음 · 회의자료 */
+    kind: function (f) { var n = String(f.name); return /회의록/.test(n) ? '회의록' : /\.(m4a|mp3|wav|aac|ogg)$/i.test(n) || /^audio\//.test(f.mime || '') ? '녹음' : '회의자료'; },
+    /** 회의록 폴더 목록 받기(날짜를 다시 읽어 최근 순으로 정렬). 회의록 기능이 없는 예전 백엔드면 오류 */
+    load: async function (fresh) {
+      var d = await call('minutes.list', { fresh: !!fresh });
+      (d.files || []).forEach(function (f) { f.date = MI.dateOf(f); });
+      (d.files || []).sort(function (a, b) { var ka = a.date || String(a.modified).slice(0, 10), kb = b.date || String(b.modified).slice(0, 10); return ka < kb ? 1 : ka > kb ? -1 : (a.name < b.name ? -1 : 1); });
+      return d;
+    }
   };
 
   /** 상단 바 */
@@ -520,8 +545,8 @@
     var u = b.user, p = u.perm || {}, nav = [];
     if (p.write || p.admin) nav.push(['write', p.write ? '작성' : '작성분 수정']);
     if (p.compile) nav.push(['hub', '취합']);
-    if (p.view || p.compile || p.open || p.admin) nav.push(['view', '최종본']);
     nav.push(['sched', '일정']);
+    if (p.view || p.compile || p.open || p.admin) nav.push(['view', '주간회의자료']);
     nav.push(['minutes', '회의록']);
     if (p.admin) nav.push(['admin', '관리']);
     var bar = h('header', { class: 'topbar' }, h('div', { class: 'in' }, [

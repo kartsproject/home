@@ -78,7 +78,7 @@
   async function load(fresh, btn) {
     if (btn) KR.busy(btn, true);
     if (!S.data) list.appendChild(h('div', { class: 'empty-state' }, [h('h3', { text: '회의록을 불러오는 중…' })]));
-    try { S.data = await KR.call('minutes.list', { fresh: !!fresh }); }
+    try { S.data = await KR.mi.load(fresh); }
     catch (e) {
       list.innerHTML = '';
       list.appendChild(h('div', { class: 'empty-state err' }, [h('h3', { text: '회의록을 불러오지 못했습니다' }), h('p', { text: /알 수 없는 요청/.test(e.message) ? '백엔드(Code.gs)를 회의록 기능이 들어간 판으로 바꾸고 새 버전으로 배포해야 합니다.' : e.message })]));
