@@ -1217,3 +1217,6 @@ html.ed-on #workshop .op-fname::after{content:none}
    25.51~52의 흐림(얼굴이 또렷하지 않게)과 어둡게를 모두 뺀다 — 카드 · 겨울캠프 기본 사진 같음. 제목 글씨는 카드의 아래 그라데이션이 받친다 ==== */
 .op-prog .op-ph img,.op-prog .op-cards .op-ph img,.op-prog .op-cards > li:hover .op-ph img{filter:none}
 #camp .op-ph[data-photo^="ca"].ph-none::before,#camp .op-ph[data-photo^="ca"]:empty::before{filter:none;inset:0}
+
+/* ==== 홍보영상 — 홈페이지용으로 다시 편집한 짧은 영상을 배경으로 (2026-12-08 사용자, WBS 25.73). 유튜브처럼 키울 필요 없이 꽉 채움 ==== */
+.op-player .op-vloop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;pointer-events:none;background:#131417}
