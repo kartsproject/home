@@ -43,19 +43,17 @@
   var shell, listSel, verSel, stage, modeSeg;
   function start() {
     app.innerHTML = '';
-    var top = h('header', { class: 'vtop' }, h('div', { class: 'in' }, [
-      h('a', { class: 'brand', href: S.isOp ? KR.homeOf(S.me.user.perm) : '#/view' }, [h('span', { class: 'mark', 'aria-hidden': 'true' }), h('span', { text: 'K예술영재 업무보고' })]),
+    var top = h('header', { class: 'vtop vsub' }, h('div', { class: 'in' }, [
       h('div', { class: 'seg kind', role: 'tablist' }, [['W', '주간'], ['M', '월간']].map(function (k) { return h('button', { class: S.kind === k[0] ? 'on' : '', onclick: function () { S.kind = k[0]; S.key = ''; S.ver = ''; fillList(); open(); } }, k[1]); })),
       listSel = h('select', { class: 'input sel', 'aria-label': '보고서 고르기', onchange: function () { S.key = listSel.value; S.ver = ''; open(); } }),
       verSel = h('select', { class: 'input sel ver', 'aria-label': '판 고르기', onchange: function () { S.ver = verSel.value; open(); } }),
       h('span', { class: 'spacer' }),
       modeSeg = h('div', { class: 'seg' }, [['doc', '문서 보기'], ['meet', '회의 화면']].map(function (m) { return h('button', { 'data-m': m[0], class: S.mode === m[0] ? 'on' : '', onclick: function () { S.mode = m[0]; syncUrl(); render(); } }, m[1]); })),
       h('button', { class: 'btn-ghost-w', onclick: function () { if (S.cur) R.print(S.cur.doc); } }, '인쇄·PDF'),
-      h('button', { class: 'btn-ghost-w', onclick: function () { if (S.cur) R.hwpx(S.cur.doc, S.cur.ver).catch(function (e) { KR.toast(e.message, true); }); } }, '한글 파일 받기'),
-      backLink()
+      h('button', { class: 'btn-ghost-w', onclick: function () { if (S.cur) R.hwpx(S.cur.doc, S.cur.ver).catch(function (e) { KR.toast(e.message, true); }); } }, '한글 파일 받기')
     ]));
     document.body.insertBefore(top, document.body.firstChild);
-    KR.demoBar(top);
+    KR.topbar(S.me, 'view');   // 다른 화면과 같은 상단 메뉴(일정 · 주간회의자료 · 회의록 …) — 체험 막대도 여기서
     stage = h('div', { class: 'vstage' });
     app.appendChild(stage);
     fillList(); open();
@@ -69,12 +67,6 @@
     listSel.hidden = !list.length; verSel.hidden = !list.length;
   }
   function syncUrl() { KR.setParams({ key: S.key, ver: S.ver, mode: S.mode === 'doc' ? '' : S.mode }); }
-  function backLink() {
-    var p = S.me.user.perm;
-    if (p.compile) return h('a', { class: 'btn-ghost-w', href: '#/hub' }, '취합으로');
-    if (p.write) return h('a', { class: 'btn-ghost-w', href: '#/write' }, '작성으로');
-    return h('button', { class: 'btn-ghost-w', onclick: KR.logout }, '로그아웃');
-  }
   async function open() {
     if (S.mt) { S.mt.destroy(); S.mt = null; }
     if (!S.key || !S.list.some(function (x) { return x.key === S.key; })) {

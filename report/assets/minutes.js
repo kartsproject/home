@@ -13,16 +13,7 @@
   var S = { data: null, q: '' };
 
   function dateLabel(s) { var d = KR.parse(s); return d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '.(' + WD[d.getDay()] + ')'; }
-  function title(f) { return String(f.name).replace(/^\d{6}[_\s-]*/, '').replace(/\.[A-Za-z0-9]{2,5}$/, '') || f.name; }
-  /** 바로 내려받기 주소: 드라이브 파일은 uc?export=download, 구글 문서·시트는 내보내기(docx·xlsx) */
-  function dl(f) {
-    var id = encodeURIComponent(f.id);
-    if (/google-apps\.document/.test(f.mime)) return 'https://docs.google.com/document/d/' + id + '/export?format=docx';
-    if (/google-apps\.spreadsheet/.test(f.mime)) return 'https://docs.google.com/spreadsheets/d/' + id + '/export?format=xlsx';
-    if (/google-apps\.presentation/.test(f.mime)) return 'https://docs.google.com/presentation/d/' + id + '/export/pptx';
-    return 'https://drive.google.com/uc?export=download&id=' + id;
-  }
-  function ext(f) { var m = String(f.name).match(/\.([A-Za-z0-9]{2,5})$/); if (m) return m[1].toUpperCase(); if (/google-apps\.document/.test(f.mime)) return '문서'; if (/google-apps\.spreadsheet/.test(f.mime)) return '시트'; return '파일'; }
+  var title = KR.mi.title, dl = KR.mi.url, ext = KR.mi.ext;
 
   var head = h('header', { class: 'sc-head' });
   var tools = h('div', { class: 'mi-tools' });
@@ -87,7 +78,7 @@
   async function load(fresh, btn) {
     if (btn) KR.busy(btn, true);
     if (!S.data) list.appendChild(h('div', { class: 'empty-state' }, [h('h3', { text: '회의록을 불러오는 중…' })]));
-    try { S.data = await KR.call('minutes.list', { fresh: !!fresh }); }
+    try { S.data = await KR.mi.load(fresh); }
     catch (e) {
       list.innerHTML = '';
       list.appendChild(h('div', { class: 'empty-state err' }, [h('h3', { text: '회의록을 불러오지 못했습니다' }), h('p', { text: /알 수 없는 요청/.test(e.message) ? '백엔드(Code.gs)를 회의록 기능이 들어간 판으로 바꾸고 새 버전으로 배포해야 합니다.' : e.message })]));

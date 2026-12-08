@@ -1269,3 +1269,44 @@ body.dark .modal .btn.primary:hover { background: #333336; }
 .mv-msg.err { color: #FF6961; }
 @media (max-width: 760px) { .sf-list { grid-template-columns: 1fr; } .mv-bar small { display: none; } }
 .mv-hint { color: var(--k-text-3); font-size: 12px; word-break: keep-all; }
+/* 일정 화면 · 주간회의 회의록 (초록) */
+.sc { --mi: #1F9D55; --mi-50: #E5F5EC; }
+.sc .f-mi { --c: var(--mi); --cb: var(--mi-50); }
+a.sc-ev.sc-mi { --c: var(--mi); --cb: var(--mi-50); color: var(--text); text-decoration: none; }
+a.sc-ev.sc-mi b::before { content: '📄 '; }
+a.sc-ev.sc-mi:hover { text-decoration: none; filter: brightness(.96); }
+.sc-legend .lg.mi { background: var(--mi-50); border-left: 3px solid var(--mi); }
+.sc-mins { display: grid; gap: 12px; }
+.sc-mins:empty { display: none; }
+.sc-agh .spacer { flex: 1; }
+.scm-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 8px; max-height: 420px; overflow: auto; padding: 2px; }
+.scm-it { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; align-items: center; gap: 12px; background: var(--surface); border-radius: 14px; border-left: 4px solid var(--mi); padding: 11px 14px; color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,.04); transition: transform .15s, box-shadow .15s; }
+.scm-it:hover { text-decoration: none; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(0,0,0,.08); }
+.scm-d { display: grid; line-height: 1.2; }
+.scm-d b { font-size: 18px; font-variant-numeric: tabular-nums; }
+.scm-d small { font-size: 12px; color: var(--text-3); }
+.scm-t { display: grid; gap: 2px; min-width: 0; }
+.scm-t strong { font-size: 14.5px; font-weight: 600; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.4; }
+.scm-t small { font-size: 12px; color: var(--text-3); word-break: keep-all; overflow-wrap: anywhere; }
+.scm-go { color: var(--mi); font-weight: 700; font-size: 16px; }
+/* 최종본 화면: 공통 상단 메뉴 아래 보기 도구 줄 */
+.vtop.vsub { position: static; z-index: 40; background: #1D1D1F; border-top: 1px solid rgba(255,255,255,.08); }
+.vtop.vsub .in { min-height: 48px; padding-top: 6px; padding-bottom: 6px; }
+/* 일정 · 주간회의 (자료·회의록 창) */
+.sc-ev.sc-mt { --c: var(--mi); --cb: var(--mi-50); cursor: pointer; }
+.sc-ev.sc-mt b::before { content: '◆ '; font-size: 10px; vertical-align: 1px; }
+.sc-ev.sc-mt.plan { background: transparent; border-left-style: dashed; box-shadow: inset 0 0 0 1px var(--mi-50); }
+button.scm-it { width: 100%; border: 0; text-align: left; font: inherit; cursor: pointer; }
+.scm-it.plan { border-left-style: dashed; }
+.mt-sub { margin: -4px 0 14px; }
+.mt-sec { display: grid; gap: 8px; margin-bottom: 18px; }
+.mt-sec h4 { font-size: 13px; font-weight: 700; color: var(--text-3); letter-spacing: .02em; margin: 0; }
+.mt-rep { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 14px; border-radius: 12px; background: #EEF4FF; }
+.mt-file { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 12px; background: var(--surface-2, #F5F5F7); color: var(--text); }
+.mt-file:hover { text-decoration: none; background: #ECEEF2; }
+.mt-fn { display: grid; gap: 2px; min-width: 0; }
+.mt-fn strong { font-size: 14.5px; font-weight: 600; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.4; }
+.mt-fn small { font-size: 12px; color: var(--text-3); word-break: keep-all; overflow-wrap: anywhere; }
+.mt-go { color: var(--mi, #1F9D55); font-weight: 700; }
+.mt-file { --mi: #1F9D55; }
+.mt-none { margin: 0; padding: 10px 14px; border-radius: 12px; background: var(--surface-2, #F5F5F7); color: var(--text-3); font-size: 14px; word-break: keep-all; }
