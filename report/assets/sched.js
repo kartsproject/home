@@ -129,6 +129,13 @@
       var w = KR.fromKey(r.key), mon = KR.ymd(w.nmon), sun = KR.ymd(KR.add(w.nmon, 6));
       if (!Object.keys(by).some(function (d) { return d >= mon && d <= sun; })) M(mon).auto = true;
     });
+    // 다가오는 정기 회의: 이번 주 · 다음 주에 회의가 없으면 그 주 월요일(정기 회의일)을 「예정」으로
+    var wk = KR.add(KR.parse(TODAY), -((KR.parse(TODAY).getDay() + 6) % 7));
+    for (var i = 0; i < 2; i++) {
+      var mon2 = KR.ymd(KR.add(wk, 7 * i)), sun2 = KR.ymd(KR.add(wk, 7 * i + 6));
+      if (mon2 < TODAY) continue;   // 이번 주 월요일이 지났는데 기록이 없으면 지어내지 않음
+      if (!Object.keys(by).some(function (d) { return d >= mon2 && d <= sun2; })) { var am = M(mon2); am.auto = true; am.regular = true; }
+    }
     return Object.keys(by).sort().map(function (d) {
       var m = by[d]; m.key = repKeyOf(d);
       m.rep = repList().filter(function (r) { return r.key === m.key; })[0] || null;
@@ -178,6 +185,7 @@
     else mins.appendChild(h('p', { class: 'mt-none', text: !S.mins || !S.mins.configured ? '회의록 폴더가 아직 정해지지 않았습니다.' : m.date > TODAY ? '회의 뒤에 회의록 폴더에 올라오면 여기에 나옵니다.' : '이 날짜의 회의록이 회의록 폴더에 아직 없습니다.' }));
     body.push(mins);
     if (m.items.length && S.canEdit) body.push(h('p', { class: 'muted small', text: '회의 시간·장소는 일정 「' + m.items[0].title + '」에서 고칠 수 있습니다.' }));
+    else if (m.auto && !m.files.length && m.date >= TODAY) body.push(h('p', { class: 'muted small', text: '정기 회의일(월요일)로 잡은 예정입니다. 날짜나 시간이 정해지면 일정에 분류 「회의」, 제목 「주간회의」로 등록하세요. 등록한 날짜로 바뀝니다.' }));
     var mo = KR.modal((d.getMonth() + 1) + '월 ' + d.getDate() + '일(' + WD[d.getDay()] + ') 주간회의' + (m.items[0] && m.items[0].time ? ' · ' + m.items[0].time : ''), body, [
       m.items.length && S.canEdit ? h('button', { class: 'btn', style: 'margin-right:auto', onclick: function () { mo.close(); edit(m.items[0]); } }, '일정 수정') : null,
       h('a', { class: 'btn', href: '#/minutes' }, '회의록 전체'),
