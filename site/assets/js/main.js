@@ -27,7 +27,7 @@
   /* 표지 배경 영상 (2026-12-09 사용자 「홍보영상에서 분야별로 예쁘고 학생 얼굴이 드러나지 않는 장면으로」, WBS 25.75) —
      분야마다 약 8초(얼굴 없는 장면 3개, 느리게 + 겹쳐 넘김). 영상을 틀 수 있는 기기면 분야 칸 4개를 이 영상으로 돌리고
      (관리자에서 올린 영상이 있으면 그 영상이 먼저), 틀 수 없는 기기 · 편집 화면은 예전처럼 사진 */
-  var CLIP_V='?v=25.75', CLIP=function(k){ return 'assets/video/hero-'+k+'.mp4'+CLIP_V; },
+  var CLIP_V='?v=25.76', CLIP=function(k){ return 'assets/video/hero-'+k+'.mp4'+CLIP_V; },
       CLIP_POSTER=function(k){ return new URL('assets/video/hero-'+k+'.jpg'+CLIP_V,location.href).href; };
 
   var attached=false;   /* data/posts.json photoMode 'attached' — 기본 사진 없이 올린 사진만 (2026-11-04, 관문 ImportPhotos.js) */
