@@ -24,6 +24,11 @@
              trad:['assets/img/hero/trad-2.jpg?v=2','assets/img/hero/trad-3.jpg?v=2'], art:['assets/img/hero/art-3.jpg'] }   /* 25.54 — 단체 사진 · 위에서 본 드로잉은 사용자 요청으로 빼고, 한예종 공연장 사진(music-hall) 추가 */,
       LEAD='assets/img/hero/music-hall.jpg',   /* 첫 사진 — 한예종 공연장 (2026-12-02 사용자 「표지 첫 사진을 공연장 사진으로」, WBS 25.58) */
       editing=/[?&]edit=1(&|$)/.test(location.search);
+  /* 표지 배경 영상 (2026-12-09 사용자 「홍보영상에서 분야별로 예쁘고 학생 얼굴이 드러나지 않는 장면으로」, WBS 25.75) —
+     분야마다 약 8초(얼굴 없는 장면 3개, 느리게 + 겹쳐 넘김). 영상을 틀 수 있는 기기면 분야 칸 4개를 이 영상으로 돌리고
+     (관리자에서 올린 영상이 있으면 그 영상이 먼저), 틀 수 없는 기기 · 편집 화면은 예전처럼 사진 */
+  var CLIP_V='?v=25.75', CLIP=function(k){ return 'assets/video/hero-'+k+'.mp4'+CLIP_V; },
+      CLIP_POSTER=function(k){ return new URL('assets/video/hero-'+k+'.jpg'+CLIP_V,location.href).href; };
 
   var attached=false;   /* data/posts.json photoMode 'attached' — 기본 사진 없이 올린 사진만 (2026-11-04, 관문 ImportPhotos.js) */
   function hasDefault(k){
@@ -45,9 +50,11 @@
     if(!list.length) list=['music'];   /* 사진이 하나도 없으면 음악 칸의 바탕색만 */
     [].slice.call(hero.querySelectorAll('.slide')).forEach(function(s){ s.parentNode.removeChild(s); });
     tabsBox.textContent='';
+    var clips=useVideo && !editing;
+    if(clips) list=SLOTS.slice();   /* 영상은 네 분야 모두 있다 */
     var keys=list.slice();
     tabKeys=list.slice();
-    if(!editing){   /* 분야를 번갈아: 1번째 사진들 → 2번째 → 3번째 */
+    if(!editing && !clips){   /* 분야를 번갈아: 1번째 사진들 → 2번째 → 3번째 */
       for(var r=0;r<2;r++) list.forEach(function(k){ if(MORE[k] && MORE[k][r]) keys.push(k+'|'+MORE[k][r]); });
       keys.unshift('music|'+LEAD);
     }
@@ -64,7 +71,9 @@
       /* 파일ID는 관문이 만든 영숫자라 따옴표가 들어갈 일이 없고, photoUrl이 한 번 더 인코딩한다 */
       if(custom[k]){ s.style.setProperty('--img-hero-'+k,'url("'+Board.photoUrl(custom[k].fileId,photoWidth())+'")'); s._photo=custom[k]; }
       else if(attached) s.style.setProperty('--img-hero-'+k,'none');   /* 사진이 하나도 없을 때의 바탕색 칸 */
-      if(custom[k] && videos[k] && videos[k].src && useVideo){ s._video=videos[k]; s.classList.add('vd'); }   /* 영상은 차례가 가까워지면 부른다(prep) */
+      if(custom[k] && videos[k] && videos[k].src && useVideo){ s._video=videos[k]; s.classList.add('vd'); }
+      else if(clips){ s._video={src:CLIP(k),local:true}; s._photo=null; s.classList.add('vd','cl');
+        s.style.setProperty('--img-hero-'+k,'url("'+CLIP_POSTER(k)+'")'); }   /* 대기 사진 = 영상 첫 장면 */   /* 영상은 차례가 가까워지면 부른다(prep) */
       else if(custom[k] && custom[k].fg) addDepth(s,custom[k]);
       hero.insertBefore(s,anchor);   /* .slide가 #hero의 첫 div들이어야 main.css의 nth-of-type(확대 · 축소 번갈아)이 맞는다 */
       return s;
@@ -183,7 +192,8 @@
     v.setAttribute('muted',''); v.setAttribute('playsinline',''); v.setAttribute('aria-hidden','true');
     v.addEventListener('playing',function(){ v.classList.add('on'); });
     v.addEventListener('error',function(){ if(v.parentNode) s.removeChild(v); s._v=null; s._video=null; });
-    v.src=/^blob:/.test(s._video.src) ? s._video.src : MEDIA_BASE+s._video.src;   /* blob: = 편집 화면이 방금 올린 영상 미리보기(editor.js) */
+    if(s._video.local) v.classList.add('clip');
+    v.src=s._video.local || /^blob:/.test(s._video.src) ? s._video.src : MEDIA_BASE+s._video.src;   /* blob: = 편집 화면이 방금 올린 영상 미리보기(editor.js) */
     s.appendChild(v); s._v=v;
   }
 
@@ -240,8 +250,8 @@
   function start(custom,videos){
     if(started) return; started=true;
     var first=build(custom||{},videos||{});
-    if(!editing){   /* 첫 장이 공연장 사진이면 그 사진을 받은 뒤 보인다 */
-      var im=new Image(); im.onload=im.onerror=show; im.src=LEAD; setTimeout(show,2000); return;
+    if(!editing){   /* 첫 장(표지 영상의 첫 장면, 아니면 공연장 사진)을 받은 뒤 보인다 */
+      var im=new Image(); im.onload=im.onerror=show; im.src=slides[0] && slides[0]._video && slides[0]._video.local ? CLIP_POSTER(fieldOf(slides[0])) : LEAD; setTimeout(show,2000); return;
     }
     if(!custom || !custom[first]) return show();
     var urls=[custom[first].fileId].concat(custom[first].fg ? [custom[first].fg.fileId] : []), left=urls.length;

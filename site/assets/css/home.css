@@ -1220,3 +1220,6 @@ html.ed-on #workshop .op-fname::after{content:none}
 
 /* ==== 홍보영상 — 홈페이지용으로 다시 편집한 짧은 영상을 배경으로 (2026-12-08 사용자, WBS 25.73). 유튜브처럼 키울 필요 없이 꽉 채움 ==== */
 .op-player .op-vloop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;pointer-events:none;background:#131417}
+/* 25.75 표지 배경 영상(main.js CLIP) — 얼굴이 나오지 않는 장면만 골라 흐림 없이 또렷하게. 어두운 덧칠(::after)은 그대로 */
+#hero .slide .vid.clip{filter:none}
+#hero .slide.cl::before{filter:none}
