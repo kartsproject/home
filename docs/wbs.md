@@ -462,6 +462,7 @@
 | 25.76 | 표지 배경 영상 다시 편집 — 발레 단체 장면 · 수료식 무대 장면 빼고 손 · 발 · 악기 가까운 장면만, 슬로우모션 2~2.4배(분야마다 약 9~10초) | site/assets/video/hero-*.mp4 · jpg, site/assets/js/main.js, site/main.html | 완료 |
 | 25.77 | 워크숍 사진 되돌리기 — 12/8 드라이브 일괄로 바뀐 분야별 워크숍 16칸을 그 전 실제 촬영 사진으로(12/16 관문 restoreWorkshopPhotos 실행 → 16장 반영 · 발행, 라이브 확인) | apps-script/RestorePhotos.js | 완료 |
 | 25.78 | 추진체계 사진 되돌리기 — 12/8 운영자 교체 · 12/11 미술 교체로 바뀐 추진체계 분야 4칸(ab-music · ab-dance · ab-trad · ab-art)을 그 전 실제 촬영 사진으로(12/17 09:24 관문 restoreSystemPhotos 실행 → 4장 반영 · 발행. 이후 11:28~11:42 운영자가 관리자 페이지에서 4칸을 다른 실제 사진으로 다시 바꿈) | apps-script/RestorePhotos.js | 완료 |
+| 25.79 | 머리 메뉴 판 목록 겹침 고침 — 「선발개요 · 모집요강」처럼 긴 항목이 옆 목록과 겹쳐서, 열 때마다 목록 사이를 28px 이상 벌리고 전체를 가운데로(1150 · 1600px 확인) | site/assets/js/common.js | 완료 |
 
 ---
 

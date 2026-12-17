@@ -150,6 +150,17 @@ var SITEMAP = [
   function panelHeight(){   /* 판 높이 = 가장 긴 목록. 구분선 길이도 이 값을 쓴다 */
     var h=0; document.querySelectorAll('.gnb-list').forEach(function(u){ h=Math.max(h,u.offsetHeight); });
     hdEl.style.setProperty('--gnb-panel-h',h+'px');
+    spreadLists();
+  }
+  /* 목록끼리 겹치지 않게 (2026-12-17 사용자, WBS 25.79) — 목록은 메뉴 글자 가운데 밑에 놓이는데 「선발개요 · 모집요강」처럼 긴 항목은
+     옆 목록과 겹친다. 왼쪽부터 앞 목록 오른쪽 끝 + 간격보다 왼쪽이면 오른쪽으로 밀고, 민 만큼의 평균을 다시 빼서 전체를 가운데로 둔다 */
+  function spreadLists(){
+    var lists=[].slice.call(document.querySelectorAll('.gnb-list')), GAP=28;
+    lists.forEach(function(u){ u.style.marginLeft=''; });
+    var r=lists.map(function(u){ var b=u.getBoundingClientRect(); return {l:b.left,w:b.width}; }), dx=[], end=-Infinity;
+    r.forEach(function(b,i){ var l=Math.max(b.l,end+GAP); dx[i]=l-b.l; end=l+b.w; });
+    var mean=dx.reduce(function(a,b){return a+b},0)/(dx.length||1);
+    lists.forEach(function(u,i){ var d=Math.round(dx[i]-mean); if(d) u.style.marginLeft=d+'px'; });
   }
   function setNav(open){
     clearTimeout(leaveT);
