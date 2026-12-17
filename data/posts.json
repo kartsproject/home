@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T17:47:49+09:00",
+  "updatedAt": "2026-12-17T11:42:18+09:00",
   "notices": [
     {
       "id": "N-0008",
@@ -1072,24 +1072,24 @@
       "h": 647
     },
     "ab-music": {
-      "fileId": "1LHBspQnUthyUAqr-IlW_QJDmFz_TY7Q_",
-      "w": 1365,
-      "h": 2336
+      "fileId": "1dPT8bWeTj-4qU1LMFedmjmHjRZSkf9We",
+      "w": 530,
+      "h": 907
     },
     "ab-dance": {
-      "fileId": "1GYzmfOC95FXpd7y9TQeWn8QjZXs2sZ4X",
-      "w": 1365,
-      "h": 2336
+      "fileId": "1y-94IMN_MyjcuS_tYLjOV0xYDmFjep1u",
+      "w": 1402,
+      "h": 2400
     },
     "ab-trad": {
-      "fileId": "13IoXjTmw2rtyI_-iYZMg5M5A-ErrSkXM",
-      "w": 1365,
-      "h": 2336
+      "fileId": "1HJzwHfkdkEgfLBSiBxGBvLHimCcGJ_wP",
+      "w": 1402,
+      "h": 2400
     },
     "ab-art": {
-      "fileId": "1prN-rKv1JZCwKiQF4cmE2iIm9ef8Ixp6",
-      "w": 910,
-      "h": 1557
+      "fileId": "1VyXO4g4qlfsj6IX45TRnpg7uRLC_5bun",
+      "w": 1402,
+      "h": 2400
     },
     "sv-programs": {
       "fileId": "1UU1nxkghHvi8EjWGep1I4KCaJisjyCb6",
@@ -1102,19 +1102,19 @@
       "h": 834
     },
     "mu2": {
-      "fileId": "1QlwA0aQTvdOfmWSj_Ao3fw_osbfJN2W5",
-      "w": 1000,
-      "h": 563
+      "fileId": "1tqVudhx4EJKE7hrBlCqS0gZO4vE3ojbz",
+      "w": 2400,
+      "h": 1089
     },
     "mu3": {
-      "fileId": "1CuqAn1JTivhlDseTSv_uZcJT6-hekJhN",
-      "w": 1344,
-      "h": 1080
+      "fileId": "1g8jg5cvaU2iNhY8eUzHolDnqJy2Qwl9n",
+      "w": 2400,
+      "h": 1089
     },
     "da1": {
-      "fileId": "1bFsFOuDK4EB-LJCLP4WN6yw6P1itNKap",
-      "w": 1247,
-      "h": 1080
+      "fileId": "1d0y-b10iDXhWxgSAWBPNts_ddv_RdJFT",
+      "w": 2400,
+      "h": 1411
     },
     "da2": {
       "fileId": "1kuOV6sH0H-TJs39SRbPPfmzQ75beQQ_x",
@@ -1202,9 +1202,9 @@
       "h": 1752
     },
     "me2": {
-      "fileId": "1faSFxK-l-VbPGSxK3JT4bnVPPJuPbnUx",
-      "w": 2336,
-      "h": 1752
+      "fileId": "12se5HLf_O-Tk0ThTXh1drP5vaJa9J1V4",
+      "w": 2400,
+      "h": 2009
     },
     "me3": {
       "fileId": "1IIRzF1w1wTB5hQepINZW6srvJBwd_LB7",
