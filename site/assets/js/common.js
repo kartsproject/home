@@ -147,21 +147,19 @@ var SITEMAP = [
   SITEMAP.forEach(function(m,i){ gnbItems[i].appendChild(subList(m,'gnb-list')); });
   panel.className='gnb-panel'; panel.setAttribute('aria-hidden','true');
   nav.appendChild(panel);   /* nav 안 — 마우스가 판 위에 있어도 메뉴 줄 안으로 친다 */
-  function panelHeight(){   /* 판 높이 = 가장 긴 목록. 구분선 길이도 이 값을 쓴다 */
-    var h=0; document.querySelectorAll('.gnb-list').forEach(function(u){ h=Math.max(h,u.offsetHeight); });
-    hdEl.style.setProperty('--gnb-panel-h',h+'px');
-    spreadLists();
+  /* 메뉴마다 따로 (2026-12-17 사용자, WBS 25.79) — 마우스를 올린(또는 Tab으로 들어간) 메뉴의 목록만 그 글자 바로 밑에 보인다(li.act).
+     예전에는 네 목록이 한꺼번에 펼쳐져 「선발개요 · 모집요강」처럼 긴 항목이 옆 목록과 겹쳤다. 판 높이 = 지금 목록 높이 */
+  var act=null;
+  function setAct(li){
+    if(!li || li===act) return;
+    if(act) act.classList.remove('act');
+    act=li; li.classList.add('act'); panelHeight();
   }
-  /* 목록끼리 겹치지 않게 (2026-12-17 사용자, WBS 25.79) — 목록은 메뉴 글자 가운데 밑에 놓이는데 「선발개요 · 모집요강」처럼 긴 항목은
-     옆 목록과 겹친다. 왼쪽부터 앞 목록 오른쪽 끝 + 간격보다 왼쪽이면 오른쪽으로 밀고, 민 만큼의 평균을 다시 빼서 전체를 가운데로 둔다 */
-  function spreadLists(){
-    var lists=[].slice.call(document.querySelectorAll('.gnb-list')), GAP=28;
-    lists.forEach(function(u){ u.style.marginLeft=''; });
-    var r=lists.map(function(u){ var b=u.getBoundingClientRect(); return {l:b.left,w:b.width}; }), dx=[], end=-Infinity;
-    r.forEach(function(b,i){ var l=Math.max(b.l,end+GAP); dx[i]=l-b.l; end=l+b.w; });
-    var mean=dx.reduce(function(a,b){return a+b},0)/(dx.length||1);
-    lists.forEach(function(u,i){ var d=Math.round(dx[i]-mean); if(d) u.style.marginLeft=d+'px'; });
+  function panelHeight(){
+    var u=act && act.querySelector('.gnb-list');
+    hdEl.style.setProperty('--gnb-panel-h',(u?u.offsetHeight:0)+'px');
   }
+  gnbItems.forEach(function(li){ li.addEventListener('mouseenter',function(){ setAct(li); }); });
   function setNav(open){
     clearTimeout(leaveT);
     if(open) panelHeight();   /* 웹글꼴이 늦게 들어와 목록 높이가 바뀌어도 열 때마다 맞춘다 */
@@ -171,7 +169,7 @@ var SITEMAP = [
   function leave(){ clearTimeout(leaveT); leaveT=setTimeout(function(){ shut=false; setNav(false); },120); }   /* 글자와 판 사이를 지나는 동안 끊기지 않게 */
   [nav,panel].forEach(function(el){ el.addEventListener('mouseenter',enter); el.addEventListener('mouseleave',leave); });
   var quiet=false;   /* Esc로 닫으며 포커스를 메뉴 글자로 옮길 때는 다시 열지 않음 */
-  nav.addEventListener('focusin',function(){ if(quiet){ quiet=false; return; } shut=false; setNav(true); });
+  nav.addEventListener('focusin',function(e){ setAct(e.target.closest('#gnb > li')); if(quiet){ quiet=false; return; } shut=false; setNav(true); });
   nav.addEventListener('focusout',function(e){ if(!nav.contains(e.relatedTarget)) setNav(false); });
   nav.addEventListener('click',function(e){ if(e.target.closest('.gnb-list a')){ shut=true; setNav(false); } });
   document.addEventListener('keydown',function(e){

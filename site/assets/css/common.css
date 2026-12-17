@@ -106,9 +106,9 @@ body:not(.menu-open) #header.on-hero.tw-nav:not(.nav-open) .hd-sns::before{backg
 .gnb-list a{display:block;padding:9px 12px;font-size:15px;font-weight:500;color:var(--gray);white-space:nowrap;letter-spacing:-.02em;transition:color .2s}
 .gnb-list a:hover,.gnb-list a:focus-visible{color:var(--ink);text-decoration:underline;text-underline-offset:5px;outline:none}
 .gnb-list a[aria-current="page"]{color:var(--ink);font-weight:700}
-#header.nav-open .gnb-panel,#header.nav-open .gnb-list{opacity:1;visibility:visible}
+#header.nav-open .gnb-panel,#header.nav-open #gnb > li.act .gnb-list{opacity:1;visibility:visible}   /* 목록은 지금 메뉴(li.act) 것만 (WBS 25.79) */
 #header.nav-open .gnb-panel{transform:none}
-#header.nav-open .gnb-list{transform:translateX(-50%)}
+#header.nav-open #gnb > li.act .gnb-list{transform:translateX(-50%)}
 
 /* ---------- 전체메뉴 (☰ MENU) — 머리 아래 흰 판, 메뉴 이름 · 하위 항목 ---------- */
 #allmenu{position:fixed;left:0;right:0;top:var(--hd);bottom:0;z-index:90;background:#fff;overflow-y:auto;opacity:0;pointer-events:none;transition:opacity .4s ease}
