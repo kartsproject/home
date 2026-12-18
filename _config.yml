@@ -14,3 +14,4 @@ exclude:
   - docs
   - apps-script
   - CLAUDE.md
+  - AGENTS.md   # 다른 AI 도구용 안내 (2026-12-18, WBS 25.80)

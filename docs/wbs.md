@@ -463,6 +463,7 @@
 | 25.77 | 워크숍 사진 되돌리기 — 12/8 드라이브 일괄로 바뀐 분야별 워크숍 16칸을 그 전 실제 촬영 사진으로(12/16 관문 restoreWorkshopPhotos 실행 → 16장 반영 · 발행, 라이브 확인) | apps-script/RestorePhotos.js | 완료 |
 | 25.78 | 추진체계 사진 되돌리기 — 12/8 운영자 교체 · 12/11 미술 교체로 바뀐 추진체계 분야 4칸(ab-music · ab-dance · ab-trad · ab-art)을 그 전 실제 촬영 사진으로(12/17 09:24 관문 restoreSystemPhotos 실행 → 4장 반영 · 발행. 이후 11:28~11:42 운영자가 관리자 페이지에서 4칸을 다른 실제 사진으로 다시 바꿈) | apps-script/RestorePhotos.js | 완료 |
 | 25.79 | 머리 메뉴 판 — 네 목록이 한꺼번에 펼쳐져 긴 항목(「선발개요 · 모집요강」)이 겹쳐서, 마우스를 올린(Tab으로 들어간) 메뉴의 목록만 그 글자 바로 밑에 보이게 바꿈(li.act). 처음에 넣은 목록 옆으로 밀기는 하위 메뉴가 제 메뉴 밑을 벗어나 되돌림(12/17 사용자) | site/assets/js/common.js · site/assets/css/common.css | 완료 |
+| 25.80 | AGENTS.md 추가 — Codex · Antigravity도 CLAUDE.md 규칙을 따르게 하는 안내(요약 + 여러 도구 함께 쓰기 규칙), `_config.yml` exclude로 게시에서 뺌(12/18 사용자) | AGENTS.md · _config.yml | 완료 |
 
 ---
 
