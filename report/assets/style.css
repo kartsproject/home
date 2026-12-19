@@ -1317,3 +1317,11 @@ button.scm-it { width: 100%; border: 0; text-align: left; font: inherit; cursor:
 .wh-note.live { background: #FFF4E5; color: #8A4B00; }
 .sct-t .mc-org.live { display: inline-block; margin-left: 10px; font-size: .5em; vertical-align: middle; }
 .v-live { margin-top: 14px; }
+/* 회의 화면 참고 자료 · 지우기 */
+.sf-row { position: relative; display: grid; }
+.sf-row.can-del .sf-it { padding-right: 3.6em; }
+.sf-row.can-del .sf-go { margin-right: .2em; }
+.sf-del { position: absolute; top: 50%; right: .7em; transform: translateY(-50%); border: 0; border-radius: 980px; background: rgba(255,255,255,.08); color: var(--k-text-3); font: inherit; font-size: .8em; padding: .35em .7em; cursor: pointer; white-space: nowrap; }
+.sf-del:hover { background: rgba(255,69,58,.2); color: #FF6961; }
+.sf-del.armed { background: #FF453A; color: #fff; font-weight: 700; }
+.sf-row.can-del .sf-go { visibility: hidden; }

@@ -172,7 +172,7 @@
   /** 회의 화면 미리보기 (편집본으로) */
   function meetPreview(getDoc, files) {
     var ov = h('div', { class: 'meet-ov' });
-    var mt = R.meeting(getDoc, { files: files || [], fileGet: function (f) { return KR.call('file.get', { id: f.id }); }, extra: function (bar) { bar.appendChild(h('button', { class: 'm-btn sm', onclick: close }, '닫기')); } });
+    var mt = R.meeting(getDoc, { files: files || [], fileGet: function (f) { return KR.call('file.get', { id: f.id }); }, fileDel: function (f) { return KR.call('file.del', { id: f.id }).then(function () { dropFile(f); }); }, canDelAll: true, extra: function (bar) { bar.appendChild(h('button', { class: 'm-btn sm', onclick: close }, '닫기')); } });
     function close() { mt.destroy(); ov.remove(); document.removeEventListener('keydown', esc); }
     function esc(e) { if (e.key === 'Escape' && !document.fullscreenElement) close(); }
     document.addEventListener('keydown', esc);
@@ -432,7 +432,7 @@
       doc.title = e.company + ' · ' + e.name + ' 작성분'; doc.cats = KR.normData(e.data).cats;
       kids.push(h('p', { class: 'muted small', style: 'margin:0 0 10px', text: (e.status === '제출' ? '제출 ' + KR.fmtTime(e.submitted) : '작성 중') + ' · 마지막 수정 ' + KR.fmtTime(e.updated) + (e.by && e.by !== e.name ? ' (' + e.by + ')' : '') }));
     } else kids.push(h('p', { class: 'muted small', style: 'margin:0 0 10px', text: '아직 작성하지 않았습니다' }));
-    if (files.length) kids.push(h('div', { class: 'files-box' }, [h('b', { text: '참고 자료 ' + files.length + '개' })].concat(files.map(function (f) { return KR.fileItem(f); }))));
+    if (files.length) kids.push(h('div', { class: 'files-box' }, [h('b', { text: '참고 자료 ' + files.length + '개' })].concat(files.map(function (f) { return KR.fileItem(f, { onDel: dropFile }); }))));
     if (e) kids.push(h('div', { class: 'paper' }, [R.docEl(doc)]));
     var foot = P.admin ? [h('a', { class: 'btn primary', href: '#/write?key=' + encodeURIComponent(key) + '&uid=' + encodeURIComponent(u.id) }, '✎ 대신 수정')] : [];
     KR.modal(u.name + ' (' + u.company + ')', kids, foot, { wide: true });
@@ -440,7 +440,18 @@
   /** 이 회차 참고 자료 전체 (주체·사람별) */
   function filesPanel(files) {
     if (!files || !files.length) return null;
-    return h('div', { class: 'shared files-side' }, [h('h3', { text: '참고 자료 ' + files.length + '개' })].concat(files.map(function (f) { return KR.fileItem(f, { who: true }); })));
+    FILES = files;
+    return h('div', { class: 'shared files-side' }, [h('h3', { class: 'fs-h', text: '참고 자료 ' + files.length + '개' })].concat(files.map(function (f) { return KR.fileItem(f, { who: true, onDel: dropFile }); })));
+  }
+  /** 지운 첨부를 이 회차 목록과 화면(옆 칸 · 사람 창 · 제출 카드 수)에서 뺀다 — 취합·관리 권한은 모든 첨부를 지울 수 있음 */
+  var FILES = null;
+  function dropFile(f) {
+    if (FILES) { var i = FILES.map(function (x) { return x.id; }).indexOf(f.id); if (i >= 0) FILES.splice(i, 1); }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-fid="' + f.id + '"]'), function (n) { n.remove(); });
+    Array.prototype.forEach.call(document.querySelectorAll('.files-side'), function (p) {
+      var n = p.querySelectorAll('.fl-it').length, hd = p.querySelector('.fs-h');
+      if (!n) p.remove(); else if (hd) hd.textContent = '참고 자료 ' + n + '개';
+    });
   }
   function docPreview(doc) {
     KR.modal('문서로 보기', [h('div', { class: 'paper' }, [R.docEl(doc)])], [

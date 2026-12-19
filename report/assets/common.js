@@ -490,7 +490,7 @@
   function fileItem(f, opts) {
     opts = opts || {};
     var busy = false;
-    return h('div', { class: 'fl-it' }, [
+    return h('div', { class: 'fl-it', 'data-fid': f.id }, [
       h('button', { class: 'fl-name', title: '내려받기', onclick: async function () { if (busy) return; busy = true; try { await fileDownload(f); } catch (e) { toast(e.message, true); } busy = false; } }, [h('i', { class: 'fl-ic', 'aria-hidden': 'true', text: '📎' }), h('span', { text: f.file })]),
       h('small', { text: fileSize(f.size) + (opts.who ? ' · ' + f.company + ' ' + f.name : '') + ' · ' + fmtTime(f.at) + (f.by && f.by !== f.name ? ' · ' + f.by + ' 올림' : '') }),
       opts.onDel ? h('button', { class: 'icon-btn fl-del', title: '지우기', 'aria-label': f.file + ' 지우기', onclick: async function () {

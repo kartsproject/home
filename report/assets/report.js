@@ -621,7 +621,7 @@
   }
   /**
    * @param getDoc  최신 문서를 돌려주는 함수
-   * @param opts {startAt, extra, files: 참고 자료 목록, fileGet(f) → Promise<{name, mime, b64}>}
+   * @param opts {startAt, extra, files: 참고 자료 목록, fileGet(f) → Promise<{name, mime, b64}>, fileDel(f) → Promise (f.canDel 또는 canDelAll이면 지우기 단추)}
    * @return {el, go, refresh, destroy}
    */
   function meeting(getDoc, opts) {
@@ -776,15 +776,33 @@
             h('h3', { class: 'sf-org', text: g[0] }),
             h('div', { class: 'sf-list' }, g[1].map(function (f) {
               var k = kindOf(f), e = extOf(f);
-              return h('button', { class: 'sf-it', onclick: function () { openFile(f); } }, [
+              var del = opts.fileDel && (opts.canDelAll || f.canDel) ? delBtn(f) : null;
+              return h('div', { class: 'sf-row' + (del ? ' can-del' : '') }, [h('button', { class: 'sf-it', onclick: function () { openFile(f); } }, [
                 h('span', { class: 'sf-ext' + (k ? ' ' + k : ''), text: (e || '파일').toUpperCase().slice(0, 4) }),
                 h('span', { class: 'sf-body' }, [h('strong', { text: f.file }), h('small', { text: [f.name, KR.fileSize(f.size), f.at ? KR.fmtTime(f.at) : ''].filter(String).join(' · ') })]),
                 h('span', { class: 'sf-go', text: k ? '열기' : '받기' })
-              ]);
+              ]), del]);
             }))
           ]);
         }))
       ]);
+    }
+    /** 지우기: 전체 화면에서도 보이도록 창 대신 두 번 누르기(「지울까요?」 → 한 번 더) */
+    function delBtn(f) {
+      var armed = 0, b = h('button', { class: 'sf-del', title: '지우기', 'aria-label': f.file + ' 지우기', onclick: async function (ev) {
+        ev.stopPropagation();
+        if (!armed) { armed = setTimeout(function () { armed = 0; b.textContent = '✕'; b.classList.remove('armed'); }, 3000); b.textContent = '지울까요?'; b.classList.add('armed'); return; }
+        clearTimeout(armed); armed = 0; b.disabled = true; b.textContent = '지우는 중…';
+        try {
+          await opts.fileDel(f);
+          files = files.filter(function (x) { return x.id !== f.id; });
+          if (blobs[f.id]) { URL.revokeObjectURL(blobs[f.id].url); delete blobs[f.id]; }
+          KR.toast('지웠습니다 (구글 드라이브 휴지통으로)');
+          if (!files.length) idx = Math.max(0, idx - 1);
+          draw();
+        } catch (e) { b.disabled = false; b.textContent = '✕'; b.classList.remove('armed'); KR.toast(e.message, true); }
+      } }, '✕');
+      return b;
     }
     async function blobOf(f) {
       if (blobs[f.id]) return blobs[f.id];
