@@ -29,12 +29,16 @@
     S.list = r.list; S.soon = r.soon || [];
     if (r.cur) { DOCS[r.cur.key + '|' + r.cur.ver] = r.cur; if (!S.key || S.key !== r.cur.key) { S.key = r.cur.key; S.kind = r.cur.key[0]; } }
   }
-  var DOCS = {};   // 한 번 받은 판은 다시 받지 않음 (판은 바뀌지 않으므로)
+  var DOCS = {};   // 목록과 함께 받은 처음 보고서(한 번만 씀). 한예종 작성분은 바로 반영되므로 열 때마다 새로 받는다
   async function getDoc(key, ver) {
     var lv = ver || ((S.list.filter(function (x) { return x.key === key; })[0] || {}).ver) || '';
-    if (lv && DOCS[key + '|' + lv]) return DOCS[key + '|' + lv];
-    var d = await api('view.get', { key: key, ver: ver });
-    DOCS[d.key + '|' + d.ver] = d; return d;
+    var d = DOCS[key + '|' + lv];
+    if (d) delete DOCS[key + '|' + lv];
+    else d = await api('view.get', { key: key, ver: ver });
+    // 한예종 작성분을 공유본(없으면 빈 보고서) 위에 덧씌움
+    d.base = d.doc; d.doc = R.withLive(d.doc, d.live, KR.fromKey(d.key));
+    d.versions = d.versions || [];
+    return d;
   }
   function canOpen() { return S.isOp && window.KROpen && window.KROpen.can(S.me.user.perm); }
   function soonOf(kind) { return (S.soon || []).filter(function (x) { return x.key[0] === kind; })[0]; }
@@ -82,6 +86,7 @@
     catch (e) { stage.innerHTML = ''; stage.appendChild(h('div', { class: 'notice warn', text: e.message })); return; }
     verSel.innerHTML = '';
     S.cur.versions.slice().reverse().forEach(function (v, i) { verSel.appendChild(h('option', { value: v.ver, text: 'v' + v.ver + (i === 0 ? ' (최신)' : '') + ' · ' + KR.fmtTime(v.at) + (v.memo ? ' · ' + v.memo : ''), selected: v.ver === S.cur.ver })); });
+    if (!S.cur.versions.length) verSel.appendChild(h('option', { value: '', text: '공유 전 · 한예종 작성분만' }));
     syncUrl(); render();
   }
   function render() {
@@ -96,6 +101,8 @@
       stage.classList.remove('is-meet');
       var sch = R.docSchedule(doc), sn = soonOf(S.kind);
       if (canOpen()) stage.appendChild(h('div', { class: 'openstrip' }, [window.KROpen.panel(S.key, { dark: true })]));
+      if (S.cur.live && S.cur.live.length) stage.appendChild(h('div', { class: 'v-live' }, [h('b', { text: S.cur.base ? '한예종 작성분 바로 반영' : '아직 공유 전' }),
+        document.createTextNode(S.cur.base ? ' — [한예종] 표시가 붙은 항목은 한예종이 저장하는 즉시 여기에 반영됩니다.' : ' — 케이브레인 공유본이 올라오기 전이라 한예종이 작성한 내용만 보입니다.')]));
       else if (sn && sn.key > S.key) stage.appendChild(h('div', { class: 'v-soon' }, [soonLine(sn)]));
       stage.appendChild(h('div', { class: 'docwrap' }, [
         h('div', { class: 'paper big' }, [R.docEl(doc)]),

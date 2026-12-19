@@ -1310,3 +1310,10 @@ button.scm-it { width: 100%; border: 0; text-align: left; font: inherit; cursor:
 .mt-go { color: var(--mi, #1F9D55); font-weight: 700; }
 .mt-file { --mi: #1F9D55; }
 .mt-none { margin: 0; padding: 10px 14px; border-radius: 12px; background: var(--surface-2, #F5F5F7); color: var(--text-3); font-size: 14px; word-break: keep-all; }
+/* 한예종 작성분 바로 반영 */
+.rb-org.live, .mc-org.live { background: #FFF1E0; color: #B25E00; font-weight: 700; border-radius: 980px; padding: 0 8px; }
+.v-live { max-width: 1100px; margin: 0 auto 12px; padding: 10px 16px; border-radius: 12px; background: rgba(255,159,10,.14); color: #FFD9A6; font-size: 14px; word-break: keep-all; }
+.v-live b { color: #FFB340; }
+.wh-note.live { background: #FFF4E5; color: #8A4B00; }
+.sct-t .mc-org.live { display: inline-block; margin-left: 10px; font-size: .5em; vertical-align: middle; }
+.v-live { margin-top: 14px; }

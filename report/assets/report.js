@@ -91,6 +91,30 @@
     return doc;
   }
 
+  /** 한예종 작성분(live) 바로 반영 — 공유본(없으면 빈 보고서) 위에 한예종 계정의 지금 작성분을 덧씌운다.
+   * 같은 항목(src)은 새 내용으로(취합에서 손댄 항목도 한예종이 그 뒤 고쳤으면 새 내용), 새 항목은 그 분야·구분 끝에, 한예종이 지운 항목은 뺀다.
+   * 취합에서 「삭제」했거나 정리로 다른 항목에 합친 내용은 그대로 둔다. 덧씌운 항목은 b.live = true (소속 표시) */
+  function withLive(doc, live, w) {
+    if (!live || !live.length) return doc;
+    var d = doc ? JSON.parse(JSON.stringify(doc)) : newDoc(w), cur = {}, seen = {}, uids = {}, gone = d.removed || {};
+    live.forEach(function (e) { uids[e.uid] = 1; });
+    sourceBlocks(live, []).forEach(function (x) { if (!gone[x.src] && !absorbed(d, x)) cur[x.src] = x; });
+    d.cats.forEach(function (c) { SIDES.forEach(function (s) {
+      c[s] = c[s].filter(function (b) {
+        if (!b.src || !uids[String(b.src).split(':')[0]]) return true;
+        var x = cur[b.src];
+        if (!x) return false;   // 한예종이 지운 항목
+        seen[b.src] = 1;
+        if (!(b.edited && sig(x) === b.sig)) { b.t = x.t; b.c = x.c; b.d = x.d; b.box = x.box; b.sig = sig(x); }
+        b.org = x.org; b.by = x.by; b.live = true;
+        return true;
+      });
+    }); });
+    Object.keys(cur).forEach(function (k) { if (seen[k]) return; var x = cur[k], b = fromSource(x); b.live = true; d.cats[x.cat][x.side].push(b); });
+    d.live = true;
+    return d;
+  }
+
   /* =========================================================
    * 2) 일정 인식 — 문장 속 날짜를 찾아 달력에 올린다
    * ========================================================= */
@@ -377,7 +401,7 @@
     var lines = String(b.c || '').split('\n');
     lines[0] = KR.dropLead(b.t, lines[0]);                           // 「(미술) 미술분야 …」처럼 소제목과 겹치는 첫머리 거름
     var head = h('div', { class: 'rb-o' }, [h('span', { class: 'o', 'aria-hidden': 'true', text: 'ㅇ' }), b.t ? h('b', { class: 'rb-t', text: b.t }) : null, ' ', span('', lines[0] || '')]);
-    if (opts.showOrg && b.org) head.appendChild(h('span', { class: 'rb-org', text: b.org }));
+    if ((opts.showOrg || b.live) && b.org) head.appendChild(h('span', { class: 'rb-org' + (b.live ? ' live' : ''), text: b.org }));
     var kids = [head];
     lines.slice(1).forEach(function (l) { if (l.trim()) kids.push(h('div', { class: 'rb-cont' }, [span('', l.trim())])); });
     KR.dParse(b.d).forEach(function (u) {
@@ -589,7 +613,7 @@
       var sb = boxEl(u.box, 'mc-box sub'); if (sb) det.push(h('li', { class: 'sbx' }, [sb]));
     });
     return h('div', { class: 'mc' + (big ? ' big' : '') }, [
-      h('div', { class: 'mc-top' }, [b.t && !big ? h('span', { class: 'mc-tag', style: 'background:' + CAT_C[i][0] + '33;color:' + CAT_C[i][1], text: b.t }) : null, showOrg && b.org ? h('span', { class: 'mc-org', text: b.org }) : null]),
+      h('div', { class: 'mc-top' }, [b.t && !big ? h('span', { class: 'mc-tag', style: 'background:' + CAT_C[i][0] + '33;color:' + CAT_C[i][1], text: b.t }) : null, (showOrg || b.live) && b.org ? h('span', { class: 'mc-org' + (b.live ? ' live' : ''), text: b.org }) : null]),
       lines[0] ? h('div', { class: 'mc-main' }, [span('', lines[0])]) : null,
       det.length ? h('ul', { class: 'mc-det' }, det) : null,
       boxEl(b.box, 'mc-box')
@@ -681,7 +705,7 @@
             var pv = first(t.prev), nx = first(t.next);
             return h('button', { class: 'sct', onclick: function () { go(idx + 1 + j); } }, [
               h('span', { class: 'sct-n', text: String(j + 1) }),
-              h('span', { class: 'sct-t', text: t.t || '그 밖의 내용' }),
+              h('span', { class: 'sct-t' }, [t.t || '그 밖의 내용', t.prev.concat(t.next).some(function (b) { return b.live; }) ? h('span', { class: 'mc-org live', text: '한예종' }) : null]),
               h('span', { class: 'sct-x' }, [
                 pv ? h('span', { class: 'sct-l' }, [h('em', { text: '실적' }), span('', pv)]) : null,
                 nx ? h('span', { class: 'sct-l nx' }, [h('em', { text: '계획' }), span('', nx)]) : null
@@ -895,7 +919,7 @@
       var it = el('p', 'it'); it.appendChild(d.createTextNode('ㅇ '));
       if (b.t) it.appendChild(el('b', '', '(' + b.t + ') '));
       it.appendChild(d.createTextNode((cl[0] || '').trim()));
-      if (doc.showOrg && b.org) it.appendChild(el('span', 'org gd', ' [' + b.org + ']'));
+      if ((doc.showOrg || b.live) && b.org) it.appendChild(el('span', 'org gd', ' [' + b.org + ']'));
       out.push(it);
       cl.slice(1).forEach(function (l) { if (l.trim()) out.push(el('p', 'ct', l.trim())); });
       function pbox(text, cls) {
@@ -958,7 +982,7 @@
   }
 
   root.KRReport = {
-    CAT_C: CAT_C, newDoc: newDoc, compile: compile, sig: sig, diff: diff, remerge: remerge, sortEntries: sortEntries,
+    CAT_C: CAT_C, newDoc: newDoc, compile: compile, sig: sig, diff: diff, remerge: remerge, sortEntries: sortEntries, withLive: withLive,
     findDates: findDates, blockDates: blockDates, schedule: schedule, freeze: freeze, docSchedule: docSchedule,
     loadMaster: loadMaster, masterSaved: masterSaved, schedLabel: schedLabel, hasMaster: function () { return !!MASTER; },
     monthCompile: monthCompile, mergeBlocks: mergeBlocks,
