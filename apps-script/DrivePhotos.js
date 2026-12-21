@@ -20,7 +20,7 @@ var DRIVE_PHOTO_CHECK_ = '확인 필요';
 var DRIVE_PHOTO_GUIDE_ = '파일 이름 안내.txt';
 var DRIVE_PHOTO_MAX_BYTES_ = 15 * 1024 * 1024;
 
-// 칸 → 카드 제목 (site/main.html 한 페이지 메인 기준). 제목은 페이지 직접 편집으로 바뀔 수 있어 칸 이름이 기준이다
+// 칸 → 카드 제목 (index.html 한 페이지 메인 기준). 제목은 페이지 직접 편집으로 바뀔 수 있어 칸 이름이 기준이다
 var DRIVE_PHOTO_TITLES_ = {
   'ab-music': '분야 음악', 'ab-dance': '분야 무용', 'ab-trad': '분야 전통예술', 'ab-art': '분야 미술',
   mu1: '전공별 1:1 레슨', mu2: '마스터클래스 · 특강', mu3: '연주회',

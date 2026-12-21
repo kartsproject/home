@@ -5,12 +5,18 @@
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>K예술영재 프로젝트</title>
 <meta content="noindex" name="robots"/>
-<!-- 404 — 없는 주소(옮기기 전 옛 페이지 주소 포함)로 오면 실제 메인으로 보낸다 (2026-12-21 사이트 오픈, WBS 26) -->
-<meta http-equiv="refresh" content="0; url=/site/main.html"/>
-<script>location.replace('/site/main.html');</script>
+<!-- 404 — 없는 주소로 오면 홈으로 보낸다. 오픈 전 주소(/site/○○.html)는 같은 이름의 루트 페이지로 (2026-12-21 사이트 오픈, WBS 26) -->
+<script>
+(function(){
+  var p = location.pathname, m = p.match(/^\/site\/([A-Za-z0-9_-]+\.html)?$/);
+  var to = m ? '/' + (m[1] && m[1] !== 'main.html' ? m[1] : '') + location.search + location.hash : '/';
+  location.replace(to);
+})();
+</script>
+<meta http-equiv="refresh" content="1; url=/"/>
 <style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#111214;color:#fff;font-family:-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}a{color:#F2C230}</style>
 </head>
 <body>
-<p><a href="/site/main.html">K예술영재 프로젝트 홈페이지로 이동</a></p>
+<p><a href="/">K예술영재 프로젝트 홈페이지로 이동</a></p>
 </body>
 </html>
