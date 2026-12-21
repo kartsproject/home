@@ -490,7 +490,7 @@
   function fileItem(f, opts) {
     opts = opts || {};
     var busy = false;
-    return h('div', { class: 'fl-it' }, [
+    return h('div', { class: 'fl-it', 'data-fid': f.id }, [
       h('button', { class: 'fl-name', title: '내려받기', onclick: async function () { if (busy) return; busy = true; try { await fileDownload(f); } catch (e) { toast(e.message, true); } busy = false; } }, [h('i', { class: 'fl-ic', 'aria-hidden': 'true', text: '📎' }), h('span', { text: f.file })]),
       h('small', { text: fileSize(f.size) + (opts.who ? ' · ' + f.company + ' ' + f.name : '') + ' · ' + fmtTime(f.at) + (f.by && f.by !== f.name ? ' · ' + f.by + ' 올림' : '') }),
       opts.onDel ? h('button', { class: 'icon-btn fl-del', title: '지우기', 'aria-label': f.file + ' 지우기', onclick: async function () {
@@ -574,6 +574,6 @@
     PERMS: ['write', 'team', 'view', 'compile', 'share', 'open', 'admin'], PERM_LABEL: PERM_LABEL, PERM_DESC: PERM_DESC,
     week: week, month: month, fromKey: fromKey, current: current, currentMonth: currentMonth, dday: dday, kd: kd, md: md, ymd: ymd, parse: parse, add: add, today: today, fmtTime: fmtTime, fileBase: fileBase,
     uid: uid, emptyData: emptyData, fileUpload: fileUpload, fileDownload: fileDownload, fileItem: fileItem, fileSize: fileSize, FILE_MAX: FILE_MAX, normData: normData, blockEmpty: blockEmpty, lineKind: lineKind, dropLead: dropLead, dParse: dParse, dJoin: dJoin, SUBBOX: SUBBOX, pairRows: pairRows, parseText: parseText, catIndex: catIndex,
-    mi: MI, h: h, toast: toast, modal: modal, confirm: confirmBox, autosize: autosize, busy: busy, copy: copy, passwordModal: passwordModal, topbar: topbar, demoBar: demoBar, resetDemo: resetDemo
+    mi: MI, LIVE_ORG: '한예종', h: h, toast: toast, modal: modal, confirm: confirmBox, autosize: autosize, busy: busy, copy: copy, passwordModal: passwordModal, topbar: topbar, demoBar: demoBar, resetDemo: resetDemo
   };
 })(window);

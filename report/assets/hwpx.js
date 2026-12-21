@@ -253,7 +253,7 @@
     if (tidy(b.t)) segs.push({ s: 'lab', t: '(' + tidy(b.t) + ')' });
     if (tidy(b.t) && first.length) segs.push({ s: 'txt', t: ' ' });
     segs = segs.concat(first);
-    if (opt.showOrg && b.org) segs.push({ s: 'org', t: ' [' + b.org + ']' });
+    if ((opt.showOrg || b.live) && b.org) segs.push({ s: 'org', t: ' [' + b.org + ']' });
     put(fitPara(segs, FAM.item));
     cl.slice(1).forEach(function (l) { if (tidy(l)) put(fitPara([{ s: 'pre', t: '    ' }].concat(bodySegs(l)), FAM.item)); });
     // 세부 줄 아래 「§」 줄은 그 줄의 상세 박스(common.js dParse와 같은 규칙)

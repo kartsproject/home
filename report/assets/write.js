@@ -109,7 +109,8 @@
     var tb = teamBar(); if (tb) headBox.appendChild(tb);
     headBox.appendChild(filesBar());
     if (S.w.type === 'M') headBox.appendChild(h('div', { class: 'wh-note', text: '월간 입력은 주간보고에 없던 내용(이달 전체 성과·수치, 다음 달 계획 등)을 적는 곳입니다. 주간보고 내용은 취합할 때 자동으로 합쳐지니 다시 쓰지 않아도 됩니다.' }));
-    if (S.sharedVer) headBox.appendChild(h('div', { class: 'wh-note', text: '이 ' + (S.w.type === 'M' ? '월간' : '주차') + ' 보고서는 한예종에 공유되었습니다(v' + S.sharedVer + '). 지금 고치면 취합 화면에 변경 알림이 표시됩니다.' }));
+    if (S.who && S.who.company === KR.LIVE_ORG) headBox.appendChild(h('div', { class: 'wh-note live', text: '한예종 작성분은 취합·공유를 거치지 않고, 저장하는 즉시 「주간회의자료」에 [한예종] 표시와 함께 모두에게 보입니다(자동 저장 포함).' }));
+    else if (S.sharedVer) headBox.appendChild(h('div', { class: 'wh-note', text: '이 ' + (S.w.type === 'M' ? '월간' : '주차') + ' 보고서는 한예종에 공유되었습니다(v' + S.sharedVer + '). 지금 고치면 취합 화면에 변경 알림이 표시됩니다.' }));
   }
   /** 대신 수정할 사람 고르기: 관리자는 주체를 고른 뒤 사람, 「업체 작성분 관리」는 같은 주체 사람 */
   function teamBar() {

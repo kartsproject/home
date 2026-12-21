@@ -170,7 +170,7 @@
     if (m.rep) {
       var link = '#/view?key=' + encodeURIComponent(m.key);
       docs.appendChild(h('div', { class: 'mt-rep' }, [
-        h('div', { class: 'mt-fn' }, [h('strong', { text: m.rep.title || w.title }), h('small', { text: 'v' + m.rep.ver + ' · ' + KR.fmtTime(m.rep.at) + ' 공유' })]),
+        h('div', { class: 'mt-fn' }, [h('strong', { text: m.rep.title || w.title }), h('small', { text: m.rep.ver ? 'v' + m.rep.ver + ' · ' + KR.fmtTime(m.rep.at) + ' 공유' : '공유 전 · 한예종 작성분만' })]),
         h('div', { class: 'row' }, [h('a', { class: 'btn sm', href: link }, '문서 보기'), h('a', { class: 'btn sm primary', href: link + '&mode=meet' }, '회의 화면')])
       ]));
     } else if (m.soon) {
@@ -208,7 +208,7 @@
       list.appendChild(h('button', { type: 'button', class: 'scm-it' + (m.date > TODAY ? ' plan' : ''), onclick: function () { openMeet(m); } }, [
         h('span', { class: 'scm-d' }, [h('b', { text: md(m.date) }), h('small', { text: wd(m.date) + '요일' + (m.date > TODAY ? ' · 예정' : '') })]),
         h('span', { class: 'scm-t' }, [h('strong', { text: (m.rep && m.rep.title) || w.title }),
-          h('small', { text: [m.rep ? '보고서 공유됨' : m.soon ? '보고서 공개 예정' : '보고서 미공유', m.docs.length ? '자료 ' + m.docs.length : '', m.mins.length ? '회의록 ' + m.mins.length : '회의록 없음'].filter(String).join(' · ') })]),
+          h('small', { text: [m.rep ? (m.rep.ver ? '보고서 공유됨' : '한예종 작성분') : m.soon ? '보고서 공개 예정' : '보고서 미공유', m.docs.length ? '자료 ' + m.docs.length : '', m.mins.length ? '회의록 ' + m.mins.length : '회의록 없음'].filter(String).join(' · ') })]),
         h('span', { class: 'scm-go', 'aria-hidden': 'true', text: '›' })
       ]));
     });
