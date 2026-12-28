@@ -473,6 +473,8 @@
   });
   $('bar').addEventListener('click', function (e) { if (e.target === this) $('q').focus(); });
   $('clear').addEventListener('click', function () { st.q = ''; st.chips = []; refresh(); });
+  // 로고: 검색어 · 조건 · 보기 방식을 모두 처음으로
+  $('home').addEventListener('click', function () { st = init(); refresh(); });
   $('vList').addEventListener('click', function () { st.view = 'list'; draw(); });
   $('vTable').addEventListener('click', function () { st.view = 'table'; draw(); });
   $('full').addEventListener('change', draw);

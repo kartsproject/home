@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://script.google.com"/>
 <link rel="preconnect" href="https://script.googleusercontent.com"/>
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet"/>
-<link href="student.css?v=8" rel="stylesheet"/>
+<link href="student.css?v=9" rel="stylesheet"/>
 </head>
 <body>
 <main id="login" class="login" hidden>
@@ -28,7 +28,7 @@
 
 <div id="app" class="home" hidden>
   <header class="top">
-    <h1><img src="title.svg?v=5" alt="2026 K예술영재"/><span>학생 찾기</span></h1>
+    <h1><button type="button" id="home" title="첫 화면으로"><img src="title.svg?v=5" alt="2026 K예술영재"/><span>학생 찾기</span></button></h1>
     <div class="who"><span id="who"></span><button type="button" id="reload" class="ib" data-i="새로 고침" aria-label="새로 고침" title="새로 고침"></button><button type="button" id="logout" class="ib" data-i="로그아웃" aria-label="로그아웃" title="로그아웃"></button></div>
   </header>
   <main class="spot">
@@ -60,6 +60,6 @@
 <div id="busy" class="busy" role="status" hidden>명단을 불러오는 중입니다.</div>
 <div id="toast" class="busy" role="status" hidden></div>
 <script src="config.js?v=1"></script>
-<script src="student.js?v=7"></script>
+<script src="student.js?v=8"></script>
 </body>
 </html>

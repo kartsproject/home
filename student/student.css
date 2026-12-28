@@ -18,7 +18,8 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .clear.ib:hover,.chd .ib:hover{background:var(--soft)}
 .fd{display:inline-flex;vertical-align:top;align-items:center;gap:7px}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:3px}
-h1{margin:0;display:flex;align-items:flex-end;gap:12px}
+h1{margin:0}
+h1,h1 button{display:flex;align-items:flex-end;gap:12px}
 h1 img{display:block;height:60px}
 h1 span{font-size:26px;line-height:1;font-weight:500;letter-spacing:-.03em}
 
