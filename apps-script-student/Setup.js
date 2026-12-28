@@ -14,7 +14,7 @@ var PROGRAMS_ = [
 ];
 
 function onOpen() {
-  SpreadsheetApp.getUi().createMenu('학생 관리').addItem('공용 접근코드 정하기', 'setSharedCode').addItem('개인별 접근코드 발급', 'newCode').addToUi();
+  SpreadsheetApp.getUi().createMenu('학생 관리').addItem('공용 접근코드 정하기', 'setSharedCode').addItem('개인별 접근코드 발급', 'newCode').addItem('로그인 잠금 풀기', 'unlock').addToUi();
 }
 
 function setup() {
@@ -135,6 +135,12 @@ function buildGuide_(ss) {
   sh.setRowHeight(1, 40);
   sh.setRowHeight(5, 42);
   ss.setActiveSheet(sh);
+}
+
+function unlock() {
+  var props = PropertiesService.getScriptProperties();
+  props.setProperty('LOCK_NO', String((Number(props.getProperty('LOCK_NO')) || 0) + 1));
+  SpreadsheetApp.getUi().alert('로그인 잠금을 모두 풀었습니다.');
 }
 
 // 모두 함께 쓰는 코드 하나로 통일한다. 다른 코드는 「정지」로 바꾸고, 전에 정한 공용 코드도 바로 끊긴다.

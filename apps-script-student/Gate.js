@@ -30,9 +30,9 @@ function login_(req) {
   var device = String(req.device || '').replace(/[^A-Za-z0-9-]/g, '').slice(0, 60);
   var code = normCode_(req.code);
   if (!device || !code) return json_(false, 'AUTH_INVALID', null);
-  var cache = CacheService.getScriptCache(), key = 'fail_' + device;
+  var cache = CacheService.getScriptCache(), lock = lockPrefix_(), key = lock + device;
   var fails = Number(cache.get(key)) || 0;
-  var allFails = Number(cache.get('fail_all')) || 0;
+  var allFails = Number(cache.get(lock + 'all')) || 0;
   if (fails >= FAIL_LIMIT_ || allFails >= ALL_FAIL_LIMIT_) return json_(false, 'AUTH_LOCKED', null);
 
   var hash = hashCode_(code);
@@ -40,7 +40,7 @@ function login_(req) {
     .sort(function (a, b) { return codeUsable_(b) - codeUsable_(a); })[0];   // 같은 코드가 여러 줄이면 쓸 수 있는 줄
   if (!row || !codeUsable_(row)) {
     cache.put(key, String(fails + 1), LOCK_SEC_);
-    cache.put('fail_all', String(allFails + 1), LOCK_SEC_);
+    cache.put(lock + 'all', String(allFails + 1), LOCK_SEC_);
     log_('로그인 실패', row ? row['사용자'] : '', device);
     return json_(false, 'AUTH_INVALID', null);
   }
@@ -62,6 +62,11 @@ function students_(req) {
     students: list,
     loadedAt: Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd HH:mm')
   });
+}
+
+// 실패 횟수를 세는 이름표. 시트 메뉴 「로그인 잠금 풀기」가 번호를 올리면 지금까지 센 횟수가 모두 버려진다.
+function lockPrefix_() {
+  return 'lock' + (PropertiesService.getScriptProperties().getProperty('LOCK_NO') || '0') + '_';
 }
 
 /* ===== 접근코드 · 토큰 ===== */

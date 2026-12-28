@@ -5,48 +5,57 @@
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta name="robots" content="noindex, nofollow, noarchive"/>
 <meta name="referrer" content="no-referrer"/>
+<meta name="theme-color" content="#f8c4dc"/>
 <title>학생 통합관리 | K예술영재 프로젝트</title>
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet"/>
-<link href="student.css?v=1" rel="stylesheet"/>
+<link href="student.css?v=2" rel="stylesheet"/>
 </head>
 <body>
 <main id="login" class="login" hidden>
   <form id="loginForm" autocomplete="off">
-    <p class="org">2026 K예술영재 프로젝트</p>
-    <h1>학생 통합관리</h1>
-    <label for="code">접근코드</label>
-    <input id="code" type="password" required autocomplete="off" spellcheck="false"/>
+    <h1><img src="title.svg?v=3" alt="2026 K예술영재"/><span>학생 찾기</span></h1>
+    <div class="bar">
+      <input id="code" type="password" required autocomplete="off" spellcheck="false" aria-label="접근코드" placeholder="접근코드"/>
+      <button type="submit" id="loginBtn" class="go">들어가기</button>
+    </div>
     <p id="loginErr" class="err" role="alert"></p>
-    <button type="submit" id="loginBtn" class="main">들어가기</button>
-    <p class="note">학생 개인정보를 다루는 운영진 전용 페이지입니다. 접속과 조회 내역이 기록됩니다.</p>
+    <p class="note">운영진 전용입니다. 접속과 조회 내역이 기록됩니다.</p>
   </form>
 </main>
 
-<div id="app" hidden>
+<div id="app" class="home" hidden>
   <header class="top">
-    <h1>학생 통합관리</h1>
-    <p id="asof"></p>
+    <h1><img src="title.svg?v=3" alt="2026 K예술영재"/><span>학생 찾기</span></h1>
     <div class="who"><span id="who"></span><button type="button" id="reload">새로 고침</button><button type="button" id="logout">로그아웃</button></div>
   </header>
-  <section class="find" aria-label="검색 조건">
-    <div class="row"><label for="q">검색</label><input id="q" type="search" placeholder="이름, 학교, 연락처, 보호자 이름" autocomplete="off"/></div>
-    <div class="row"><span class="lb">분야</span><div id="fields" class="opts" role="group" aria-label="분야"></div></div>
-    <div class="row"><span class="lb">프로그램</span><div id="programs" class="opts" role="group" aria-label="참여 프로그램"></div></div>
-    <div class="row" id="statusRow" hidden><span class="lb">참여 상태</span><div id="statuses" class="opts" role="group" aria-label="참여 상태"></div></div>
-    <div class="row"><label for="major">전공</label><select id="major"></select></div>
-  </section>
-  <div class="sum">
-    <p id="count" role="status"></p>
-    <button type="button" id="reset">조건 지우기</button>
-    <label class="all"><input type="checkbox" id="full"/> 이메일 · 주소까지 표에 표시</label>
-  </div>
-  <div class="scroll" id="scroll" tabindex="0" role="region" aria-label="학생 목록"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div>
-  <p id="empty" class="empty" hidden>조건에 맞는 학생이 없습니다.</p>
+  <main class="spot">
+    <div class="bar" id="bar">
+      <svg class="lens" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg>
+      <div id="chips" class="chips"></div>
+      <input id="q" type="text" role="combobox" aria-expanded="false" aria-controls="list" aria-autocomplete="list" aria-label="학생 검색" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"/>
+      <button type="button" id="clear" class="clear" hidden>지우기</button>
+    </div>
+    <div id="quick" class="quick"></div>
+    <section id="panel" class="panel" aria-label="검색 결과" hidden>
+      <div class="sum">
+        <p id="count" role="status"></p>
+        <label class="all" id="fullBox" hidden><input type="checkbox" id="full"/> 이메일 · 주소 함께</label>
+        <div class="view" role="group" aria-label="보기 방식"><button type="button" id="vList">한 명씩</button><button type="button" id="vTable">표로 한번에</button></div>
+      </div>
+      <div class="split" id="split">
+        <div id="list" class="list" role="listbox" aria-label="찾은 조건과 학생"></div>
+        <div id="peek" class="peek" tabindex="0" role="region" aria-label="학생 정보"></div>
+      </div>
+      <div class="scroll" id="scroll" tabindex="0" role="region" aria-label="학생 표" hidden><table><thead id="th"></thead><tbody id="tb"></tbody></table></div>
+      <p id="empty" class="empty" hidden>찾는 학생이 없습니다. 글자를 줄이거나 조건을 지워 보십시오.</p>
+    </section>
+    <p class="hint" id="hint"></p>
+  </main>
 </div>
 
-<dialog id="card" aria-labelledby="cardName"><div id="cardBody"></div></dialog>
+<dialog id="card" aria-label="학생 정보"><div class="chd"><button type="button" id="cardClose">닫기</button></div><div id="cardBody"></div></dialog>
 <div id="busy" class="busy" role="status" hidden>명단을 불러오는 중입니다.</div>
 <script src="config.js?v=1"></script>
-<script src="student.js?v=1"></script>
+<script src="student.js?v=2"></script>
 </body>
 </html>
