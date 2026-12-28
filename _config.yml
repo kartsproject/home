@@ -13,5 +13,6 @@
 exclude:
   - docs
   - apps-script
+  - apps-script-student   # 학생 통합관리 관문 코드 (2026-12-28, WBS 28)
   - CLAUDE.md
   - AGENTS.md   # 다른 AI 도구용 안내 (2026-12-18, WBS 25.80)
