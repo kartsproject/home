@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>GALA 초청장 편집</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="admin.css">
+</head><body>
+<header>
+  <b>GALA 초청장 편집</b><span id="state" role="status"></span><i></i>
+  <button type="button" id="undo" title="Ctrl+Z">되돌리기</button>
+  <button type="button" id="redo" title="Ctrl+Shift+Z">다시 하기</button>
+  <button type="button" id="vers">이전 버전</button>
+  <a href="./" target="_blank" rel="noopener">초청장 보기</a>
+  <button type="button" id="save" class="pri" disabled>저장</button>
+</header>
+<div id="work">
+  <section id="panel" aria-label="편집 항목"><nav id="tabs" role="tablist"></nav><div id="list"></div></section>
+  <section id="stage" aria-label="미리보기">
+    <div id="phone"><iframe id="view" title="초청장 미리보기"></iframe></div>
+    <p><button type="button" data-size="390,780" class="on">보통 휴대폰</button><button type="button" data-size="360,640">작은 휴대폰</button></p>
+    <p class="tip">글자를 누르면 그 항목이 열립니다. 표지와 약도의 글자는 끌어서 옮길 수 있습니다.</p>
+  </section>
+</div>
+<div id="login" class="modal" hidden><form autocomplete="off">
+  <h1>초청장 편집 로그인</h1><p>홈페이지 관리자 페이지와 같은 접근코드를 입력해 주세요.</p>
+  <input id="code" type="password" aria-label="접근코드" autocomplete="off"><p class="err" id="loginErr" role="alert"></p>
+  <button class="pri" id="loginBtn">로그인</button></form></div>
+<div id="verBox" class="modal" hidden><div><h1>이전 버전</h1><p>불러오면 미리보기에만 나타납니다. [저장]을 눌러야 초청장이 바뀝니다.</p><div id="verList"></div><button type="button" id="verX">닫기</button></div></div>
+<div id="busy" class="modal" hidden><p></p></div>
+<div id="toast" role="status"></div>
+<script src="../assets/js/gateway.js"></script>
+<script src="../assets/js/codefield.js"></script>
+<script src="admin.js"></script>
+</body></html>

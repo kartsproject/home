@@ -272,7 +272,7 @@
 | 표지 | `hero`는 사진을 올린 칸만 `{ dance · music · art · trad: 사진 }`. 표지는 공개여부가 없고 늘 공개. 2.5D를 켠 칸만 `fg`(누끼) · `depth`(확대 중심 %)가 붙는다 |
 | 표지 동영상 | `heroVideo`는 동영상을 올린 칸만 `{ src: 영상 저장소 경로, w, h }` (2026-10-16 2안). 그 칸의 `hero`에는 대기 사진(첫 장면)이 그대로 있어, `heroVideo`를 모르는 1안 화면은 사진을 보인다. 주소 앞부분(`https://kartsgifted.github.io/home-media/`)은 화면(`main.js` · `admin.js`의 `MEDIA_BASE`)이 붙인다. 동영상이 없으면 `{}` |
 | 사이트 사진 | `photos`는 바꾼 자리만 (2026-11-04 WBS 15). 키는 글ID의 `S-` 뒤 = 페이지의 `data-photo`. 사진을 올린 자리는 `fileId` · `w` · `h`, 위치를 고른 자리는 `pos`(%). 위치만 있는 자리는 기본 사진의 위치만 바꾼다. 없는 자리는 화면이 기본 사진을 쓴다(`assets/js/photos.js`). 바꾼 자리가 없으면 `{}` |
-| 페이지 글 | `pages`는 「페이지」 탭에서 내용이 맞는 페이지만 (2026-11-04 WBS 18, 2-10). 화면 `assets/js/content.js`가 HTML 글 위에 넣는다. 없는 페이지는 HTML 그대로 |
+| 페이지 글 | `pages`는 「페이지」 탭에서 내용이 맞는 페이지만 (2026-11-04 WBS 18, 2-10). 화면 `assets/js/content.js`가 HTML 글 위에 넣는다. 없는 페이지는 HTML 그대로. `pages.invitation`은 초청장(WBS 29)으로 모양이 다르고(`apps-script/Invitation.js`) `invitation/index.html`이 읽는다 |
 | 필드명 | 시트 열(한글)을 영어 camelCase로 옮긴다. `photoPosition`은 `top` · `bottom` |
 | 갤러리 과정 · 분야 | `course` · `field`는 늘 들어간다 (2026-10-16 2안 WBS 8.10, 1안 화면은 이 값을 쓰지 않는다). `course`: `workshop` · `mentoring` · `camp` · `""`(지정 안 함). `field`: `dance` · `music` · `art` · `trad` · `""`(그 과정 공통, 또는 지정 안 함). 시트 값이 빈칸이거나 목록에 없으면 둘 다 `""`. 8.5 때는 `field` 하나에 `mentoring` · `camp`도 들어갔으나 이제 그 값은 `course`로 간다. 프로그램 페이지: 워크숍 분야 탭은 `course=workshop`이고 `field`가 그 분야이거나 `""`인 앨범, 심화 멘토링 · 겨울캠프는 그 `course`의 앨범 모두 |
 | 빈 값 | 사진 · 파일이 없으면 빈 배열, 본문 · 링크가 없으면 빈 문자열 |
