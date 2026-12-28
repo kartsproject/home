@@ -6,7 +6,7 @@
  *   { t: { gh: "문구", … },                                   // 문구(data-k). 줄바꿈 \n, 빈 글은 비운 것
  *     s: { cname: { z, x, y, m, a, c, h }, … },               // 모양(data-s): 크기 % · 가로 · 세로 이동(화면 너비의 %) · 위 여백 px · 정렬 · 색 · 숨김
  *     r: { r1: [ ["일시", "2027년 …"], … ] },                  // 표(data-r): [항목, 내용]
- *     o: { rsvp, tel, l1u, l2u, len },                        // 회신 주소 · 문의 전화 · 지도 주소 2개 · 커튼이 다 열리는 스크롤 길이(화면 높이의 %)
+ *     o: { rsvp, tel, l1u, l2u, len, fx },                    // fx: 여는 효과 page(표지 넘기기) · pull(손으로 걷기). 회신 주소 · 문의 전화 · 지도 주소 2개 · 커튼이 다 열리는 스크롤 길이(화면 높이의 %)
  *     ord: ["info","gala","way"], hid: ["gala"] }             // 구역 순서 · 숨긴 구역
  */
 var INVITE_SECS_ = ['info', 'gala', 'way'];
@@ -48,9 +48,10 @@ function validateInvite_(c) {
     return rows.some(function (p) { return !p || p[0] === null || p[1] === null; }) ? null : rows;
   });
   if (r) out.r = r;
-  var op = each(c.o, 5, function (v, k) {
+  var op = each(c.o, 6, function (v, k) {
     if (k === 'len') return typeof v === 'number' && v >= 100 && v <= 500 ? Math.round(v) : null;
     if (typeof v !== 'string') return null;
+    if (k === 'fx') return v === 'page' || v === 'pull' ? v : null;
     if (k === 'tel') return /^[0-9+\-() ]{0,30}$/.test(v) ? v : null;
     if (k === 'rsvp' || k === 'l1u' || k === 'l2u') return v === '' || (v.length <= 500 && /^https:\/\/[^\s"'<>]+$/.test(v)) ? v : null;
     return null;

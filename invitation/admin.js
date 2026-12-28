@@ -25,7 +25,7 @@ const TABS=[
   {k:'tag',s:'ctag',n:'영문 문구',drag:1,note:'초대 글 아래의 같은 문구도 함께 바뀝니다.'},
   {k:'four',s:'cfour',n:'전공명',drag:1,note:'한 줄에 하나씩 씁니다. 초대 글 아래도 함께 바뀝니다.'},
   '펼쳤을 때 왼쪽 속지',
-  {s:'lock',n:'속지 제목 묶음',drag:1},{k:'date',n:'날짜',note:'버건디 화면의 날짜도 함께 바뀝니다.',at:'lock'}]],
+  {s:'lock',n:'속지 제목 묶음',drag:1,note:'여는 효과가 「표지 넘기기」일 때만 보입니다.'},{k:'date',n:'날짜',note:'버건디 화면의 날짜도 함께 바뀝니다.',at:'lock'}]],
  ['초대 글',[{k:'gh',s:'gh',n:'제목'},{k:'body',s:'body',n:'본문',note:'빈 줄을 넣으면 문단이 나뉩니다.'},
   '아래쪽 문구의 모양',{s:'gtag',n:'영문 문구'},{s:'gfour',n:'전공명'}]],
  ['행사정보',[{k:'ih',s:'ih',n:'제목'},{k:'et',s:'et',n:'행사명'},
@@ -43,6 +43,7 @@ const TABS=[
   '맨 아래',{s:'logo',n:'기관 로고',box:2},{k:'again',s:'again',n:'맨 위로 가기 글자'}]],
  ['전체 배치',null]
 ];
+const FX=[['page','표지 넘기기','인쇄 초청장처럼 표지가 넘어가 펼쳐집니다.'],['pull','손으로 커튼 걷기','장갑 낀 손이 커튼을 왼쪽으로 당겨 걷습니다.']];
 const SECN={info:'행사정보',gala:'버건디 화면',way:'오시는 길'};
 const FIELDS=TABS.flatMap(([,l],i)=>(l||[]).filter(f=>typeof f==='object').map(f=>Object.assign(f,{tab:i,id:f.s||f.k||f.r||f.o})));
 const byStyle={};FIELDS.forEach(f=>{if(f.s)byStyle[f.s]=f});
@@ -120,6 +121,9 @@ function layout(){
     ...ord.map((id,n)=>{const mv=d=>()=>{ord.splice(n+d,0,ord.splice(n,1)[0]);change('ord'+Date.now(),()=>{C.ord=ord});draw()},off=hid.includes(id);
       return el('div',{class:'sec'+(off?' off':'')},el('b',{text:SECN[id]}),el('button',{type:'button',text:'위로',disabled:!n,onclick:mv(-1)}),el('button',{type:'button',text:'아래로',disabled:n===ord.length-1,onclick:mv(1)}),
         el('button',{type:'button',text:off?'보이기':'숨기기',onclick(){change('hid'+Date.now(),()=>{C.hid=off?hid.filter(x=>x!==id):hid.concat(id)});draw()}}))}),
+    el('h2',{text:'커튼이 열리는 효과'}),
+    el('div',{class:'fx',role:'radiogroup','aria-label':'커튼이 열리는 효과'},FX.map(([v,t,d])=>el('button',{type:'button',role:'radio','aria-checked':String(val('o','fx')===v),onclick(){if(val('o','fx')!==v){change('fx'+Date.now(),()=>put('o','fx',v));draw()}inv.play()}},el('b',{text:t}),el('span',{text:d})))),
+    el('p',{class:'note',text:'고르면 미리보기에서 바로 움직임을 보여 줍니다. 저장해야 초청장에 반영됩니다.'}),
     el('h2',{text:'커튼이 열리는 속도'}),el('p',{class:'note',text:'오른쪽일수록 더 많이 내려야 커튼이 다 열립니다.'}),el('div',{class:'st'},el('div',{class:'c'},'스크롤 길이',out,i)),
     el('h2',{text:'모두 처음으로'}),el('p',{class:'note',text:'문구 · 모양 · 순서를 모두 처음 디자인으로 되돌립니다. 저장하기 전에는 초청장이 바뀌지 않습니다.'}),
     el('button',{type:'button',text:'모두 처음으로',style:'margin-top:10px',onclick(){change('all'+Date.now(),()=>{C={}});draw()}})]}

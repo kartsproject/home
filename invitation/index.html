@@ -56,7 +56,7 @@ background:#1b060d}
 .face{--hh:max(var(--H),calc(var(--w)*1.74))}
 .cloth{position:absolute;top:0;height:var(--hh);width:calc(var(--hh)*.6386);left:calc(var(--w)*.68 - var(--hh)*.399);max-width:none}
 .front .cloth{filter:drop-shadow(5px 4px 9px #2a050977)}.front .cloth.dim{filter:brightness(0)}
-.dim{opacity:0}
+.dim{opacity:0}#veil{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none}.fx-pull #veil{display:block}.fx-pull .face.back,.fx-pull .front .dim{display:none}.fx-pull.drawn .front .cloth{visibility:hidden}
 .back{transform:rotateY(180deg)}.face.back{background:none}
 .back .flip{position:absolute;inset:0;transform:scaleX(-1)}
 .back .lock{position:absolute;right:0;width:70%;top:31%}
@@ -79,6 +79,7 @@ background:#1b060d}
 <div id="cover">
 <div class="face back"><div class="flip"><svg class="cloth" viewBox="0 0 300.47 470.55" aria-hidden="true"><path fill="#801926" d="M0.00 470.55L0.00 0.00L300.47 0.00C297.86 5.35 286.69 28.26 284.25 32.86C283.57 34.15 267.40 64.54 262.32 72.87C261.09 74.90 258.88 78.56 256.23 82.95L255.82 83.64C248.23 96.21 237.85 113.42 235.45 116.99C234.03 119.10 230.58 124.40 226.93 130.02L226.83 130.17C221.97 137.65 216.47 146.13 214.48 149.01C211.84 152.84 191.25 181.81 190.55 182.63C190.08 183.14 181.06 194.93 180.67 195.43C180.61 195.50 180.53 195.61 180.47 195.69C180.34 195.90 180.35 196.16 180.48 196.36C180.92 196.98 181.96 198.55 182.39 199.38C182.88 200.32 183.79 202.01 184.41 202.81L184.86 203.37C185.38 204.01 185.96 204.73 186.48 205.56L186.74 205.97C187.22 206.72 187.44 207.06 187.58 208.74L187.62 209.32C187.74 210.75 187.76 210.97 188.07 211.70C188.40 212.49 188.02 215.96 187.46 220.78C187.23 222.67 186.96 224.59 186.69 226.44C186.32 229.00 185.98 231.37 185.84 233.22C185.73 234.74 185.53 237.00 185.34 239.23C185.13 241.72 184.92 244.19 184.82 245.56C184.70 247.38 184.33 250.49 184.09 252.55C183.97 253.51 183.89 254.19 183.86 254.49C183.83 254.79 183.76 255.02 183.70 255.25C183.49 255.92 183.39 256.47 183.82 257.94C184.48 260.18 186.86 271.67 186.88 271.78L189.35 284.27L192.58 300.61L194.80 313.34L194.83 313.53C195.44 317.57 197.47 330.95 197.91 333.59C198.19 335.28 198.86 339.98 199.52 344.51L199.57 344.87C200.07 348.37 200.55 351.66 200.79 353.18C201.13 355.35 201.77 361.38 202.35 366.70C202.70 370.02 203.03 373.05 203.23 374.69C203.74 378.79 205.25 394.27 205.78 401.68C206.30 408.76 207.89 431.53 207.99 433.36C208.03 434.08 208.32 438.37 208.67 443.27C209.21 451.07 209.76 459.13 209.76 459.57C209.76 460.16 210.17 467.47 210.34 470.55L0.00 470.55Z"/></svg></div>
 <div class="lock" aria-hidden="true" data-s="lock"><span data-k="name">K<u>★</u>예술영재 프로젝트</span><b data-k="gala">GALA</b><i data-k="sub">Path on Stage</i><em data-k="date">2027. 1. 29. Fri.</em></div><div class="flip dim"><svg class="cloth" viewBox="0 0 300.47 470.55" aria-hidden="true"><path d="M0.00 470.55L0.00 0.00L300.47 0.00C297.86 5.35 286.69 28.26 284.25 32.86C283.57 34.15 267.40 64.54 262.32 72.87C261.09 74.90 258.88 78.56 256.23 82.95L255.82 83.64C248.23 96.21 237.85 113.42 235.45 116.99C234.03 119.10 230.58 124.40 226.93 130.02L226.83 130.17C221.97 137.65 216.47 146.13 214.48 149.01C211.84 152.84 191.25 181.81 190.55 182.63C190.08 183.14 181.06 194.93 180.67 195.43C180.61 195.50 180.53 195.61 180.47 195.69C180.34 195.90 180.35 196.16 180.48 196.36C180.92 196.98 181.96 198.55 182.39 199.38C182.88 200.32 183.79 202.01 184.41 202.81L184.86 203.37C185.38 204.01 185.96 204.73 186.48 205.56L186.74 205.97C187.22 206.72 187.44 207.06 187.58 208.74L187.62 209.32C187.74 210.75 187.76 210.97 188.07 211.70C188.40 212.49 188.02 215.96 187.46 220.78C187.23 222.67 186.96 224.59 186.69 226.44C186.32 229.00 185.98 231.37 185.84 233.22C185.73 234.74 185.53 237.00 185.34 239.23C185.13 241.72 184.92 244.19 184.82 245.56C184.70 247.38 184.33 250.49 184.09 252.55C183.97 253.51 183.89 254.19 183.86 254.49C183.83 254.79 183.76 255.02 183.70 255.25C183.49 255.92 183.39 256.47 183.82 257.94C184.48 260.18 186.86 271.67 186.88 271.78L189.35 284.27L192.58 300.61L194.80 313.34L194.83 313.53C195.44 317.57 197.47 330.95 197.91 333.59C198.19 335.28 198.86 339.98 199.52 344.51L199.57 344.87C200.07 348.37 200.55 351.66 200.79 353.18C201.13 355.35 201.77 361.38 202.35 366.70C202.70 370.02 203.03 373.05 203.23 374.69C203.74 378.79 205.25 394.27 205.78 401.68C206.30 408.76 207.89 431.53 207.99 433.36C208.03 434.08 208.32 438.37 208.67 443.27C209.21 451.07 209.76 459.13 209.76 459.57C209.76 460.16 210.17 467.47 210.34 470.55L0.00 470.55Z"/></svg></div></div>
+<canvas id="veil"></canvas>
 <div class="face front"><img class="cloth" src="curtain-rgb.webp" alt="" draggable="false">
 <h1 class="ttl"><span data-k="name" data-s="cname">K<u>★</u>예술영재 프로젝트</span><b lang="en" data-k="gala" data-s="cgala">GALA</b><i lang="en" data-k="sub" data-s="csub">Path on Stage</i></h1>
 <div class="vip"><span lang="en" data-k="vip" data-s="cvip">VIP INVITATION</span><button id="open" type="button" data-k="hint" data-s="chint">아래로 내리면 커튼이 열립니다</button></div>
@@ -225,7 +226,7 @@ function setText(el,v){const m=el.dataset.m,mk=(tag,s)=>{const e=document.create
   else if(m==='two'){const i=v.indexOf('\n');line(el,i<0?v:v.slice(0,i));if(i>=0)mk('small',v.slice(i+1))}
   else line(el,v)}
 function setRows(dl,rows){dl.textContent='';rows.forEach(p=>['dt','dd'].forEach((tag,i)=>{const e=document.createElement(tag);line(e,p[i]);dl.append(e)}))}
-const DEF={t:{},r:{},o:{rsvp:'',tel:'',l1u:$('#l1').getAttribute('href'),l2u:$('#l2').getAttribute('href'),len:210},ord:['info','gala','way']};
+const DEF={t:{},r:{},o:{rsvp:'',tel:'',l1u:$('#l1').getAttribute('href'),l2u:$('#l2').getAttribute('href'),len:210,fx:'page'},ord:['info','gala','way']};
 $$('[data-k]').forEach(e=>{if(!(e.dataset.k in DEF.t))DEF.t[e.dataset.k]=getText(e)});
 $$('[data-r]').forEach(e=>{const c=[...e.children],o=[];for(let i=0;i<c.length;i+=2)o.push([read(c[i]),read(c[i+1])]);DEF.r[e.dataset.r]=o});
 function apply(c){
@@ -242,39 +243,58 @@ function apply(c){
   $('#reply').hidden=!ok;if(ok)go.href=O.rsvp;else go.removeAttribute('href');
   $('#ask').hidden=!tel;$('#tel').textContent=O.tel;$('#tel').href='tel:'+tel;
   for(const k of['l1','l2'])if(HTTPS.test(O[k+'u']))$('#'+k).href=O[k+'u'];
-  root.style.setProperty('--track',O.len+'vh');
+  root.style.setProperty('--track',O.len+'vh');root.classList.toggle('fx-pull',O.fx==='pull');
 }
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,cover=$('#cover'),cam=$('#cam');
 $('#again').addEventListener('click',()=>glide(0,1800));
 if(!calm){
   // 스크롤 위치(0~1)가 곧 커튼이 열린 정도. 내리면 열리고 올리면 닫힘
-  let still=/[?&]preview/.test(location.search),run=[],cur=-1,last=0,live=false;
+  let still=/[?&]preview/.test(location.search),veil=null,pull=false,run=[],cur=-1,last=0,live=false;
   const len=()=>$('#track').offsetHeight-intro.offsetHeight;
   const want=()=>Math.min(1,Math.max(0,scrollY/len()));
   function build(){
     run.forEach(a=>a.cancel());run=[];
-    const w=cam.offsetWidth,s=Math.min(.94*innerWidth/(2*w),.82),io='cubic-bezier(.45,.05,.4,1)';
+    pull=root.classList.contains('fx-pull');cover.style.transform='';
+    if(pull&&!veil)try{veil=makeVeil($('#veil'),$('.front .cloth'),()=>{root.classList.add('drawn');cur=-1;wake()})}catch(e){console.error(e)}
+    if(pull&&veil)veil.size();
     const A=(el,k)=>{const a=el.animate(k,{duration:1000,fill:'both'});a.pause();run.push(a)};
-    const wide=`translateX(${w/2}px) scale(${s})`,near='translateX(0px) scale(1)';
-    A(cam,[{transform:near,easing:io},{transform:wide,offset:.42},{transform:wide,offset:.64,easing:io},{transform:near,offset:.96},{transform:near}]);
-    A($('#cast'),[{opacity:.55},{opacity:.75,offset:.2},{opacity:0,offset:.54},{opacity:0}]);
-    A(copy,[{opacity:0},{opacity:0,offset:.15},{opacity:1,offset:.36},{opacity:1}]);
-    A($('.peek'),[{opacity:1},{opacity:0,offset:.14},{opacity:0}]);
-    A($('.front .dim'),[{opacity:0},{opacity:0,offset:.06},{opacity:.45,offset:.3},{opacity:.45}]);
-    A($('.back .dim'),[{opacity:.55},{opacity:.55,offset:.26},{opacity:0,offset:.55},{opacity:0}]);
-    A($('.face.back'),[{opacity:1},{opacity:1,offset:.86},{opacity:0,offset:.98},{opacity:0}]);
-    A($('#sky'),[{opacity:1},{opacity:1,offset:.8},{opacity:0,offset:.98},{opacity:0}]);
-    A($('#open'),[{opacity:1},{opacity:0,offset:.08},{opacity:0}]);
+    if(pull){   // 손이 커튼을 걷음
+      A($('#cast'),[{opacity:.55},{opacity:.3,offset:.45},{opacity:0,offset:.85},{opacity:0}]);
+      A(copy,[{opacity:0},{opacity:0,offset:.16},{opacity:1,offset:.42},{opacity:1}]);
+      A($('.peek'),[{opacity:1},{opacity:1,offset:.05},{opacity:0,offset:.2},{opacity:0}]);
+      A($('.ttl'),[{opacity:1,transform:'none'},{opacity:0,transform:'translateX(-22%)',offset:.24},{opacity:0,transform:'translateX(-22%)'}]);
+      A($('.vip'),[{opacity:1,transform:'none'},{opacity:0,transform:'translateX(-22%)',offset:.2},{opacity:0,transform:'translateX(-22%)'}]);
+      A($('#sky'),[{opacity:1},{opacity:1,offset:.7},{opacity:0,offset:.98},{opacity:0}]);
+      A($('#open'),[{opacity:1},{opacity:0,offset:.08},{opacity:0}]);
+    }else{      // 인쇄물처럼 표지가 넘어감
+      const w=cam.offsetWidth,s=Math.min(.94*innerWidth/(2*w),.82),io='cubic-bezier(.45,.05,.4,1)';
+      const wide=`translateX(${w/2}px) scale(${s})`,near='translateX(0px) scale(1)';
+      A(cam,[{transform:near,easing:io},{transform:wide,offset:.42},{transform:wide,offset:.64,easing:io},{transform:near,offset:.96},{transform:near}]);
+      A($('#cast'),[{opacity:.55},{opacity:.75,offset:.2},{opacity:0,offset:.54},{opacity:0}]);
+      A(copy,[{opacity:0},{opacity:0,offset:.15},{opacity:1,offset:.36},{opacity:1}]);
+      A($('.peek'),[{opacity:1},{opacity:0,offset:.14},{opacity:0}]);
+      A($('.front .dim'),[{opacity:0},{opacity:0,offset:.06},{opacity:.45,offset:.3},{opacity:.45}]);
+      A($('.back .dim'),[{opacity:.55},{opacity:.55,offset:.26},{opacity:0,offset:.55},{opacity:0}]);
+      A($('.face.back'),[{opacity:1},{opacity:1,offset:.86},{opacity:0,offset:.98},{opacity:0}]);
+      A($('#sky'),[{opacity:1},{opacity:1,offset:.8},{opacity:0,offset:.98},{opacity:0}]);
+      A($('#open'),[{opacity:1},{opacity:0,offset:.08},{opacity:0}]);
+    }
   }
   function draw(now){
     const p=want(),dt=Math.min(50,now-last);last=now;
     cur=cur<0?p:cur+(p-cur)*(1-Math.exp(-dt/75));
     if(Math.abs(p-cur)<.0006)cur=p;
     run.forEach(a=>a.currentTime=cur*1000);
-    const q=Math.min(1,cur/.55),t=now/1000%4.4/4.4;
-    // 맨 위에 멈춰 있을 때는 표지가 살짝 들썩임
-    const nod=t>.6&&!still?Math.sin((t-.6)/.4*Math.PI)**2*8*Math.max(0,1-cur*25):0;
-    cover.style.transform=`rotateY(${-(180*(.5-.5*Math.cos(Math.PI*q))+nod)}deg)`;
+    if(pull){
+      // 맨 위에 멈춰 있을 때는 손이 커튼을 살짝 당겨 봄
+      const k=now/1000%4.4/4.4,nod=k>.6&&!still?Math.sin((k-.6)/.4*Math.PI)**2*.05*Math.max(0,1-cur*20):0;
+      if(veil)veil.draw(cur+nod);else cover.style.transform=`translateX(${-110*cur}%)`;
+    }else{
+      const q=Math.min(1,cur/.55),t=now/1000%4.4/4.4;
+      // 맨 위에 멈춰 있을 때는 표지가 살짝 들썩임
+      const nod=t>.6&&!still?Math.sin((t-.6)/.4*Math.PI)**2*8*Math.max(0,1-cur*25):0;
+      cover.style.transform=`rotateY(${-(180*(.5-.5*Math.cos(Math.PI*q))+nod)}deg)`;
+    }
     intro.style.visibility=cur===1?'hidden':'visible';
     if(cur===p&&p>.04){live=false;return}
     requestAnimationFrame(draw);
@@ -285,15 +305,66 @@ if(!calm){
   // 표지를 누르면 저절로 끝까지 열림
   intro.addEventListener('click',()=>glide(len(),3600*(1-want())+400));
   build();wake();
-  window.addEventListener('invite',wake);
+  window.addEventListener('invite',()=>{if(pull!==root.classList.contains('fx-pull')){cur=-1;build()}wake()});
 }else intro.addEventListener('click',()=>scrollTo(0,intro.offsetHeight));
+/* ---------- 손이 커튼을 걷는 그림 (WebGL) ----------
+   커튼 사진을 촘촘한 그물에 입히고 그물점을 옮긴다. 손은 모양을 지킨 채 움직이고, 손 왼쪽 천은 주름지며 모인다.
+   위(레일)와 아래(바닥 쪽)는 손보다 조금 늦게 따라온다. WebGL이 없으면 사진이 통째로 왼쪽으로 빠진다 */
+function makeVeil(cv,img,ready){
+  const g=cv.getContext('webgl2',{alpha:true,premultipliedAlpha:true,antialias:true});if(!g)return null;
+  const VS=`#version 300 es
+  in vec2 q;uniform vec4 box;uniform vec2 view;uniform float p,far;uniform vec2 off;out vec2 uv;out float fold,hand;
+  void main(){
+    float a=.487,y=q.y,x=q.x;
+    float lag=.62*pow(abs(y-.465),1.35);
+    float t=clamp(p*1.27-lag,0.,1.),e=t*t*(3.-2.*t);
+    float grip=smoothstep(.2,.37,y)*(1.-smoothstep(.57,.76,y));
+    float k=mix(1.,.2,e),r=mix(mix(1.,.36,e),1.,grip);
+    float X=x<a?x*k:a*k+(x-a)*r;
+    X+=.012*sin(y*8.+x*5.+p*9.)*e*(1.-e)*4.*(1.-grip*step(a,x))*smoothstep(0.,.25,x);
+    X-=far*smoothstep(.5,1.,t);
+    vec2 P=vec2(box.x+X*box.z,box.y+y*box.w)+off;
+    uv=q;hand=grip*smoothstep(a-.02,a+.01,x);fold=1.-mix(k,r,step(a,x));
+    gl_Position=vec4(P.x/view.x*2.-1.,1.-P.y/view.y*2.,0.,1.);
+  }`,FS=`#version 300 es
+  precision highp float;in vec2 uv;in float fold,hand;uniform sampler2D s;uniform float dark;out vec4 o;
+  void main(){
+    if(dark>0.){o=vec4(.1,.01,.03,1.)*textureLod(s,uv,5.2).a*dark;return;}
+    vec4 c=texture(s,uv);
+    float f=sin(uv.x*62.+sin(uv.y*5.)*.9)+.45*sin(uv.x*121.+uv.y*3.);
+    c.rgb*=1.+fold*(1.-hand)*(f*.42-.12);
+    o=vec4(min(c.rgb,vec3(c.a)),c.a);
+  }`;
+  const sh=(k,s)=>{const x=g.createShader(k);g.shaderSource(x,s);g.compileShader(x);if(!g.getShaderParameter(x,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(x));return x};
+  const pr=g.createProgram();g.attachShader(pr,sh(g.VERTEX_SHADER,VS));g.attachShader(pr,sh(g.FRAGMENT_SHADER,FS));g.linkProgram(pr);g.useProgram(pr);
+  const U=n=>g.getUniformLocation(pr,n),u={};for(const n of['box','view','p','far','off','dark'])u[n]=U(n);
+  const N=72,M=60,v=[],ix=[];for(let j=0;j<=M;j++)for(let i=0;i<=N;i++)v.push(i/N,j/M);
+  for(let j=0;j<M;j++)for(let i=0;i<N;i++){const a=j*(N+1)+i,b=a+N+1;ix.push(a,b,a+1,a+1,b,b+1)}
+  g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array(v),g.STATIC_DRAW);
+  g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ELEMENT_ARRAY_BUFFER,new Uint16Array(ix),g.STATIC_DRAW);
+  const q=g.getAttribLocation(pr,'q');g.enableVertexAttribArray(q);g.vertexAttribPointer(q,2,g.FLOAT,false,0,0);
+  g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE_MINUS_SRC_ALPHA);
+  let on=false,W=1,H=1,box=[0,0,1,1];
+  const load=()=>{g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);g.bindTexture(g.TEXTURE_2D,g.createTexture());
+    g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,img);g.generateMipmap(g.TEXTURE_2D);
+    g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);
+    on=true;api.size();ready()};
+  const api={size(){const d=Math.min(devicePixelRatio||1,2.5);W=cam.offsetWidth;H=cam.offsetHeight;cv.width=Math.round(W*d);cv.height=Math.round(H*d);g.viewport(0,0,cv.width,cv.height);
+      box=[img.offsetLeft,img.offsetTop,img.offsetWidth,img.offsetHeight]},
+    draw(p){if(!on)return;g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);if(p>=1)return;
+      g.uniform4f(u.box,...box);g.uniform2f(u.view,W,H);g.uniform1f(u.p,p);g.uniform1f(u.far,.32+Math.max(0,box[0]/box[2]));
+      for(const[dark,x,y]of[[.42,H*.012,0],[0,0,0]]){g.uniform1f(u.dark,dark);g.uniform2f(u.off,x,y);g.drawElements(g.TRIANGLES,ix.length,g.UNSIGNED_SHORT,0)}}};
+  cv.addEventListener('webglcontextlost',()=>{on=false;root.classList.remove('drawn')});
+  if(img.complete&&img.naturalWidth)setTimeout(load);else img.addEventListener('load',load,{once:true});
+  return api;
+}
 let trip=0;
 function glide(to,ms){
   if(calm){scrollTo(0,to);return}
   const id=++trip,y=scrollY,t0=performance.now();
   requestAnimationFrame(function f(n){if(id!==trip)return;const k=Math.min(1,Math.max(0,(n-t0)/ms));scrollTo(0,y+(to-y)*(.5-.5*Math.cos(Math.PI*k)));if(k<1)requestAnimationFrame(f)});
 }
-window.Invite={DEF,unit:e=>e.closest('.map')?$('.map').offsetWidth/.92:parseFloat(getComputedStyle($('.ttl')).fontSize)/.083,apply(c){apply(c);dispatchEvent(new Event('invite'))},len:()=>calm?0:$('#track').offsetHeight-intro.offsetHeight};
+window.Invite={DEF,play(){trip++;scrollTo(0,0);setTimeout(()=>glide(Invite.len(),4200),350)},unit:e=>e.closest('.map')?$('.map').offsetWidth/.92:parseFloat(getComputedStyle($('.ttl')).fontSize)/.083,apply(c){apply(c);dispatchEvent(new Event('invite'))},len:()=>calm?0:$('#track').offsetHeight-intro.offsetHeight};
 if(window.__saved){const show=()=>root.classList.remove('wait'),late=setTimeout(show,1500);
   window.__saved.then(c=>{if(c)try{Invite.apply(c)}catch(e){console.error(e)}clearTimeout(late);show()})}
 for(const e of['wheel','touchstart','keydown'])addEventListener(e,()=>trip++,{passive:true});

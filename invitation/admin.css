@@ -28,6 +28,8 @@ textarea:focus,input:focus{border-color:var(--wine);outline:none}.bad{border-col
 .seg{grid-column:1/-1;display:flex;margin-top:4px}.seg button{flex:1;min-height:36px;padding:0 6px;font-size:14px;border-radius:0;margin-left:-1px}.seg button:first-child{border-radius:6px 0 0 6px}.seg button:last-child{border-radius:0 6px 6px 0}.seg .on{background:var(--wine);border-color:var(--wine);color:#fff}
 .row{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:8px;margin-top:8px;align-items:start}.row div{display:flex;gap:4px}.row div button{min-height:42px;min-width:38px;padding:0 9px}
 .sec{display:flex;align-items:center;gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}.sec b{flex:1}.sec.off b{color:#a99d9a;text-decoration:line-through}
+/* 여는 효과 고르기 */
+.fx{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0}.fx button{display:block;text-align:left;white-space:normal;padding:14px 16px}.fx b,.fx span{display:block}.fx span{color:var(--sub);font-size:14px;margin-top:2px}.fx [aria-checked=true]{border-color:var(--wine);box-shadow:inset 0 0 0 1px var(--wine);background:var(--soft)}.fx [aria-checked=true] b{color:var(--wine)}
 #stage{background:#ece6e2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:14px;min-height:0;overflow:hidden}
 #phone{flex:none;border-radius:20px;overflow:hidden;background:#1b060d;box-shadow:0 14px 40px #2a050933}#view{border:0;display:block;transform-origin:0 0}
 #stage p{margin:10px 0 0;display:flex}#stage p button{min-height:34px;font-size:14px;border-radius:0}#stage p button+button{margin-left:-1px}#stage .on{background:var(--ink);color:#fff}
