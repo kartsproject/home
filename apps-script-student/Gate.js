@@ -1,6 +1,6 @@
 /**
  * 학생 통합관리 관문 — /student 페이지만 부른다. 홍보 사이트 관문(apps-script/)과 시트 · 프로젝트 · 접근코드가 모두 다르다.
- * 응답은 JSON만 { ok, error, data }. 토큰은 요청 본문으로만 받는다(URL 금지). 조회만 하고 학생 정보는 고치지 않는다.
+ * 응답은 JSON만 { ok, error, data }. 토큰은 요청 본문으로만 받는다(URL 금지). 학생 정보를 고치는 곳은 save_ 하나다.
  */
 var TOKEN_MS_ = 60 * 60 * 1000;   // 1시간
 var KEEP_MS_ = 30 * 24 * 60 * 60 * 1000;   // 자동 로그인 — 마지막으로 쓴 날부터 30일
@@ -20,6 +20,7 @@ function doPost(e) {
     var req = JSON.parse(e.postData.contents);
     if (req.action === 'login') return login_(req);
     if (req.action === 'students') return students_(req);
+    if (req.action === 'save') return save_(req);
     if (req.action === 'warm') return warm_();
     return json_(false, 'ACTION', null);
   } catch (err) {
@@ -81,6 +82,48 @@ function warm_() {
   return json_(true, null, null);
 }
 
+/* ===== 학생 정보 고치기 =====
+   화면이 보낸 「고치기 전 값」이 지금 시트와 다르면 아무것도 쓰지 않고 지금 값을 돌려준다(시트에서 고친 내용을 덮어쓰지 않게).
+   바뀐 칸만 쓰고, 이전 값과 새 값을 접속기록에 남긴다. 학생번호는 학생을 찾는 열쇠라 고치지 않는다. */
+function save_(req) {
+  var who = verify_(req.token);
+  if (!who) return json_(false, 'TOKEN', null);
+  var id = String(req.id || ''), before = req.before || {}, after = req.after || {}, keys = Object.keys(after);
+  if (!id || !keys.length) return json_(false, 'INVALID', null);
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(10000)) return json_(false, 'BUSY', null);
+  try {
+    var sh = sheet_(TAB_.students), v = sh.getDataRange().getDisplayValues(), head = v[0], idCol = head.indexOf('학생번호'), at = [];
+    for (var i = 1; i < v.length; i++) if (idCol >= 0 && v[i][idCol] === id) at.push(i);
+    if (at.length !== 1) return json_(false, 'NOT_FOUND', null);   // 없거나 번호가 겹치면 누구인지 정할 수 없다
+    var row = v[at[0]], names = readRows_(TAB_.programs).map(function (p) { return p['프로그램']; });
+    var now = function () { var o = {}; head.forEach(function (h, c) { if (h) o[h] = row[c]; }); return o; };
+    var todo = [], clash = [];
+    for (var k = 0; k < keys.length; k++) {
+      var h = keys[k], c = head.indexOf(h), to = String(after[h] == null ? '' : after[h]).trim();
+      if (c < 0 || c === idCol || !valid_(h, to, names)) return json_(false, 'INVALID', { field: c < 0 ? '' : h });
+      if (row[c] === to) continue;   // 이미 그 값(같은 저장을 두 번 보낸 때)
+      if (row[c] !== String(before[h] == null ? '' : before[h])) clash.push(h); else todo.push({ h: h, c: c, from: row[c], to: to });
+    }
+    if (clash.length) return json_(false, 'CONFLICT', { fields: clash, student: now() });
+    if (todo.length) {
+      todo.forEach(function (x) { sh.getRange(at[0] + 1, x.c + 1).setNumberFormat('@').setValue(x.to); });
+      SpreadsheetApp.flush();
+      forget_();
+      row = sh.getRange(at[0] + 1, 1, 1, head.length).getDisplayValues()[0];   // 실제로 들어간 값을 돌려준다
+      later_('정보 수정', who['사용자'], (id + ' — ' + todo.map(function (x) { return x.h + ': ' + (x.from || '(빈칸)') + ' → ' + (x.to || '(빈칸)'); }).join(' / ')).slice(0, 2000));
+    }
+    return json_(true, null, { student: now(), token: issue_(who) });
+  } finally { lock.releaseLock(); }
+}
+function valid_(h, v, programs) {
+  if (v.length > 2000 || v.charAt(0) === '=') return false;   // = 로 시작하면 시트가 수식으로 읽는다
+  if (h === '성명') return !!v;
+  if (h === '분야') return FIELDS_.indexOf(v) >= 0;
+  if (h === '생년월일') return !v || /^\d{4}-\d\d-\d\d$/.test(v);
+  return programs.indexOf(h) < 0 || !v || STATUS_.indexOf(v) >= 0;
+}
+
 /* ===== 기억해 두기 — 시트를 읽는 데 1초 넘게 걸려, 읽은 명단을 이 스크립트의 캐시에만 잠시 둔다 ===== */
 function snapshot_(fresh) {
   var cache = CacheService.getScriptCache(), at = !fresh && cache.get('snap');
@@ -94,6 +137,7 @@ function snapshot_(fresh) {
       return kept;
     }
   }
+  var cut = cache.get('cut');
   var d = {
     programs: readRows_(TAB_.programs).filter(function (p) { return p['프로그램']; }).map(function (p) { return { name: p['프로그램'] }; }),
     students: readRows_(TAB_.students).filter(function (s) { return s['성명']; }),
@@ -103,6 +147,7 @@ function snapshot_(fresh) {
     var z = Utilities.base64Encode(Utilities.gzip(Utilities.newBlob(JSON.stringify(d), 'application/json')).getBytes());
     var parts = z.match(/.{1,90000}/g), id = Utilities.getUuid().slice(0, 8), all = {};
     parts.forEach(function (x, i) { all['snap_' + id + '_' + i] = x; });
+    if (cache.get('cut') !== cut) return d;   // 읽는 사이에 시트가 바뀌었으면 기억하지 않는다
     cache.putAll(all, KEEP_SEC_);
     cache.put('snap', id + '|' + parts.length + '|' + Date.now(), KEEP_SEC_);
   } catch (err) { console.error(err); }   // 담지 못해도 조회는 된다
@@ -115,7 +160,11 @@ function codes_() {
   cache.put('codes', JSON.stringify(rows), KEEP_CODES_SEC_);
   return rows;
 }
-function forget_() { CacheService.getScriptCache().removeAll(['snap', 'codes']); }
+function forget_() {
+  var cache = CacheService.getScriptCache();
+  cache.put('cut', Utilities.getUuid(), KEEP_SEC_);
+  cache.removeAll(['snap', 'codes']);
+}
 // 시트를 손으로 고치면 구글이 자동으로 부른다
 function onEdit() { forget_(); }
 

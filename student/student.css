@@ -150,6 +150,27 @@ dialog{border:0;border-radius:12px;padding:0;width:min(720px,calc(100vw - 32px))
 dialog::backdrop{background:rgba(30,26,32,.55)}
 #cardBody{padding:0 40px 40px}
 .chd{position:sticky;top:0;display:flex;justify-content:flex-end;padding:18px 24px 8px;background:#fff}
+/* 고치기 */
+.hd{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.mod{flex:none;display:inline-flex;align-items:center;gap:7px;padding:8px 14px 8px 11px;border:1px solid var(--ink);border-radius:7px;font-weight:600}
+.mod:hover{background:var(--ink);color:#fff}
+.ed .name{font-size:30px}
+.ed h3{margin:32px 0 0;padding-bottom:9px;font-size:14px;font-weight:700;border-bottom:1px solid var(--ink)}
+.ed label{display:grid;grid-template-columns:128px 1fr;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.ed label span{color:var(--sub)}
+.ed input,.ed select,.ed textarea{width:100%;min-width:0;padding:7px 10px;border:1px solid transparent;border-radius:6px;background:var(--soft);font:inherit;font-weight:500;color:var(--ink);letter-spacing:inherit}
+.ed select{height:39px;padding-left:6px;cursor:pointer}
+.ed textarea{display:block;resize:vertical;field-sizing:content;min-height:38px;max-height:220px}
+.ed :is(input,select,textarea):hover{border-color:#A79FAB}
+.ed :is(input,select,textarea):focus{outline:2px solid var(--ink);outline-offset:-1px}
+.ed .ch{background:#FBE3EE;border-color:#BF3F7B}
+.ed :disabled{opacity:1;color:var(--sub)}
+.act{position:sticky;bottom:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:10px;margin-top:20px;padding:14px 0 18px;background:#fff;border-top:1px solid var(--line)}
+.act .err{flex:1 1 100%;margin:0;padding:0}
+.act .go{margin:0}.act .go:disabled{cursor:default;color:#fff}
+.no{padding:10px 16px;font-weight:600;border-radius:7px}
+.no:hover{background:var(--soft)}
+.ed{margin-bottom:-40px}
 .busy{position:fixed;left:50%;bottom:36px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 20px;border-radius:7px;font-weight:500;z-index:9}
 
 @media(max-width:1100px){
@@ -193,6 +214,9 @@ dialog::backdrop{background:rgba(30,26,32,.55)}
   .peek,.hint{display:none}
   .chips .ic{display:none}
   dl{grid-template-columns:118px 1fr}
+  .ed label{grid-template-columns:104px 1fr}
+  .ed input,.ed select,.ed textarea{font-size:16px}
+  .ed{margin-bottom:-28px}
   #cardBody{padding:0 22px 28px}.name{font-size:34px}
 }
 @media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important}}
