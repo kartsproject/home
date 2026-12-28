@@ -129,7 +129,7 @@ const frame=$('#view');let size=[390,780];
 function fit(){const st=$('#stage').getBoundingClientRect(),extra=innerWidth>900?110:56,k=Math.min(1,(st.height-extra)/size[1],(st.width-28)/size[0]);
   frame.style.width=size[0]+'px';frame.style.height=size[1]+'px';frame.style.transform=`scale(${k})`;$('#phone').style.width=size[0]*k+'px';$('#phone').style.height=size[1]*k+'px'}
 addEventListener('resize',fit);
-document.querySelectorAll('[data-size]').forEach(b=>b.onclick=()=>{size=b.dataset.size.split(',').map(Number);document.querySelectorAll('[data-size]').forEach(x=>x.classList.toggle('on',x===b));fit()});
+document.querySelectorAll('[data-size]').forEach(b=>b.onclick=()=>{size=b.dataset.size.split(',').map(Number);document.querySelectorAll('[data-size]').forEach(x=>x.classList.toggle('on',x===b));fit();setTimeout(()=>look(FIELDS.find(f=>f.id===sel)),350)});
 const target=id=>[...doc.querySelectorAll(`[data-s="${id}"],[data-k="${id}"]`)].find(e=>!e.closest('#slot')&&!(e.dataset.k===id&&e.closest('#intro')&&!e.dataset.s));
 function mark(){if(!doc)return;doc.querySelectorAll('[data-sel]').forEach(e=>e.removeAttribute('data-sel'));const f=FIELDS.find(x=>x.id===sel);if(!f)return;const e=target(f.s||f.at||f.k||f.r);if(e)e.setAttribute('data-sel','')}
 function pick(f,scroll){if(sel===f.id)return;sel=f.id;
@@ -149,7 +149,7 @@ function wire(){
       const s=x.closest('[data-s]'),k=x.closest('[data-k]');const f=s&&byStyle[s.dataset.s]||k&&FIELDS.find(y=>y.k===k.dataset.k);
       if(f){const own=k&&FIELDS.find(y=>y.k===k.dataset.k&&y.at);return{f:own&&own.at===(s&&s.dataset.s)&&own.k!=='date'?own:f,e:s||k}}}return null};
   let d=null;
-  doc.addEventListener('pointerdown',e=>{const h=hit(e);if(!h||e.button)return;d={f:h.f,e:h.e,x:e.clientX,y:e.clientY,s:Object.assign({},h.f.s?sty(h.f.s):{}),moved:false,w:doc.querySelector('#cam').offsetWidth,k:h.f.s==='lock'?doc.querySelector('#cam').getBoundingClientRect().width/doc.querySelector('#cam').offsetWidth:1,key:'drag'+Date.now()}},true);
+  doc.addEventListener('pointerdown',e=>{const h=hit(e);if(!h||e.button)return;d={f:h.f,e:h.e,x:e.clientX,y:e.clientY,s:Object.assign({},h.f.s?sty(h.f.s):{}),moved:false,w:inv.unit(h.e),k:h.f.s==='lock'?doc.querySelector('#cam').getBoundingClientRect().width/doc.querySelector('#cam').offsetWidth:1,key:'drag'+Date.now()}},true);
   doc.addEventListener('pointermove',e=>{if(!d||!d.f.drag||e.pointerType==='touch'&&sel!==d.f.id)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(!d.moved&&Math.hypot(dx,dy)<5)return;
     if(!d.moved){d.moved=true;open(d.f)}e.preventDefault();const c=(v,m)=>Math.max(-m,Math.min(m,Math.round(v*2)/2));
     change(d.key,()=>{setSty(d.f.s,'x',c((d.s.x||0)+dx/d.k/d.w*100,100));setSty(d.f.s,'y',c((d.s.y||0)+dy/d.k/d.w*100,200))});
