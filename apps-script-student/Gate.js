@@ -5,6 +5,7 @@
 var TOKEN_MS_ = 60 * 60 * 1000;   // 1시간
 var FAIL_LIMIT_ = 5;              // 기기별 연속 실패
 var LOCK_SEC_ = 10 * 60;
+var ALL_FAIL_LIMIT_ = 20;         // 모든 기기를 합친 실패 — 공용 코드라 기기를 바꿔 가며 맞혀 보는 것을 막는다
 
 function doGet() { return json_(false, 'METHOD', null); }
 
@@ -31,12 +32,15 @@ function login_(req) {
   if (!device || !code) return json_(false, 'AUTH_INVALID', null);
   var cache = CacheService.getScriptCache(), key = 'fail_' + device;
   var fails = Number(cache.get(key)) || 0;
-  if (fails >= FAIL_LIMIT_) return json_(false, 'AUTH_LOCKED', null);
+  var allFails = Number(cache.get('fail_all')) || 0;
+  if (fails >= FAIL_LIMIT_ || allFails >= ALL_FAIL_LIMIT_) return json_(false, 'AUTH_LOCKED', null);
 
   var hash = hashCode_(code);
-  var row = readRows_(TAB_.codes).filter(function (r) { return r['코드 확인값'] === hash; })[0];
+  var row = readRows_(TAB_.codes).filter(function (r) { return r['코드 확인값'] === hash; })
+    .sort(function (a, b) { return codeUsable_(b) - codeUsable_(a); })[0];   // 같은 코드가 여러 줄이면 쓸 수 있는 줄
   if (!row || !codeUsable_(row)) {
     cache.put(key, String(fails + 1), LOCK_SEC_);
+    cache.put('fail_all', String(allFails + 1), LOCK_SEC_);
     log_('로그인 실패', row ? row['사용자'] : '', device);
     return json_(false, 'AUTH_INVALID', null);
   }

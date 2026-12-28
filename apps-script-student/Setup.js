@@ -14,7 +14,7 @@ var PROGRAMS_ = [
 ];
 
 function onOpen() {
-  SpreadsheetApp.getUi().createMenu('학생 관리').addItem('접근코드 발급', 'newCode').addToUi();
+  SpreadsheetApp.getUi().createMenu('학생 관리').addItem('공용 접근코드 정하기', 'setSharedCode').addItem('개인별 접근코드 발급', 'newCode').addToUi();
 }
 
 function setup() {
@@ -121,7 +121,7 @@ function buildGuide_(ss) {
     ['학생 추가', '「학생」 탭의 마지막 학생 아래 줄에 적습니다. 학생번호는 다른 학생과 겹치지 않게 적습니다.'],
     ['프로그램 추가', '「프로그램」 탭에 한 줄을 추가하고, 「학생」 탭에 같은 이름의 열을 만듭니다. 조회 페이지의 검색 조건에 자동으로 나타납니다.'],
     ['참여 상태', '참여 · 대상(참가 확정 전) · 확인 필요 · 불참 · 미선정 가운데 고릅니다. 해당하지 않으면 비워 둡니다.'],
-    ['조회 권한', '메뉴 「학생 관리 › 접근코드 발급」에서 사람마다 따로 발급합니다. 「접근코드」 탭의 상태를 「정지」로 바꾸면 바로 접속이 끊깁니다.'],
+    ['조회 권한', '메뉴 「학생 관리 › 공용 접근코드 정하기」에서 함께 쓰는 코드를 정합니다. 「접근코드」 탭의 상태를 「정지」로 바꾸면 바로 접속이 끊깁니다.'],
     ['주의', '탭 이름과 열 이름(성명 · 분야 등)은 바꾸지 않습니다. 조회 페이지가 이름으로 자료를 찾습니다.'],
     ['자료 기준', '참가자 명단 Ver.1.0(2026. 11. 18.) + 융합창작 최종 참여자 명단 + 전통예술 3 · 4회차 멘토링 운영계획안 대조']
   ].forEach(function (x, i) {
@@ -137,6 +137,24 @@ function buildGuide_(ss) {
   ss.setActiveSheet(sh);
 }
 
+// 모두 함께 쓰는 코드 하나로 통일한다. 다른 코드는 「정지」로 바꾸고, 전에 정한 공용 코드도 바로 끊긴다.
+function setSharedCode() {
+  var ui = SpreadsheetApp.getUi();
+  var a = ui.prompt('공용 접근코드 정하기', '함께 쓸 코드를 적어 주십시오(영문 · 숫자 8자 이상, 대소문자 구분 없음).\n지금 쓰는 다른 코드는 모두 정지됩니다.', ui.ButtonSet.OK_CANCEL);
+  if (a.getSelectedButton() !== ui.Button.OK) return;
+  var code = a.getResponseText().trim();
+  if (!/^[A-Za-z0-9-]+$/.test(code) || normCode_(code).length < 8) { ui.alert('영문과 숫자로 8자 이상 적어 주십시오. 바뀐 것은 없습니다.'); return; }
+  var sh = sheet_(TAB_.codes), n = readRows_(TAB_.codes).length;
+  if (n) sh.getRange(2, 2, n, 1).setValues(Array.from({ length: n }, function () { return ['정지']; }));
+  addCode_('공용', code);
+  ui.alert('공용 접근코드를 정했습니다. 이제 이 코드로 조회 페이지에 들어갈 수 있습니다.');
+}
+function addCode_(name, code) {
+  // 상태 칸의 선택 목록은 빈 줄로 세므로, 내용이 있는 줄 수로 다음 줄을 찾는다
+  sheet_(TAB_.codes).getRange(readRows_(TAB_.codes).length + 2, 1, 1, 5).setNumberFormat('@')
+    .setValues([[name, '사용', '2027-03-31', Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd'), hashCode_(normCode_(code))]]);
+}
+
 // 접근코드는 이 창에서 한 번만 보여 주고, 시트에는 되돌릴 수 없는 확인값만 남긴다.
 function newCode() {
   var ui = SpreadsheetApp.getUi();
@@ -144,11 +162,8 @@ function newCode() {
   if (a.getSelectedButton() !== ui.Button.OK) return;
   var name = a.getResponseText().trim().replace(/^[=+\-@]+/, '').slice(0, 20);
   if (!name) { ui.alert('이름이 비어 있어 발급하지 않았습니다.'); return; }
-  var code = makeCode_(), sh = sheet_(TAB_.codes);
-  // 상태 칸의 선택 목록은 빈 줄로 세므로, 사용자 칸 기준으로 다음 줄을 찾는다
-  var next = readRows_(TAB_.codes).length + 2;
-  sh.getRange(next, 1, 1, 5).setNumberFormat('@')
-    .setValues([[name, '사용', '2027-03-31', Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd'), hashCode_(normCode_(code))]]);
+  var code = makeCode_();
+  addCode_(name, code);
   ui.alert('접근코드', name + ' 님의 접근코드입니다. 지금만 볼 수 있으니 바로 전달해 주십시오.\n\n' + code
     + '\n\n사용기한은 2027-03-31이며 「접근코드」 탭에서 바꿀 수 있습니다.', ui.ButtonSet.OK);
 }
