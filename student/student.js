@@ -26,6 +26,41 @@
     [].concat(kids == null ? [] : kids).forEach(function (c) { n.append(c); });
     return n;
   }
+  /* ===== 아이콘 =====
+     24칸 선 그림. 이름은 시트의 분야 · 프로그램 · 상태 이름과 같게 둔다. 없는 이름이면 아이콘 없이 글자만 나온다. */
+  function o(x, y, r) { return 'M' + (x - r) + ' ' + y + 'a' + r + ' ' + r + ' 0 1 0 ' + 2 * r + ' 0a' + r + ' ' + r + ' 0 1 0 ' + -2 * r + ' 0'; }
+  var RING = o(12, 12, 9), PERSON = o(12, 8, 4) + 'M4.5 20.5c.6-4 3.6-6 7.5-6s6.9 2 7.5 6', PIN = 'M12 21.5c4.6-4.6 7-8.1 7-11.5a7 7 0 1 0-14 0c0 3.4 2.4 6.9 7 11.5z' + o(12, 10, 2.5), BOX = 'M3 4.5h18v15H3z';
+  var ICONS = {
+    '음악': 'M9 18V5.5L20 3v13' + o(6.5, 18, 2.5) + o(17.5, 16, 2.5),
+    '무용': o(13.5, 4, 2) + 'M4 6.5c3 2.5 5.5 3 9 2.5 2.5-.4 4.5-1.5 7-4M12.5 9l-1.5 5.5 3.5 2.5-1 5M11 14.5c-1.5 2-3.5 3.2-7 3.5',
+    '전통예술': 'M1.8 12a2.7 8 0 1 0 5.4 0a2.7 8 0 1 0-5.4 0M16.8 12a2.7 8 0 1 0 5.4 0a2.7 8 0 1 0-5.4 0M4.5 4L11 10.3h2L19.5 4M4.5 20l6.5-6.3h2l6.5 6.3M11 10.3v3.4M13 10.3v3.4',
+    '미술': 'M12 3a9 9 0 1 0 0 18c1.7 0 2.1-1.2 1.5-2.4-.7-1.5.2-2.8 1.8-2.8H18a3 3 0 0 0 3-3C21 7.3 17 3 12 3zM7.2 12.5h.01M8.8 8.3h.01M13 6.9h.01M16.9 9.6h.01',
+    '워크숍': 'M3 4h18M4.5 4v11h15V4M12 15v3M8 21l4-3 4 3',
+    '심화멘토링': 'M3 4h12v8.5H9L6 15v-2.5H3zM18.5 9H21v8.5h-2.5V20l-3-2.5H11V16',
+    '융합창작': o(9, 12, 6) + o(15, 12, 6),
+    '겨울캠프': 'M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2L3.8 16.8M9.5 4.3L12 6.8l2.5-2.5M9.5 19.7l2.5-2.5 2.5 2.5',
+    '참여': RING + 'M7.8 12.3l2.9 2.9 5.5-6', '대상': RING + o(12, 12, 3.5), '확인 필요': RING + 'M9.6 9.6a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1.1.9-1.1 1.7M12 16.8h.01',
+    '불참': RING + 'M8.8 8.8l6.4 6.4M15.2 8.8l-6.4 6.4', '미선정': RING + 'M8 12h8',
+    '전체': o(9, 8, 3.5) + 'M2.5 20c.3-3.8 2.9-5.7 6.5-5.7s6.2 1.9 6.5 5.7M15.5 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c2.1.8 3.3 2.5 3.5 5.2',
+    '전공': 'M12 3.2l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 17l-5.4 3 1.1-6.1-4.5-4.3 6.1-.8z', '지역': PIN, '주소': PIN,
+    '성명': PERSON, '성별': PERSON, '생년월일': 'M3.5 5.5h17v15h-17zM3.5 10h17M8 3v4.5M16 3v4.5',
+    '학교 · 학년': 'M2 9l10-5 10 5-10 5zM6 11.3V16c3 2.7 9 2.7 12 0v-4.7M22 9v5.5',
+    '연락처': 'M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z',
+    '이메일': 'M3 5.5h18v13H3zM3.5 6.3L12 13l8.5-6.7', '학생번호': BOX + o(8.5, 10.5, 2) + 'M5.5 16c.6-2 5.4-2 6 0M15 10h3M15 14h3',
+    '새로 고침': 'M20 12a8 8 0 1 1-2.3-5.7L20.5 9M20.5 4v5h-5', '로그아웃': 'M14 4H5v16h9M10 12h11M17 8l4 4-4 4', '닫기': 'M5.5 5.5l13 13M18.5 5.5l-13 13',
+    '한 명씩': BOX + 'M10 4.5v15M5.5 8.5h2M5.5 12h2M5.5 15.5h2', '표': BOX + 'M3 9.5h18M3 14.5h18M9.5 4.5v15', '잠금': 'M5.5 11h13v9.5h-13zM8.5 11V7.5a3.5 3.5 0 0 1 7 0V11M12 15v2'
+  }, drawn = {};
+  function icon(name) {
+    if (!Object.prototype.hasOwnProperty.call(ICONS, name)) return '';
+    if (!drawn[name]) {
+      var NS = 'http://www.w3.org/2000/svg', s = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path');
+      s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('class', 'ic'); s.setAttribute('aria-hidden', 'true'); p.setAttribute('d', ICONS[name]); s.append(p);
+      drawn[name] = s;
+    }
+    return drawn[name].cloneNode(true);
+  }
+  document.querySelectorAll('[data-i]').forEach(function (n) { n.prepend(icon(n.dataset.i)); });
+
   function device() {
     var d = localStorage.getItem(DEV);
     if (!d) { d = crypto.randomUUID(); localStorage.setItem(DEV, d); }
@@ -193,10 +228,11 @@
     return b + ' (만 ' + a + '세)';
   }
   function guardian(s) { return (s['보호자 성명'] || '') + (s['관계'] ? ' (' + s['관계'] + ')' : ''); }
-  function badge(v) { var i = STATUS.indexOf(v); return v ? el('span', { class: 'st s' + (i + 1) }, v) : ''; }
+  function badge(v) { var i = STATUS.indexOf(v); return v ? el('span', { class: 'st s' + (i + 1) }, [icon(v), v]) : ''; }
   function cell(s, h) {
     if (h === '성명') return el('td', {}, el('button', { type: 'button', class: 'nm', on: function () { card(s); } }, s[h]));
     if (programs.some(function (p) { return p.name === h; })) return el('td', {}, badge(s[h]));
+    if (h === '분야') return el('td', {}, el('span', { class: 'fd' }, [icon(s[h]), s[h] || '']));
     if (h === '생년월일') return el('td', {}, birth(s[h]));
     if (h === '보호자 성명') return el('td', {}, guardian(s));
     return el('td', { class: h === '주소' ? 'wide' : null }, s[h] || '');
@@ -208,7 +244,7 @@
       var base = cs.filter(function (c) { return c.k !== skip; });
       var kids = list.map(function (v) { return { k: k, v: v }; }).map(function (c) {
         var on = has(cs, c), n = find(on ? base.concat(has(base, c) ? [] : c) : base.concat(c), words).length;
-        return on || n ? el('button', { type: 'button', 'aria-pressed': String(on), on: function () { toggle(c); } }, [c.v, el('b', {}, String(n))]) : '';
+        return on || n ? el('button', { type: 'button', 'aria-pressed': String(on), on: function () { toggle(c); } }, [icon(c.v), c.v, el('b', {}, String(n))]) : '';
       }).filter(Boolean);
       return kids.length ? el('div', { role: 'group', 'aria-label': name }, [el('span', {}, name)].concat(kids)) : '';
     }
@@ -217,7 +253,7 @@
     var home = $('app').classList.contains('home');
     return [group('분야', '분야', FIELDS, '분야'), group('프로그램', '프로그램', programs.map(function (p) { return p.name; })),
       prog ? group('참여 상태', '참여 상태', STATUS, '참여 상태') : '',
-      home ? el('div', {}, el('button', { type: 'button', on: function () { toggle(ALL); } }, ['전체 보기', el('b', {}, String(all.length))])) : ''].filter(Boolean);
+      home ? el('div', {}, el('button', { type: 'button', on: function () { toggle(ALL); } }, [icon('전체'), '전체 보기', el('b', {}, String(all.length))])) : ''].filter(Boolean);
   }
   function mark(v, words) {
     for (var i = 0; i < words.length; i++) {
@@ -231,7 +267,7 @@
     var home = !all.length || (!cs.length && !p.words.length), table = st.view === 'table';
     $('app').className = home ? 'home' : table ? 'table' : '';
     $('chips').replaceChildren.apply($('chips'), st.chips.map(function (c) {
-      return el('button', { type: 'button', 'aria-label': c.k + ' ' + c.v + ' 조건 빼기', on: function () { st.chips = without(st.chips, c); refresh(); } }, c.v);
+      return el('button', { type: 'button', 'aria-label': c.k + ' ' + c.v + ' 조건 빼기', on: function () { st.chips = without(st.chips, c); refresh(); } }, [icon(c.v), c.v]);
     }));
     $('q').placeholder = st.chips.length ? '더 좁히기' : innerWidth < 760 ? '이름, 학교, 분야' : '이름, 학교, 분야, 프로그램을 입력해 주십시오';
     $('clear').hidden = !st.chips.length && !st.q;
@@ -260,10 +296,10 @@
       rows.push(x); nodes.push(x.el);
     }
     if (tips.length) nodes.push(el('h2', { role: 'presentation' }, '조건으로 좁히기'));
-    tips.forEach(function (t) { row({ c: t.c, n: t.n }, [el('strong', {}, t.c.v), el('span', {}, t.c.k), el('i', {}, t.n + '명')]); });
+    tips.forEach(function (t) { row({ c: t.c, n: t.n }, [icon(t.c.v) || icon(t.c.k) || el('s'), el('strong', {}, t.c.v), el('span', {}, t.c.k), el('i', {}, t.n + '명')]); });
     if (list.length) nodes.push(el('h2', { role: 'presentation' }, '학생'));
     list.forEach(function (s) {
-      row({ s: s }, [el('strong', {}, mark(s['성명'], p.words)), el('span', {}, [s['분야'], s['전공'], s['학교명']].filter(Boolean).join(' · ')), el('i', {}, s['학년'] ? s['학년'] + '학년' : '')]);
+      row({ s: s }, [icon(s['분야']) || el('s'), el('strong', {}, mark(s['성명'], p.words)), el('span', {}, [s['분야'], s['전공'], s['학교명']].filter(Boolean).join(' · ')), el('i', {}, s['학년'] ? s['학년'] + '학년' : '')]);
     });
     $('list').replaceChildren.apply($('list'), nodes); $('list').scrollTop = 0;
     // 이름이 맞는 학생이 있으면 그 학생을, 아니면 맨 위 조건을 먼저 고른다
@@ -295,15 +331,15 @@
   /* ===== 학생 한 명 ===== */
   function link(kind, v) { return v ? el('a', { href: kind + v.replace(/\s/g, '') }, v) : ''; }
   function part(title, rows) {
-    return [el('h3', {}, title), el('dl', {}, rows.reduce(function (a, r) { return a.concat(el('dt', {}, r[0]), el('dd', {}, r[1] || '-')); }, []))];
+    return [el('h3', {}, title), el('dl', {}, rows.reduce(function (a, r) { return a.concat(el('dt', {}, [icon(r[0].replace(/^학생 (?=연락처|이메일)/, '')), r[0]]), el('dd', {}, r[1] || '-')); }, []))];
   }
   function info(s) {
     var known = ['학생번호', '분야', '전공', '성명', '성별', '생년월일', '학교급', '학교명', '학년', '지역', '학생 연락처', '학생 이메일',
       '보호자 성명', '관계', '보호자 연락처', '보호자 이메일', '주소', '_q'];
     programs.forEach(function (p) { known.push(p.name, p.name + ' 상세'); });
     var rest = Object.keys(s).filter(function (k) { return known.indexOf(k) < 0 && s[k]; });
-    return [el('div', { class: 'info' }, [el('h2', { class: 'name' }, s['성명']), el('p', { class: 'lead' }, s['분야'] + ' · ' + s['전공']),
-      el('ul', { class: 'progs' }, programs.filter(function (p) { return s[p.name]; }).map(function (p) { return el('li', {}, [p.name + ' ', badge(s[p.name])]); }))].concat(
+    return [el('div', { class: 'info' }, [el('h2', { class: 'name' }, s['성명']), el('p', { class: 'lead fd' }, [icon(s['분야']), s['분야'] + ' · ' + s['전공']]),
+      el('ul', { class: 'progs' }, programs.filter(function (p) { return s[p.name]; }).map(function (p) { return el('li', {}, [icon(p.name), p.name + ' ', badge(s[p.name])]); }))].concat(
       part('인적 사항', [['생년월일', birth(s['생년월일'])], ['성별', s['성별']],
         ['학교 · 학년', [s['학교명'], s['학년'] && s['학년'] + '학년'].filter(Boolean).join(' ')], ['학생 연락처', link('tel:', s['학생 연락처'])],
         ['학생 이메일', link('mailto:', s['학생 이메일'])], ['주소', s['주소']], ['학생번호', s['학생번호']]]),

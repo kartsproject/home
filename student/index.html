@@ -10,13 +10,13 @@
 <link rel="preconnect" href="https://script.google.com"/>
 <link rel="preconnect" href="https://script.googleusercontent.com"/>
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet"/>
-<link href="student.css?v=6" rel="stylesheet"/>
+<link href="student.css?v=7" rel="stylesheet"/>
 </head>
 <body>
 <main id="login" class="login" hidden>
   <form id="loginForm" autocomplete="off">
     <h1><img src="title.svg?v=5" alt="2026 K예술영재"/><span>학생 찾기</span></h1>
-    <div class="bar">
+    <div class="bar" data-i="잠금">
       <input id="code" type="password" required autocomplete="off" spellcheck="false" aria-label="접근코드" placeholder="접근코드"/>
       <button type="submit" id="loginBtn" class="go">들어가기</button>
     </div>
@@ -29,21 +29,21 @@
 <div id="app" class="home" hidden>
   <header class="top">
     <h1><img src="title.svg?v=5" alt="2026 K예술영재"/><span>학생 찾기</span></h1>
-    <div class="who"><span id="who"></span><button type="button" id="reload">새로 고침</button><button type="button" id="logout">로그아웃</button></div>
+    <div class="who"><span id="who"></span><button type="button" id="reload" class="ib" data-i="새로 고침" aria-label="새로 고침" title="새로 고침"></button><button type="button" id="logout" class="ib" data-i="로그아웃" aria-label="로그아웃" title="로그아웃"></button></div>
   </header>
   <main class="spot">
     <div class="bar" id="bar">
       <svg class="lens" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg>
       <div id="chips" class="chips"></div>
       <input id="q" type="text" role="combobox" aria-expanded="false" aria-controls="list" aria-autocomplete="list" aria-label="학생 검색" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"/>
-      <button type="button" id="clear" class="clear" hidden>지우기</button>
+      <button type="button" id="clear" class="ib clear" data-i="닫기" aria-label="검색 지우기" title="검색 지우기" hidden></button>
     </div>
     <div id="quick" class="quick"></div>
     <section id="panel" class="panel" aria-label="검색 결과" hidden>
       <div class="sum">
         <p id="count" role="status"></p>
         <label class="all" id="fullBox" hidden><input type="checkbox" id="full"/> 이메일 · 주소 함께</label>
-        <div class="view" role="group" aria-label="보기 방식"><button type="button" id="vList">한 명씩</button><button type="button" id="vTable">표로 한번에</button></div>
+        <div class="view" role="group" aria-label="보기 방식"><button type="button" id="vList" data-i="한 명씩">한 명씩</button><button type="button" id="vTable" data-i="표">표로 한번에</button></div>
       </div>
       <div class="split" id="split">
         <div id="list" class="list" role="listbox" aria-label="찾은 조건과 학생"></div>
@@ -56,9 +56,9 @@
   </main>
 </div>
 
-<dialog id="card" aria-label="학생 정보"><div class="chd"><button type="button" id="cardClose">닫기</button></div><div id="cardBody"></div></dialog>
+<dialog id="card" aria-label="학생 정보"><div class="chd"><button type="button" id="cardClose" class="ib" data-i="닫기" aria-label="닫기" title="닫기"></button></div><div id="cardBody"></div></dialog>
 <div id="busy" class="busy" role="status" hidden>명단을 불러오는 중입니다.</div>
 <script src="config.js?v=1"></script>
-<script src="student.js?v=5"></script>
+<script src="student.js?v=6"></script>
 </body>
 </html>
