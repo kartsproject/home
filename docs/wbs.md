@@ -465,7 +465,7 @@
 | 25.79 | 머리 메뉴 판 — 네 목록이 한꺼번에 펼쳐져 긴 항목(「선발개요 · 모집요강」)이 겹쳐서, 마우스를 올린(Tab으로 들어간) 메뉴의 목록만 그 글자 바로 밑에 보이게 바꿈(li.act). 처음에 넣은 목록 옆으로 밀기는 하위 메뉴가 제 메뉴 밑을 벗어나 되돌림(12/17 사용자) | site/assets/js/common.js · site/assets/css/common.css | 완료 |
 | 25.80 | AGENTS.md 추가 — Codex · Antigravity도 CLAUDE.md 규칙을 따르게 하는 안내(요약 + 여러 도구 함께 쓰기 규칙), `_config.yml` exclude로 게시에서 뺌(12/18 사용자) | AGENTS.md · _config.yml | 완료 |
 | 26 | 사이트 정식 오픈(12/21 사용자) — site/의 페이지 · assets를 루트로, main.html → index.html(kartsproject.com 첫 화면), 링크 · board.js 데이터 주소 · gateway.yml · annotate 경로 되돌림, 메인 · 소식 noindex 뺌, sitemap · 404(옛 /site/ 주소 → 루트) 정리 | index.html · *.html · assets/ · 404.html · sitemap.xml · .github/workflows/gateway.yml · docs/tools/annotate-edit.py · CLAUDE.md | 완료 |
-| 27 | GALA 모바일 초청장(12/28 사용자) — 인쇄 시안 1안 디자인, 커튼 모양 표지가 왼쪽 접힘선으로 넘어가는 애니메이션. 주소 kartsproject.com/invitation, 검색 제외(noindex), 홈페이지 메뉴에서는 연결하지 않음. 참석 회신 주소 · 문의 전화는 확인 필요(index.html 아래쪽 RSVP_URL · PHONE) | invitation/ | 진행 중 |
+| 27 | GALA 모바일 초청장(12/28 사용자) — 인쇄 시안 1안 디자인, 커튼 모양 표지가 왼쪽 접힘선으로 넘어가는 애니메이션. 주소 kartsproject.com/invitation, 검색 제외(noindex), 홈페이지 메뉴에서는 연결하지 않음. 참석 회신 페이지는 추후 결정 후 구축(12/28 사용자) — 그때까지 회신 안내 · 문의 전화는 숨김, index.html 아래쪽 RSVP_URL · PHONE을 넣으면 나타남 | invitation/ | 진행 중 |
 
 ---
 
