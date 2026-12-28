@@ -55,31 +55,33 @@ input[type=checkbox]{width:17px;height:17px;margin:0;accent-color:var(--ink)}
 .chips button:hover{background:#3A333D}
 .clear{flex:none;font-size:14px;font-weight:500;color:var(--sub)}
 
-/* 조건: 상자 없이 글자와 밑줄로만 */
+/* 조건: 평소에는 글자만, 고른 것은 학생 목록의 선택 줄과 같이 진한 바탕에 흰 글자 */
 .quick{flex:none;display:flex;flex-wrap:wrap;gap:0 36px;padding:0 var(--pad);border-bottom:1px solid var(--line)}
-.quick div{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px}
-.quick span{font-size:13px;color:var(--sub)}
-.quick button{position:relative;padding:13px 0;font-weight:500;white-space:nowrap}
+.quick div{display:flex;flex-wrap:wrap;align-items:center;gap:0 4px}
+.quick span{font-size:13px;color:var(--sub);margin-right:6px}
+.quick button{margin:8px 0;padding:5px 10px;border-radius:6px;font-weight:500;white-space:nowrap}
 .quick button b{margin-left:5px;font-size:13px;font-weight:400;color:var(--sub);font-variant-numeric:tabular-nums}
-.quick button::after{content:"";position:absolute;inset:auto 0 -1px;height:2px;background:var(--ink);transform:scaleX(0);transition:transform .2s}
-.quick button:hover::after,.quick button[aria-pressed=true]::after{transform:none}
-.quick button[aria-pressed=true]{font-weight:700}
+.quick button:hover{background:var(--soft)}
+.quick button[aria-pressed=true]{background:var(--ink);color:#fff;font-weight:700}
+.quick button[aria-pressed=true] b{color:#DCD6DE}
 .home .quick{display:block;margin-top:22px;padding:0;border:0}
-.home .quick div{border-top:1px solid rgba(30,26,32,.35);gap:0 26px}
+.home .quick div{border-top:1px solid rgba(30,26,32,.35);gap:0 6px}
 .home .quick div:last-child{border-bottom:1px solid rgba(30,26,32,.35)}
 .home .quick span{width:62px;color:var(--ink)}
-.home .quick button{font-size:17px;padding:14px 0}
+.home .quick button{font-size:17px;padding:6px 10px}
+.home .quick button:hover{background:rgba(255,255,255,.55)}
 .home .quick b{color:var(--ink)}
-.home .quick button:only-child{margin-left:88px}
+.home .quick button:only-child{margin-left:74px}
 
 .panel{flex:1;min-height:0;display:flex;flex-direction:column}
 .sum{flex:none;display:flex;align-items:center;gap:22px;padding:14px var(--pad) 12px}
 .sum p{margin:0;font-size:17px;font-weight:700}
 .all{display:flex;align-items:center;gap:8px;margin-left:auto;font-size:14px}
-.view{margin-left:auto;display:flex;gap:18px;font-size:14px}
+.view{margin-left:auto;display:flex;gap:4px;font-size:14px}
 .all:not([hidden])+.view{margin-left:0}
-.view button{padding:3px 0;color:var(--sub);font-weight:500;border-bottom:2px solid transparent}
-.view button[aria-pressed=true]{color:var(--ink);font-weight:700;border-color:var(--ink)}
+.view button{padding:5px 11px;border-radius:6px;color:var(--sub);font-weight:500}
+.view button:hover{background:var(--soft)}
+.view button[aria-pressed=true]{background:var(--ink);color:#fff;font-weight:700}
 .split{flex:1;min-height:0;display:grid;grid-template-columns:minmax(320px,400px) 1fr;border-top:1px solid var(--line)}
 .list{overflow:auto;border-right:1px solid var(--line);padding:6px 12px 16px calc(var(--pad) - 14px)}
 .list h2{margin:0;padding:12px 14px 6px;font-size:13px;font-weight:500;color:var(--sub)}
@@ -156,17 +158,19 @@ dialog::backdrop{background:rgba(30,26,32,.55)}
   .bar input,.home .bar input{font-size:17px}
   .go{margin-right:-8px;padding:10px 15px}
   #app:not(.home) .bar{margin:56px auto 16px;min-height:48px;padding:0 13px}
-  #app:not(.home) .bar input{flex-basis:80px}
+  #app:not(.home) .bar input{flex:1 0 76px}
+  #app:not(.home) .chips{flex:0 1 auto;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  #app:not(.home) .chips button{flex:none}
   .lens{width:20px;height:20px}
   .who span{display:none}
   .home .top h1{top:112px}
   .home .spot{margin-top:190px}
   .home .quick span{width:100%;padding-top:10px;font-size:13px}
-  .home .quick div{gap:0 22px}
-  .home .quick button{font-size:16px;padding:8px 0 12px}
-  .home .quick button:only-child{margin:0;padding:13px 0}
-  #app:not(.home) .quick{flex-wrap:nowrap;overflow-x:auto;gap:26px;scrollbar-width:none}
-  #app:not(.home) .quick div{flex:none;flex-wrap:nowrap;gap:18px}
+  .home .quick div{gap:0 13px}
+  .home .quick button{font-size:16px;margin:4px 0 8px -9px;padding:5px 9px}
+  .home .quick button:only-child{margin:8px 0 8px -9px}
+  #app:not(.home) .quick{flex-wrap:nowrap;overflow-x:auto;gap:14px;padding:0 9px;scrollbar-width:none}
+  #app:not(.home) .quick div{flex:none;flex-wrap:nowrap;gap:2px}
   #app:not(.home) .quick span{display:none}
   .sum{flex-wrap:wrap;gap:8px 16px;padding:12px var(--pad)}
   .all{order:3;width:100%;margin:0}
