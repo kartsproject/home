@@ -196,7 +196,7 @@
 | 요청 필드 | 설명 |
 |---|---|
 | `action` · `token` | |
-| `page` | `index` · `about` · `recruit` · `programs` · `mentoring` · `camp` · `news` · `home`(한 페이지 메인, 2026-12-01 WBS 25) (그 밖은 `INVALID_INPUT`) |
+| `page` | `index` · `about` · `recruit` · `programs` · `mentoring` · `camp` · `news` · `home`(한 페이지 메인, 2026-12-01 WBS 25) · `invitation`(GALA 모바일 초청장, 2026-12-28 WBS 29 — `content` 모양과 검사는 `apps-script/Invitation.js`) (그 밖은 `INVALID_INPUT`) |
 | `content` | `{ t:{ k12:"글" }, l:{ l1:[ { s, t, p } ] } }` — 페이지의 고친 것 전체(바꾸지 않은 칸 · 목록은 넣지 않음) |
 
 검증 (하나라도 어기면 `INVALID_INPUT`, 아무것도 쓰지 않음):

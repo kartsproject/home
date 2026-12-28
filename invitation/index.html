@@ -16,20 +16,28 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&display=swap">
 <style>
-/* 시안 색상: 버건디 #7a1126, 아이보리 #fbfaf5, 금색 #c9a15a */
-:root{color-scheme:light;--wine:#7a1126;--ivory:#fbfaf5;--gold:#d3ab64;--ink:#3f3331;--line:#d9b9b5;
+/* 인쇄 원본(초청장v5) 색상 */
+:root{color-scheme:light;--wine:#801926;--ivory:#fcfaf7;--gold:#cca55c;--ink:#432d21;--line:#d8b4b3;
 --H:100vh;--bar:0px;--track:210vh;--w:min(100vw,max(340px,min(480px,60vh)));--en:Jost,Futura,"Century Gothic",sans-serif}
 @supports(height:1lvh){:root{--H:100lvh;--w:min(100vw,max(340px,min(480px,60lvh)));--bar:calc(100lvh - 100svh)}}
 *{box-sizing:border-box;min-width:0}
-html{background:#1b060d;-webkit-text-size-adjust:100%}
+html{--u:var(--w);--c:var(--w);background:#1b060d;-webkit-text-size-adjust:100%}
 body{margin:0;color:var(--ink);font:400 16px/1.7 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.02em;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
 main{width:var(--w);margin:calc(var(--H)*-1) auto 0;background:var(--ivory)}
 h1,h2,h3,p,dl,dd{margin:0}
-h2{color:var(--wine);font-weight:600;font-size:calc(var(--w)*.06);line-height:1.4;letter-spacing:-.035em}
+h2{color:var(--wine);font-weight:600;font-size:calc(var(--u)*.06*var(--z,1));line-height:1.4;letter-spacing:-.035em}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 u{text-decoration:none;font-size:.58em;vertical-align:.18em;margin:0 .12em}
-</style></head><body>
+html.wait body{opacity:0}body{transition:opacity .3s}
+</style>
+<script>
+/* 관리자가 고친 내용(../data/posts.json의 pages.invitation)을 먼저 받아 둔다. 늦으면 기본 문구로 보여 준다 */
+if(!/[?&]preview/.test(location.search)){
+  document.documentElement.classList.add('wait');
+  window.__saved=fetch('../data/posts.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>d&&d.pages&&d.pages.invitation||null).catch(()=>null);
+}
+</script></head><body>
 
 <style>
 #intro{position:sticky;top:0;height:var(--H);z-index:9;overflow:hidden;perspective:1500px;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;
@@ -42,24 +50,24 @@ background:#1b060d}
 .page{overflow:hidden;background:var(--ivory)}
 .page .greet{height:100%;opacity:0}
 #cast{position:absolute;inset:0;background:linear-gradient(90deg,#2a0509cc,#2a050955 45%,#2a050900);opacity:.55}
-.page .peek{position:absolute;left:74.5%;right:1.5%;top:45%;text-align:center;color:var(--wine);font:300 calc(var(--w)*.036)/1.4 var(--en);letter-spacing:0}.peek .tag::before{content:"";display:block;width:28px;height:1px;background:var(--wine);opacity:.6;margin:0 auto 12px}.peek .four{margin-top:calc(var(--H)*.034);display:grid;gap:calc(var(--H)*.024);font-size:calc(var(--w)*.031);line-height:1.25}
+.peek .tag{text-wrap:balance;font-size:calc(var(--c)*.0345*var(--z,1))}.page .peek{position:absolute;left:74.5%;right:1.5%;top:45%;text-align:center;color:var(--wine);font:300 calc(var(--c)*.0345*var(--z,1))/1.4 var(--en);letter-spacing:0}.peek .tag::before{content:"";display:block;width:28px;height:1px;background:var(--wine);opacity:.6;margin:0 auto 12px}.peek .four{margin-top:calc(var(--H)*.034);display:grid;gap:calc(var(--H)*.024);font-size:calc(var(--c)*.031*var(--z,1));line-height:1.25}
 .face{overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden}
 /* 손목 위치를 화면 너비의 68%에 맞춤 */
 .face{--hh:max(var(--H),calc(var(--w)*1.74))}
-.cloth{position:absolute;top:0;height:var(--hh);width:calc(var(--hh)*.6578);left:calc(var(--w)*.68 - var(--hh)*.393);max-width:none}
+.cloth{position:absolute;top:0;height:var(--hh);width:calc(var(--hh)*.6386);left:calc(var(--w)*.68 - var(--hh)*.399);max-width:none}
 .front .cloth{filter:drop-shadow(5px 4px 9px #2a050977)}.front .cloth.dim{filter:brightness(0)}
 .dim{opacity:0}
 .back{transform:rotateY(180deg)}.face.back{background:none}
 .back .flip{position:absolute;inset:0;transform:scaleX(-1)}
 .back .lock{position:absolute;right:0;width:70%;top:31%}
-.back .lock em{display:block;margin-top:14px;font:300 calc(var(--w)*.045)/1 var(--en)}
-.ttl{position:absolute;left:7.5%;top:8.4%;color:#fff;font-weight:200;font-size:calc(var(--w)*.083);line-height:1.2;letter-spacing:-.05em;white-space:nowrap;margin:0}
-.ttl b{display:block;font:200 calc(var(--w)*.205)/1.02 var(--en);letter-spacing:-.015em;margin-left:-.03em}
-.ttl i{display:block;font:300 calc(var(--w)*.063)/1.2 var(--en);letter-spacing:0;padding-left:4.6em}
+.lock span{display:block}.back .lock em::before,.rsvp .when::before{content:"";display:block;width:42px;height:1px;background:currentColor;opacity:.7;margin:0 auto 14px}.back .lock em{display:block;margin-top:16px;font:300 calc(var(--c)*.045*var(--z,1))/1 var(--en)}
+.ttl{position:absolute;left:7.5%;top:8.4%;color:#fff;font-weight:300;font-size:calc(var(--c)*.083*var(--z,1));line-height:1.2;letter-spacing:-.05em;white-space:nowrap;margin:0;--z:1}
+.ttl span{display:block;font-size:calc(var(--c)*.083*var(--z,1))}.ttl b{display:block;font:300 calc(var(--c)*.205*var(--z,1))/1.02 var(--en);letter-spacing:-.015em;margin-left:-.03em}
+.ttl i{display:block;font:300 calc(var(--c)*.063*var(--z,1))/1.2 var(--en);letter-spacing:0;padding-left:2.3em}
 .vip{position:absolute;left:7.5%;bottom:calc(5.5% + var(--bar));color:#fff}
 .vip::before{content:"";display:block;width:32px;height:1px;background:#fff9;margin-bottom:14px}
-.vip span{display:block;font:300 calc(var(--w)*.058)/1 var(--en);letter-spacing:.07em}
-#open{margin-top:14px;padding:0;min-height:44px;background:none;border:0;color:#f3d9b0;font:inherit;font-size:15px;cursor:pointer;text-align:left}
+.vip span{display:block;font:300 calc(var(--c)*.058*var(--z,1))/1 var(--en);letter-spacing:.07em}
+#open{margin-top:14px;padding:0;min-height:44px;background:none;border:0;color:#f3d9b0;font:inherit;font-size:calc(15px*var(--z,1));cursor:pointer;text-align:left;white-space:pre-line}
 #open::after{content:"";display:block;width:11px;height:11px;margin:10px 0 0 4px;border:solid #f3d9b0;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);animation:down 1.8s ease-in-out infinite}
 @keyframes down{0%,100%{translate:0 -4px;opacity:.35}50%{translate:0 4px;opacity:1}}
 /* 움직임 줄이기 설정: 표지가 넘어가지 않고 그냥 위로 지나감 */
@@ -67,128 +75,180 @@ background:#1b060d}
 </style>
 <div id="track"><div id="intro"><div id="sky"></div>
 <div id="cam">
-<div class="page"><div id="slot"></div><div class="peek" lang="en"><div class="tag">When the<br>curtain opens<br>the artist<br>begins</div><ul class="four"><li>MUSIC<li>DANCE<li>VISUAL<br>ARTS<li>TRADITIONAL<br>ARTS</ul></div><div id="cast"></div></div>
+<div class="page"><div id="slot"></div><div class="peek" lang="en"><div class="tag" data-k="tag" data-s="ctag">When the curtain opens<br>the artist begins</div><ul class="four" data-k="four" data-m="li" data-s="cfour"><li>MUSIC<li>DANCE<li>VISUAL ARTS<li>TRADITIONAL ARTS</ul></div><div id="cast"></div></div>
 <div id="cover">
-<div class="face back"><div class="flip"><svg class="cloth" viewBox="0 0 592 900" aria-hidden="true"><path fill="#7a1126" d="M0 0L0 899.5L396.5 899.5L396.5 885.5L395.5 884L395.5 870.5L394.5 869L394.5 857.5L393.5 856L393.5 841.5L392.5 840L392.5 826.5L391.5 825L391.5 812.5L390.5 811L390.5 797.5L389.5 796L389.5 783.5L388.5 782L387.5 757.5L386.5 756L386.5 748.5L385.5 747L385.5 737.5L384.5 736L384.5 727.5L383.5 726L383.5 719.5L382.5 718L382.5 709.5L381.5 708L379.5 682.5L378.5 681L376.5 661.5L374.5 654L373.5 641.5L371.5 634L371.5 628.5L369.5 621L369.5 615.5L368.5 614L367.5 602.5L365.5 596L363.5 579.5L362.5 578L362.5 574.5L361.5 573L361.5 569.5L360.5 568L360.5 564.5L359.5 563L359.5 559.5L356.5 548L356.5 543.5L354.5 538L354.5 534.5L351.5 523L351.5 518.5L345.5 495L345.5 485.5L346.5 484L346.5 476.5L347.5 475L349.5 442.5L350.5 441L350.5 435.5L351.5 434L351.5 427.5L352.5 426L352.5 419.5L353.5 418L353.5 410.5L354.5 409L354.5 406.5L353.5 405L352.5 395.5L340.5 377.5L339.5 372.5L361.5 344L407.5 279L463.5 192L511.5 111L538.5 61L539.5 57.5L541.5 55L555.5 27L555.5 25.5L568 0Z"/></svg></div>
-<div class="lock" aria-hidden="true">K<u>★</u>예술영재 프로젝트<b>GALA</b><i>Path on Stage</i><em>2027. 1. 29. Fri.</em></div><div class="flip dim"><svg class="cloth" viewBox="0 0 592 900" aria-hidden="true"><path d="M0 0L0 899.5L396.5 899.5L396.5 885.5L395.5 884L395.5 870.5L394.5 869L394.5 857.5L393.5 856L393.5 841.5L392.5 840L392.5 826.5L391.5 825L391.5 812.5L390.5 811L390.5 797.5L389.5 796L389.5 783.5L388.5 782L387.5 757.5L386.5 756L386.5 748.5L385.5 747L385.5 737.5L384.5 736L384.5 727.5L383.5 726L383.5 719.5L382.5 718L382.5 709.5L381.5 708L379.5 682.5L378.5 681L376.5 661.5L374.5 654L373.5 641.5L371.5 634L371.5 628.5L369.5 621L369.5 615.5L368.5 614L367.5 602.5L365.5 596L363.5 579.5L362.5 578L362.5 574.5L361.5 573L361.5 569.5L360.5 568L360.5 564.5L359.5 563L359.5 559.5L356.5 548L356.5 543.5L354.5 538L354.5 534.5L351.5 523L351.5 518.5L345.5 495L345.5 485.5L346.5 484L346.5 476.5L347.5 475L349.5 442.5L350.5 441L350.5 435.5L351.5 434L351.5 427.5L352.5 426L352.5 419.5L353.5 418L353.5 410.5L354.5 409L354.5 406.5L353.5 405L352.5 395.5L340.5 377.5L339.5 372.5L361.5 344L407.5 279L463.5 192L511.5 111L538.5 61L539.5 57.5L541.5 55L555.5 27L555.5 25.5L568 0Z"/></svg></div></div>
+<div class="face back"><div class="flip"><svg class="cloth" viewBox="0 0 300.47 470.55" aria-hidden="true"><path fill="#801926" d="M0.00 470.55L0.00 0.00L300.47 0.00C297.86 5.35 286.69 28.26 284.25 32.86C283.57 34.15 267.40 64.54 262.32 72.87C261.09 74.90 258.88 78.56 256.23 82.95L255.82 83.64C248.23 96.21 237.85 113.42 235.45 116.99C234.03 119.10 230.58 124.40 226.93 130.02L226.83 130.17C221.97 137.65 216.47 146.13 214.48 149.01C211.84 152.84 191.25 181.81 190.55 182.63C190.08 183.14 181.06 194.93 180.67 195.43C180.61 195.50 180.53 195.61 180.47 195.69C180.34 195.90 180.35 196.16 180.48 196.36C180.92 196.98 181.96 198.55 182.39 199.38C182.88 200.32 183.79 202.01 184.41 202.81L184.86 203.37C185.38 204.01 185.96 204.73 186.48 205.56L186.74 205.97C187.22 206.72 187.44 207.06 187.58 208.74L187.62 209.32C187.74 210.75 187.76 210.97 188.07 211.70C188.40 212.49 188.02 215.96 187.46 220.78C187.23 222.67 186.96 224.59 186.69 226.44C186.32 229.00 185.98 231.37 185.84 233.22C185.73 234.74 185.53 237.00 185.34 239.23C185.13 241.72 184.92 244.19 184.82 245.56C184.70 247.38 184.33 250.49 184.09 252.55C183.97 253.51 183.89 254.19 183.86 254.49C183.83 254.79 183.76 255.02 183.70 255.25C183.49 255.92 183.39 256.47 183.82 257.94C184.48 260.18 186.86 271.67 186.88 271.78L189.35 284.27L192.58 300.61L194.80 313.34L194.83 313.53C195.44 317.57 197.47 330.95 197.91 333.59C198.19 335.28 198.86 339.98 199.52 344.51L199.57 344.87C200.07 348.37 200.55 351.66 200.79 353.18C201.13 355.35 201.77 361.38 202.35 366.70C202.70 370.02 203.03 373.05 203.23 374.69C203.74 378.79 205.25 394.27 205.78 401.68C206.30 408.76 207.89 431.53 207.99 433.36C208.03 434.08 208.32 438.37 208.67 443.27C209.21 451.07 209.76 459.13 209.76 459.57C209.76 460.16 210.17 467.47 210.34 470.55L0.00 470.55Z"/></svg></div>
+<div class="lock" aria-hidden="true" data-s="lock"><span data-k="name">K<u>★</u>예술영재 프로젝트</span><b data-k="gala">GALA</b><i data-k="sub">Path on Stage</i><em data-k="date">2027. 1. 29. Fri.</em></div><div class="flip dim"><svg class="cloth" viewBox="0 0 300.47 470.55" aria-hidden="true"><path d="M0.00 470.55L0.00 0.00L300.47 0.00C297.86 5.35 286.69 28.26 284.25 32.86C283.57 34.15 267.40 64.54 262.32 72.87C261.09 74.90 258.88 78.56 256.23 82.95L255.82 83.64C248.23 96.21 237.85 113.42 235.45 116.99C234.03 119.10 230.58 124.40 226.93 130.02L226.83 130.17C221.97 137.65 216.47 146.13 214.48 149.01C211.84 152.84 191.25 181.81 190.55 182.63C190.08 183.14 181.06 194.93 180.67 195.43C180.61 195.50 180.53 195.61 180.47 195.69C180.34 195.90 180.35 196.16 180.48 196.36C180.92 196.98 181.96 198.55 182.39 199.38C182.88 200.32 183.79 202.01 184.41 202.81L184.86 203.37C185.38 204.01 185.96 204.73 186.48 205.56L186.74 205.97C187.22 206.72 187.44 207.06 187.58 208.74L187.62 209.32C187.74 210.75 187.76 210.97 188.07 211.70C188.40 212.49 188.02 215.96 187.46 220.78C187.23 222.67 186.96 224.59 186.69 226.44C186.32 229.00 185.98 231.37 185.84 233.22C185.73 234.74 185.53 237.00 185.34 239.23C185.13 241.72 184.92 244.19 184.82 245.56C184.70 247.38 184.33 250.49 184.09 252.55C183.97 253.51 183.89 254.19 183.86 254.49C183.83 254.79 183.76 255.02 183.70 255.25C183.49 255.92 183.39 256.47 183.82 257.94C184.48 260.18 186.86 271.67 186.88 271.78L189.35 284.27L192.58 300.61L194.80 313.34L194.83 313.53C195.44 317.57 197.47 330.95 197.91 333.59C198.19 335.28 198.86 339.98 199.52 344.51L199.57 344.87C200.07 348.37 200.55 351.66 200.79 353.18C201.13 355.35 201.77 361.38 202.35 366.70C202.70 370.02 203.03 373.05 203.23 374.69C203.74 378.79 205.25 394.27 205.78 401.68C206.30 408.76 207.89 431.53 207.99 433.36C208.03 434.08 208.32 438.37 208.67 443.27C209.21 451.07 209.76 459.13 209.76 459.57C209.76 460.16 210.17 467.47 210.34 470.55L0.00 470.55Z"/></svg></div></div>
 <div class="face front"><img class="cloth" src="curtain.webp" alt="" draggable="false">
-<h1 class="ttl">K<u>★</u>예술영재 프로젝트<b lang="en">GALA</b><i lang="en">Path on Stage</i></h1>
-<div class="vip"><span lang="en">VIP INVITATION</span><button id="open" type="button">아래로 내리면 커튼이 열립니다</button></div>
+<h1 class="ttl"><span data-k="name" data-s="cname">K<u>★</u>예술영재 프로젝트</span><b lang="en" data-k="gala" data-s="cgala">GALA</b><i lang="en" data-k="sub" data-s="csub">Path on Stage</i></h1>
+<div class="vip"><span lang="en" data-k="vip" data-s="cvip">VIP INVITATION</span><button id="open" type="button" data-k="hint" data-s="chint">아래로 내리면 커튼이 열립니다</button></div>
 <img class="cloth dim" src="curtain.webp" alt="" draggable="false"></div>
 </div></div></div></div>
 
 <style>
 .greet{min-height:var(--H);padding:calc(var(--H)*.1) calc(var(--w)*.075) 40px;background:var(--ivory);display:flex;flex-direction:column}
-.greet p{font-size:calc(var(--w)*.0415);line-height:1.72;margin-top:1.15em}
+.greet h2{font-size:calc(var(--u)*.0555*var(--z,1));letter-spacing:-.045em}.greet p{font-size:calc(var(--u)*.0415*var(--z,1));line-height:1.72;margin-top:1.15em}
 .greet .end{margin-top:auto;padding-top:40px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
-.greet .tag{color:var(--wine);font:300 calc(var(--w)*.046)/1.35 var(--en);letter-spacing:0}
+.greet .tag{color:var(--wine);font:300 calc(var(--u)*.046*var(--z,1))/1.35 var(--en);letter-spacing:0}
 .four{list-style:none;margin:0;padding:0;color:var(--wine);font-weight:600;font-family:"Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.01em}
-.greet .four{display:grid;gap:.75em;font-size:calc(var(--w)*.034);line-height:1.2;text-align:right;white-space:nowrap}
+.greet .four{display:grid;gap:.75em;font-size:calc(var(--u)*.034*var(--z,1));line-height:1.2;text-align:right;white-space:nowrap}
 .tag::before{content:"";display:block;width:34px;height:1px;background:var(--wine);opacity:.6;margin-bottom:14px}
 </style>
 <main id="main">
 <section class="greet" id="greet">
-<h2>귀하를 ‘K<u>★</u>예술영재 프로젝트<br>갈라: Path on Stage’에 초대합니다.</h2>
-<p>음악, 무용, 전통예술, 미술 네 분야에서<br>발굴된 예술영재들이 그동안 갈고닦은<br>기량을 선보이는 자리입니다.</p>
+<h2 data-k="gh" data-s="gh">귀하를 ‘K<u>★</u>예술영재 프로젝트<br>GALA : Path on Stage’에 초대합니다.</h2>
+<div data-k="body" data-m="p" data-s="body"><p>음악, 무용, 전통예술, 미술 네 분야에서<br>발굴된 예술영재들이 그동안 갈고닦은<br>기량을 선보이는 자리입니다.</p>
 <p>앞으로의 비상을 위해 첫 날갯짓을<br>시작하는 K예술영재와 이들과 발을 맞춰<br>앞으로의 도약을 도울 거장 그리고 선배<br>아티스트와의 만남에 귀한 걸음으로 함께해<br>따뜻한 격려를 보내 주시기 바랍니다.</p>
-<p>무대와 캔버스를 가득 채울 K예술영재의<br>열정에 많은 응원과 관심 부탁드립니다.<br>여러분의 응원과 관심이 K예술영재의<br>성장을 위한 밑거름이 될 것입니다.</p>
-<div class="end" lang="en"><div class="tag">When the curtain opens<br>the artist begins</div><ul class="four"><li>MUSIC<li>DANCE<li>VISUAL ARTS<li>TRADITIONAL ARTS</ul></div>
+<p>무대와 캔버스를 가득 채울 K예술영재의<br>열정에 많은 응원과 관심 부탁드립니다.<br>여러분의 응원과 관심이 K예술영재의<br>성장을 위한 밑거름이 될 것입니다.</p></div>
+<div class="end" lang="en"><div class="tag" data-k="tag" data-s="gtag">When the curtain opens<br>the artist begins</div><ul class="four" data-k="four" data-m="li" data-s="gfour"><li>MUSIC<li>DANCE<li>VISUAL ARTS<li>TRADITIONAL ARTS</ul></div>
 </section>
 
 <style>
 .info{padding:56px calc(var(--w)*.075) 72px;border-top:1px solid var(--line)}
-.ev{padding-top:26px}.ev+.ev{margin-top:34px;border-top:1px solid var(--line)}
-.ev h3{color:var(--wine);font-size:17px;font-weight:600}
-.ev .d{color:var(--wine);font:200 calc(var(--w)*.165)/1.1 var(--en);letter-spacing:-.03em;margin:6px 0 12px;white-space:nowrap}
+.info h2{padding-bottom:10px;border-bottom:2px solid var(--wine)}.et{margin-top:16px;color:var(--wine);font-weight:600;font-size:calc(var(--u)*.0425*var(--z,1))}.ev{padding-top:26px}.ev+.ev{margin-top:34px;border-top:1px solid var(--line)}
+.ev h3{color:var(--wine);font-size:calc(17px*var(--z,1));font-weight:600}
+.ev .d{color:var(--wine);font:200 calc(var(--u)*.165*var(--z,1))/1.1 var(--en);letter-spacing:-.03em;margin:6px 0 12px;white-space:nowrap}
 .ev .d small{font-size:.38em;font-weight:300;letter-spacing:0;margin-left:.35em}
-.ev .d.two{font-size:calc(var(--w)*.105)}
-dl{display:grid;grid-template-columns:44px minmax(0,1fr);gap:3px 8px}
+.ev .d.two{font-size:calc(var(--u)*.105*var(--z,1))}
+dl{display:grid;grid-template-columns:44px minmax(0,1fr);gap:3px 8px;font-size:calc(16px*var(--z,1))}
 dt{color:var(--wine);font-weight:600}
-.host{margin-top:36px;padding-top:22px;border-top:1px solid var(--line);font-size:15px}
+.host{margin-top:36px;padding-top:22px;border-top:2px solid var(--wine);font-size:calc(15px*var(--z,1))}
 </style>
-<section class="info">
-<h2>행사정보</h2>
-<div class="ev"><h3>공연</h3><p class="d" lang="en">1. 29.<small>Fri. 19:00</small></p>
-<dl><dt>일시</dt><dd>2027년 1월 29일(금) 오후 7시</dd><dt>장소</dt><dd>국립아시아문화전당 극장 1</dd></dl></div>
-<div class="ev"><h3>전시</h3><p class="d two" lang="en">1. 28. – 1. 30.<small>Thu. – Sat.</small></p>
-<dl><dt>일시</dt><dd>2027년 1월 28일(목) ~ 1월 30일(토)</dd><dt>장소</dt><dd>국립아시아문화전당<br>문화정보원 대나무정원</dd></dl></div>
-<dl class="host"><dt>주최</dt><dd>문화체육관광부</dd><dt>주관</dt><dd>한국예술종합학교, 한국예술영재교육연구원</dd></dl>
+<section class="info" data-sec="info">
+<h2 data-k="ih" data-s="ih">행사정보</h2>
+<p class="et" data-k="et" data-s="et">K<u>★</u>예술영재 프로젝트 GALA : Path on Stage</p>
+<div class="ev" data-s="ev1"><h3 data-k="e1h" data-s="e1h">공연</h3><p class="d" lang="en" data-s="e1d"><span data-k="e1d">1. 29.</span><small data-k="e1s">Fri. 19:00</small></p>
+<dl data-r="r1" data-s="r1"><dt>일시</dt><dd>2027년 1월 29일(금) 오후 7시</dd><dt>장소</dt><dd>국립아시아문화전당 극장 1</dd></dl></div>
+<div class="ev" data-s="ev2"><h3 data-k="e2h" data-s="e2h">전시</h3><p class="d two" lang="en" data-s="e2d"><span data-k="e2d">1. 28. – 1. 30.</span><small data-k="e2s">Thu. – Sat.</small></p>
+<dl data-r="r2" data-s="r2"><dt>일시</dt><dd>2027년 1월 28일(목) ~ 1월 30일(토)</dd><dt>장소</dt><dd>국립아시아문화전당<br>문화정보원 대나무정원</dd></dl></div>
+<dl class="host" data-r="r3" data-s="r3"><dt>주최</dt><dd>문화체육관광부</dd><dt>주관</dt><dd>한국예술종합학교, 한국예술영재교육연구원</dd></dl>
 </section>
 
 <style>
+section[hidden]{display:none}
 .rsvp,.back{background:var(--wine);color:#f1dfcf;text-align:center}
 .rsvp{padding:76px calc(var(--w)*.075) 80px}
-.lock{color:var(--gold);font-weight:300;font-size:calc(var(--w)*.05);line-height:1.3}
-.lock b{display:block;font:200 calc(var(--w)*.15)/1.1 var(--en);letter-spacing:-.01em}
-.lock i{font:300 calc(var(--w)*.055)/1.3 var(--en);letter-spacing:0}
+.lock{color:var(--gold);font-weight:300;font-size:calc(var(--u)*.05*var(--z,1));line-height:1.3}
+.lock b{display:block;font:300 calc(var(--u)*.15*var(--z,1))/1.1 var(--en);letter-spacing:-.01em}
+.lock i{font:300 calc(var(--u)*.055*var(--z,1))/1.3 var(--en);letter-spacing:0}
 .rsvp h2{color:var(--gold);margin-top:44px;font-weight:500}
-.rsvp p{margin-top:10px}.rsvp .when{margin-top:18px;color:var(--gold);font:300 calc(var(--w)*.055)/1.3 var(--en);letter-spacing:0}
+.rsvp p{margin-top:10px;font-size:calc(16px*var(--z,1))}.rsvp .when{margin-top:18px;color:var(--gold);font:300 calc(var(--u)*.055*var(--z,1))/1.3 var(--en);letter-spacing:0}
 .btn{display:flex;align-items:center;justify-content:center;min-height:54px;margin-top:24px;padding:0 20px;border-radius:4px;background:var(--gold);color:#3a0711;font-weight:650;font-size:17px;text-decoration:none}
 .btn:not([href]){background:none;border:1px solid var(--gold);color:var(--gold);font-weight:500}
 </style>
-<section class="rsvp" id="rsvp">
-<div class="lock">K<u>★</u>예술영재 프로젝트<b lang="en">GALA</b><i lang="en">Path on Stage</i></div>
-<p class="when" lang="en">2027. 1. 29. Fri.</p>
+<section class="rsvp" id="rsvp" data-sec="gala">
+<div class="lock" data-s="glock"><span data-k="name">K<u>★</u>예술영재 프로젝트</span><b lang="en" data-k="gala">GALA</b><i lang="en" data-k="sub">Path on Stage</i></div>
+<p class="when" lang="en" data-k="date" data-s="gdate">2027. 1. 29. Fri.</p>
 <div id="reply" hidden>
-<h2>공연 참석 회신 · 문의</h2>
-<p>1월 22일(금)까지<br>참석 여부를 알려 주시기 바랍니다.</p>
-<a class="btn" id="go">참석 회신하기</a>
+<h2 data-k="rh" data-s="rh">공연 참석 회신 · 문의</h2>
+<p data-k="rp" data-s="rp">1월 22일(금)까지<br>참석 여부를 알려 주시기 바랍니다.</p>
+<a class="btn" id="go" target="_blank" rel="noopener" data-k="rbtn">참석 회신하기</a>
 </div>
-<p id="ask" hidden>문의 <a id="tel"></a></p>
+<p id="ask" hidden><span data-k="ask">문의</span> <a id="tel"></a></p>
 </section>
 
 <style>
 .way{padding:72px 0 0}.way>*{margin-inline:calc(var(--w)*.075)}
-.way .addr{margin-top:10px}
-.way .map{position:relative;margin:26px 0 0;padding:14px 0;background:#e8e0d7}
+.way .addr,.way .pk{font-size:calc(16px*var(--z,1))}.dir{color:var(--gold);font:400 calc(14px*var(--z,1))/1.4 var(--en);letter-spacing:.24em;text-indent:.24em;text-align:center}.way h2{text-align:center;font-weight:500;margin-top:4px}.way h2::after{content:"";display:block;width:38px;height:2px;background:var(--gold);margin:14px auto 0}.way .addr{margin-top:14px;text-align:center}
+.way .map{position:relative;margin:26px calc(var(--w)*.04) 0;padding:20px 0 18px;background:#ede7e0;border:1px solid var(--wine);border-radius:12px;overflow:hidden}
 .map img{display:block;width:100%;height:auto}
 .map .in{position:relative}
-.map span{position:absolute;transform:translate(-50%,-50%);background:#234f9c;color:#fff;border-radius:99px;padding:.32em .75em;font-weight:600;font-size:calc(var(--w)*.0275);line-height:1.35;white-space:nowrap;text-align:center;letter-spacing:-.03em}
-.map .p::before{content:"P";font-weight:800;margin-right:.35em}
-.map .box{border-radius:4px;background:#475a68}.map .box small{display:block;font-size:.92em;font-weight:400}
+.map span{position:absolute;transform:translate(-50%,-50%);background:#2d468f;color:#fff;border-radius:99px;padding:.32em .75em;font-weight:600;font-size:calc(var(--u)*.0275*var(--z,1));line-height:1.35;white-space:nowrap;text-align:center;letter-spacing:-.03em}
+.map .box{border-radius:4px;background:#505d6d}.map .box small{display:block;font-size:.92em;font-weight:400}
 .links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
 .links a{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid var(--wine);border-radius:4px;color:var(--wine);font-weight:600;text-decoration:none}
-.way h3{color:var(--wine);font-size:17px;font-weight:600;margin-top:36px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.way h3{color:var(--wine);font-size:calc(17px*var(--z,1));font-weight:600;margin-top:36px;padding-bottom:8px;border-bottom:1px solid var(--line)}
 .way dl{margin-top:12px;grid-template-columns:52px minmax(0,1fr)}.way .pk{margin-top:12px}
-footer{padding:52px 0 44px;text-align:center}
-footer img{width:min(78%,300px);height:auto;mix-blend-mode:multiply}
-#again{display:block;margin:26px auto 0;min-height:44px;padding:0 16px;background:none;border:0;color:var(--wine);font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+footer{padding:52px calc(var(--w)*.075) 44px;text-align:center}
+footer img{width:calc(min(88%,330px)*var(--z,1));height:auto;}
+#again{display:block;margin:26px auto 0;min-height:44px;padding:0 16px;background:none;border:0;color:var(--wine);font:inherit;font-size:calc(15px*var(--z,1));text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 </style>
-<section class="way">
-<h2>오시는 길</h2>
-<p class="addr">국립아시아문화전당<br>전남광주통합특별시 동구 문화전당로 38</p>
-<div class="map"><div class="in"><img src="map.webp" width="1185" height="835" alt="국립아시아문화전당 안내도. 예술극장 극장 1은 남쪽, 문화정보원 대나무정원은 북쪽에 있습니다.">
-<span class="box" style="left:19.5%;top:13.5%;min-width:35%">문화정보원 (대나무정원)<small>전시 : 1. 28. Thu. ~ 1. 30. Sat.</small></span>
-<span class="p" style="left:54.5%;top:4.4%">어린이문화원(주차장B)</span>
-<span style="left:85.5%;top:10.2%;background:#12806f">문화전당역 6번 출구</span>
-<span class="p" style="left:11%;top:60.6%">부설주차장</span>
-<span class="p" style="left:78%;top:74.8%">예술극장(주차장A)</span>
-<span class="box" style="left:60.3%;top:89.3%;min-width:27%;background:var(--wine)">예술극장 (극장 1)<small>공연 : 1. 29. Fri. 19:00</small></span>
+<section class="way" data-sec="way">
+<p class="dir" lang="en" data-k="dir" data-s="dir">DIRECTIONS</p>
+<h2 data-k="wh" data-s="wh">오시는 길</h2>
+<p class="addr" data-k="addr" data-s="addr">국립아시아문화전당<br>전남광주통합특별시 동구 문화전당로 38</p>
+<div class="map"><div class="in"><img src="map.webp" width="1500" height="1016" alt="국립아시아문화전당 안내도. 예술극장 극장 1은 남쪽, 문화정보원 대나무정원은 북쪽에 있습니다.">
+<span data-k="m1" data-s="m1" data-m="two" class="box" style="left:19.6%;top:16.5%;min-width:35%">문화정보원 (대나무정원)<small>전시 : 1. 28. Thu. ~ 1. 30. Sat.</small></span>
+<span data-k="m2" data-s="m2" class="p" style="left:53.5%;top:7.4%">어린이문화원(주차장B)</span>
+<span data-k="m3" data-s="m3" style="left:85%;top:12.2%;background:#0f7f74">문화전당역 6번 출구</span>
+<span data-k="m4" data-s="m4" class="p" style="left:11%;top:61.8%">부설주차장</span>
+<span data-k="m5" data-s="m5" class="p" style="left:78%;top:76.4%">예술극장(주차장A)</span>
+<span data-k="m6" data-s="m6" data-m="two" class="box" style="left:60.2%;top:91%;min-width:27%;background:var(--wine)">예술극장 (극장 1)<small>공연 : 1. 29. Fri. 19:00</small></span>
 </div></div>
-<div class="links"><a href="https://map.naver.com/p/search/국립아시아문화전당" target="_blank" rel="noopener">네이버 지도</a><a href="https://map.kakao.com/?q=국립아시아문화전당" target="_blank" rel="noopener">카카오맵</a></div>
-<h3>대중교통</h3>
-<dl><dt>지하철</dt><dd>광주도시철도 1호선 문화전당역<br>5번 · 6번 출구</dd><dt>버스</dt><dd>국립아시아문화전당 · 문화전당역 정류장</dd></dl>
-<h3>주차</h3>
-<p class="pk">지도의 P 표시 주차장 이용(유료)<br>공연 당일 주차장이 붐빌 수 있으니<br>가급적 대중교통을 이용해 주시기 바랍니다.</p>
-<footer><img src="logo.webp" width="810" height="108" alt="문화체육관광부, 한국예술종합학교, 한국예술영재교육연구원"><button id="again" type="button">처음으로</button></footer>
+<div class="links"><a href="https://map.naver.com/p/search/국립아시아문화전당" target="_blank" rel="noopener" id="l1" data-k="l1">네이버 지도</a><a href="https://map.kakao.com/?q=국립아시아문화전당" target="_blank" rel="noopener" id="l2" data-k="l2">카카오맵</a></div>
+<h3 data-k="th" data-s="th">대중교통</h3>
+<dl data-r="r4" data-s="r4"><dt>지하철</dt><dd>광주도시철도 1호선 문화전당역<br>5번 · 6번 출구</dd><dt>버스</dt><dd>국립아시아문화전당 · 문화전당역 정류장</dd></dl>
+<h3 data-k="ph" data-s="ph">주차</h3>
+<p class="pk" data-k="pk" data-s="pk">지도 내 표기된 주차장 이용(유료)<br>공연 당일 주차장이 붐빌 수 있으니<br>가급적 대중교통을 이용해 주시기 바랍니다.</p>
 </section>
+<style>
+/* PC · 태블릿: 폭을 넓히고 인쇄본처럼 좌우로 나란히. 글자는 화면 너비가 아니라 높이에 맞춰 키운다 */
+@media(min-width:700px) and (min-height:540px){
+:root{--w:min(100vw,960px,max(96vh,720px))}html{--u:clamp(340px,53vh,460px);--c:calc(var(--H)*.6)}
+.face{--hh:var(--H)}.cloth{left:0}
+.ttl,.vip{left:6.5%}.vip{bottom:7%}.ttl{top:8%}
+.page .peek{left:56%;right:5%;top:39%;font-size:calc(var(--c)*.044)}.peek .tag{font-size:calc(var(--c)*.044*var(--z,1))}.peek .four{font-size:calc(var(--c)*.034*var(--z,1))}
+.back .lock{--u:var(--c);width:calc(var(--H)*.4);top:35%}
+.greet{padding:calc(var(--H)*.08) calc(var(--w)*.08);display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:calc(var(--w)*.05);align-content:center}
+.greet h2{grid-column:1/-1;font-size:calc(var(--u)*.066*var(--z,1));margin-bottom:.5em}
+.greet .end{margin:0;padding:0;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--H)*.05);text-align:center}
+.greet .end .tag::before{margin-inline:auto}.greet .four{text-align:center;gap:1.5em}
+.info{padding:72px calc(var(--w)*.07) 84px;display:grid;grid-template-columns:1fr 1fr;column-gap:36px}.info>h2,.et,.host{grid-column:1/-1}
+.ev+.ev{margin-top:0;border-top:0}.ev .d,.ev .d.two{font-size:calc(var(--u)*.115*var(--z,1))}.ev .d small{display:block;margin:4px 0 0}
+.info dl{font-size:calc(15px*var(--z,1));grid-template-columns:36px minmax(0,1fr)}
+.way{padding:80px calc(var(--w)*.07) 0;display:grid;grid-template-columns:1fr 1fr;column-gap:36px}.way>*{margin-inline:0;grid-column:1/-1}
+.way .map{margin-inline:0;--c:calc(var(--w)*.86/.92)}.map span{font-size:calc(var(--u)*.029*var(--z,1))}
+.way h3[data-s=th],.way dl{grid-column:1}.way h3[data-s=ph],.way .pk{grid-column:2}.way h3[data-s=th],.way h3[data-s=ph]{grid-row:6}.way dl,.way .pk{grid-row:7;font-size:calc(15px*var(--z,1))}
+.links{width:min(420px,100%);justify-self:center}
+}
+</style>
+<footer><img data-s="logo" src="logo.svg" width="138" height="17" alt="문화체육관광부, 한국예술종합학교, 한국예술영재교육연구원"><button id="again" type="button" data-k="again" data-s="again">처음으로</button></footer>
 </main>
 
 <script>
-/* ── 배포 전 이 두 줄만 채우면 됩니다 ── */
-const RSVP_URL = "";   // 참석 회신 페이지 주소 (https://...) — 넣으면 회신 안내와 버튼이 나타남
-const PHONE    = "";   // 문의 전화번호 (예: 062-000-0000)
 {
-const $=s=>document.querySelector(s),root=document.documentElement,intro=$('#intro'),main=$('#main');
-if(RSVP_URL){$('#reply').hidden=false;const a=$('#go');a.href=RSVP_URL;a.target='_blank';a.rel='noopener'}
-if(PHONE){$('#ask').hidden=false;const t=$('#tel');t.textContent=PHONE;t.href='tel:'+PHONE.replace(/[^0-9+]/g,'')}
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),root=document.documentElement,intro=$('#intro'),main=$('#main');
 const copy=$('#greet').cloneNode(true);copy.removeAttribute('id');copy.setAttribute('aria-hidden','true');copy.style.height='100%';
 $('#slot').style.height='100%';$('#slot').append(copy);
+/* ---------- 관리자가 고친 내용 넣기 (admin.html · 모양은 apps-script/Invitation.js) ----------
+   t 문구 · s 크기/위치/색/숨김 · r 표 · o 주소/전화/속도 · ord 구역 순서 · hid 숨긴 구역.
+   글은 모두 DOM 글자로만 넣는다(innerHTML 없음). ★은 작게(<u>) */
+const COLORS={wine:'#801926',gold:'#cca55c',ink:'#432d21',white:'#ffffff'},HTTPS=/^https:\/\/[^\s"'<>]+$/;
+function line(el,s){s.split('\n').forEach((l,i)=>{if(i)el.append(document.createElement('br'));l.split('★').forEach((p,j)=>{if(j){const u=document.createElement('u');u.textContent='★';el.append(u)}if(p)el.append(p)})})}
+const read=el=>[...el.childNodes].map(n=>n.nodeName==='BR'?'\n':n.textContent).join('').trim();
+function getText(el){const m=el.dataset.m,kids=[...el.children];
+  if(m==='li')return kids.map(read).join('\n');if(m==='p')return kids.map(read).join('\n\n');
+  if(m==='two'){const s=el.querySelector('small');return el.firstChild.textContent+(s?'\n'+s.textContent:'')}return read(el)}
+function setText(el,v){const m=el.dataset.m,mk=(tag,s)=>{const e=document.createElement(tag);line(e,s);el.append(e)};el.textContent='';
+  if(m==='li')v.split('\n').filter(Boolean).forEach(s=>mk('li',s));
+  else if(m==='p')v.split(/\n\s*\n/).filter(Boolean).forEach(s=>mk('p',s));
+  else if(m==='two'){const i=v.indexOf('\n');line(el,i<0?v:v.slice(0,i));if(i>=0)mk('small',v.slice(i+1))}
+  else line(el,v)}
+function setRows(dl,rows){dl.textContent='';rows.forEach(p=>['dt','dd'].forEach((tag,i)=>{const e=document.createElement(tag);line(e,p[i]);dl.append(e)}))}
+const DEF={t:{},r:{},o:{rsvp:'',tel:'',l1u:$('#l1').getAttribute('href'),l2u:$('#l2').getAttribute('href'),len:210},ord:['info','gala','way']};
+$$('[data-k]').forEach(e=>{if(!(e.dataset.k in DEF.t))DEF.t[e.dataset.k]=getText(e)});
+$$('[data-r]').forEach(e=>{const c=[...e.children],o=[];for(let i=0;i<c.length;i+=2)o.push([read(c[i]),read(c[i+1])]);DEF.r[e.dataset.r]=o});
+function apply(c){
+  c=c||{};const T=c.t||{},S=c.s||{},R=c.r||{},O=Object.assign({},DEF.o,c.o),hid=c.hid||[];
+  $$('[data-k]').forEach(e=>{const v=T[e.dataset.k]??DEF.t[e.dataset.k];if(getText(e)!==v)setText(e,v)});
+  $$('[data-r]').forEach(e=>setRows(e,R[e.dataset.r]||DEF.r[e.dataset.r]));
+  $$('[data-s]').forEach(e=>{const s=S[e.dataset.s]||{},st=e.style;
+    s.z?st.setProperty('--z',s.z/100):st.removeProperty('--z');
+    st.translate=s.x||s.y?`calc(var(--c)*${(s.x||0)/100}) calc(var(--c)*${(s.y||0)/100})`:'';
+    st.paddingTop=s.m?s.m+'px':'';st.textAlign=s.a||'';st.color=COLORS[s.c]||'';st.display=s.h?'none':''});
+  const ord=(c.ord||DEF.ord).concat(DEF.ord.filter(x=>!(c.ord||DEF.ord).includes(x))),foot=$('footer');
+  ord.forEach(id=>{const e=$(`[data-sec="${id}"]`);if(e){main.insertBefore(e,foot);e.hidden=hid.includes(id)}});
+  const go=$('#go'),ok=HTTPS.test(O.rsvp),tel=String(O.tel).replace(/[^0-9+]/g,'');
+  $('#reply').hidden=!ok;if(ok)go.href=O.rsvp;else go.removeAttribute('href');
+  $('#ask').hidden=!tel;$('#tel').textContent=O.tel;$('#tel').href='tel:'+tel;
+  for(const k of['l1','l2'])if(HTTPS.test(O[k+'u']))$('#'+k).href=O[k+'u'];
+  root.style.setProperty('--track',O.len+'vh');
+}
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,cover=$('#cover'),cam=$('#cam');
 $('#again').addEventListener('click',()=>glide(0,1800));
 if(!calm){
   // 스크롤 위치(0~1)가 곧 커튼이 열린 정도. 내리면 열리고 올리면 닫힘
-  let run=[],cur=-1,last=0,live=false;
+  let still=/[?&]preview/.test(location.search),run=[],cur=-1,last=0,live=false;
   const len=()=>$('#track').offsetHeight-intro.offsetHeight;
   const want=()=>Math.min(1,Math.max(0,scrollY/len()));
   function build(){
@@ -213,7 +273,7 @@ if(!calm){
     run.forEach(a=>a.currentTime=cur*1000);
     const q=Math.min(1,cur/.55),t=now/1000%4.4/4.4;
     // 맨 위에 멈춰 있을 때는 표지가 살짝 들썩임
-    const nod=t>.6?Math.sin((t-.6)/.4*Math.PI)**2*8*Math.max(0,1-cur*25):0;
+    const nod=t>.6&&!still?Math.sin((t-.6)/.4*Math.PI)**2*8*Math.max(0,1-cur*25):0;
     cover.style.transform=`rotateY(${-(180*(.5-.5*Math.cos(Math.PI*q))+nod)}deg)`;
     intro.style.visibility=cur===1?'hidden':'visible';
     if(cur===p&&p>.04){live=false;return}
@@ -225,6 +285,7 @@ if(!calm){
   // 표지를 누르면 저절로 끝까지 열림
   intro.addEventListener('click',()=>glide(len(),3600*(1-want())+400));
   build();wake();
+  window.addEventListener('invite',wake);
 }else intro.addEventListener('click',()=>scrollTo(0,intro.offsetHeight));
 let trip=0;
 function glide(to,ms){
@@ -232,6 +293,9 @@ function glide(to,ms){
   const id=++trip,y=scrollY,t0=performance.now();
   requestAnimationFrame(function f(n){if(id!==trip)return;const k=Math.min(1,Math.max(0,(n-t0)/ms));scrollTo(0,y+(to-y)*(.5-.5*Math.cos(Math.PI*k)));if(k<1)requestAnimationFrame(f)});
 }
+window.Invite={DEF,unit:e=>e.closest('.map')?$('.map').offsetWidth/.92:parseFloat(getComputedStyle($('.ttl')).fontSize)/.083,apply(c){apply(c);dispatchEvent(new Event('invite'))},len:()=>calm?0:$('#track').offsetHeight-intro.offsetHeight};
+if(window.__saved){const show=()=>root.classList.remove('wait'),late=setTimeout(show,1500);
+  window.__saved.then(c=>{if(c)try{Invite.apply(c)}catch(e){console.error(e)}clearTimeout(late);show()})}
 for(const e of['wheel','touchstart','keydown'])addEventListener(e,()=>trip++,{passive:true});
 }
 </script>

@@ -25,7 +25,7 @@
 var PAGE_TAB_ = '페이지';
 var PAGE_HISTORY_TAB_ = '페이지기록';
 var PAGE_KEEP_VERSIONS_ = 5;
-var PAGE_IDS_ = ['index', 'about', 'recruit', 'programs', 'mentoring', 'camp', 'news', 'home'];   // home = 한 페이지 메인(2026-12-01 WBS 25). 예전 이름의 고친 글은 그대로 남긴다
+var PAGE_IDS_ = ['index', 'about', 'recruit', 'programs', 'mentoring', 'camp', 'news', 'home', 'invitation'];   // invitation = GALA 모바일 초청장(Invitation.js, WBS 29). home = 한 페이지 메인(2026-12-01 WBS 25). 예전 이름의 고친 글은 그대로 남긴다
 var PAGE_LIMITS_ = { hidden: 60, text: 3000, texts: 400, lists: 30, items: 60, itemTexts: 40, paraAnchors: 100, paras: 20, secAnchors: 60, secs: 10, secParas: 30, json: 45000 };
 var PAGE_SEC_KINDS_ = ['text', 'photo', 'table', 'cards', 'steps'];   // 시트 한 칸은 5만 자까지
 
@@ -229,7 +229,7 @@ function readPages_() {
     var id = String(r['페이지']);
     if (PAGE_IDS_.indexOf(id) === -1) return;
     try {
-      var c = validatePageContent_(JSON.parse(String(r['내용'] || '{}')));
+      var c = validatePageOf_(id, JSON.parse(String(r['내용'] || '{}')));
       if (c) out[id] = c;
     } catch (err) { console.error('페이지 내용 읽기 실패: ' + id); }
   });
@@ -251,7 +251,7 @@ function handleSavePage_(req) {
   var auth = requireAuth_(req);
   if (!auth.ok) return jsonResponse_(false, auth.error, null);
   if (PAGE_IDS_.indexOf(req.page) === -1) return jsonResponse_(false, 'INVALID_INPUT', null);
-  var content = validatePageContent_(req.content);
+  var content = validatePageOf_(req.page, req.content);
   if (!content) return jsonResponse_(false, 'INVALID_INPUT', null);
 
   return withLock_(function () {
@@ -305,14 +305,14 @@ function handlePageVersions_(req) {
   if (ss.getSheetByName(PAGE_HISTORY_TAB_)) {
     readTab_(PAGE_HISTORY_TAB_).filter(function (r) { return String(r['페이지']) === req.page; }).reverse().forEach(function (r) {
       var content = null;
-      try { content = validatePageContent_(JSON.parse(String(r['내용'] || '{}'))); } catch (err) { content = null; }
+      try { content = validatePageOf_(req.page, JSON.parse(String(r['내용'] || '{}'))); } catch (err) { content = null; }
       if (!content) return;
       var by = String(r['수정자'] || '');
       out.push({
         id: String(r['기록ID']),
         savedBy: by,
         savedAt: isDate_(r['수정시각']) ? formatDateTimeCell_(r['수정시각']) : '',
-        first: !by && samePageJson_(JSON.stringify(content), PAGE_EMPTY_JSON_),
+        first: !by && (JSON.stringify(content) === '{}' || samePageJson_(JSON.stringify(content), PAGE_EMPTY_JSON_)),
         content: content
       });
     });
