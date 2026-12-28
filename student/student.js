@@ -1,4 +1,5 @@
 /* 학생 통합관리 — 화면. 학생 정보는 로그인 뒤 관문에서만 받고, 메모리에만 둔다(브라우저에 저장하지 않음).
+   자동 로그인은 기한 있는 로그인 표시(토큰)만 저장한다. 접근코드는 저장하지 않는다.
    받은 값은 모두 글자로만 출력한다(innerHTML 쓰지 않음). */
 (function () {
   'use strict';
@@ -40,17 +41,31 @@
   }
 
   /* ===== 로그인 ===== */
-  function showLogin(msg) {
+  // 자동 로그인이면 localStorage, 아니면 이 탭에서만 쓰는 sessionStorage
+  function tok() { return localStorage.getItem(KEY) || sessionStorage.getItem(KEY); }
+  function keeps() { return !!localStorage.getItem(KEY); }
+  function setTok(v, keep) { (keep ? localStorage : sessionStorage).setItem(KEY, v); (keep ? sessionStorage : localStorage).removeItem(KEY); }
+  function dropTok() { localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); }
+  // 자동 로그인은 1시간마다 코드가 아직 쓸 수 있는지 확인하고, 아니면 1시간 뒤 화면의 학생 정보를 지운다
+  function arm() { clearTimeout(timer); timer = setTimeout(function () { if (keeps()) renew(); else showLogin(MSG.TOKEN); }, HOUR); }
+
+  function showLogin(msg, stay) {
     all = []; rows = []; ['tb', 'list', 'peek', 'cardBody', 'chips', 'quick'].forEach(function (id) { $(id).replaceChildren(); }); if ($('card').open) $('card').close();
-    sessionStorage.removeItem(KEY); clearTimeout(timer); st = init(); $('q').value = '';
+    if (!stay) dropTok();
+    clearTimeout(timer); st = init(); $('q').value = '';
     $('app').hidden = true; $('login').hidden = false; $('loginErr').textContent = msg || ''; $('code').value = ''; $('code').focus();
-    call({ action: 'warm' }).catch(function () {});   // 코드를 치는 동안 관문이 명단을 미리 읽어 두게 한다
+    warm();
   }
+  // 관문이 명단을 미리 읽고 밀린 기록을 적게 한다. 받는 내용은 없다
+  var warmAt = 0;
+  function warm() { warmAt = Date.now(); call({ action: 'warm' }).catch(function () {}); }
+  $('code').addEventListener('input', function () { if (Date.now() - warmAt > 45000) warm(); });
   $('loginForm').addEventListener('submit', async function (e) {
     e.preventDefault();
     var b = $('loginBtn'); b.disabled = true; b.textContent = '확인하는 중입니다'; $('loginErr').textContent = '';
     try {
-      var d = await call({ action: 'login', code: $('code').value, device: device() });
+      var d = await call({ action: 'login', code: $('code').value, device: device(), keep: $('keep').checked });
+      setTok(d.token, $('keep').checked);
       show(d);
     } catch (x) { $('loginErr').textContent = MSG[x.message] || MSG.NET; }
     b.disabled = false; b.textContent = '들어가기';
@@ -58,26 +73,41 @@
   $('logout').addEventListener('click', function () { showLogin(); });
   $('reload').addEventListener('click', function () { load(true); });
 
-  function show(d) {
-    sessionStorage.setItem(KEY, d.token);
+  function ready(d) {
     // 기본은 이름 가나다순, 이름이 같으면 분야순. 목록과 표가 모두 이 순서를 따른다
     all = d.students.sort(function (a, b) { return a['성명'].localeCompare(b['성명'], 'ko', { numeric: true }) || FIELDS.indexOf(a['분야']) - FIELDS.indexOf(b['분야']); });
     programs = d.programs;
     all.forEach(function (s) { s._q = squash([s['성명'], s['분야'], s['전공'], s['지역'], s['학교명'], s['보호자 성명'], s['학생 연락처'], s['보호자 연락처'], s['학생번호']].join('\n')); });
+  }
+  function show(d, quiet) {
+    setTok(d.token, keeps());
+    ready(d);
     conds = conditions(); $('who').textContent = d.loadedAt + ' 기준';
     $('login').hidden = true; $('code').value = ''; $('app').hidden = false;
-    // 토큰이 끝나는 1시간 뒤에는 화면에서도 학생 정보를 지운다
-    clearTimeout(timer); timer = setTimeout(function () { showLogin(MSG.TOKEN); }, HOUR);
-    draw(); $('q').focus();
+    arm();
+    draw(); if (!quiet) $('q').focus();
+    // 오래된 명단이면 먼저 보여 준 뒤 조용히 새로 받고, 아니면 접속기록만 옮기게 한다
+    if (d.old) renew(); else warm();
+  }
+  async function renew() {
+    var token = tok(), before = JSON.stringify(all);
+    try {
+      var d = await call({ action: 'students', token: token, fresh: true });
+      if (tok() !== token) return;   // 그 사이 로그아웃했으면 버린다
+      var now = all; ready(d); if (JSON.stringify(all) === before) { all = now; setTok(d.token, keeps()); arm(); $('who').textContent = d.loadedAt + ' 기준'; warm(); } else show(d, true);
+    } catch (x) { if (x.message !== 'TOKEN') arm(); else if (tok() === token) showLogin(MSG.TOKEN); }
   }
 
   async function load(fresh) {
     $('busy').hidden = false;
+    // 자동 로그인이면 명단을 기다리는 동안에도 검색어를 미리 칠 수 있게 검색 칸부터 띄운다
+    if (!all.length) { $('login').hidden = true; $('app').hidden = false; draw(); $('q').focus(); }
     try {
-      var d = await call({ action: 'students', token: sessionStorage.getItem(KEY), fresh: fresh === true });
+      var d = await call({ action: 'students', token: tok(), fresh: fresh === true });
       show(d);
     } catch (x) {
-      if (x.message === 'TOKEN' || !all.length) showLogin(MSG[x.message] || MSG.NET); else alert(MSG.NET);
+      // 연결 문제로는 자동 로그인을 풀지 않는다
+      if (x.message === 'TOKEN') showLogin(MSG.TOKEN); else if (!all.length) showLogin(MSG.NET, true); else alert(MSG.NET);
     }
     $('busy').hidden = true;
   }
@@ -182,6 +212,7 @@
       }).filter(Boolean);
       return kids.length ? el('div', { role: 'group', 'aria-label': name }, kids) : '';
     }
+    if (!all.length) return [];
     var prog = cs.some(function (c) { return c.k === '프로그램' || c.k === '참여 상태'; });
     var home = $('app').classList.contains('home');
     return [group('분야', '분야', FIELDS, '분야'), group('프로그램', '프로그램', programs.map(function (p) { return p.name; })),
@@ -197,7 +228,7 @@
   }
   function draw() {
     var p = parse(st.q), cs = st.chips.concat(p.conds.filter(function (c) { return !has(st.chips, c); }));
-    var home = !cs.length && !p.words.length, table = st.view === 'table';
+    var home = !all.length || (!cs.length && !p.words.length), table = st.view === 'table';
     $('app').className = home ? 'home' : table ? 'table' : '';
     $('chips').replaceChildren.apply($('chips'), st.chips.map(function (c) {
       return el('button', { type: 'button', 'aria-label': c.k + ' ' + c.v + ' 조건 빼기', on: function () { st.chips = without(st.chips, c); refresh(); } }, c.v);
@@ -310,5 +341,8 @@
   $('vTable').addEventListener('click', function () { st.view = 'table'; draw(); });
   $('full').addEventListener('change', draw);
 
-  if (sessionStorage.getItem(KEY)) load(); else showLogin();
+  // 다른 탭에서 로그아웃하면 이 탭도 함께 닫는다
+  window.addEventListener('storage', function (e) { if (e.key === KEY && !e.newValue && !tok()) showLogin(); });
+
+  if (tok()) load(); else showLogin();
 })();

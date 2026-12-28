@@ -3,11 +3,13 @@
  * 응답은 JSON만 { ok, error, data }. 토큰은 요청 본문으로만 받는다(URL 금지). 조회만 하고 학생 정보는 고치지 않는다.
  */
 var TOKEN_MS_ = 60 * 60 * 1000;   // 1시간
+var KEEP_MS_ = 30 * 24 * 60 * 60 * 1000;   // 자동 로그인 — 마지막으로 쓴 날부터 30일
 var FAIL_LIMIT_ = 5;              // 기기별 연속 실패
 var LOCK_SEC_ = 10 * 60;
 var ALL_FAIL_LIMIT_ = 20;         // 모든 기기를 합친 실패 — 공용 코드라 기기를 바꿔 가며 맞혀 보는 것을 막는다
 
-var KEEP_SEC_ = 10 * 60;          // 명단을 기억해 두는 시간(시트를 고치면 onEdit이 바로 버린다)
+var KEEP_SEC_ = 6 * 60 * 60;      // 명단을 기억해 두는 시간(시트를 고치면 onEdit이 바로 버린다)
+var OLD_MS_ = 5 * 60 * 1000;      // 이보다 오래된 명단이면 화면을 먼저 띄운 뒤 새로 읽게 한다
 var KEEP_CODES_SEC_ = 60;         // 접근코드 목록은 짧게 — 「정지」가 늦어도 1분 안에 듣는다
 
 function doGet() { return json_(false, 'METHOD', null); }
@@ -51,8 +53,9 @@ function login_(req) {
   }
   cache.remove(key);
   // 요청을 두 번 하지 않도록 명단까지 함께 보낸다
+  row.keep_ = req.keep === true;
   var d = reply_(row, false);
-  log_('로그인 · 명단 조회', row['사용자'], device);
+  later_('로그인 · 명단 조회', row['사용자'], device);
   return json_(true, null, d);
 }
 
@@ -60,19 +63,21 @@ function students_(req) {
   var row = verify_(req.token);
   if (!row) return json_(false, 'TOKEN', null);
   var d = reply_(row, req.fresh === true);
-  log_('명단 조회', row['사용자'], d.students.length + '명');
+  later_('명단 조회', row['사용자'], d.students.length + '명');
   return json_(true, null, d);
 }
 function reply_(row, fresh) {
   var d = snapshot_(fresh);
   d.name = row['사용자'];
-  d.token = issue_(row);   // 새로 고칠 때마다 1시간 연장
+  d.token = issue_(row);   // 쓸 때마다 기한을 다시 센다
   return d;
 }
-// 로그인 화면이 열릴 때 부른다. 코드를 치는 동안 명단을 미리 읽어 두며, 내용은 아무것도 돌려주지 않는다.
+// 로그인 화면이 열릴 때와 명단을 띄운 뒤에 부른다. 명단을 미리 읽고 밀린 기록을 적으며, 내용은 아무것도 돌려주지 않는다.
 function warm_() {
-  if (!CacheService.getScriptCache().get('snap')) snapshot_(true);
   codes_();
+  var at = CacheService.getScriptCache().get('snap');
+  if (!at || Date.now() - at.split('|')[2] > OLD_MS_) snapshot_(true);
+  flush_();
   return json_(true, null, null);
 }
 
@@ -84,7 +89,9 @@ function snapshot_(fresh) {
     for (var i = 0; i < +p[1]; i++) keys.push('snap_' + p[0] + '_' + i);
     var got = cache.getAll(keys), text = keys.map(function (k) { return got[k] || ''; });
     if (text.every(String)) {
-      return JSON.parse(Utilities.ungzip(Utilities.newBlob(Utilities.base64Decode(text.join('')), 'application/x-gzip')).getDataAsString());
+      var kept = JSON.parse(Utilities.ungzip(Utilities.newBlob(Utilities.base64Decode(text.join('')), 'application/x-gzip')).getDataAsString());
+      kept.old = Date.now() - p[2] > OLD_MS_;
+      return kept;
     }
   }
   var d = {
@@ -97,7 +104,7 @@ function snapshot_(fresh) {
     var parts = z.match(/.{1,90000}/g), id = Utilities.getUuid().slice(0, 8), all = {};
     parts.forEach(function (x, i) { all['snap_' + id + '_' + i] = x; });
     cache.putAll(all, KEEP_SEC_);
-    cache.put('snap', id + '|' + parts.length, KEEP_SEC_);
+    cache.put('snap', id + '|' + parts.length + '|' + Date.now(), KEEP_SEC_);
   } catch (err) { console.error(err); }   // 담지 못해도 조회는 된다
   return d;
 }
@@ -142,7 +149,7 @@ function codeUsable_(row) {
   return !isNaN(end) && Date.now() <= end;
 }
 function issue_(row) {
-  var body = Utilities.base64EncodeWebSafe(JSON.stringify({ c: row['코드 확인값'].slice(0, 16), x: Date.now() + TOKEN_MS_ }));
+  var body = Utilities.base64EncodeWebSafe(JSON.stringify({ c: row['코드 확인값'].slice(0, 16), k: row.keep_ ? 1 : 0, x: Date.now() + (row.keep_ ? KEEP_MS_ : TOKEN_MS_) }));
   return body + '.' + hmac_('token:' + body);
 }
 // 요청마다 서명 · 만료 · 코드 상태를 다시 본다 — 시트에서 「정지」로 바꾸면 바로(늦어도 1분 안에) 끊긴다.
@@ -151,9 +158,11 @@ function verify_(token) {
   if (p.length !== 2 || hmac_('token:' + p[0]) !== p[1]) return null;
   var d = JSON.parse(Utilities.newBlob(Utilities.base64DecodeWebSafe(p[0])).getDataAsString());
   if (!d.x || Date.now() > d.x) return null;
-  return codes_().filter(function (r) {
+  var row = codes_().filter(function (r) {
     return r['코드 확인값'] && r['코드 확인값'].slice(0, 16) === d.c && codeUsable_(r);
   })[0] || null;
+  if (row) row.keep_ = d.k === 1;
+  return row;
 }
 
 /* ===== 시트 ===== */
@@ -173,8 +182,26 @@ function readRows_(name) {
   }
   return out;
 }
+function logRow_(what, who, memo) { return [Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd HH:mm:ss'), what, who, memo]; }
+// 시트에 적는 데 0.5초쯤 걸려, 스크립트 속성에 먼저 남기고 화면이 열린 뒤(warm_)에 옮긴다.
+// 화면이 바로 닫혀도 기록은 남아 있다가 다음에 옮겨진다.
+function later_(what, who, memo) {
+  PropertiesService.getScriptProperties()
+    .setProperty('log_' + Date.now() + '_' + Utilities.getUuid().slice(0, 8), JSON.stringify(logRow_(what, who, memo)));
+}
+function flush_() {
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(1000)) return;   // 다른 요청이 옮기는 중
+  try {
+    var props = PropertiesService.getScriptProperties(), all = props.getProperties();
+    Object.keys(all).filter(function (k) { return k.indexOf('log_') === 0; }).sort().forEach(function (k) {
+      sheet_(TAB_.log).appendRow(JSON.parse(all[k]));
+      props.deleteProperty(k);
+    });
+  } catch (err) { console.error(err); } finally { lock.releaseLock(); }
+}
 function log_(what, who, memo) {
   try {
-    sheet_(TAB_.log).appendRow([Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd HH:mm:ss'), what, who, memo]);
+    sheet_(TAB_.log).appendRow(logRow_(what, who, memo));
   } catch (err) { console.error(err); }   // 기록 실패가 조회를 막지 않게 한다
 }

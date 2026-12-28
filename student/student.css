@@ -24,8 +24,10 @@ h1 span{font-size:34px;line-height:1;font-weight:900;letter-spacing:-.03em}
 .login{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:24px}
 .login form{width:min(620px,100%)}
 .login .bar{margin-top:26px}
-.err{display:inline-block;margin:10px 0 0;padding:4px 10px;background:#fff;color:var(--red);font-weight:700}
+.err{width:fit-content;margin:10px 0 0;padding:4px 10px;background:#fff;color:var(--red);font-weight:700}
 .err:empty{display:none}
+.keep{display:flex;align-items:center;gap:8px;width:fit-content;margin:10px 0 0;padding:4px 12px 4px 10px;background:#fff;border:2px solid var(--ink);border-radius:6px;font-weight:700;cursor:pointer}
+.keep input{width:18px;height:18px;margin:0;accent-color:var(--ink)}
 .note{width:fit-content;margin:10px 0 0;padding:3px 10px;background:var(--pink);font-weight:600}
 
 #app{height:100vh;height:100dvh;display:flex;flex-direction:column;padding:20px 28px}

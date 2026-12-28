@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://script.google.com"/>
 <link rel="preconnect" href="https://script.googleusercontent.com"/>
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet"/>
-<link href="student.css?v=3" rel="stylesheet"/>
+<link href="student.css?v=4" rel="stylesheet"/>
 </head>
 <body>
 <main id="login" class="login" hidden>
@@ -20,6 +20,7 @@
       <input id="code" type="password" required autocomplete="off" spellcheck="false" aria-label="접근코드" placeholder="접근코드"/>
       <button type="submit" id="loginBtn" class="go">들어가기</button>
     </div>
+    <label class="keep"><input type="checkbox" id="keep" checked/> 이 기기에서 자동 로그인</label>
     <p id="loginErr" class="err" role="alert"></p>
     <p class="note">운영진 전용입니다. 접속과 조회 내역이 기록됩니다.</p>
   </form>
@@ -58,6 +59,6 @@
 <dialog id="card" aria-label="학생 정보"><div class="chd"><button type="button" id="cardClose">닫기</button></div><div id="cardBody"></div></dialog>
 <div id="busy" class="busy" role="status" hidden>명단을 불러오는 중입니다.</div>
 <script src="config.js?v=1"></script>
-<script src="student.js?v=3"></script>
+<script src="student.js?v=4"></script>
 </body>
 </html>
