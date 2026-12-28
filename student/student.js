@@ -44,32 +44,38 @@
     all = []; rows = []; ['tb', 'list', 'peek', 'cardBody', 'chips', 'quick'].forEach(function (id) { $(id).replaceChildren(); }); if ($('card').open) $('card').close();
     sessionStorage.removeItem(KEY); clearTimeout(timer); st = init(); $('q').value = '';
     $('app').hidden = true; $('login').hidden = false; $('loginErr').textContent = msg || ''; $('code').value = ''; $('code').focus();
+    call({ action: 'warm' }).catch(function () {});   // 코드를 치는 동안 관문이 명단을 미리 읽어 두게 한다
   }
   $('loginForm').addEventListener('submit', async function (e) {
     e.preventDefault();
     var b = $('loginBtn'); b.disabled = true; b.textContent = '확인하는 중입니다'; $('loginErr').textContent = '';
     try {
       var d = await call({ action: 'login', code: $('code').value, device: device() });
-      sessionStorage.setItem(KEY, d.token);
-      await load();
+      show(d);
     } catch (x) { $('loginErr').textContent = MSG[x.message] || MSG.NET; }
     b.disabled = false; b.textContent = '들어가기';
   });
   $('logout').addEventListener('click', function () { showLogin(); });
-  $('reload').addEventListener('click', load);
+  $('reload').addEventListener('click', function () { load(true); });
 
-  async function load() {
+  function show(d) {
+    sessionStorage.setItem(KEY, d.token);
+    // 기본은 이름 가나다순, 이름이 같으면 분야순. 목록과 표가 모두 이 순서를 따른다
+    all = d.students.sort(function (a, b) { return a['성명'].localeCompare(b['성명'], 'ko', { numeric: true }) || FIELDS.indexOf(a['분야']) - FIELDS.indexOf(b['분야']); });
+    programs = d.programs;
+    all.forEach(function (s) { s._q = squash([s['성명'], s['분야'], s['전공'], s['지역'], s['학교명'], s['보호자 성명'], s['학생 연락처'], s['보호자 연락처'], s['학생번호']].join('\n')); });
+    conds = conditions(); $('who').textContent = d.loadedAt + ' 기준';
+    $('login').hidden = true; $('code').value = ''; $('app').hidden = false;
+    // 토큰이 끝나는 1시간 뒤에는 화면에서도 학생 정보를 지운다
+    clearTimeout(timer); timer = setTimeout(function () { showLogin(MSG.TOKEN); }, HOUR);
+    draw(); $('q').focus();
+  }
+
+  async function load(fresh) {
     $('busy').hidden = false;
     try {
-      var d = await call({ action: 'students', token: sessionStorage.getItem(KEY) });
-      sessionStorage.setItem(KEY, d.token);
-      all = d.students; programs = d.programs;
-      all.forEach(function (s) { s._q = squash([s['성명'], s['분야'], s['전공'], s['지역'], s['학교명'], s['보호자 성명'], s['학생 연락처'], s['보호자 연락처'], s['학생번호']].join('\n')); });
-      conds = conditions(); $('who').textContent = d.loadedAt + ' 기준';
-      $('login').hidden = true; $('code').value = ''; $('app').hidden = false;
-      // 토큰이 끝나는 1시간 뒤에는 화면에서도 학생 정보를 지운다
-      clearTimeout(timer); timer = setTimeout(function () { showLogin(MSG.TOKEN); }, HOUR);
-      draw(); $('q').focus();
+      var d = await call({ action: 'students', token: sessionStorage.getItem(KEY), fresh: fresh === true });
+      show(d);
     } catch (x) {
       if (x.message === 'TOKEN' || !all.length) showLogin(MSG[x.message] || MSG.NET); else alert(MSG.NET);
     }

@@ -159,6 +159,7 @@ function addCode_(name, code) {
   // 상태 칸의 선택 목록은 빈 줄로 세므로, 내용이 있는 줄 수로 다음 줄을 찾는다
   sheet_(TAB_.codes).getRange(readRows_(TAB_.codes).length + 2, 1, 1, 5).setNumberFormat('@')
     .setValues([[name, '사용', '2027-03-31', Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd'), hashCode_(normCode_(code))]]);
+  forget_();   // 스크립트가 고친 것은 onEdit이 불리지 않는다
 }
 
 // 접근코드는 이 창에서 한 번만 보여 주고, 시트에는 되돌릴 수 없는 확인값만 남긴다.
