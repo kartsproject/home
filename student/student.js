@@ -210,7 +210,7 @@
         var on = has(cs, c), n = find(on ? base.concat(has(base, c) ? [] : c) : base.concat(c), words).length;
         return on || n ? el('button', { type: 'button', 'aria-pressed': String(on), on: function () { toggle(c); } }, [c.v, el('b', {}, String(n))]) : '';
       }).filter(Boolean);
-      return kids.length ? el('div', { role: 'group', 'aria-label': name }, kids) : '';
+      return kids.length ? el('div', { role: 'group', 'aria-label': name }, [el('span', {}, name)].concat(kids)) : '';
     }
     if (!all.length) return [];
     var prog = cs.some(function (c) { return c.k === '프로그램' || c.k === '참여 상태'; });
@@ -244,7 +244,7 @@
     var list = find(cs, p.words), first = p.words.map(function (w) { return nameRe(squash(w)); });
     function rank(s) { var b = 2; first.forEach(function (re) { var i = squash(s['성명']).search(re); if (i >= 0) b = Math.min(b, i ? 1 : 0); }); return b; }
     list = list.map(function (s) { return { s: s, r: rank(s) }; }).sort(function (a, b) { return a.r - b.r; }).map(function (x) { return x.s; });
-    var tips = table ? [] : suggest();
+    var tips = table ? [] : suggest().filter(function (x) { return !has(cs, x.c); });   // 이미 걸린 조건은 다시 권하지 않는다
     $('count').textContent = '학생 ' + list.length + '명';
     $('vList').setAttribute('aria-pressed', String(!table)); $('vTable').setAttribute('aria-pressed', String(table));
     $('fullBox').hidden = !table || !list.length;
