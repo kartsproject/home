@@ -18,19 +18,66 @@
 <style>
 /* 시안 1 색상: 버건디 #7a1126, 아이보리 #fbfaf5, 금색 #c9a15a */
 :root{color-scheme:light;--wine:#7a1126;--ivory:#fbfaf5;--gold:#d3ab64;--ink:#3f3331;--line:#d9b9b5;
---H:100vh;--w:min(100vw,max(340px,min(480px,60vh)));--en:Jost,Futura,"Century Gothic",sans-serif}
-@supports(height:1svh){:root{--H:100svh;--w:min(100vw,max(340px,min(480px,60svh)))}}
+--H:100vh;--bar:0px;--track:210vh;--w:min(100vw,max(340px,min(480px,60vh)));--en:Jost,Futura,"Century Gothic",sans-serif}
+@supports(height:1lvh){:root{--H:100lvh;--w:min(100vw,max(340px,min(480px,60lvh)));--bar:calc(100lvh - 100svh)}}
 *{box-sizing:border-box;min-width:0}
 html{background:#1b060d;-webkit-text-size-adjust:100%}
 body{margin:0;color:var(--ink);font:400 16px/1.7 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.02em;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
-html.shut,html.shut body{overflow:hidden}
-main{width:var(--w);margin:auto;background:var(--ivory)}
+main{width:var(--w);margin:calc(var(--H)*-1) auto 0;background:var(--ivory)}
 h1,h2,h3,p,dl,dd{margin:0}
 h2{color:var(--wine);font-weight:600;font-size:calc(var(--w)*.06);line-height:1.4;letter-spacing:-.035em}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 u{text-decoration:none;font-size:.58em;vertical-align:.18em;margin:0 .12em}
 </style></head><body>
+
+<style>
+#intro{position:sticky;top:0;height:var(--H);z-index:9;overflow:hidden;perspective:1500px;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;
+background:#1b060d}
+#track{height:calc(var(--track) + var(--H))}
+#sky{position:absolute;inset:0;background:radial-gradient(ellipse 75% 60% at 50% 46%,#5a1524,#2a0810 60%,#14040a)}
+#cam,#cover,.face,.page{position:absolute;inset:0}
+#cam{left:calc(50% - var(--w)/2);width:var(--w);height:var(--H);transform-origin:0 50%;transform-style:preserve-3d}
+#cover{transform-origin:0 50%;transform-style:preserve-3d;will-change:transform}
+.page{overflow:hidden;background:var(--ivory)}
+.page .greet{height:100%;opacity:0}
+#cast{position:absolute;inset:0;background:linear-gradient(90deg,#2a0509cc,#2a050955 45%,#2a050900);opacity:.55}
+.page .peek{position:absolute;left:74.5%;right:1%;top:57%;color:var(--wine);font:300 calc(var(--w)*.037)/1.4 var(--en);letter-spacing:0}
+.face{overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+/* 손목 위치를 화면 너비의 68%에 맞춤 */
+.face{--hh:max(var(--H),calc(var(--w)*1.74))}
+.cloth{position:absolute;top:0;height:var(--hh);width:calc(var(--hh)*.6578);left:calc(var(--w)*.68 - var(--hh)*.393);max-width:none}
+.front .cloth{filter:drop-shadow(5px 4px 9px #2a050977)}.front .cloth.dim{filter:brightness(0)}
+.dim{opacity:0}
+.back{transform:rotateY(180deg)}.face.back{background:none}
+.back .flip{position:absolute;inset:0;transform:scaleX(-1)}
+.back .lock{position:absolute;right:0;width:70%;top:31%}
+.back .lock em{display:block;margin-top:14px;font:300 calc(var(--w)*.045)/1 var(--en)}
+.ttl{position:absolute;left:7.5%;top:8.4%;color:#fff;font-weight:200;font-size:calc(var(--w)*.083);line-height:1.2;letter-spacing:-.05em;white-space:nowrap;margin:0}
+.ttl b{display:block;font:200 calc(var(--w)*.205)/1.02 var(--en);letter-spacing:-.015em;margin-left:-.03em}
+.ttl i{display:block;font:300 calc(var(--w)*.063)/1.2 var(--en);letter-spacing:0;padding-left:4.6em}
+.four{position:absolute;left:7.5%;top:51%;color:#fff;font:500 calc(var(--w)*.041)/1 var(--en);letter-spacing:.01em;display:grid;gap:calc(var(--H)*.034)}
+.vip{position:absolute;left:7.5%;bottom:calc(5.5% + var(--bar));color:#fff}
+.vip::before{content:"";display:block;width:32px;height:1px;background:#fff9;margin-bottom:14px}
+.vip span{display:block;font:300 calc(var(--w)*.058)/1 var(--en);letter-spacing:.07em}
+#open{margin-top:14px;padding:0;min-height:44px;background:none;border:0;color:#f3d9b0;font:inherit;font-size:15px;cursor:pointer;text-align:left}
+#open::after{content:"";display:block;width:11px;height:11px;margin:10px 0 0 4px;border:solid #f3d9b0;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);animation:down 1.8s ease-in-out infinite}
+@keyframes down{0%,100%{translate:0 -4px;opacity:.35}50%{translate:0 4px;opacity:1}}
+/* 움직임 줄이기 설정: 표지가 넘어가지 않고 그냥 위로 지나감 */
+@media(prefers-reduced-motion:reduce){#track{height:var(--H)}#intro{position:relative}main{margin-top:0}#open::after{animation:none}}
+</style>
+<div id="track"><div id="intro"><div id="sky"></div>
+<div id="cam">
+<div class="page"><div id="slot"></div><div class="peek" lang="en"><div class="tag">When the<br>curtain opens<br>the artist<br>begins</div></div><div id="cast"></div></div>
+<div id="cover">
+<div class="face back"><div class="flip"><svg class="cloth" viewBox="0 0 592 900" aria-hidden="true"><path fill="#7a1126" d="M0 0L0 899.5L396.5 899.5L396.5 885.5L395.5 884L395.5 870.5L394.5 869L394.5 857.5L393.5 856L393.5 841.5L392.5 840L392.5 826.5L391.5 825L391.5 812.5L390.5 811L390.5 797.5L389.5 796L389.5 783.5L388.5 782L387.5 757.5L386.5 756L386.5 748.5L385.5 747L385.5 737.5L384.5 736L384.5 727.5L383.5 726L383.5 719.5L382.5 718L382.5 709.5L381.5 708L379.5 682.5L378.5 681L376.5 661.5L374.5 654L373.5 641.5L371.5 634L371.5 628.5L369.5 621L369.5 615.5L368.5 614L367.5 602.5L365.5 596L363.5 579.5L362.5 578L362.5 574.5L361.5 573L361.5 569.5L360.5 568L360.5 564.5L359.5 563L359.5 559.5L356.5 548L356.5 543.5L354.5 538L354.5 534.5L351.5 523L351.5 518.5L345.5 495L345.5 485.5L346.5 484L346.5 476.5L347.5 475L349.5 442.5L350.5 441L350.5 435.5L351.5 434L351.5 427.5L352.5 426L352.5 419.5L353.5 418L353.5 410.5L354.5 409L354.5 406.5L353.5 405L352.5 395.5L340.5 377.5L339.5 372.5L361.5 344L407.5 279L463.5 192L511.5 111L538.5 61L539.5 57.5L541.5 55L555.5 27L555.5 25.5L568 0Z"/></svg></div>
+<div class="lock" aria-hidden="true">K<u>★</u>예술영재 프로젝트<b>GALA</b><i>Path on Stage</i><em>2027. 1. 29. Fri.</em></div><div class="flip dim"><svg class="cloth" viewBox="0 0 592 900" aria-hidden="true"><path d="M0 0L0 899.5L396.5 899.5L396.5 885.5L395.5 884L395.5 870.5L394.5 869L394.5 857.5L393.5 856L393.5 841.5L392.5 840L392.5 826.5L391.5 825L391.5 812.5L390.5 811L390.5 797.5L389.5 796L389.5 783.5L388.5 782L387.5 757.5L386.5 756L386.5 748.5L385.5 747L385.5 737.5L384.5 736L384.5 727.5L383.5 726L383.5 719.5L382.5 718L382.5 709.5L381.5 708L379.5 682.5L378.5 681L376.5 661.5L374.5 654L373.5 641.5L371.5 634L371.5 628.5L369.5 621L369.5 615.5L368.5 614L367.5 602.5L365.5 596L363.5 579.5L362.5 578L362.5 574.5L361.5 573L361.5 569.5L360.5 568L360.5 564.5L359.5 563L359.5 559.5L356.5 548L356.5 543.5L354.5 538L354.5 534.5L351.5 523L351.5 518.5L345.5 495L345.5 485.5L346.5 484L346.5 476.5L347.5 475L349.5 442.5L350.5 441L350.5 435.5L351.5 434L351.5 427.5L352.5 426L352.5 419.5L353.5 418L353.5 410.5L354.5 409L354.5 406.5L353.5 405L352.5 395.5L340.5 377.5L339.5 372.5L361.5 344L407.5 279L463.5 192L511.5 111L538.5 61L539.5 57.5L541.5 55L555.5 27L555.5 25.5L568 0Z"/></svg></div></div>
+<div class="face front"><img class="cloth" src="curtain.webp" alt="" draggable="false">
+<h1 class="ttl">K<u>★</u>예술영재 프로젝트<b lang="en">GALA</b><i lang="en">Path on Stage</i></h1>
+<div class="four" lang="en"><span>MUSIC</span><span>DANCE</span><span>VISUAL ARTS</span><span>TRADITIONAL ARTS</span></div>
+<div class="vip"><span lang="en">VIP INVITATION</span><button id="open" type="button">아래로 내리면 커튼이 열립니다</button></div>
+<img class="cloth dim" src="curtain.webp" alt="" draggable="false"></div>
+</div></div></div></div>
 
 <style>
 .greet{min-height:var(--H);padding:calc(var(--H)*.1) calc(var(--w)*.075) 40px;background:var(--ivory);display:flex;flex-direction:column}
@@ -122,58 +169,9 @@ footer img{width:min(78%,300px);height:auto;mix-blend-mode:multiply}
 <dl><dt>지하철</dt><dd>광주도시철도 1호선 문화전당역<br>5번 · 6번 출구</dd><dt>버스</dt><dd>국립아시아문화전당 · 문화전당역 정류장</dd></dl>
 <h3>주차</h3>
 <p class="pk">지도의 P 표시 주차장 이용(유료)<br>공연 당일 주차장이 붐빌 수 있으니<br>가급적 대중교통을 이용해 주시기 바랍니다.</p>
-<footer><img src="logo.webp" width="810" height="108" alt="문화체육관광부, 한국예술종합학교, 한국예술영재교육연구원"><button id="again" type="button">커튼 다시 열기</button></footer>
+<footer><img src="logo.webp" width="810" height="108" alt="문화체육관광부, 한국예술종합학교, 한국예술영재교육연구원"><button id="again" type="button">처음으로</button></footer>
 </section>
 </main>
-
-<style>
-#intro{position:fixed;inset:0;z-index:9;overflow:hidden;perspective:1500px;touch-action:none;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;
-background:radial-gradient(ellipse 75% 60% at 50% 46%,#5a1524,#2a0810 60%,#14040a)}
-#intro[hidden]{display:none}
-#cam,#cover,.face,.page{position:absolute;inset:0}
-#cam{left:calc(50% - var(--w)/2);width:var(--w);height:var(--H);transform-origin:0 50%;transform-style:preserve-3d}
-#cover{transform-origin:0 50%;transform-style:preserve-3d;will-change:transform}
-.page{overflow:hidden;background:var(--ivory)}
-.page .greet{height:100%;opacity:0}
-#cast{position:absolute;inset:0;background:linear-gradient(90deg,#2a0509cc,#2a050955 45%,#2a050900);opacity:.55}
-.page .peek{position:absolute;left:74.5%;right:1%;top:57%;color:var(--wine);font:300 calc(var(--w)*.037)/1.4 var(--en);letter-spacing:0}
-.face{overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden}
-/* 손목 위치를 화면 너비의 68%에 맞춤 */
-.face{--hh:max(var(--H),calc(var(--w)*1.74))}
-.cloth{position:absolute;top:0;height:var(--hh);width:calc(var(--hh)*.6578);left:calc(var(--w)*.68 - var(--hh)*.393);max-width:none}
-.front .cloth{filter:drop-shadow(5px 4px 9px #2a050977)}.front .cloth.dim{filter:brightness(0)}
-.dim{opacity:0}
-.back{transform:rotateY(180deg)}.face.back{background:none}
-.back .flip{position:absolute;inset:0;transform:scaleX(-1)}
-.back .lock{position:absolute;right:0;width:70%;top:31%}
-.back .lock em{display:block;margin-top:14px;font:300 calc(var(--w)*.045)/1 var(--en)}
-.ttl{position:absolute;left:7.5%;top:8.4%;color:#fff;font-weight:200;font-size:calc(var(--w)*.083);line-height:1.2;letter-spacing:-.05em;white-space:nowrap;margin:0}
-.ttl b{display:block;font:200 calc(var(--w)*.205)/1.02 var(--en);letter-spacing:-.015em;margin-left:-.03em}
-.ttl i{display:block;font:300 calc(var(--w)*.063)/1.2 var(--en);letter-spacing:0;padding-left:4.6em}
-.four{position:absolute;left:7.5%;top:51%;color:#fff;font:500 calc(var(--w)*.041)/1 var(--en);letter-spacing:.01em;display:grid;gap:calc(var(--H)*.034)}
-.vip{position:absolute;left:7.5%;bottom:6.5%;color:#fff}
-.vip::before{content:"";display:block;width:32px;height:1px;background:#fff9;margin-bottom:14px}
-.vip span{display:block;font:300 calc(var(--w)*.058)/1 var(--en);letter-spacing:.07em}
-#open{margin-top:14px;padding:0;min-height:44px;background:none;border:0;color:#f3d9b0;font:inherit;font-size:15px;cursor:pointer;text-align:left}
-#ring{position:absolute;left:59%;top:44%;width:64px;height:64px;margin:-32px;border-radius:50%;border:1.5px solid #fff;opacity:0;animation:ring 2.4s ease-out infinite}
-@keyframes ring{0%{transform:scale(.5);opacity:0}25%{opacity:.75}100%{transform:scale(1.7);opacity:0}}
-@keyframes peek{0%,62%,100%{transform:none}78%{transform:rotateY(-9deg)}}
-#cover{animation:peek 4.4s ease-in-out 1s infinite}
-.go #cover,.go #ring{animation:none}.go #ring{display:none}
-@media(prefers-reduced-motion:reduce){#cover,#ring{animation:none}}
-</style>
-<div id="intro">
-<div id="cam">
-<div class="page"><div id="slot"></div><div class="peek" lang="en"><div class="tag">When the<br>curtain opens<br>the artist<br>begins</div></div><div id="cast"></div></div>
-<div id="cover">
-<div class="face back"><div class="flip"><svg class="cloth" viewBox="0 0 592 900" aria-hidden="true"><path fill="#7a1126" d="M0 0L0 899.5L396.5 899.5L396.5 885.5L395.5 884L395.5 870.5L394.5 869L394.5 857.5L393.5 856L393.5 841.5L392.5 840L392.5 826.5L391.5 825L391.5 812.5L390.5 811L390.5 797.5L389.5 796L389.5 783.5L388.5 782L387.5 757.5L386.5 756L386.5 748.5L385.5 747L385.5 737.5L384.5 736L384.5 727.5L383.5 726L383.5 719.5L382.5 718L382.5 709.5L381.5 708L379.5 682.5L378.5 681L376.5 661.5L374.5 654L373.5 641.5L371.5 634L371.5 628.5L369.5 621L369.5 615.5L368.5 614L367.5 602.5L365.5 596L363.5 579.5L362.5 578L362.5 574.5L361.5 573L361.5 569.5L360.5 568L360.5 564.5L359.5 563L359.5 559.5L356.5 548L356.5 543.5L354.5 538L354.5 534.5L351.5 523L351.5 518.5L345.5 495L345.5 485.5L346.5 484L346.5 476.5L347.5 475L349.5 442.5L350.5 441L350.5 435.5L351.5 434L351.5 427.5L352.5 426L352.5 419.5L353.5 418L353.5 410.5L354.5 409L354.5 406.5L353.5 405L352.5 395.5L340.5 377.5L339.5 372.5L361.5 344L407.5 279L463.5 192L511.5 111L538.5 61L539.5 57.5L541.5 55L555.5 27L555.5 25.5L568 0Z"/></svg></div>
-<div class="lock" aria-hidden="true">K<u>★</u>예술영재 프로젝트<b>GALA</b><i>Path on Stage</i><em>2027. 1. 29. Fri.</em></div><div class="flip dim"><svg class="cloth" viewBox="0 0 592 900" aria-hidden="true"><path d="M0 0L0 899.5L396.5 899.5L396.5 885.5L395.5 884L395.5 870.5L394.5 869L394.5 857.5L393.5 856L393.5 841.5L392.5 840L392.5 826.5L391.5 825L391.5 812.5L390.5 811L390.5 797.5L389.5 796L389.5 783.5L388.5 782L387.5 757.5L386.5 756L386.5 748.5L385.5 747L385.5 737.5L384.5 736L384.5 727.5L383.5 726L383.5 719.5L382.5 718L382.5 709.5L381.5 708L379.5 682.5L378.5 681L376.5 661.5L374.5 654L373.5 641.5L371.5 634L371.5 628.5L369.5 621L369.5 615.5L368.5 614L367.5 602.5L365.5 596L363.5 579.5L362.5 578L362.5 574.5L361.5 573L361.5 569.5L360.5 568L360.5 564.5L359.5 563L359.5 559.5L356.5 548L356.5 543.5L354.5 538L354.5 534.5L351.5 523L351.5 518.5L345.5 495L345.5 485.5L346.5 484L346.5 476.5L347.5 475L349.5 442.5L350.5 441L350.5 435.5L351.5 434L351.5 427.5L352.5 426L352.5 419.5L353.5 418L353.5 410.5L354.5 409L354.5 406.5L353.5 405L352.5 395.5L340.5 377.5L339.5 372.5L361.5 344L407.5 279L463.5 192L511.5 111L538.5 61L539.5 57.5L541.5 55L555.5 27L555.5 25.5L568 0Z"/></svg></div></div>
-<div class="face front"><img class="cloth" src="curtain.webp" alt="" draggable="false">
-<h1 class="ttl">K<u>★</u>예술영재 프로젝트<b lang="en">GALA</b><i lang="en">Path on Stage</i></h1>
-<div class="four" lang="en"><span>MUSIC</span><span>DANCE</span><span>VISUAL ARTS</span><span>TRADITIONAL ARTS</span></div>
-<div class="vip"><span lang="en">VIP INVITATION</span><button id="open" type="button">화면을 눌러 커튼을 열어 주세요</button></div>
-<img class="cloth dim" src="curtain.webp" alt="" draggable="false"><div id="ring"></div></div>
-</div></div></div>
 
 <script>
 /* ── 배포 전 이 두 줄만 채우면 됩니다 ── */
@@ -185,37 +183,55 @@ if(RSVP_URL){$('#reply').hidden=false;const a=$('#go');a.href=RSVP_URL;a.target=
 if(PHONE){$('#ask').hidden=false;const t=$('#tel');t.textContent=PHONE;t.href='tel:'+PHONE.replace(/[^0-9+]/g,'')}
 const copy=$('#greet').cloneNode(true);copy.removeAttribute('id');copy.setAttribute('aria-hidden','true');copy.style.height='100%';
 $('#slot').style.height='100%';$('#slot').append(copy);
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let run=[],busy=false;
-function shut(){run.forEach(a=>a.cancel());run=[];busy=false;intro.hidden=false;intro.classList.remove('go');root.classList.add('shut');main.inert=true;scrollTo(0,0)}
-function done(){intro.hidden=true;root.classList.remove('shut');main.inert=false}
-function open(){
-  if(busy){run.forEach(a=>a.finish());return}   // 넘어가는 중에 누르면 건너뛰기
-  busy=true;
-  const now=getComputedStyle($('#cover')).transform;
-  intro.classList.add('go');scrollTo(0,0);
-  if(calm){const f=intro.animate({opacity:[1,0]},{duration:500,fill:'both'});run=[f];f.onfinish=done;return}
-  const T=5000,w=$('#cam').offsetWidth,s=Math.min(.94*innerWidth/(2*w),.82);
-  const A=(el,k)=>{const a=el.animate(k,{duration:T,fill:'both'});run.push(a);return a};
-  const io='cubic-bezier(.6,.02,.25,1)',flat=now==='none'?'rotateY(0deg)':now;
-  // 표지: 살짝 당겨진 뒤 왼쪽 접힘선을 축으로 완전히 넘어감
-  A($('#cover'),[{transform:flat,easing:'ease-out'},{transform:'rotateY(-16deg)',offset:.1,easing:'cubic-bezier(.5,0,.25,1)'},{transform:'rotateY(-180deg)',offset:.55},{transform:'rotateY(-180deg)'}]);
-  // 시점: 뒤로 물러나 펼친 초청장을 보여 준 뒤 오른쪽 내지로 다가감
-  const wide=`translateX(${w/2}px) scale(${s})`,near='translateX(0px) scale(1)';
-  A($('#cam'),[{transform:near,easing:io},{transform:wide,offset:.42},{transform:wide,offset:.7,easing:io},{transform:near,offset:.97},{transform:near}]);
-  A($('#cast'),[{opacity:.55},{opacity:.75,offset:.2},{opacity:0,offset:.5},{opacity:0}]);
-  A(copy,[{opacity:0},{opacity:0,offset:.12},{opacity:1,offset:.34},{opacity:1}]);
-  A($('.peek'),[{opacity:1},{opacity:0,offset:.16},{opacity:0}]);
-  A($('.front .dim'),[{opacity:0},{opacity:0,offset:.1},{opacity:.45,offset:.32},{opacity:.45}]);
-  A($('.back .dim'),[{opacity:.55},{opacity:.55,offset:.22},{opacity:0,offset:.52},{opacity:0}]);
-  const last=intro.animate({opacity:[1,0]},{duration:350,delay:T-250,fill:'both'});run.push(last);last.onfinish=done;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,cover=$('#cover'),cam=$('#cam');
+$('#again').addEventListener('click',()=>glide(0,1800));
+if(!calm){
+  // 스크롤 위치(0~1)가 곧 커튼이 열린 정도. 내리면 열리고 올리면 닫힘
+  let run=[],cur=-1,last=0,live=false;
+  const len=()=>$('#track').offsetHeight-intro.offsetHeight;
+  const want=()=>Math.min(1,Math.max(0,scrollY/len()));
+  function build(){
+    run.forEach(a=>a.cancel());run=[];
+    const w=cam.offsetWidth,s=Math.min(.94*innerWidth/(2*w),.82),io='cubic-bezier(.45,.05,.4,1)';
+    const A=(el,k)=>{const a=el.animate(k,{duration:1000,fill:'both'});a.pause();run.push(a)};
+    const wide=`translateX(${w/2}px) scale(${s})`,near='translateX(0px) scale(1)';
+    A(cam,[{transform:near,easing:io},{transform:wide,offset:.42},{transform:wide,offset:.64,easing:io},{transform:near,offset:.96},{transform:near}]);
+    A($('#cast'),[{opacity:.55},{opacity:.75,offset:.2},{opacity:0,offset:.54},{opacity:0}]);
+    A(copy,[{opacity:0},{opacity:0,offset:.1},{opacity:1,offset:.34},{opacity:1}]);
+    A($('.peek'),[{opacity:1},{opacity:0,offset:.14},{opacity:0}]);
+    A($('.front .dim'),[{opacity:0},{opacity:0,offset:.06},{opacity:.45,offset:.3},{opacity:.45}]);
+    A($('.back .dim'),[{opacity:.55},{opacity:.55,offset:.26},{opacity:0,offset:.55},{opacity:0}]);
+    A($('.face.back'),[{opacity:1},{opacity:1,offset:.86},{opacity:0,offset:.98},{opacity:0}]);
+    A($('#sky'),[{opacity:1},{opacity:1,offset:.8},{opacity:0,offset:.98},{opacity:0}]);
+    A($('#open'),[{opacity:1},{opacity:0,offset:.08},{opacity:0}]);
+  }
+  function draw(now){
+    const p=want(),dt=Math.min(50,now-last);last=now;
+    cur=cur<0?p:cur+(p-cur)*(1-Math.exp(-dt/75));
+    if(Math.abs(p-cur)<.0006)cur=p;
+    run.forEach(a=>a.currentTime=cur*1000);
+    const q=Math.min(1,cur/.55),t=now/1000%4.4/4.4;
+    // 맨 위에 멈춰 있을 때는 표지가 살짝 들썩임
+    const nod=t>.6?Math.sin((t-.6)/.4*Math.PI)**2*8*Math.max(0,1-cur*25):0;
+    cover.style.transform=`rotateY(${-(180*(.5-.5*Math.cos(Math.PI*q))+nod)}deg)`;
+    intro.style.visibility=cur===1?'hidden':'visible';
+    if(cur===p&&p>.04){live=false;return}
+    requestAnimationFrame(draw);
+  }
+  const wake=()=>{if(!live){live=true;last=performance.now();requestAnimationFrame(draw)}};
+  addEventListener('scroll',wake,{passive:true});
+  let vw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==vw){vw=innerWidth;build()}wake()});
+  // 표지를 누르면 저절로 끝까지 열림
+  intro.addEventListener('click',()=>glide(len(),3600*(1-want())+400));
+  build();wake();
+}else intro.addEventListener('click',()=>scrollTo(0,intro.offsetHeight));
+let trip=0;
+function glide(to,ms){
+  if(calm){scrollTo(0,to);return}
+  const id=++trip,y=scrollY,t0=performance.now();
+  requestAnimationFrame(function f(n){if(id!==trip)return;const k=Math.min(1,Math.max(0,(n-t0)/ms));scrollTo(0,y+(to-y)*(.5-.5*Math.cos(Math.PI*k)));if(k<1)requestAnimationFrame(f)});
 }
-intro.addEventListener('click',open);
-let x0=0;intro.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
-intro.addEventListener('touchmove',e=>{if(!busy&&x0-e.touches[0].clientX>30)open()},{passive:true});
-$('#again').addEventListener('click',shut);
-if('scrollRestoration' in history)history.scrollRestoration='manual';
-shut();
+for(const e of['wheel','touchstart','keydown'])addEventListener(e,()=>trip++,{passive:true});
 }
 </script>
 </body></html>
