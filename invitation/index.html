@@ -362,12 +362,13 @@ function scenes(){
     const box=L.map(o=>{const b=o.pic.getBoundingClientRect();return[b.top-o.up,b.height]});
     L.forEach((o,i)=>{
       const[top,h]=box[i];if(!h)return;
-      let e=cl((vh*.96-top)/(vh*(wide?.62:.66)));if(wide)e=cl((e-o.i*.13)/.74);
+      // PC는 셋이 화면 안에 들어온 뒤에 차례로 열린다(아래에 가려진 동안 끝나지 않게)
+      const e=wide?cl(((vh*.92-top)/(vh*.64)-o.i*.17)/.66):cl((vh*.96-top)/(vh*.66));
       const x=cl(-top/h);
       if(o.e<0){o.e=e;o.x=x}else{o.e+=(e-o.e)*k;o.x+=(x-o.x)*k}
       if(Math.abs(e-o.e)<.001)o.e=e;else moving=true;if(Math.abs(x-o.x)<.001)o.x=x;else moving=true;
       const r=(1-o.e)**1.6,open=out(cl(o.e/.7)),n=out(cl((o.e-.45)/.55)),f=FROM[o.i];
-      o.up=wide?r*(70+o.i*70):0;o.a.style.transform=o.up?`translateY(${o.up}px)`:'';
+      o.up=wide?r*80:0;o.a.style.transform=o.up?`translateY(${o.up}px)`:'';
       const c=(1-open)*100;o.pic.style.clipPath=c?(o.i%2?`inset(0 0 0 ${c}%)`:`inset(0 ${c}% 0 0)`):'';
       // 내려오는 값은 실제로 화면 위로 밀려난 높이를 넘지 않는다
       const down=Math.min(o.x,cl(-top/h))*h*.3;
