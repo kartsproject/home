@@ -292,6 +292,26 @@
     try { sessionStorage.setItem(k, s); }
     catch (e) { fastClear(); try { sessionStorage.setItem(k, s); } catch (e2) { } }   // 가득 차면 기억해 둔 것을 비우고 다시
   }
+  /** 미리 읽기: 화면이 열리고 잠시 뒤 다른 메뉴가 쓸 내용을 뒤에서 받아 둔다 → 그 메뉴를 처음 열어도 바로 보임.
+   * 지금 화면이 이미 받는 것과 2분 안에 받아 둔 것은 건너뜀 */
+  var PRE_SKIP = { view: ['view.list'], sched: ['view.list', 'minutes.list'], minutes: ['minutes.list'], write: ['my.get'], hub: ['hub.week'] };
+  function prefetch(b) {
+    if (prefetch.done) return; prefetch.done = true;
+    setTimeout(function () {
+      var p = (b && b.user && b.user.perm) || {}, wk = current().key, skip = PRE_SKIP[ROUTE.name] || [], list = [];
+      if (p.view || p.compile || p.open || p.admin) { list.push(['view.list', { first: { key: '', ver: '', kind: 'W' } }]); list.push(['view.list', {}]); }
+      list.push(['minutes.list', {}]);
+      if (p.write) list.push(['my.get', { key: wk, uid: '' }]);
+      if (p.compile) list.push(['hub.week', { key: wk }]);
+      list.forEach(function (x) {
+        if (skip.indexOf(x[0]) >= 0) return;
+        var c = fastGet(fastKey(x[0], x[1]));
+        if (c && Date.now() - c.at < 2 * 60 * 1000) return;
+        call(x[0], x[1]).then(function (v) { fastPut(fastKey(x[0], x[1]), v); }, function () { });
+      });
+      if (root.R && root.R.loadMaster && ROUTE.name !== 'sched') root.R.loadMaster();   // 일정 목록
+    }, 1200);
+  }
   function fastPeek(action, data) { var c = fastGet(fastKey(action, data)); return c ? c.v : null; }
   function fastSave(action, data, v) { fastPut(fastKey(action, data), v); }
   function fastClear() { Object.keys(sessionStorage).forEach(function (k) { if (k.indexOf(FAST) === 0) sessionStorage.removeItem(k); }); }
@@ -571,6 +591,7 @@
 
   /** 상단 바 */
   function topbar(b, active) {
+    prefetch(b);
     var u = b.user, p = u.perm || {}, nav = [];
     if (p.write || p.admin) nav.push(['write', p.write ? '작성' : '작성분 수정']);
     if (p.compile) nav.push(['hub', '취합']);

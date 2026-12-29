@@ -1,4 +1,4 @@
-@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
+/* 글꼴(Pretendard)은 index.html에서 이 파일과 동시에 받음(@import는 이 파일을 다 받은 뒤에야 시작돼 느림) */
 
 /* =========================================================
    K예술영재 업무보고 — 애플 발표 화면 스타일

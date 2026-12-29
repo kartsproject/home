@@ -333,11 +333,22 @@
     return h('section', { class: 'subm-sec' }, [h('div', { class: 'subm-l', text: label }), box]);
   }
 
+  /** 빠르게 열기: 지난번 받은 취합 내용을 바로 보여 주되, 최신 내용이 올 때까지 고칠 수 없게 잠가 둔다 */
+  function lockWhileChecking(on) { main.inert = !!on; document.body.classList.toggle('kr-checking', !!on); }
   async function weekTab() {
-    var w = S.w, data;
-    var dp = KR.call('hub.week', { key: w.key });   // 일정 목록과 동시에 받음
+    var w = S.w, data, args = { key: w.key };
+    var dp = KR.call('hub.week', args), c = KR.fastPeek('hub.week', args);   // 일정 목록과 동시에 받음
     await masterP;
-    try { data = await dp; } catch (e) { main.innerHTML = ''; main.appendChild(h('div', { class: 'notice warn', text: e.message })); return; }
+    if (c) { weekBuild(w, JSON.parse(JSON.stringify(c)), true); lockWhileChecking(true); }
+    try { data = await dp; } catch (e) { lockWhileChecking(false); main.innerHTML = ''; main.appendChild(h('div', { class: 'notice warn', text: e.message })); return; }
+    KR.fastSave('hub.week', args, data);
+    lockWhileChecking(false);
+    if (S.w !== w || S.tab !== 'week') return;
+    // 바뀌었거나, 편집본이 없어 새로 취합·정리해야 하면(미리 그릴 때는 건너뜀) 최신 내용으로 다시 그림
+    if (!c || JSON.stringify(c) !== JSON.stringify(data) || (!data.draft && (data.entries || []).length)) weekBuild(w, data);
+  }
+  /** preview: 지난번 받은 내용으로 미리 그리기만 — 자동 정리 · 자동 저장은 최신 내용이 온 뒤에만 */
+  function weekBuild(w, data, preview) {
     S.companies = b.companies.slice();
     var entries = data.entries, doc = data.draft && data.draft.doc, fresh = false;
     if (!doc) { doc = R.compile(entries, S.companies, w); fresh = true; }
@@ -350,7 +361,8 @@
       clearTimeout(S.saveTimer);
       if (!st.dirty) return;
       setSave('저장 중…');
-      try { var r = await KR.call('compile.save', { key: w.key, doc: doc }); st.savedAt = r.updated; st.dirty = false; setSave('편집본 저장됨 ' + KR.fmtTime(r.updated).split(' ').pop()); }
+      try { var r = await KR.call('compile.save', { key: w.key, doc: doc }); st.savedAt = r.updated; st.dirty = false; setSave('편집본 저장됨 ' + KR.fmtTime(r.updated).split(' ').pop());
+        try { var ca = { key: w.key }, cv = KR.fastPeek('hub.week', ca); if (cv && w.type !== 'M') { cv.draft = Object.assign({}, cv.draft || {}, { doc: doc, updated: r.updated }); KR.fastSave('hub.week', ca, cv); } } catch (x) { } }
       catch (e) { setSave('저장 실패'); KR.toast(e.message, true); throw e; }
     }
     function onChange() { st.dirty = true; setSave('편집 중…'); clearTimeout(S.saveTimer); S.saveTimer = setTimeout(function () { saveNow().catch(function () { }); }, 1200); drawDiff(); sp.draw(); }
@@ -415,6 +427,7 @@
     main.appendChild(h('div', { class: 'hub-grid' }, [ed.el, h('aside', { class: 'hub-side' }, [window.KROpen.can(P) ? window.KROpen.panel(w.key) : null, filesPanel(data.files), sp.el, sharedList(st.shared, w.key)])]));
     drawDiff();
     // 처음 취합할 때: 작성분을 실적·계획 문장으로 정리해서 넣음
+    if (preview) return;
     if (fresh && entries.length) refine(doc, 'week', null, weekRedraw);
     else if (st.dirty) { saveNow().catch(function () { }); }
   }
