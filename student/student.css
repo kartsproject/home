@@ -45,9 +45,10 @@ input[type=checkbox]{width:17px;height:17px;margin:0;accent-color:var(--ink)}
 .top>*{pointer-events:auto}
 .top h1 img{height:34px}.top h1 span{font-size:16px;padding-bottom:1px}
 .who{display:flex;align-items:center;gap:4px;margin-right:-8px;font-size:14px;font-weight:500}
-.who span{margin-right:10px}
+.who span{margin-right:10px;white-space:nowrap}
+.who .mod{margin-right:6px;white-space:nowrap}.who .mod b{font-weight:600}.who .mod:disabled{cursor:wait}
 .spot{flex:1;min-height:0;display:flex;flex-direction:column}
-.spot .bar{flex:none;width:min(620px,calc(100% - 660px));min-height:48px;margin:14px auto;padding:0 16px;border-radius:9px;gap:10px}
+.spot .bar{flex:none;width:min(620px,calc(100% - 800px));min-height:48px;margin:14px auto;padding:0 16px;border-radius:9px;gap:10px}
 .spot .bar input{font-size:17px;padding:8px 0}
 .home .top h1{position:absolute;left:50%;top:max(72px,calc(50vh - 204px));width:min(720px,100%);transform:translateX(-50%)}
 .home .top h1 img{height:68px}.home .top h1 span{font-size:28px}
@@ -80,13 +81,11 @@ input[type=checkbox]{width:17px;height:17px;margin:0;accent-color:var(--ink)}
 .home .quick .ic{width:21px;height:21px}
 .home .quick button:hover{background:rgba(255,255,255,.55)}
 .home .quick b{color:var(--ink)}
-.home .quick .tail button:first-child{margin-left:74px}
+.home .quick button:only-child{margin-left:74px}
 
 .panel{flex:1;min-height:0;display:flex;flex-direction:column}
 .sum{flex:none;display:flex;align-items:center;gap:22px;padding:14px var(--pad) 12px}
 .sum p{margin:0;font-size:17px;font-weight:700}
-.down{display:inline-flex;align-items:center;gap:6px;margin-left:-10px;padding:5px 10px;border-radius:6px;font-size:14px;font-weight:600}
-.down:hover{background:var(--soft)}.down:disabled{cursor:wait;color:var(--sub)}
 .all{display:flex;align-items:center;gap:8px;margin-left:auto;font-size:14px}
 .view{margin-left:auto;display:flex;gap:4px;font-size:14px}
 .all:not([hidden])+.view{margin-left:0}
@@ -176,7 +175,7 @@ dialog::backdrop{background:rgba(30,26,32,.55)}
 .ed{margin-bottom:-40px}
 .busy{position:fixed;left:50%;bottom:36px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 20px;border-radius:7px;font-weight:500;z-index:9}
 
-@media(max-width:1100px){
+@media(max-width:1200px){
   :root{--band:124px}
   .top{height:60px}
   #app:not(.home) .bar{width:calc(100% - 2*var(--pad));margin:60px auto 16px}
@@ -196,12 +195,13 @@ dialog::backdrop{background:rgba(30,26,32,.55)}
   #app:not(.home) .chips button{flex:none}
   .lens{width:20px;height:20px}
   .who span{display:none}
+  .who .mod{padding:6px 11px 6px 8px}
   .home .top h1{top:112px}
   .home .spot{margin-top:190px}
   .home .quick span{width:100%;padding-top:10px;font-size:13px}
   .home .quick div{gap:0 13px}
   .home .quick button{font-size:16px;margin:4px 0 8px -9px;padding:5px 9px}
-  .home .quick .tail button:nth-child(n){margin:8px 0 8px -9px}
+  .home .quick button:only-child{margin:8px 0 8px -9px}
   #app:not(.home) .quick{flex-wrap:nowrap;overflow-x:auto;gap:14px;padding:0 9px;scrollbar-width:none}
   #app:not(.home) .quick div{flex:none;flex-wrap:nowrap;gap:2px}
   #app:not(.home) .quick span{display:none}
@@ -222,5 +222,6 @@ dialog::backdrop{background:rgba(30,26,32,.55)}
   .ed{margin-bottom:-28px}
   #cardBody{padding:0 22px 28px}.name{font-size:34px}
 }
+@media(max-width:379px){.who .mod b{display:none}.who .mod{padding:7px}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important}}
 @media print{body{display:none}}

@@ -268,8 +268,7 @@
     var home = $('app').classList.contains('home');
     return [group('분야', '분야', FIELDS, '분야'), group('프로그램', '프로그램', programs.map(function (p) { return p.name; })),
       prog ? group('참여 상태', '참여 상태', STATUS, '참여 상태') : '',
-      home ? el('div', { class: 'tail' }, [el('button', { type: 'button', on: function () { toggle(ALL); } }, [icon('전체'), '전체 보기', el('b', {}, String(all.length))]),
-        el('button', { type: 'button', title: '전체 학생을 엑셀 파일로 받기', on: download }, [icon('내려받기'), '전체 명단 엑셀로 받기'])]) : ''].filter(Boolean);
+      home ? el('div', {}, el('button', { type: 'button', on: function () { toggle(ALL); } }, [icon('전체'), '전체 보기', el('b', {}, String(all.length))])) : ''].filter(Boolean);
   }
   function mark(v, words) {
     for (var i = 0; i < words.length; i++) {
@@ -290,14 +289,14 @@
     $('quick').replaceChildren.apply($('quick'), quick(cs, p.words));
     $('panel').hidden = home; $('q').setAttribute('aria-expanded', String(!home && !table));
     $('hint').textContent = home ? '「무용 겨울캠프」처럼 이어서 치거나, 「ㄱㅁㅅ」처럼 초성만 쳐도 찾습니다.' : table ? '' : '↑ ↓ 이동    Enter 고르기    Esc 지우기';
-    rows = []; at = -1; shown = all;
+    rows = []; at = -1; setShown(all);
     if (home) { ['tb', 'list', 'peek'].forEach(function (id) { $(id).replaceChildren(); }); return; }
 
     var list = find(cs, p.words), first = p.words.map(function (w) { return nameRe(squash(w)); });
     function rank(s) { var b = 2; first.forEach(function (re) { var i = squash(s['성명']).search(re); if (i >= 0) b = Math.min(b, i ? 1 : 0); }); return b; }
     list = list.map(function (s) { return { s: s, r: rank(s) }; }).sort(function (a, b) { return a.r - b.r; }).map(function (x) { return x.s; });
     var tips = table ? [] : suggest().filter(function (x) { return !has(cs, x.c); });   // 이미 걸린 조건은 다시 권하지 않는다
-    shown = list; $('down').hidden = !list.length;
+    setShown(list);
     $('count').textContent = '학생 ' + list.length + '명';
     $('vList').setAttribute('aria-pressed', String(!table)); $('vTable').setAttribute('aria-pressed', String(table));
     $('fullBox').hidden = !table || !list.length;
@@ -348,6 +347,8 @@
   /* ===== 엑셀 파일로 받기 =====
      시트를 새로 읽은 뒤, 지금 화면에 나온 학생을 보이는 순서대로 「학생」 탭의 모든 열과 함께 담는다. 파일은 이 브라우저 안에서 만든다. */
   var getting = false;
+  // 오른쪽 위 단추 하나로, 첫 화면에서는 전체를 · 결과 화면에서는 지금 보이는 학생을 받는다
+  function setShown(list) { shown = list; $('down').hidden = !list.length; $('down').title = (list === all ? '전체 학생 ' : '지금 보이는 학생 ') + list.length + '명을 엑셀 파일로 받기'; }
   async function download() {
     if (getting) return;
     var token = tok(), n, d;
