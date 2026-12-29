@@ -80,11 +80,13 @@ input[type=checkbox]{width:17px;height:17px;margin:0;accent-color:var(--ink)}
 .home .quick .ic{width:21px;height:21px}
 .home .quick button:hover{background:rgba(255,255,255,.55)}
 .home .quick b{color:var(--ink)}
-.home .quick button:only-child{margin-left:74px}
+.home .quick .tail button:first-child{margin-left:74px}
 
 .panel{flex:1;min-height:0;display:flex;flex-direction:column}
 .sum{flex:none;display:flex;align-items:center;gap:22px;padding:14px var(--pad) 12px}
 .sum p{margin:0;font-size:17px;font-weight:700}
+.down{display:inline-flex;align-items:center;gap:6px;margin-left:-10px;padding:5px 10px;border-radius:6px;font-size:14px;font-weight:600}
+.down:hover{background:var(--soft)}.down:disabled{cursor:wait;color:var(--sub)}
 .all{display:flex;align-items:center;gap:8px;margin-left:auto;font-size:14px}
 .view{margin-left:auto;display:flex;gap:4px;font-size:14px}
 .all:not([hidden])+.view{margin-left:0}
@@ -199,12 +201,12 @@ dialog::backdrop{background:rgba(30,26,32,.55)}
   .home .quick span{width:100%;padding-top:10px;font-size:13px}
   .home .quick div{gap:0 13px}
   .home .quick button{font-size:16px;margin:4px 0 8px -9px;padding:5px 9px}
-  .home .quick button:only-child{margin:8px 0 8px -9px}
+  .home .quick .tail button:nth-child(n){margin:8px 0 8px -9px}
   #app:not(.home) .quick{flex-wrap:nowrap;overflow-x:auto;gap:14px;padding:0 9px;scrollbar-width:none}
   #app:not(.home) .quick div{flex:none;flex-wrap:nowrap;gap:2px}
   #app:not(.home) .quick span{display:none}
   .sum{flex-wrap:wrap;gap:8px 16px;padding:12px var(--pad)}
-  .all{order:3;width:100%;margin:0}
+  .all{margin:0}
   .all:not([hidden])+.view{margin-left:auto}
   .split{grid-template-columns:1fr}
   .list{border-right:0;padding:4px 4px 16px}

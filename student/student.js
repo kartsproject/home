@@ -18,7 +18,7 @@
     NET: '연결하지 못했습니다. 잠시 뒤 다시 시도해 주십시오.'
   };
   var ALL = { k: '전체', v: '전체 학생' };
-  var all = [], programs = [], conds = [], st = init(), rows = [], at = -1, timer, saves = 0;
+  var all = [], programs = [], conds = [], st = init(), rows = [], shown = [], at = -1, timer, saves = 0;   // shown: 지금 화면에 나온 학생
   // chips: 검색 칸에 붙은 조건 [{k: 종류, v: 값}], q: 검색 칸의 글자
   function init() { return { q: '', chips: [], view: 'list', sort: '', dir: 1 }; }
 
@@ -52,6 +52,7 @@
     '연락처': 'M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z',
     '이메일': 'M3 5.5h18v13H3zM3.5 6.3L12 13l8.5-6.7', '학생번호': BOX + o(8.5, 10.5, 2) + 'M5.5 16c.6-2 5.4-2 6 0M15 10h3M15 14h3',
     '수정': 'M4 20l1-4.5L16.5 4 20 7.5 8.5 19zM14 6.5l3.5 3.5', '새로 고침': 'M20 12a8 8 0 1 1-2.3-5.7L20.5 9M20.5 4v5h-5', '로그아웃': 'M14 4H5v16h9M10 12h11M17 8l4 4-4 4', '닫기': 'M5.5 5.5l13 13M18.5 5.5l-13 13',
+    '내려받기': 'M12 3.5v12M7 11l5 5 5-5M4 20.5h16',
     '한 명씩': BOX + 'M10 4.5v15M5.5 8.5h2M5.5 12h2M5.5 15.5h2', '표': BOX + 'M3 9.5h18M3 14.5h18M9.5 4.5v15', '잠금': 'M5.5 11h13v9.5h-13zM8.5 11V7.5a3.5 3.5 0 0 1 7 0V11M12 15v2'
   }, drawn = {};
   function icon(name) {
@@ -89,7 +90,7 @@
   function arm() { clearTimeout(timer); timer = setTimeout(function () { if (keeps()) renew(); else showLogin(MSG.TOKEN); }, HOUR); }
 
   function showLogin(msg, stay) {
-    all = []; rows = []; ['tb', 'list', 'peek', 'cardBody', 'chips', 'quick'].forEach(function (id) { $(id).replaceChildren(); }); if ($('card').open) $('card').close();
+    all = []; rows = []; shown = []; ['tb', 'list', 'peek', 'cardBody', 'chips', 'quick'].forEach(function (id) { $(id).replaceChildren(); }); if ($('card').open) $('card').close();
     if (!stay) dropTok();
     clearTimeout(timer); st = init(); $('q').value = '';
     $('app').hidden = true; $('login').hidden = false; $('loginErr').textContent = msg || ''; $('code').value = ''; $('code').focus();
@@ -128,13 +129,20 @@
     // 오래된 명단이면 먼저 보여 준 뒤 조용히 새로 받고, 아니면 접속기록만 옮기게 한다
     if (d.old) renew(); else warm();
   }
+  // 새로 받은 명단이 화면과 같으면 보던 자리를 그대로 두고 시각만 바꾼다
+  function take(d) {
+    var now = all, before = JSON.stringify(all);
+    ready(d);
+    if (JSON.stringify(all) !== before) return show(d, true);
+    all = now; setTok(d.token, keeps()); arm(); $('who').textContent = d.loadedAt + ' 기준'; warm();
+  }
   async function renew() {
-    var token = tok(), before = JSON.stringify(all), n = saves;
+    var token = tok(), n = saves;
     try {
       var d = await call({ action: 'students', token: token, fresh: true });
       if (saves !== n) return renew();   // 읽는 사이에 저장했으면 옛 명단이므로 다시 읽는다
       if (tok() !== token) return;   // 그 사이 로그아웃했으면 버린다
-      var now = all; ready(d); if (JSON.stringify(all) === before) { all = now; setTok(d.token, keeps()); arm(); $('who').textContent = d.loadedAt + ' 기준'; warm(); } else show(d, true);
+      take(d);
     } catch (x) { if (x.message !== 'TOKEN') arm(); else if (tok() === token) showLogin(MSG.TOKEN); }
   }
 
@@ -260,7 +268,8 @@
     var home = $('app').classList.contains('home');
     return [group('분야', '분야', FIELDS, '분야'), group('프로그램', '프로그램', programs.map(function (p) { return p.name; })),
       prog ? group('참여 상태', '참여 상태', STATUS, '참여 상태') : '',
-      home ? el('div', {}, el('button', { type: 'button', on: function () { toggle(ALL); } }, [icon('전체'), '전체 보기', el('b', {}, String(all.length))])) : ''].filter(Boolean);
+      home ? el('div', { class: 'tail' }, [el('button', { type: 'button', on: function () { toggle(ALL); } }, [icon('전체'), '전체 보기', el('b', {}, String(all.length))]),
+        el('button', { type: 'button', title: '전체 학생을 엑셀 파일로 받기', on: download }, [icon('내려받기'), '전체 명단 엑셀로 받기'])]) : ''].filter(Boolean);
   }
   function mark(v, words) {
     for (var i = 0; i < words.length; i++) {
@@ -281,13 +290,14 @@
     $('quick').replaceChildren.apply($('quick'), quick(cs, p.words));
     $('panel').hidden = home; $('q').setAttribute('aria-expanded', String(!home && !table));
     $('hint').textContent = home ? '「무용 겨울캠프」처럼 이어서 치거나, 「ㄱㅁㅅ」처럼 초성만 쳐도 찾습니다.' : table ? '' : '↑ ↓ 이동    Enter 고르기    Esc 지우기';
-    rows = []; at = -1;
+    rows = []; at = -1; shown = all;
     if (home) { ['tb', 'list', 'peek'].forEach(function (id) { $(id).replaceChildren(); }); return; }
 
     var list = find(cs, p.words), first = p.words.map(function (w) { return nameRe(squash(w)); });
     function rank(s) { var b = 2; first.forEach(function (re) { var i = squash(s['성명']).search(re); if (i >= 0) b = Math.min(b, i ? 1 : 0); }); return b; }
     list = list.map(function (s) { return { s: s, r: rank(s) }; }).sort(function (a, b) { return a.r - b.r; }).map(function (x) { return x.s; });
     var tips = table ? [] : suggest().filter(function (x) { return !has(cs, x.c); });   // 이미 걸린 조건은 다시 권하지 않는다
+    shown = list; $('down').hidden = !list.length;
     $('count').textContent = '학생 ' + list.length + '명';
     $('vList').setAttribute('aria-pressed', String(!table)); $('vTable').setAttribute('aria-pressed', String(table));
     $('fullBox').hidden = !table || !list.length;
@@ -333,6 +343,74 @@
         el('button', { type: 'button', on: function () { st.dir = st.sort === h ? -st.dir : 1; st.sort = h; draw(); } }, h));
     })));
     $('tb').replaceChildren.apply($('tb'), list.map(function (s) { return el('tr', {}, cols.map(function (h) { return cell(s, h); })); }));
+  }
+
+  /* ===== 엑셀 파일로 받기 =====
+     시트를 새로 읽은 뒤, 지금 화면에 나온 학생을 보이는 순서대로 「학생」 탭의 모든 열과 함께 담는다. 파일은 이 브라우저 안에서 만든다. */
+  var getting = false;
+  async function download() {
+    if (getting) return;
+    var token = tok(), n, d;
+    getting = true; $('down').disabled = true; $('busy').hidden = false;
+    try {
+      do { n = saves; d = await call({ action: 'students', token: token, fresh: true }); } while (saves !== n);
+      if (tok() === token) {   // 그 사이 로그아웃했으면 만들지 않는다
+        take(d);
+        if (shown.length) {
+          var p = parse(st.q), names = st.chips.concat(p.conds).filter(function (c) { return !same(c, ALL); }).map(function (c) { return c.v; }).concat(p.words);
+          var heads = Object.keys(shown[0]).filter(function (h) { return h !== '_q'; });
+          var url = URL.createObjectURL(xlsx(heads, shown.map(function (s) { return heads.map(function (h) { return s[h]; }); })));
+          el('a', { href: url, download: ['K예술영재 학생 명단'].concat(names.length ? names : '전체', shown.length + '명', d.loadedAt.slice(0, 10)).join('_').replace(/[\\/:*?"<>|\s]+/g, ' ') + '.xlsx' }).click();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+          toast('학생 ' + shown.length + '명의 명단을 받았습니다. 개인정보가 들어 있으니 보관과 전달에 주의해 주십시오.');
+        } else toast('지금 조건에 맞는 학생이 없어 파일을 만들지 않았습니다.');
+      }
+    } catch (x) {
+      if (x.message !== 'TOKEN') toast('명단 파일을 만들지 못했습니다. 잠시 뒤 다시 시도해 주십시오.'); else if (tok() === token) showLogin(MSG.TOKEN);
+    }
+    getting = false; $('down').disabled = false; $('busy').hidden = true;
+  }
+  // 모든 칸을 글자로 넣는다 — 전화번호 앞자리 0이 남고, 「=」로 시작하는 값도 수식이 되지 않는다
+  function xlsx(heads, list) {
+    var X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>', M = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main', O = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships', P = 'http://schemas.openxmlformats.org/package/2006/';
+    function esc(v) { return String(v == null ? '' : v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+    function col(i) { return (i > 25 ? String.fromCharCode(64 + Math.floor(i / 26)) : '') + String.fromCharCode(65 + i % 26); }
+    function line(v, r, s) { return '<row r="' + r + '"' + (r === 1 ? ' ht="26" customHeight="1"' : ' ht="18" customHeight="1"') + '>' + v.map(function (x, i) { var a = ' r="' + col(i) + r + '" s="' + s + '"'; return x ? '<c' + a + ' t="inlineStr"><is><t xml:space="preserve">' + esc(x) + '</t></is></c>' : '<c' + a + '/>'; }).join('') + '</row>'; }
+    // 한글은 두 칸으로 세어 열 너비를 맞춘다
+    function wide(v) { return Math.max.apply(null, String(v || '').split('\n').map(function (t) { return t.length + (t.match(/[^\x00-\xff]/g) || []).length; })); }
+    var area = 'A1:' + col(heads.length - 1) + (list.length + 1), fix = heads.indexOf('성명') + 1, cell = (fix ? col(fix) : 'A') + '2';
+    var sheet = X + '<worksheet xmlns="' + M + '"><sheetViews><sheetView workbookViewId="0"><pane' + (fix ? ' xSplit="' + fix + '"' : '') + ' ySplit="1" topLeftCell="' + cell + '" activePane="' + (fix ? 'bottomRight' : 'bottomLeft') + '" state="frozen"/></sheetView></sheetViews><cols>'
+      + heads.map(function (h, i) { return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + Math.min(48, Math.max(wide(h) + 5, list.reduce(function (m, r) { return Math.max(m, wide(r[i])); }, 0) + 2)) + '" customWidth="1"/>'; }).join('')
+      + '</cols><sheetData>' + line(heads, 1, 1) + list.map(function (r, i) { return line(r, i + 2, 2); }).join('') + '</sheetData><autoFilter ref="' + area + '"/><ignoredErrors><ignoredError sqref="' + area + '" numberStoredAsText="1"/></ignoredErrors></worksheet>';
+    var side = '<left/><right/><top/><bottom style="thin"><color rgb="FFE4E0E5"/></bottom><diagonal/>';
+    var styles = X + '<styleSheet xmlns="' + M + '"><fonts count="2"><font><sz val="10"/><color rgb="FF1E1A20"/><name val="맑은 고딕"/></font><font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="맑은 고딕"/></font></fonts>'
+      + '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0F4A5C"/><bgColor indexed="64"/></patternFill></fill></fills>'
+      + '<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border>' + side + '</border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
+      + '<cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="49" fontId="1" fillId="2" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf><xf numFmtId="49" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+    return zip([
+      ['[Content_Types].xml', X + '<Types xmlns="' + P + 'content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>' + [['workbook', 'sheet.main'], ['worksheets/sheet1', 'worksheet'], ['styles', 'styles']].map(function (x) { return '<Override PartName="/xl/' + x[0] + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.' + x[1] + '+xml"/>'; }).join('') + '</Types>'],
+      ['_rels/.rels', X + '<Relationships xmlns="' + P + 'relationships"><Relationship Id="rId1" Type="' + O + '/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+      ['xl/workbook.xml', X + '<workbook xmlns="' + M + '" xmlns:r="' + O + '"><sheets><sheet name="학생" sheetId="1" r:id="rId1"/></sheets></workbook>'],
+      ['xl/_rels/workbook.xml.rels', X + '<Relationships xmlns="' + P + 'relationships"><Relationship Id="rId1" Type="' + O + '/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="' + O + '/styles" Target="styles.xml"/></Relationships>'],
+      ['xl/styles.xml', styles], ['xl/worksheets/sheet1.xml', sheet]
+    ]);
+  }
+  // 엑셀 파일은 XML을 묶은 zip이다. 외부 라이브러리 없이 압축하지 않고 묶는다
+  function zip(files) {
+    var enc = new TextEncoder(), out = [], dir = [], pos = 0, table = [], now = new Date();
+    var date = (now.getFullYear() - 1980) << 9 | (now.getMonth() + 1) << 5 | now.getDate(), time = now.getHours() << 11 | now.getMinutes() << 5;
+    for (var i = 0; i < 256; i++) { var c = i; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; table[i] = c >>> 0; }
+    function crc(b) { var c = 0xFFFFFFFF; for (var i = 0; i < b.length; i++) c = table[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+    // [바이트 수, 값] 목록을 작은 자리부터 적는다
+    function bytes(list) { var a = []; list.forEach(function (x) { for (var i = 0; i < x[0]; i++) a.push(Math.floor(x[1] / Math.pow(256, i)) & 255); }); return new Uint8Array(a); }
+    files.forEach(function (f) {
+      var name = enc.encode(f[0]), data = enc.encode(f[1]), same = [[2, 20], [2, 0], [2, 0], [2, time], [2, date], [4, crc(data)], [4, data.length], [4, data.length], [2, name.length], [2, 0]];
+      out.push(bytes([[4, 0x04034B50]].concat(same)), name, data);
+      dir.push(bytes([[4, 0x02014B50], [2, 20]].concat(same, [[2, 0], [2, 0], [2, 0], [4, 0], [4, pos]])), name);
+      pos += 30 + name.length + data.length;
+    });
+    var size = dir.reduce(function (a, x) { return a + x.length; }, 0);
+    return new Blob(out.concat(dir, bytes([[4, 0x06054B50], [2, 0], [2, 0], [2, files.length], [2, files.length], [4, size], [4, pos], [2, 0]])), { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
   }
 
   /* ===== 학생 한 명 ===== */
@@ -478,6 +556,7 @@
   $('vList').addEventListener('click', function () { st.view = 'list'; draw(); });
   $('vTable').addEventListener('click', function () { st.view = 'table'; draw(); });
   $('full').addEventListener('change', draw);
+  $('down').addEventListener('click', download);
 
   // 다른 탭에서 로그아웃하면 이 탭도 함께 닫는다
   window.addEventListener('storage', function (e) { if (e.key === KEY && !e.newValue && !tok()) showLogin(); });

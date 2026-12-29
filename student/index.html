@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://script.google.com"/>
 <link rel="preconnect" href="https://script.googleusercontent.com"/>
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet"/>
-<link href="student.css?v=9" rel="stylesheet"/>
+<link href="student.css?v=10" rel="stylesheet"/>
 </head>
 <body>
 <main id="login" class="login" hidden>
@@ -42,6 +42,7 @@
     <section id="panel" class="panel" aria-label="검색 결과" hidden>
       <div class="sum">
         <p id="count" role="status"></p>
+        <button type="button" id="down" class="down" data-i="내려받기" title="지금 보이는 학생을 엑셀 파일로 받기">엑셀로 받기</button>
         <label class="all" id="fullBox" hidden><input type="checkbox" id="full"/> 이메일 · 주소 함께</label>
         <div class="view" role="group" aria-label="보기 방식"><button type="button" id="vList" data-i="한 명씩">한 명씩</button><button type="button" id="vTable" data-i="표">표로 한번에</button></div>
       </div>
@@ -60,6 +61,6 @@
 <div id="busy" class="busy" role="status" hidden>명단을 불러오는 중입니다.</div>
 <div id="toast" class="busy" role="status" hidden></div>
 <script src="config.js?v=1"></script>
-<script src="student.js?v=8"></script>
+<script src="student.js?v=9"></script>
 </body>
 </html>
