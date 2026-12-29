@@ -152,7 +152,7 @@ section[hidden]{display:none}
 /* 아티스트 소개: 사진은 화면 가로 전체, 이름은 사진 위에 세로로 */
 .art{padding:72px 0 0}.art h2{margin-inline:calc(var(--w)*.075);font:200 calc(var(--u)*.195*var(--z,1))/.95 var(--en);letter-spacing:-.03em}
 .art .lead{margin:14px calc(var(--w)*.075) 40px;font-size:calc(16px*var(--z,1))}
-.pic{position:relative;overflow:hidden;color:#fcfaf7;background:#2a1a14}.pic img{display:block;width:100%;height:auto;aspect-ratio:390/496;object-fit:cover;object-position:50% 0}
+.pic{position:relative;overflow:hidden;color:#fcfaf7;background:#2a1a14}.pic img{will-change:transform;transform-origin:50% 50%;display:block;width:100%;height:auto;aspect-ratio:390/496;object-fit:cover;object-position:50% 0}
 .a1 img{aspect-ratio:3/4}
 .pic::after{content:"";position:absolute;inset:0 0 0 58%;background:linear-gradient(270deg,#1e0e0a80,#1e0e0a00)}.a2 .pic::after{inset:0 58% 0 0;background:linear-gradient(90deg,#1e0e0a80,#1e0e0a00)}
 .who{position:absolute;z-index:1;top:24px;right:20px;display:flex;flex-direction:column;align-items:center;gap:8px}.a2 .who{right:auto;left:20px}
@@ -346,7 +346,41 @@ if(!calm){
   intro.addEventListener('click',()=>glide(len(),3600*(1-want())+400));
   build();wake();
   window.addEventListener('invite',()=>{if(pull!==root.classList.contains('fx-pull')){cur=-1;build()}wake()});
+  scenes();
 }else intro.addEventListener('click',()=>scrollTo(0,intro.offsetHeight));
+/* ---------- 아티스트 사진 (스크롤에 따라 움직임) ----------
+   들어올 때: 커튼처럼 옆으로 열리면서 크게 · 어둡게 시작해 제 구도로 돌아온다. 이름은 뒤따라 나온다.
+   지나갈 때: 사진이 화면보다 천천히 올라가 깊이가 생긴다(위로 밀려난 만큼만 내리므로 빈틈이 안 보인다).
+   PC는 세 장이 차례로 솟아오르며 높이가 맞춰진다. 값은 모두 JS가 넣으므로 JS가 없으면 그대로 보인다 */
+function scenes(){
+  const L=[...$$('.art article')].map((a,i)=>({a,i,pic:a.querySelector('.pic'),img:a.querySelector('img'),who:a.querySelector('.who'),bio:a.querySelector('.bio'),e:-1,x:0,up:0}));
+  const FROM=[[0,5],[11,0],[-6,-9]],cl=v=>Math.min(1,Math.max(0,v)),out=v=>1-(1-v)**3;   // 사진마다 들어오는 방향(%)
+  let on=false,last=0;
+  function frame(now){
+    const vh=innerHeight,wide=getComputedStyle($('.trio')).display==='grid',k=1-Math.exp(-Math.min(50,now-last)/110);last=now;let moving=false;
+    // 자리를 먼저 모두 잰 뒤에 그린다
+    const box=L.map(o=>{const b=o.pic.getBoundingClientRect();return[b.top-o.up,b.height]});
+    L.forEach((o,i)=>{
+      const[top,h]=box[i];if(!h)return;
+      let e=cl((vh*.96-top)/(vh*(wide?.62:.66)));if(wide)e=cl((e-o.i*.13)/.74);
+      const x=cl(-top/h);
+      if(o.e<0){o.e=e;o.x=x}else{o.e+=(e-o.e)*k;o.x+=(x-o.x)*k}
+      if(Math.abs(e-o.e)<.001)o.e=e;else moving=true;if(Math.abs(x-o.x)<.001)o.x=x;else moving=true;
+      const r=(1-o.e)**1.6,open=out(cl(o.e/.7)),n=out(cl((o.e-.45)/.55)),f=FROM[o.i];
+      o.up=wide?r*(70+o.i*70):0;o.a.style.transform=o.up?`translateY(${o.up}px)`:'';
+      const c=(1-open)*100;o.pic.style.clipPath=c?(o.i%2?`inset(0 0 0 ${c}%)`:`inset(0 ${c}% 0 0)`):'';
+      // 내려오는 값은 실제로 화면 위로 밀려난 높이를 넘지 않는다
+      const down=Math.min(o.x,cl(-top/h))*h*.3;
+      o.img.style.transform=`translate(${f[0]*r}%,${f[1]*r}%) translateY(${down}px) scale(${1+r*.38+o.x*.06})`;
+      o.img.style.filter=r>.002?`brightness(${1-r*.55})`:'';
+      o.who.style.opacity=n;o.who.style.transform=wide?`translateY(${(1-n)*36}px)`:`translateY(${o.i===2?(1-n)*60+down:(n-1)*60-o.x*h*.12}px)`;
+      o.bio.style.opacity=wide?n:'';
+    });
+    if(moving)requestAnimationFrame(frame);else on=false;
+  }
+  const go=()=>{if(!on){on=true;last=performance.now();requestAnimationFrame(frame)}};
+  for(const n of['scroll','resize','invite','load'])addEventListener(n,go,{passive:true});go();
+}
 /* ---------- 손이 커튼을 걷는 그림 (WebGL) ----------
    천은 줄어들지 않는다. 사진 속 골을 따라 앞뒤로 접히면서(소매처럼 겹치는 곡선, 베셀 급수) 폭이 좁아지고, 앞 주름이 뒤 주름을 가린다.
    세로로는 레일 → 손 → 아랫자락을 한 줄의 무거운 끈으로 풀어(1/240초씩) 위는 팽팽하고 아래는 늦게 따라와 흔들린다.
