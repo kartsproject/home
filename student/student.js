@@ -157,7 +157,7 @@
       show(d);
     } catch (x) {
       // 연결 문제로는 자동 로그인을 풀지 않는다
-      if (x.message === 'TOKEN') showLogin(MSG.TOKEN); else if (!all.length) showLogin(MSG.NET, true); else alert(MSG.NET);
+      if (x.message === 'TOKEN') showLogin(MSG.TOKEN); else if (!all.length) showLogin(MSG.NET, true); else toast(MSG.NET);
     }
     $('busy').hidden = true;
   }
@@ -528,7 +528,14 @@
     t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.hidden = true; }, 3500);
   }
   // 저장하지 않은 내용이 있으면 닫기 전에 묻는다
-  function leave() { return !form || (!form.busy && (!form.dirty() || confirm('저장하지 않은 내용이 있습니다. 저장하지 않고 닫으시겠습니까?'))); }
+  // 운영 Hub 안에 띄웠을 때는 브라우저가 확인 창을 막을 수 있어, 한 번 더 누르면 닫는 방식으로 묻는다
+  var framed = window.top !== window, askedAt = 0;
+  function sure() {
+    if (!framed) return confirm('저장하지 않은 내용이 있습니다. 저장하지 않고 닫으시겠습니까?');
+    if (Date.now() - askedAt < 3500) { askedAt = 0; return true; }
+    askedAt = Date.now(); toast('저장하지 않은 내용이 있습니다. 한 번 더 누르면 저장하지 않고 닫습니다.'); return false;
+  }
+  function leave() { return !form || (!form.busy && (!form.dirty() || sure())); }
   function shut() { if (leave()) { form = null; $('card').close(); } }
   $('card').addEventListener('click', function (e) { if (e.target === $('card') && !form) $('card').close(); });
   $('card').addEventListener('cancel', function (e) { e.preventDefault(); shut(); });
@@ -562,5 +569,7 @@
   // 다른 탭에서 로그아웃하면 이 탭도 함께 닫는다
   window.addEventListener('storage', function (e) { if (e.key === KEY && !e.newValue && !tok()) showLogin(); });
 
+  // 운영 Hub에서 로그아웃하면 ?out=1로 열린다. 이 기기의 로그인 표시만 지운다
+  if (/[?&]out=1/.test(location.search)) dropTok();
   if (tok()) load(); else showLogin();
 })();
