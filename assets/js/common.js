@@ -75,7 +75,7 @@ var SITEMAP = [
     }).join('')+'</div>';
   }
 
-  /* 머리 (WBS 11.3 시안 1) — 모든 페이지 늘 흰 띠: 왼쪽 「☰ MENU」(전체메뉴), 가운데 이름(작은 2026 + 굵은 이름, 첫 화면으로),
+  /* 머리 (WBS 11.3 시안 1) — 모든 페이지 늘 흰 띠: 왼쪽 로고(첫 화면으로, 2026-12-29 WBS 30.1),
      오른쪽 메뉴 4개 │ SNS 4개(2026-10-23 사용자 결정 A안). 1100px 이하는 SNS를 전체메뉴 안으로, 768px 이하는 이름 + 오른쪽 ☰만 (common.css) */
   var header =
   '<div class="inner hd-in">'+
@@ -226,6 +226,8 @@ var SITEMAP = [
     if(document.body.classList.toggle('menu-open')) setNav(false);   /* 펼친 메뉴 판은 닫고 전체메뉴를 연다 */
   });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') document.body.classList.remove('menu-open'); });
+  /* 전체메뉴는 ☰가 있는 휴대폰 폭에서만 — 화면을 돌려 넓어지면 닫는다 (WBS 30.1) */
+  window.addEventListener('resize',function(){ if(window.innerWidth>768) document.body.classList.remove('menu-open'); });
 
   /* reveal */
   var io=new IntersectionObserver(function(es){

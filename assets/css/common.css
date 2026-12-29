@@ -61,13 +61,14 @@ section[id]{scroll-margin-top:var(--hd)}
 body.menu-open .ham-i span:nth-child(1){transform:translateY(6px) rotate(45deg)}
 body.menu-open .ham-i span:nth-child(2){opacity:0}
 body.menu-open .ham-i span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
-/* 이름 — 굵은 「K예술영재 프로젝트」, 머리 가운데 (위의 작은 2026은 2026-10-28 차장님 피드백으로 뺌) */
-.logo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;line-height:1;color:var(--ink);white-space:nowrap}
+/* 로고 — 머리 왼쪽 위(예전 「☰ MENU」 자리). ☰는 머리 메뉴가 없는 휴대폰(768px 이하)에서만 오른쪽에 (2026-12-29 사용자, WBS 30.1) */
+@media(min-width:769px){ .ham{display:none} }
+.logo{flex:none;line-height:1;color:var(--ink);white-space:nowrap}
 .logo .nm{display:block;width:auto;height:36px}   /* 로고 그림(K예술영재 프로젝트, WBS 30) — 세로 36, 가로는 비율대로(약 153) */
 #header .hd-r{display:flex;align-self:stretch}
 #header nav{position:relative;display:flex}
 #gnb{display:flex;gap:32px;height:100%}
-/* 머리 SNS (2026-10-23 사용자 결정 A안) — 메뉴 오른쪽에 옅은 세로줄(26px 띄움) → 아이콘 4개, 오른쪽 끝 = 본문 폭 끝. 1100px 이하는 전체메뉴 안(.am-sns) */
+/* 머리 SNS (2026-10-23 사용자 결정 A안) — 메뉴 오른쪽에 옅은 세로줄(26px 띄움) → 아이콘 4개, 오른쪽 끝 = 본문 폭 끝. 휴대폰(768px 이하)은 전체메뉴 안(.am-sns) */
 .hd-sns{position:relative;display:flex;align-items:center;gap:16px;margin-left:26px;padding-left:26px;color:var(--ink)}
 .hd-sns::before{content:"";position:absolute;left:0;top:50%;width:1px;height:18px;margin-top:-9px;background:#D5D5D5}
 .hd-sns a{display:block;color:inherit;transition:opacity .25s}
@@ -627,12 +628,8 @@ html.zv-open{overflow:hidden}
   .p1-lead h2,.ab-gl h3{font-size:clamp(34px,3.2vw,44px)}
   .ft-dl{grid-template-columns:repeat(3,auto)}
 }
-@media(max-width:1200px){
-  #gnb{gap:16px}   /* 메뉴 │ SNS가 가운데 이름에 닿지 않게 메뉴 간격만 줄임 */
-}
 @media(max-width:1100px){
   #gnb{gap:24px}
-  .hd-sns{display:none}
   #sv .in{padding:56px 0 44px}
   #sv h1{font-size:56px}
   #sv::after{height:300px}
@@ -661,7 +658,8 @@ html.zv-open{overflow:hidden}
   #gnb > li > a{font-size:14px}
 }
 @media(max-width:768px){
-  /* 머리는 가운데 로고 + 오른쪽 ☰만 */
+  /* 머리는 왼쪽 로고 + 오른쪽 ☰만 */
+  .hd-sns{display:none}
   .logo .nm{height:30px}
   #header nav{display:none}
   .ham{order:2;margin-left:auto}
