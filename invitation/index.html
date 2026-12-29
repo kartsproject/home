@@ -233,8 +233,12 @@ footer img{width:calc(min(88%,330px)*var(--z,1));height:auto;}
 .way h3[data-s=th],.way dl{grid-column:1}.way h3[data-s=ph],.way .pk{grid-column:2}.way h3[data-s=th],.way h3[data-s=ph]{grid-row:6}.way dl,.way .pk{grid-row:7;font-size:calc(15px*var(--z,1))}
 .links{width:min(420px,100%);justify-self:center}
 .art{padding-top:80px}.art h2{margin-inline:calc(var(--w)*.07);font-size:calc(var(--w)*.1*var(--z,1))}.art .lead{margin:14px calc(var(--w)*.07) 44px}
-.trio{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.pic img,.a1 img{aspect-ratio:320/401}.who{top:20px;right:16px}.a2 .who{left:16px;top:14px}.a3 .who{bottom:12px}
-.who h3,.a3 .who h3{font-size:calc(var(--w)*.048*var(--z,1))}.who p{font-size:calc(15px*var(--z,1))}.bio{padding:22px 16px 40px}.a1 .bio{padding-left:calc(var(--w)*.07)}
+.trio{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.pic img,.a1 img{aspect-ratio:320/401}
+/* 세 장이 나란히 보이므로 이름은 모두 왼쪽 아래 같은 높이에 가로로, 아래 소개글과 같은 왼쪽 선에 */
+.trio .pic::after{inset:50% 0 0;background:linear-gradient(0deg,#160a07e6,#160a07a6 34%,#160a0700)}
+.trio .who{inset:auto auto 16px 20px;flex-direction:column-reverse;align-items:flex-start;gap:0}
+.trio .who h3,.trio .who p{writing-mode:horizontal-tb}.trio .who h3{font-size:calc(var(--w)*.04*var(--z,1));line-height:1.2;letter-spacing:-.03em}.who p{font-size:calc(15px*var(--z,1))}
+.bio{padding:22px 12px 40px 20px}
 }
 </style>
 <footer><img data-s="logo" src="logo.svg" width="138" height="17" alt="문화체육관광부, 한국예술종합학교, 한국예술영재교육연구원"><button id="again" type="button" data-k="again" data-s="again">처음으로</button></footer>
