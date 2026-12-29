@@ -7,9 +7,9 @@
  *     s: { cname: { z, x, y, m, a, c, h }, … },               // 모양(data-s): 크기 % · 가로 · 세로 이동(화면 너비의 %) · 위 여백 px · 정렬 · 색 · 숨김
  *     r: { r1: [ ["일시", "2027년 …"], … ] },                  // 표(data-r): [항목, 내용]
  *     o: { rsvp, tel, l1u, l2u, len, fx },                    // fx: 여는 효과 page(표지 넘기기) · pull(손으로 걷기). 회신 주소 · 문의 전화 · 지도 주소 2개 · 커튼이 다 열리는 스크롤 길이(화면 높이의 %)
- *     ord: ["info","gala","way"], hid: ["gala"] }             // 구역 순서 · 숨긴 구역
+ *     ord: ["info","gala","art","way"], hid: ["gala"] }             // 구역 순서 · 숨긴 구역
  */
-var INVITE_SECS_ = ['info', 'gala', 'way'];
+var INVITE_SECS_ = ['info', 'gala', 'art', 'way'];
 var INVITE_NUM_ = { z: [50, 200], x: [-100, 100], y: [-200, 200], m: [0, 200] };
 
 function validateInvite_(c) {

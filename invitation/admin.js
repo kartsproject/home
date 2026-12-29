@@ -36,6 +36,10 @@ const TABS=[
   '참석 회신',{o:'rsvp',n:'참석 회신 페이지 주소',note:'주소를 넣으면 회신 안내와 버튼이 나타납니다. 비우면 숨겨집니다.',ph:'https://'},
   {k:'rh',s:'rh',n:'회신 제목'},{k:'rp',s:'rp',n:'회신 안내'},{k:'rbtn',n:'버튼 글자'},
   {o:'tel',n:'문의 전화번호',note:'번호를 넣으면 나타납니다.',ph:'062-000-0000'},{k:'ask',n:'전화번호 앞 글자'}]],
+ ['아티스트',[{k:'ah',s:'ah',n:'제목'},{k:'al',s:'al',n:'소개 문구'},
+  '첫째 아티스트',{s:'a1',n:'첫째 아티스트 전체',box:1},{k:'a1n',s:'a1n',n:'이름',drag:1,note:'사진 위에 세로로 놓입니다.'},{k:'a1e',s:'a1e',n:'영문 분야',drag:1},{k:'a1r',s:'a1r',n:'소개 제목'},{k:'a1b',s:'a1b',n:'약력',note:'한 줄에 하나씩 씁니다.'},
+  '둘째 아티스트',{s:'a2',n:'둘째 아티스트 전체',box:1},{k:'a2n',s:'a2n',n:'이름',drag:1,note:'사진 위에 세로로 놓입니다.'},{k:'a2e',s:'a2e',n:'영문 분야',drag:1},{k:'a2r',s:'a2r',n:'소개 제목'},{k:'a2b',s:'a2b',n:'약력',note:'한 줄에 하나씩 씁니다.'},
+  '셋째 아티스트',{s:'a3',n:'셋째 아티스트 전체',box:1},{k:'a3n',s:'a3n',n:'이름',drag:1,note:'사진 위에 세로로 놓입니다.'},{k:'a3e',s:'a3e',n:'영문 분야',drag:1},{k:'a3r',s:'a3r',n:'소개 제목'},{k:'a3b',s:'a3b',n:'약력',note:'한 줄에 하나씩 씁니다.'}]],
  ['오시는 길',[{k:'dir',s:'dir',n:'제목 위 영문'},{k:'wh',s:'wh',n:'제목'},{k:'addr',s:'addr',n:'주소'},
   '약도 위 이름표',{k:'m1',s:'m1',n:'이름표 1 (전시 장소)',drag:1,note:MAPN},{k:'m2',s:'m2',n:'이름표 2',drag:1},{k:'m3',s:'m3',n:'이름표 3',drag:1},{k:'m4',s:'m4',n:'이름표 4',drag:1},{k:'m5',s:'m5',n:'이름표 5',drag:1},{k:'m6',s:'m6',n:'이름표 6 (공연 장소)',drag:1,note:MAPN},
   '지도 버튼',{k:'l1',n:'왼쪽 버튼 글자'},{o:'l1u',n:'왼쪽 버튼 주소'},{k:'l2',n:'오른쪽 버튼 글자'},{o:'l2u',n:'오른쪽 버튼 주소'},
@@ -44,7 +48,7 @@ const TABS=[
  ['전체 배치',null]
 ];
 const FX=[['page','표지 넘기기','인쇄 초청장처럼 표지가 넘어가 펼쳐집니다.'],['pull','손으로 커튼 걷기','장갑 낀 손이 커튼을 왼쪽으로 당겨 걷습니다.']];
-const SECN={info:'행사정보',gala:'버건디 화면',way:'오시는 길'};
+const SECN={info:'행사정보',gala:'버건디 화면',art:'아티스트 소개',way:'오시는 길'};
 const FIELDS=TABS.flatMap(([,l],i)=>(l||[]).filter(f=>typeof f==='object').map(f=>Object.assign(f,{tab:i,id:f.s||f.k||f.r||f.o})));
 const byStyle={};FIELDS.forEach(f=>{if(f.s)byStyle[f.s]=f});
 
@@ -115,7 +119,7 @@ function shape(f){const g=el('div',{class:'st'});
     seg('c','글자 색',[['','기본'],['wine','버건디'],['gold','금색'],['ink','먹색'],['white','흰색']])}
   return g}
 function layout(){
-  const ord=(C.ord||DEF.ord).slice(),hid=C.hid||[],len=val('o','len');
+  const ord=inv.order(C.ord),hid=C.hid||[],len=val('o','len');
   const out=el('output',{text:len>=280?'느리게':len<=160?'빠르게':'보통'}),i=el('input',{type:'range',min:'120',max:'400',step:'10','aria-label':'커튼이 열리는 길이',oninput(){out.textContent=+i.value>=280?'느리게':+i.value<=160?'빠르게':'보통';change('len',()=>put('o','len',+i.value))}});i.value=len;
   return[el('h2',{text:'구역 순서'}),el('p',{class:'note',text:'표지와 초대 글은 늘 맨 앞에 있습니다.'}),
     ...ord.map((id,n)=>{const mv=d=>()=>{ord.splice(n+d,0,ord.splice(n,1)[0]);change('ord'+Date.now(),()=>{C.ord=ord});draw()},off=hid.includes(id);
@@ -142,7 +146,7 @@ function pick(f,scroll){if(sel===f.id)return;sel=f.id;
     else if(f.s&&!sty(f.s).h&&f.box!==1&&!b.querySelector(':scope>.st'))b.append(shape(f))});
   mark();if(scroll)look(f)}
 function look(f){if(!doc)return;const w=frame.contentWindow,go=y=>w.scrollTo({top:y,behavior:'smooth'}),n=inv.len();
-  if(!f){if(tab===0)return go(0);if(tab===1)return go(n);const id={2:'info',3:'gala',4:'way'}[tab],e=id&&doc.querySelector(`[data-sec="${id}"]`);if(e&&!e.hidden)go(e.getBoundingClientRect().top+w.scrollY-40);return}
+  if(!f){if(tab===0)return go(0);if(tab===1)return go(n);const id={2:'info',3:'gala',4:'art',5:'way'}[tab],e=id&&doc.querySelector(`[data-sec="${id}"]`);if(e&&!e.hidden)go(e.getBoundingClientRect().top+w.scrollY-40);return}
   const id=f.s||f.at||f.k||f.r;if(id==='lock')return go(n*.55);
   const e=target(id==='rsvp'||id===undefined?'glock':id);if(!e)return;if(e.closest('#intro'))return go(0);
   const r=e.getBoundingClientRect();if(!r.height)return;if(r.top<20||r.bottom>w.innerHeight-20||w.scrollY<n)go(Math.max(n,r.top+w.scrollY-w.innerHeight*.35))}
