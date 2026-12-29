@@ -1325,3 +1325,5 @@ button.scm-it { width: 100%; border: 0; text-align: left; font: inherit; cursor:
 .sf-del:hover { background: rgba(255,69,58,.2); color: #FF6961; }
 .sf-del.armed { background: #FF453A; color: #fff; font-weight: 700; }
 .sf-row.can-del .sf-go { visibility: hidden; }
+/* 빠르게 열기: 지난번 내용을 보여 주는 동안 */
+body.kr-checking::after { content: '최신 내용 확인 중…'; position: fixed; top: 64px; right: 16px; z-index: 300; padding: 6px 14px; border-radius: 980px; background: rgba(29,29,31,.86); color: #fff; font-size: 13px; box-shadow: 0 4px 16px rgba(0,0,0,.18); pointer-events: none; }

@@ -24,8 +24,14 @@
     ])]));
   }
   async function loadList() {
-    // 목록과 처음 열 보고서를 한 번에 받음
-    var r = await api('view.list', { first: { key: S.key, ver: S.ver, kind: S.kind } });
+    // 목록과 처음 열 보고서를 한 번에 받음 — 지난번에 받은 것을 바로 보여 주고, 뒤에서 새로 받아 바뀌었으면 다시 그림(회의 화면을 띄운 중에는 그대로 둠)
+    var r = await KR.fast('view.list', { first: { key: S.key, ver: S.ver, kind: S.kind } }, function (r2) {
+      applyList(r2);
+      if (listSel && !S.mt) { fillList(); open(); }
+    });
+    applyList(r);
+  }
+  function applyList(r) {
     S.list = r.list; S.soon = r.soon || [];
     if (r.cur) { DOCS[r.cur.key + '|' + r.cur.ver] = r.cur; if (!S.key || S.key !== r.cur.key) { S.key = r.cur.key; S.kind = r.cur.key[0]; } }
   }
@@ -34,7 +40,13 @@
     var lv = ver || ((S.list.filter(function (x) { return x.key === key; })[0] || {}).ver) || '';
     var d = DOCS[key + '|' + lv];
     if (d) delete DOCS[key + '|' + lv];
-    else d = await api('view.get', { key: key, ver: ver });
+    else d = await KR.fast('view.get', { key: key, ver: ver || '' }, function (d2) {   // 지난번 것을 먼저 보여 주고 새것이 다르면 바꿈
+      if (S.key === key && !S.mt) { S.cur = prep(d2); render(); }
+    });
+    return prep(d);
+  }
+  function prep(d) {
+    d = JSON.parse(JSON.stringify(d));
     // 한예종 작성분을 공유본(없으면 빈 보고서) 위에 덧씌움
     d.base = d.doc; d.doc = R.withLive(d.doc, d.live, KR.fromKey(d.key));
     d.versions = d.versions || [];
@@ -96,7 +108,7 @@
     if (!S.cur) return;
     var doc = S.cur.doc;
     document.title = doc.title + ' · K예술영재 프로젝트';
-    if (S.mode === 'meet') { S.mt = R.meeting(function () { return doc; }, { files: S.cur.files || [], fileGet: function (f) { return api('view.file', { id: f.id }); }, fileDel: function (f) { return api('file.del', { id: f.id }).then(function () { S.cur.files = (S.cur.files || []).filter(function (x) { return x.id !== f.id; }); }); } }); stage.appendChild(S.mt.el); stage.classList.add('is-meet'); }
+    if (S.mode === 'meet') { S.mt = R.meeting(function () { return doc; }, { files: S.cur.files || [], fileGet: function (f) { return api('view.file', { id: f.id }); }, fileDel: function (f) { return api('file.del', { id: f.id }).then(function () { S.cur.files = (S.cur.files || []).filter(function (x) { return x.id !== f.id; }); KR.fastClear(); }); } }); stage.appendChild(S.mt.el); stage.classList.add('is-meet'); }
     else {
       stage.classList.remove('is-meet');
       var sch = R.docSchedule(doc), sn = soonOf(S.kind);

@@ -215,8 +215,9 @@
     minBox.appendChild(list);
   }
   async function loadMeet(fresh) {
-    var a = KR.mi.load(fresh).then(function (d) { S.mins = d; }, function () { S.mins = null; });   // 회의록 기능이 없는 예전 백엔드면 조용히 숨김
-    var b2 = KR.call('view.list', {}).then(function (d) { S.reps = d; }, function () { S.reps = null; });   // 「주간회의자료」 권한이 없으면 보고서 연결 없이
+    // 지난번 내용을 바로 보여 주고 뒤에서 새로 받아 바뀌었으면 다시 그림
+    var a = KR.mi.load(fresh, function (d) { S.mins = d; if (S.loaded) redraw(); }).then(function (d) { S.mins = d; }, function () { S.mins = null; });   // 회의록 기능이 없는 예전 백엔드면 조용히 숨김
+    var b2 = (fresh ? KR.call('view.list', {}) : KR.fast('view.list', {}, function (d) { S.reps = d; if (S.loaded) redraw(); })).then(function (d) { S.reps = d; }, function () { S.reps = null; });   // 「주간회의자료」 권한이 없으면 보고서 연결 없이
     await Promise.all([a, b2]);
     if (S.loaded) redraw();
   }
@@ -382,7 +383,7 @@
   function redraw() { drawHead(); drawSummary(); drawFilters(); drawCal(); drawMins(); drawAgenda(); }
   async function load(fresh) {
     if (!S.loaded) { cal.innerHTML = '<div class="loading">불러오는 중…</div>'; }
-    var r = await R.loadMaster({ fresh: !!fresh });
+    var r = await R.loadMaster({ fresh: !!fresh, onFresh: function (r2) { apply(r2); redraw(); } });
     if (!r) {
       head.innerHTML = ''; sumBox.innerHTML = ''; filt.innerHTML = ''; agenda.innerHTML = '';
       cal.innerHTML = '';

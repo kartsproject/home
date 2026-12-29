@@ -335,8 +335,9 @@
 
   async function weekTab() {
     var w = S.w, data;
+    var dp = KR.call('hub.week', { key: w.key });   // 일정 목록과 동시에 받음
     await masterP;
-    try { data = await KR.call('hub.week', { key: w.key }); } catch (e) { main.innerHTML = ''; main.appendChild(h('div', { class: 'notice warn', text: e.message })); return; }
+    try { data = await dp; } catch (e) { main.innerHTML = ''; main.appendChild(h('div', { class: 'notice warn', text: e.message })); return; }
     S.companies = b.companies.slice();
     var entries = data.entries, doc = data.draft && data.draft.doc, fresh = false;
     if (!doc) { doc = R.compile(entries, S.companies, w); fresh = true; }
@@ -475,9 +476,10 @@
    * ========================================================= */
   async function monthTab() {
     var m = S.m, data, weeks;
+    var bp = Promise.all([KR.call('hub.week', { key: m.key }), KR.call('hub.weeks', { keys: m.weekKeys })]);   // 일정 목록과 함께 동시에 받음
     await masterP;
     try {
-      var both = await Promise.all([KR.call('hub.week', { key: m.key }), KR.call('hub.weeks', { keys: m.weekKeys })]);   // 동시에 받음
+      var both = await bp;
       data = both[0]; weeks = both[1].weeks;
     } catch (e) { main.innerHTML = ''; main.appendChild(h('div', { class: 'notice warn', text: e.message })); return; }
     S.companies = b.companies.slice();

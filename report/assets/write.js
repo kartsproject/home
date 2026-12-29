@@ -21,25 +21,36 @@
   }
   function catAt(step) { return S.cats[step]; }
   function lsKey() { return 'kr4_local_' + S.uid + '_' + S.w.key; }
+  function getArgs() { return { key: S.w.key, uid: S.uid === b.user.id ? '' : S.uid }; }
+  function applyGet(r) {
+    S.who = r.who; S.team = r.team || null; S.admin = !!r.admin; S.files = r.files || [];
+    if (!r.who) return false;
+    S.cats = r.who.cats.slice().sort();
+    S.entry = r.entry; S.prevEntry = r.prevEntry; S.sharedVer = r.sharedVer;
+    S.data = KR.normData(r.entry && r.entry.data);
+    S.savedAt = r.entry ? r.entry.updated : ''; S.dirty = false;
+    if (S.step > nstep()) S.step = 0;
+    return true;
+  }
+  /** 빠르게 열기: 지난번 받은 작성분을 바로 보여 주되, 최신 내용이 올 때까지(보통 1~2초) 고칠 수 없게 잠가 둔다 */
+  function lockWhileChecking(on) { app.inert = !!on; document.body.classList.toggle('kr-checking', !!on); }
   async function load() {
+    var args = getArgs(), rp = KR.call('my.get', args), c = KR.fastPeek('my.get', args);
     await masterP;
-    app.innerHTML = '<div class="loading">불러오는 중…</div>';
+    if (c && c.who) { applyGet(JSON.parse(JSON.stringify(c))); draw(); lockWhileChecking(true); }
+    else app.innerHTML = '<div class="loading">불러오는 중…</div>';
     try {
-      var r = await KR.call('my.get', { key: S.w.key, uid: S.uid === b.user.id ? '' : S.uid });
-      S.who = r.who; S.team = r.team || null; S.admin = !!r.admin; S.files = r.files || [];
-      if (!r.who) { drawPick(); return; }   // 작성 권한 없는 관리자: 고칠 사람부터 고름
-      S.cats = r.who.cats.slice().sort();
-      S.entry = r.entry; S.prevEntry = r.prevEntry; S.sharedVer = r.sharedVer;
-      S.data = KR.normData(r.entry && r.entry.data);
-      S.savedAt = r.entry ? r.entry.updated : ''; S.dirty = false;
-      if (S.step > nstep()) S.step = 0;
+      var r = await rp;
+      KR.fastSave('my.get', args, r);
+      lockWhileChecking(false);
+      if (!applyGet(r)) { drawPick(); return; }   // 작성 권한 없는 관리자: 고칠 사람부터 고름
       var local = null; try { local = JSON.parse(localStorage.getItem(lsKey()) || 'null'); } catch (e) { }
       if (local && local.at && (!S.savedAt || local.at > S.savedAt) && JSON.stringify(local.data) !== JSON.stringify(S.data)) {
         draw();
         if (await KR.confirm('저장되지 못한 작성 내용이 이 브라우저에 남아 있습니다. 불러올까요?', '불러오기')) { S.data = KR.normData(local.data); S.dirty = true; queueSave(); }
         else localStorage.removeItem(lsKey());
       }
-    } catch (e) { app.innerHTML = ''; app.appendChild(h('div', { class: 'notice warn', text: e.message })); return; }
+    } catch (e) { lockWhileChecking(false); app.innerHTML = ''; app.appendChild(h('div', { class: 'notice warn', text: e.message })); return; }
     draw();
   }
 
@@ -58,6 +69,7 @@
       var e = await KR.call('my.save', { key: S.w.key, data: S.data, submit: !!submit, uid: S.uid === b.user.id ? '' : S.uid });
       S.entry = e; S.savedAt = e.updated; S.dirty = false;
       try { localStorage.removeItem(lsKey()); } catch (x) { }
+      try { var ca = getArgs(), cv = KR.fastPeek('my.get', ca); if (cv) { cv.entry = e; KR.fastSave('my.get', ca, cv); } } catch (x) { }   // 다음에 열 때 바로 보일 내용도 최신으로
       setSaveText('저장됨 ' + KR.fmtTime(e.updated).split(' ').pop());
       drawHead(); return true;
     } catch (err) { setSaveText('저장 실패 — 다시 시도합니다'); KR.toast(err.message, true); S.timer = setTimeout(save, 5000); return false; }

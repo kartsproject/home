@@ -229,18 +229,25 @@
     return MASTER;
   }
   /** 일정 목록 받기 (이 탭 안에 5분 기억). opts.fresh = 기억 무시 */
+  /** 일정 목록: 지난번 것을 바로 쓰고(오래돼도), 1분이 지났으면 뒤에서 새로 받아 opts.onFresh(r) — 기다리지 않게 */
   async function loadMaster(opts) {
     opts = opts || {};
-    try {
-      var c = JSON.parse(sessionStorage.getItem(MASTER_KEY) || 'null');
-      if (c && !opts.fresh && Date.now() - c.at < MASTER_TTL) { setMaster(c.r.items); return c.r; }
-    } catch (e) { }
-    try {
-      var r = await KR.call('sched.list', {});
-      setMaster(r.items);
-      try { sessionStorage.setItem(MASTER_KEY, JSON.stringify({ at: Date.now(), r: r })); } catch (e) { }
-      return r;
-    } catch (e) { return null; }   // 백엔드가 아직 v4면(일정 기능 없음) 예전 고정 일정으로
+    var c = null;
+    try { c = JSON.parse(sessionStorage.getItem(MASTER_KEY) || 'null'); } catch (e) { }
+    function get() {
+      return KR.call('sched.list', {}).then(function (r) {
+        setMaster(r.items);
+        try { sessionStorage.setItem(MASTER_KEY, JSON.stringify({ at: Date.now(), r: r })); } catch (e) { }
+        return r;
+      });
+    }
+    if (c && c.r && !opts.fresh) {
+      setMaster(c.r.items);
+      if (Date.now() - c.at > 60 * 1000) get().then(function (r) { if (opts.onFresh && JSON.stringify(r) !== JSON.stringify(c.r)) opts.onFresh(r); }, function () { });
+      return c.r;
+    }
+    try { return await get(); }
+    catch (e) { return null; }   // 백엔드가 아직 v4면(일정 기능 없음) 예전 고정 일정으로
   }
   function masterSaved(r) { setMaster(r.items); try { sessionStorage.setItem(MASTER_KEY, JSON.stringify({ at: Date.now(), r: r })); } catch (e) { } }
 

@@ -269,14 +269,38 @@
   var ME_KEY = 'kr4_me', ME_TTL = 10 * 60 * 1000;
   function meCached() { try { var c = JSON.parse(sessionStorage.getItem(ME_KEY) || 'null'); return c && c.t === token() && Date.now() - c.at < ME_TTL ? c.b : null; } catch (e) { return null; } }
   function meSave(b) { try { var x = Object.assign({}, b); delete x.token; sessionStorage.setItem(ME_KEY, JSON.stringify({ t: token(), at: Date.now(), b: x })); } catch (e) { } }
-  function meClear() { try { sessionStorage.removeItem(ME_KEY); } catch (e) { } }
+  function meClear() { try { sessionStorage.removeItem(ME_KEY); fastClear(); } catch (e) { } }
   async function me() {
     var c = meCached();
     if (c) {
-      call('me').then(function (b) { var changed = JSON.stringify(b) !== JSON.stringify(c); meSave(b); if (changed) location.reload(); }).catch(function () { });
+      // 권한이 바뀌었는지는 1분에 한 번만 뒤에서 확인(화면을 옮길 때마다 서버를 부르지 않게)
+      var at = 0; try { at = JSON.parse(sessionStorage.getItem(ME_KEY)).at; } catch (e) { }
+      if (Date.now() - at > 60 * 1000) call('me').then(function (b) { var changed = JSON.stringify(b) !== JSON.stringify(c); meSave(b); if (changed) location.reload(); }).catch(function () { });
       return c;
     }
     var b = await call('me'); meSave(b); return b;
+  }
+
+  /* ===== 빠른 화면(학생 통합관리와 같은 방식) =====
+   * 읽기만 하는 화면의 응답을 이 탭(sessionStorage)에 기억해 두었다가, 다음에 열 때 바로 보여 주고 뒤에서 새로 받는다.
+   * 새로 받은 내용이 다르면 onFresh(v)로 다시 그린다. 로그아웃 · 탭 닫기 때 지워짐. 작성 · 취합처럼 고치는 화면에는 쓰지 않는다 */
+  var FAST = 'kr4_f:';
+  function fastKey(action, data) { return FAST + action + '|' + JSON.stringify(data || {}); }
+  function fastGet(k) { try { var c = JSON.parse(sessionStorage.getItem(k) || 'null'); return c && c.t === token() ? c : null; } catch (e) { return null; } }
+  function fastPut(k, v) {
+    var s = JSON.stringify({ t: token(), at: Date.now(), v: v });
+    try { sessionStorage.setItem(k, s); }
+    catch (e) { fastClear(); try { sessionStorage.setItem(k, s); } catch (e2) { } }   // 가득 차면 기억해 둔 것을 비우고 다시
+  }
+  function fastPeek(action, data) { var c = fastGet(fastKey(action, data)); return c ? c.v : null; }
+  function fastSave(action, data, v) { fastPut(fastKey(action, data), v); }
+  function fastClear() { Object.keys(sessionStorage).forEach(function (k) { if (k.indexOf(FAST) === 0) sessionStorage.removeItem(k); }); }
+  function fast(action, data, onFresh) {
+    var k = fastKey(action, data), c = fastGet(k);
+    var net = call(action, data).then(function (v) { fastPut(k, v); return v; });
+    if (!c) return net;
+    net.then(function (v) { if (onFresh && JSON.stringify(v) !== JSON.stringify(c.v)) onFresh(v); }, function () { });
+    return Promise.resolve(c.v);
   }
   /* ===== 자동 로그인 (이 기기에서 30일) =====
    * localStorage에는 무작위 기기 키만 둔다(비밀번호·세션 토큰은 두지 않음). 서버는 그 키의 해시만 기억하고, 키를 보내면 새 세션을 준다. */
@@ -532,11 +556,16 @@
     /** 파일 종류: 회의록 · 녹음 · 회의자료 */
     kind: function (f) { var n = String(f.name); return /회의록/.test(n) ? '회의록' : /\.(m4a|mp3|wav|aac|ogg)$/i.test(n) || /^audio\//.test(f.mime || '') ? '녹음' : '회의자료'; },
     /** 회의록 폴더 목록 받기(날짜를 다시 읽어 최근 순으로 정렬). 회의록 기능이 없는 예전 백엔드면 오류 */
-    load: async function (fresh) {
-      var d = await call('minutes.list', { fresh: !!fresh });
-      (d.files || []).forEach(function (f) { f.date = MI.dateOf(f); });
-      (d.files || []).sort(function (a, b) { var ka = a.date || String(a.modified).slice(0, 10), kb = b.date || String(b.modified).slice(0, 10); return ka < kb ? 1 : ka > kb ? -1 : (a.name < b.name ? -1 : 1); });
-      return d;
+    load: async function (fresh, onFresh) {
+      function norm(d) {
+        (d.files || []).forEach(function (f) { f.date = MI.dateOf(f); });
+        (d.files || []).sort(function (a, b) { var ka = a.date || String(a.modified).slice(0, 10), kb = b.date || String(b.modified).slice(0, 10); return ka < kb ? 1 : ka > kb ? -1 : (a.name < b.name ? -1 : 1); });
+        return d;
+      }
+      if (fresh) { var v = await call('minutes.list', { fresh: true }); fastPut(fastKey('minutes.list', {}), v); return norm(JSON.parse(JSON.stringify(v))); }
+      // 지난번 목록을 바로 보여 주고, 뒤에서 새로 받아 바뀌었으면 onFresh
+      var d = await fast('minutes.list', {}, onFresh ? function (v2) { onFresh(norm(JSON.parse(JSON.stringify(v2)))); } : null);
+      return norm(JSON.parse(JSON.stringify(d)));
     }
   };
 
@@ -570,7 +599,7 @@
   root.KR = {
     deviceId: deviceId, deviceForget: deviceForget, autoLogin: autoLogin, logout: logout,
     CONFIG: CONFIG, CATS: CATS, CAT_SHORT: CAT_SHORT, CAT_HINT: CAT_HINT, DEMO: DEMO,
-    call: call, me: me, meSave: meSave, meClear: meClear, link: link, go: go, param: param, setParams: setParams, route: ROUTE, baseUrl: baseUrl, requireLogin: requireLogin, homeOf: homeOf, token: token,
+    call: call, fast: fast, fastPeek: fastPeek, fastSave: fastSave, fastClear: fastClear, me: me, meSave: meSave, meClear: meClear, link: link, go: go, param: param, setParams: setParams, route: ROUTE, baseUrl: baseUrl, requireLogin: requireLogin, homeOf: homeOf, token: token,
     PERMS: ['write', 'team', 'view', 'compile', 'share', 'open', 'admin'], PERM_LABEL: PERM_LABEL, PERM_DESC: PERM_DESC,
     week: week, month: month, fromKey: fromKey, current: current, currentMonth: currentMonth, dday: dday, kd: kd, md: md, ymd: ymd, parse: parse, add: add, today: today, fmtTime: fmtTime, fileBase: fileBase,
     uid: uid, emptyData: emptyData, fileUpload: fileUpload, fileDownload: fileDownload, fileItem: fileItem, fileSize: fileSize, FILE_MAX: FILE_MAX, normData: normData, blockEmpty: blockEmpty, lineKind: lineKind, dropLead: dropLead, dParse: dParse, dJoin: dJoin, SUBBOX: SUBBOX, pairRows: pairRows, parseText: parseText, catIndex: catIndex,
